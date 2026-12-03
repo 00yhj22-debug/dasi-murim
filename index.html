@@ -1424,21 +1424,21 @@ function chooseEnc(k){const r=run,e=ENC[r.enc],b=snap(),s=PL[r.place]?PL[r.place
 
 /* ═════════ 장소에서 할 일 ═════════ */
 const jp=(n,h)=>Math.max(1,Math.round(n*(mod('job')||1)*(h?(mod('herb')||1):1)));
-function placeActs(p){const r=run,L=[],tr={id:'train',n:'수련',m:`하루에 내공이 ${fmtQi(.22*(mod('train')||1)*qiMul())}씩 쌓이고, 익히는 초식이 는다`,rep:1};
+function placeActs(p){const r=run,L=[],tr={id:'train',n:'수련',m:`한 번에 내공이 ${fmtQi(.11*(mod('train')||1)*qiMul())}쯤 쌓이고, 익히는 초식이 는다`,rep:1};
   if(p==='hill')L.push({id:'yak',n:'약초 캐기',m:`돈을 번다. 가끔 약초 다발도 캔다`,rep:1},{id:'falls',n:'폭포 수련',m:'내공이 크게 는다. 대신 가끔 기가 꼬여 앓아눕는다',rep:1},{id:'kiyeon',n:'기연을 찾아 헤맨다',m:'이틀 걸린다. 운이 좋으면 숨은 보물을 찾는다',d:2});
   if(p==='sect'){L.push(tr,{id:'spar',n:'사형제와 대련',m:'초식이 많이 늘고, 이름이 조금 난다',rep:1});
     if(r.stage===3&&isSu())L.push({id:'up4',n:'장문인을 뵙는다',m:r.money>=NEED[4]?`${won(COST4)}냥을 바쳐 문파를 다시 세운다`:`${won(NEED[4])}냥이 있어야 한다`,dis:r.money<NEED[4],cls:r.money>=NEED[4]?'known':''});
     if(r.stage===4)L.push({id:'recruit',n:'제자 모집',m:'사흘 걸리고 80냥 든다. 대침공 준비 +7',d:3,dis:r.money<80},{id:'gate',n:'문파 대문 고치기',m:'닷새 걸리고 150냥 든다. 대침공 준비 +12',d:5,dis:r.money<150},{id:'arms',n:'무기 나눠 주기',m:`사흘 걸리고 120냥 든다. 대침공 준비 +${r.flags.smith?14:9}`,d:3,dis:r.money<120},{id:'drill',n:'제자들 훈련',m:'돈은 안 든다. 대침공 준비가 하루에 0.5씩 오른다',rep:1})}
   if(p==='road')L.push({id:'escortjob',n:'표행 호위',m:`사흘 걸린다. 산적 두목(${RANK[Math.min(5,r.stage)]})과 싸워 이기면 큰돈을 받는다`,d:3},{id:'hunt',n:'활 사냥',m:'맞힌 만큼 돈을 받는다',rep:1});
-  if(p==='smithy')L.push({id:'bellows',n:'풀무질',m:`하루에 ${jp(3)}냥을 번다`,rep:1});
+  if(p==='smithy')L.push({id:'bellows',n:'풀무질',m:`한 번에 ${Math.max(1,Math.round(jp(3)*.55))}냥쯤 번다`,rep:1});
   if(p==='market'){L.push({id:'stall',n:'좌판 장사',m:'그날 운에 따라 버는 돈이 다르다',rep:1},{id:'wander',n:'장터를 돈다',m:'소문을 듣고, 물건값을 흥정한다'});
     if(r.stage===1)L.push({id:'up2',n:'가게를 연다',m:r.money>=NEED[2]?`${NEED[2]}냥을 들여 내 가게를 연다`:`${NEED[2]}냥이 있어야 한다`,dis:r.money<NEED[2],cls:r.money>=NEED[2]?'known':''})}
-  if(p==='office'){L.push({id:'bounty',n:'현상금 사냥',m:'이틀 걸린다. 수배범을 쫓아가 싸운다',d:2},{id:'patrol',n:'포졸 일 돕기',m:'2냥을 벌고, 나를 향한 의심이 1 줄어든다',rep:1});if(r.stage>=2)L.push({id:'taxok',n:'세금을 깔끔히 낸다',m:'20냥을 내고, 의심이 8 줄어든다',dis:r.money<20})}
-  if(p==='bridge')L.push({id:'mingle',n:'거지들 일 거들기',m:'2냥을 번다. 가끔 소문도 듣는다',rep:1},{id:'rumor',n:'소문 사기',m:'8냥을 내고, 앞으로 일어날 일 두 가지를 듣는다',dis:r.money<8},{id:'dice',n:'노름 한 판',m:'10냥을 건다. 이기면 22냥을 받는다. 이길 확률은 반쯤',dis:r.money<10});
-  if(p==='inn')L.push({id:'dish',n:'객잔 일 거들기',m:`하루에 ${jp(2)}냥을 번다`,rep:1},{id:'listen',n:'구석에서 귀동냥',m:'소문 하나를 듣는다'});
-  if(p==='ferry'){L.push({id:'jim',n:'짐꾼',m:`하루에 ${jp(3)}냥을 번다`,rep:1});if(r.stage>=3)L.push({id:'invest',n:'상단에 100냥 투자',m:'닷새 걸린다. 운에 따라 크게 벌기도, 잃기도 한다',d:5,dis:r.money<100});
+  if(p==='office'){L.push({id:'bounty',n:'현상금 사냥',m:'이틀 걸린다. 수배범을 쫓아가 싸운다',d:2},{id:'patrol',n:'포졸 일 돕기',m:'한 번에 1냥쯤 벌고, 나를 향한 의심이 1 줄어든다',rep:1});if(r.stage>=2)L.push({id:'taxok',n:'세금을 깔끔히 낸다',m:'20냥을 내고, 의심이 8 줄어든다',dis:r.money<20})}
+  if(p==='bridge')L.push({id:'mingle',n:'거지들 일 거들기',m:'한 번에 1냥쯤 번다. 가끔 소문도 듣는다',rep:1},{id:'rumor',n:'소문 사기',m:'8냥을 내고, 앞으로 일어날 일 두 가지를 듣는다',dis:r.money<8},{id:'dice',n:'노름 한 판',m:'10냥을 건다. 이기면 22냥을 받는다. 이길 확률은 반쯤',dis:r.money<10});
+  if(p==='inn')L.push({id:'dish',n:'객잔 일 거들기',m:`한 번에 ${Math.max(1,Math.round(jp(2)*.55))}냥쯤 번다`,rep:1},{id:'listen',n:'구석에서 귀동냥',m:'소문 하나를 듣는다'});
+  if(p==='ferry'){L.push({id:'jim',n:'짐꾼',m:`한 번에 ${Math.max(1,Math.round(jp(3)*.55))}냥쯤 번다`,rep:1});if(r.stage>=3)L.push({id:'invest',n:'상단에 100냥 투자',m:'닷새 걸린다. 운에 따라 크게 벌기도, 잃기도 한다',d:5,dis:r.money<100});
     if(r.stage===2)L.push({id:'up3',n:'큰 상인들의 연회',m:r.money>=NEED[3]?'큰 상인들 틈에 끼어 가게를 키운다':`${won(NEED[3])}냥이 있어야 한다`,dis:r.money<NEED[3],cls:r.money>=NEED[3]?'known':''})}
-  if(p==='shop')L.push({id:'work',n:'직접 손님 받기',m:`하루에 ${Math.max(1,Math.round(income()*.12))}냥을 번다`,rep:1},{id:'grow',n:'가게 넓히기',m:`${30*(r.shopLv+1)}냥을 들여 가게 수입을 늘린다`,dis:r.money<30*(r.shopLv+1)});
+  if(p==='shop')L.push({id:'work',n:'직접 손님 받기',m:`한 번에 ${Math.max(1,Math.round(Math.max(1,Math.round(income()*.12))*.55))}냥쯤 번다`,rep:1},{id:'grow',n:'가게 넓히기',m:`${30*(r.shopLv+1)}냥을 들여 가게 수입을 늘린다`,dis:r.money<30*(r.shopLv+1)});
   if(p==='cave2')L.push({id:'closed',n:'폐관수련',m:'이레 동안 동굴에 틀어박힌다. 내공이 2년 반쯤 늘고 초식도 크게 는다. 위험하다',d:7},tr,...(knowArt('cv_mural')?[]:[{id:'mural',n:'벽화를 들여다본다',m:'동굴 벽에 새겨진 검법을 들여다본다'}]));
   if(p==='blackmkt')L.push({id:'fence',n:'장물 거래',m:'훔친 물건을 사고판다. 반은 40냥을 벌고 의심을 사고, 반은 20냥을 잃는다',dis:r.money<20});
   if(p==='maeng')L.push({id:'mission',n:'맹의 의뢰',m:`사흘 걸린다. ${RANK[Math.min(5,r.stage+1)]} 고수와 싸워 이기면 큰돈과 이름을 얻는다`,d:3});
@@ -3111,8 +3111,8 @@ function renderGame(){const r=run;let main='',foot='';pathCheck();
       if(r.daily)main+=`<p class="sub" style="color:var(--dim)">${r.daily}</p>`;
       if(p==='market'||p==='smithy'||p==='blackmkt'){const st=p==='market'?r.stock.market:p==='blackmkt'?r.stock.black:(r.npc.smith>=2?['sword1','sword2']:['sword1']),mul=p==='blackmkt'?1.3:1;
         main+=`<div class="box"><div class="lbl">${p==='blackmkt'?'검은 장터 물건 · 비싸지만 귀하다':'파는 물건 · 사도 하루가 지나가지 않는다'}${honorLv()===0?' · 아직 이름이 없어 15% 비싸게 받는다':honorLv()>=2?` · ${honTitle()} 대접이라 ${Math.round((1-HMUL[honorLv()])*100)}% 싸게 준다`:''}</div>${st.length?st.map(k=>{const pr=Math.round((ITEMS[k].price||200)*mul*HMUL[honorLv()]);return `<div class="row"><div class="grow"><b>${ITEMS[k].n}</b><small>${ITEMS[k].d}</small></div>${B('buy',k,`${pr}냥`,'','',r.money<pr)}</div>`}).join(''):'<p class="sub">다 팔렸다.</p>'}</div>`}
-      if(p==='shop'){main+=`<div class="box"><div class="lbl">가게 관리 · 날짜를 안 씀</div>
-        <p class="sub">보름마다 수입 <b style="color:var(--jade)">${income()}냥</b> · 넓이 ${r.shopLv+1}단 · 점원 ${r.staff}명</p>
+      if(p==='shop'){main+=`<div class="box"><div class="lbl">가게 관리 (여기서 바꾸는 건 하루가 지나가지 않는다)</div>
+        <p class="sub">보름마다 수입 <b style="color:var(--jade)">${income()}냥</b> · 가게 크기 ${r.shopLv+1}칸 · 점원 ${r.staff}명</p>
         <div class="lbl">값</div><div class="seg3">${[0,1,2].map(i=>`<button data-a="price" data-v="${i}" class="${r.price===i?'sel':''}">${PRICE[i].n}${PRICE[i].f?` (명성 ${PRICE[i].f>0?'+':''}${PRICE[i].f})`:''}</button>`).join('')}</div>
         <div class="row"><div class="grow"><b>점원</b><small>한 명당 수입 +25%, 보름 월급 4냥</small></div>${B('staff','-1','−','','',r.staff<1)}${B('staff','1','+ 20냥','','',r.staff>=3||r.money<20)}</div></div>`}
       main+=loverBox(p);
