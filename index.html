@@ -3125,7 +3125,10 @@ quizGen=(orig=>function(g){const lv=Math.min(2,Math.floor((meta.runs||0)/3));
 /* ── 8. 무공 합성: 익힌 공격 무공 둘을 섞어 '나의 무공'을 만든다 ── */
 CATS.push({k:'my',n:'나의 무공',h:'我',c:'#ffd76a',st:'wis',d:'익힌 무공 둘을 섞어 내가 만든 초식. 무공 합성으로 생긴다.'});CATM.my=CATS[CATS.length-1];
 let fuseSel=[];const FUSE_SP=5;const joP=(n,a,b)=>jo(n,a,b).slice(n.length);
-function myReg(){const r=run;if(!r||!r.myDefs)return;for(const k in r.myDefs)if(!ARTS[k]){ARTS[k]=r.myDefs[k];ART_CAT[k]='my'}}
+function mySrc(id,def){if(def&&def.src)return def.src;const t=id.slice(3);for(let i=1;i<t.length;i++){if(t[i]!=='_')continue;const x=t.slice(0,i),y=t.slice(i+1);if((ARTS[x]||(run.myDefs||{})[x])&&(ARTS[y]||(run.myDefs||{})[y]))return [x,y]}return null}
+function myReg(){const r=run;if(!r||!r.myDefs)return;for(const k in r.myDefs)if(!ARTS[k]){ARTS[k]=r.myDefs[k];ART_CAT[k]='my'}
+  /* 예전 판에서 합쳤는데 재료가 남은 것 정리(한 번만) */
+  r.myGone=r.myGone||{};let ch=0;for(const k in r.myDefs){if(r.myGone[k])continue;const sr=mySrc(k,r.myDefs[k]);r.myGone[k]=1;ch=1;if(sr)sr.forEach(q=>{if(q in r.arts){delete r.arts[q];if(r.artUse)delete r.artUse[q]}})}if(ch)try{save()}catch(_){}}
 const shortN=n=>n.replace(/^청운검법 (비전 )?제\d식 · /,'').replace(/[「」\s·]/g,'').slice(0,2);
 function fusePlan(a,b){const A=ARTS[a],Bx=ARTS[b];if(!A||!Bx||a===b)return null;const id='my_'+[a,b].sort().join('_');
   const ef={};[A.ef||{},Bx.ef||{}].forEach(e=>{for(const q in e)ef[q]=Math.max(ef[q]||0,e[q])});
@@ -3153,7 +3156,7 @@ function fuseBox(){const r=run,C=fuseCand();fuseSel=fuseSel.filter(k=>C.includes
   else h+=`<p class="sub">섞을 무공 ${2-fuseSel.length}개를 더 고른다.</p>`;
   return h+'</div>'}
 function fuseDo(){const r=run;if(fuseSel.length!==2||r.sp<FUSE_SP||fuseUsed()>=fuseMax())return;const P=fusePlan(fuseSel[0],fuseSel[1]);if(!P||knowArt(P.id))return;
-  const used=fuseSel.slice(),gone=used.map(k=>ARTS[k].n);r.myDefs=r.myDefs||{};r.myDefs[P.id]=P.def;myReg();r.sp-=FUSE_SP;learnArt(P.id,'무공 합성으로 내가 만들었다');used.forEach(k=>{delete r.arts[k];if(r.artUse)delete r.artUse[k]});if(meta.codex&&meta.codex.art)delete meta.codex.art[P.id];
+  const used=fuseSel.slice(),gone=used.map(k=>ARTS[k].n);r.myDefs=r.myDefs||{};P.def.src=used.slice();r.myDefs[P.id]=P.def;(r.myGone=r.myGone||{})[P.id]=1;myReg();r.sp-=FUSE_SP;learnArt(P.id,'무공 합성으로 내가 만들었다');used.forEach(k=>{delete r.arts[k];if(r.artUse)delete r.artUse[k]});if(meta.codex&&meta.codex.art)delete meta.codex.art[P.id];
   fuseSel=[];r.lastCast={hz:P.def.hz,n:P.def.n,c:P.def.c,st:'새 무공',ult:P.def.t==='ult'};r.toast=`새 무공 「${P.def.n}」${joP(P.def.n,'을','를')} 만들었다! 「${gone[0]}」${joP(gone[0],'과','와')} 「${gone[1]}」${joP(gone[1],'은','는')} 여기에 녹아 사라졌다.`;try{sfx.level()}catch(_){}
   addDays(1);save();render()}
 render=(orig=>function(){try{myReg()}catch(_){}return orig()})(render);
