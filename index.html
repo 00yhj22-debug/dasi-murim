@@ -1220,7 +1220,9 @@ function art(key,hz,small){
 
 /* ═════════ 소리 ═════════ */
 const SND={c:null,amb:null};
-function ac(){if(!meta||!meta.snd)return null;try{if(!SND.c){const A=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);if(!A)return null;SND.c=new A()}if(SND.c.state==='suspended')SND.c.resume();return SND.c}catch(e){return null}}
+function ac(){if(!meta||!meta.snd)return null;try{if(!SND.c){const A=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);if(!A)return null;SND.c=new A()}if(SND.hid)return null;if(SND.c.state==='suspended')SND.c.resume();return SND.c}catch(e){return null}}
+/* 12/4 · 게임 화면을 벗어나면 소리를 멈추고, 돌아오면 다시 켠다 */
+try{const sndHide=h=>{try{if(h){SND.hid=1;if(BGM.t){clearInterval(BGM.t);BGM.t=null;BGM.was=1}if(SND.c&&SND.c.state==='running')SND.c.suspend()}else{SND.hid=0;if(SND.c&&SND.c.state==='suspended')SND.c.resume();if(BGM.was&&meta&&meta.snd&&meta.bgm){BGM.was=0;bgmStart()}}}catch(_){}};document.addEventListener('visibilitychange',()=>sndHide(document.hidden));window.addEventListener('pagehide',()=>sndHide(true));window.addEventListener('blur',()=>{if(document.hidden)sndHide(true)})}catch(_){}
 const PENT=[196,220,262,294,330,392,440,523,587,659];
 function pluck(f,at=0,vol=.16,dur=1.4){const c=ac();if(!c)return;const t=c.currentTime+at;const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
   o.type='triangle';o2.type='sine';o.frequency.setValueAtTime(f,t);o2.frequency.setValueAtTime(f*2.005,t);o.frequency.setValueAtTime(f,t+.18);o.frequency.linearRampToValueAtTime(f*1.035,t+.38);o.frequency.linearRampToValueAtTime(f,t+.6);
