@@ -3162,15 +3162,87 @@ function sNoise(o){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),n=c
   n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);n.stop(t+(o.dur||.3)+.05)}
 function sTone(o){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.w||'sine';os.frequency.setValueAtTime(o.f0,t);if(o.f1)os.frequency.exponentialRampToValueAtTime(o.f1,t+(o.dur||.3));
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+(o.atk||.005));g.gain.exponentialRampToValueAtTime(.0001,t+(o.dur||.3));os.connect(g);g.connect(c.destination);os.start(t);os.stop(t+(o.dur||.3)+.05)}
-sfx.skill=function(k,ult){const cat=ARTS[k]&&ARTS[k].t==='heal'?'mind':catOf(k),U=ult?1.35:1;
-  if(cat==='sword'||cat==='step'||cat==='my'){sNoise({f0:5200,f1:900,dur:.28*U,q:2,vol:.45});sTone({f0:2600,f1:2400,dur:.5*U,vol:.05,w:'triangle',at:.05})}
-  else if(cat==='blade'){sNoise({f0:2600,f1:300,dur:.35*U,q:1.5,vol:.5});sTone({f0:110,f1:55,dur:.25,vol:.35,at:.12})}
-  else if(cat==='fist'||cat==='guard'){sTone({f0:150,f1:45,dur:.22*U,vol:.55});sNoise({type:'lowpass',f0:1400,f1:200,dur:.12,vol:.35})}
-  else if(cat==='fire'){sNoise({type:'lowpass',f0:300,f1:3200,dur:.45*U,vol:.45,atk:.08});for(let i=0;i<5;i++)sNoise({at:.08+i*.06+Math.random()*.03,f0:3000+Math.random()*2000,dur:.04,q:3,vol:.18})}
-  else if(cat==='ice'){[1760,2349,2637].forEach((f,i)=>sTone({f0:f,dur:.6*U,vol:.08,at:i*.05,w:'triangle'}));sNoise({type:'highpass',f0:6000,f1:4000,dur:.35,vol:.15})}
-  else if(cat==='poison'){sNoise({type:'highpass',f0:3500,f1:5000,dur:.5*U,vol:.25,atk:.05});sTone({f0:180,f1:120,dur:.4,vol:.12,w:'sawtooth'})}
-  else{[523,659,784].forEach((f,i)=>sTone({f0:f,dur:.7,vol:.1,at:i*.08,w:'sine'}))}
-  if(ult){try{gong(.15,.18,98)}catch(_){}}};
+/* 초식마다 제 소리: 이름·갈래·효과로 소리 조각을 골라 쌓고, 초식 이름으로 음높이를 살짝 달리한다 */
+function sWob(o){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),os=c.createOscillator(),lf=c.createOscillator(),ld=c.createGain(),g=c.createGain();os.type=o.w||'sawtooth';os.frequency.setValueAtTime(o.f0,t);if(o.f1)os.frequency.exponentialRampToValueAtTime(o.f1,t+(o.dur||.4));
+  lf.frequency.value=o.vib||7;ld.gain.value=o.vd||o.f0*.06;lf.connect(ld);ld.connect(os.frequency);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp||1800;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+(o.atk||.03));g.gain.exponentialRampToValueAtTime(.0001,t+(o.dur||.4));os.connect(f);f.connect(g);g.connect(c.destination);os.start(t);lf.start(t);os.stop(t+(o.dur||.4)+.05);lf.stop(t+(o.dur||.4)+.05)}
+const SX={
+ slash:(P,U,at=0)=>{sNoise({at,f0:5200*P,f1:900,dur:.26*U,q:2,vol:.42});sTone({at:at+.04,f0:2600*P,f1:2350*P,dur:.45*U,vol:.05,w:'triangle'})},
+ qi:(P,U,at=0)=>{sNoise({at,f0:7000*P,f1:2500,dur:.35*U,q:4,vol:.32});sTone({at,f0:880*P,f1:1760*P,dur:.4*U,vol:.09,w:'sawtooth'});sTone({at:at+.05,f0:3520*P,dur:.5*U,vol:.04,w:'sine'})},
+ blade:(P,U,at=0)=>{sNoise({at,f0:2600*P,f1:300,dur:.34*U,q:1.5,vol:.5});sTone({at:at+.12,f0:110*P,f1:55,dur:.25,vol:.35})},
+ axe:(P,U,at=0)=>{sNoise({at,f0:1500*P,f1:200,dur:.4*U,q:1,vol:.5,atk:.06});sTone({at:at+.2,f0:80*P,f1:38,dur:.35,vol:.6});sNoise({at:at+.2,type:'lowpass',f0:900,f1:120,dur:.25,vol:.4})},
+ punch:(P,U,at=0)=>{sTone({at,f0:150*P,f1:45,dur:.2*U,vol:.55});sNoise({at,type:'lowpass',f0:1400,f1:200,dur:.1,vol:.35})},
+ palm:(P,U,at=0)=>{sNoise({at,type:'lowpass',f0:300,f1:2200*P,dur:.18,vol:.3,atk:.12});sTone({at:at+.16,f0:120*P,f1:50,dur:.3*U,vol:.55});sNoise({at:at+.16,type:'bandpass',f0:600,f1:150,dur:.25,vol:.3})},
+ kick:(P,U,at=0)=>{sNoise({at,f0:1800*P,f1:500,dur:.12,q:1,vol:.3});sTone({at:at+.08,f0:170*P,f1:60,dur:.18,vol:.5})},
+ fire:(P,U,at=0)=>{sNoise({at,type:'lowpass',f0:300,f1:3200*P,dur:.45*U,vol:.45,atk:.08});for(let i=0;i<5;i++)sNoise({at:at+.08+i*.06+Math.random()*.03,f0:3000+Math.random()*2000,dur:.04,q:3,vol:.18})},
+ ice:(P,U,at=0)=>{[1760,2349,2637].forEach((f,i)=>sTone({at:at+i*.05,f0:f*P,dur:.6*U,vol:.08,w:'triangle'}));sNoise({at,type:'highpass',f0:6000,f1:4000,dur:.35,vol:.15})},
+ snow:(P,U,at=0)=>{[3136,2637,2349,1976,1760].forEach((f,i)=>sTone({at:at+i*.06,f0:f*P,dur:.35,vol:.06,w:'sine'}));sNoise({at,type:'highpass',f0:8000,f1:5000,dur:.5,vol:.08})},
+ crack:(P,U,at=0)=>{sNoise({at,type:'highpass',f0:3000,f1:1500,dur:.08,vol:.6});sNoise({at:at+.05,type:'lowpass',f0:600*P,f1:60,dur:.9*U,vol:.5,atk:.04});sTone({at:at+.05,f0:70*P,f1:40,dur:.8,vol:.3,w:'sawtooth'})},
+ poison:(P,U,at=0)=>{sNoise({at,type:'highpass',f0:3500*P,f1:5000,dur:.5*U,vol:.25,atk:.05});sTone({at,f0:180*P,f1:120,dur:.4,vol:.12,w:'sawtooth'})},
+ needle:(P,U,at=0,n=1)=>{for(let i=0;i<n;i++){sTone({at:at+i*.07,f0:4200*P+i*120,f1:2600*P,dur:.12,vol:.07,w:'sine'});sNoise({at:at+i*.07,f0:8000,f1:6000,dur:.06,q:6,vol:.12})}},
+ throwing:(P,U,at=0)=>{sWob({at,f0:900*P,f1:600*P,dur:.35,vol:.08,w:'triangle',vib:28,vd:120,lp:4000});sNoise({at:at+.3,f0:4500,f1:3000,dur:.05,q:5,vol:.25})},
+ coin:(P,U,at=0)=>{[2093,2637,3136].forEach((f,i)=>sTone({at:at+i*.05,f0:f*P,dur:.3,vol:.1,w:'triangle'}));SX.throwing(P*1.3,U,at+.12)},
+ stone:(P,U,at=0)=>{sWob({at,f0:300*P,f1:200*P,dur:.25,vol:.07,w:'triangle',vib:18,vd:40});sTone({at:at+.25,f0:200*P,f1:90,dur:.12,vol:.45,w:'square'});sNoise({at:at+.25,type:'lowpass',f0:2000,f1:400,dur:.1,vol:.35})},
+ bow:(P,U,at=0)=>{sTone({at,f0:220*P,f1:200*P,dur:.25,vol:.25,w:'sawtooth'});sNoise({at:at+.05,f0:6000,f1:2500,dur:.35*U,q:8,vol:.18});sTone({at:at+.35,f0:160,f1:60,dur:.15,vol:.35})},
+ roar:(P,U,at=0)=>{sWob({at,f0:140*P,f1:90*P,dur:.7*U,vol:.3,vib:9,vd:14,lp:1400,atk:.06});sNoise({at,type:'bandpass',f0:500,f1:250,dur:.6*U,q:1.2,vol:.3,atk:.06})},
+ tiger:(P,U,at=0)=>{sWob({at,f0:85*P,f1:65*P,dur:.55,vol:.3,vib:22,vd:12,lp:900,atk:.05});SX.punch(P,U,at+.25)},
+ bell:(P,U,at=0)=>{try{gong(at,.2,140*P)}catch(_){}},
+ clang:(P,U,at=0)=>{[1,2.76,5.4].forEach((m,i)=>sTone({at,f0:420*P*m,dur:.5/(i+1)+.1,vol:.12/(i+1),w:'square'}));sNoise({at,f0:3500,f1:2000,dur:.08,q:3,vol:.3})},
+ stoneBody:(P,U,at=0)=>{sTone({at,f0:60*P,f1:45,dur:.5,vol:.45});sNoise({at,type:'lowpass',f0:500,f1:100,dur:.3,vol:.35})},
+ whoosh:(P,U,at=0)=>{sNoise({at,f0:600*P,f1:2400*P,dur:.28,q:.8,vol:.3,atk:.1})},
+ wind:(P,U,at=0)=>{sNoise({at,f0:400*P,f1:1800*P,dur:.6*U,q:3,vol:.25,atk:.2});sNoise({at:at+.15,f0:1200*P,f1:500,dur:.5,q:4,vol:.15,atk:.15})},
+ drunk:(P,U,at=0)=>{sWob({at,f0:330*P,f1:220*P,dur:.5,vol:.06,w:'triangle',vib:3,vd:40,lp:2000});sNoise({at:at+.05,f0:500,f1:1600,dur:.35,q:1,vol:.22,atk:.12})},
+ ghost:(P,U,at=0)=>{sNoise({at,type:'lowpass',f0:200,f1:1500*P,dur:.35,vol:.3,atk:.3});sTone({at:at+.05,f0:440*P,f1:220*P,dur:.5,vol:.05,w:'sine'});sNoise({at:at+.2,type:'lowpass',f0:200,f1:1200*P,dur:.25,vol:.15,atk:.2})},
+ water:(P,U,at=0)=>{sNoise({at,type:'lowpass',f0:3000*P,f1:500,dur:.6*U,vol:.35,atk:.03});for(let i=0;i<4;i++)sTone({at:at+.05+i*.07,f0:(600+Math.random()*500)*P,f1:(1100+Math.random()*400)*P,dur:.07,vol:.06,w:'sine'})},
+ petal:(P,U,at=0)=>{[1318,1568,1976,2349].forEach((f,i)=>sTone({at:at+i*.07,f0:f*P,dur:.5,vol:.06,w:'sine'}));sNoise({at,f0:3000*P,f1:1500,dur:.3,q:2,vol:.15})},
+ dragon:(P,U,at=0)=>{sNoise({at,type:'lowpass',f0:200,f1:2400*P,dur:.6*U,vol:.4,atk:.25});sWob({at:at+.1,f0:110*P,f1:220*P,dur:.6*U,vol:.18,vib:6,vd:10,lp:1200})},
+ taiji:(P,U,at=0)=>{sTone({at,f0:330*P,f1:660*P,dur:.5,vol:.09,w:'sine'});sTone({at,f0:660*P,f1:330*P,dur:.5,vol:.09,w:'sine'});sNoise({at,f0:800,f1:1600,dur:.4,q:1,vol:.12,atk:.15})},
+ whip:(P,U,at=0)=>{sNoise({at,f0:800,f1:3000*P,dur:.15,q:1,vol:.2,atk:.1});sNoise({at:at+.15,type:'highpass',f0:4000,f1:3000,dur:.04,vol:.6})},
+ rope:(P,U,at=0)=>{sWob({at,f0:500*P,f1:350*P,dur:.3,vol:.05,w:'triangle',vib:30,vd:80,lp:3000});sNoise({at:at+.3,type:'lowpass',f0:1500,f1:300,dur:.12,vol:.35})},
+ wood:(P,U,at=0)=>{sTone({at,f0:240*P,f1:120,dur:.12,vol:.4,w:'square'});[0,.07,.15].forEach(d=>sNoise({at:at+.05+d,type:'bandpass',f0:900+Math.random()*600,f1:300,dur:.1,q:2,vol:.35}))},
+ plate:(P,U,at=0)=>{[1,1.6,2.3].forEach((m,i)=>sWob({at,f0:620*P*m,dur:.6,vol:.06/(i+1),w:'triangle',vib:9,vd:15,lp:6000}))},
+ hammer:(P,U,at=0)=>{sTone({at,f0:70*P,f1:35,dur:.45*U,vol:.65});sNoise({at,type:'lowpass',f0:1000,f1:100,dur:.3,vol:.45});SX.clang(P*.7,U,at+.01)},
+ taps:(P,U,at=0,n=3)=>{for(let i=0;i<n;i++)sTone({at:at+i*.06,f0:(1400+i*200)*P,f1:900*P,dur:.05,vol:.15,w:'square'})},
+ dice:(P,U,at=0)=>{for(let i=0;i<6;i++)sTone({at:at+i*.045+Math.random()*.02,f0:(1800+Math.random()*900)*P,dur:.03,vol:.1,w:'square'})},
+ brush:(P,U,at=0)=>{sNoise({at,f0:2500*P,f1:5000*P,dur:.25,q:1.5,vol:.25,atk:.08});sNoise({at:at+.22,f0:4000,f1:1500,dur:.15,q:2,vol:.2})},
+ flute:(P,U,at=0)=>{[659,784,880,1046].forEach((f,i)=>sWob({at:at+i*.16,f0:f*P,dur:.3,vol:.06,w:'sine',vib:5,vd:6,lp:5000,atk:.05}))},
+ chime:(P,U,at=0)=>{[1046,1318,1568].forEach((f,i)=>sTone({at:at+i*.1,f0:f*P,dur:.8,vol:.08,w:'sine'}))},
+ hum:(P,U,at=0)=>{sWob({at,f0:110*P,dur:.9,vol:.12,w:'sine',vib:4,vd:3,lp:800,atk:.2});sTone({at:at+.1,f0:220*P,dur:.8,vol:.05,w:'sine'})},
+ blood:(P,U,at=0)=>{sNoise({at,type:'lowpass',f0:1800*P,f1:250,dur:.3,vol:.4});sWob({at:at+.05,f0:70*P,f1:50,dur:.4,vol:.18,vib:12,vd:8,lp:600})},
+ dark:(P,U,at=0)=>{sNoise({at,type:'lowpass',f0:150,f1:3500*P,dur:.22,vol:.35,atk:.18});sTone({at:at+.2,f0:95*P,f1:45,dur:.25,vol:.45})},
+ beam:(P,U,at=0)=>{sTone({at,f0:1200*P,f1:4800*P,dur:.25,vol:.08,w:'sawtooth'});sNoise({at:at+.2,f0:6000*P,f1:1500,dur:.4*U,q:3,vol:.4})}
+};
+/* 이름 → 소리 조각 (위에서부터 먼저 맞는 것) */
+const SX_NAME=[
+ [/뇌정|벼락|천붕/,(P,U)=>{SX.crack(P,U);SX.punch(P*.8,U,.05)}],
+ [/사자후/,(P,U)=>SX.roar(P*.8,U*1.3)],[/기합/,(P,U)=>{SX.roar(P*1.3,U*.7);SX.clang(P*.6,U,.15)}],
+ [/금종조/,(P,U)=>SX.bell(P,U)],[/철추|웅패|칭추|철산고/,(P,U)=>SX.hammer(P,U)],[/천근추/,(P,U)=>SX.stoneBody(P,U)],[/진$/,(P,U)=>{SX.hum(P*1.5,.7);SX.taps(P,U,.1,4)}],[/철포삼|금강신|호체|단철/,(P,U)=>SX.clang(P,U)],
+ [/태극/,(P,U)=>SX.taiji(P,U)],[/양의/,(P,U)=>{SX.taiji(P*1.2,U);SX.slash(P,U,.1)}],
+ [/금전표/,(P,U)=>SX.coin(P,U)],[/비황석|돌/,(P,U)=>SX.stone(P,U)],
+ [/폭우|천라비우/,(P,U)=>SX.needle(P,U,0,7)],[/침|비침/,(P,U)=>SX.needle(P,U,0,2)],[/비도|투골/,(P,U)=>{SX.throwing(P,U);SX.dice(P,U,.05)}],
+ [/낙일시|시$/,(P,U)=>SX.bow(P,U)],[/홍편|편$/,(P,U)=>SX.whip(P,U)],[/포박/,(P,U)=>SX.rope(P,U)],[/탁자/,(P,U)=>SX.wood(P,U)],[/쟁반/,(P,U)=>SX.plate(P,U)],
+ [/판관필/,(P,U)=>SX.brush(P,U)],[/점혈|쇄골/,(P,U)=>SX.taps(P,U,0,3)],
+ [/청심곡|곡$/,(P,U)=>SX.flute(P,U)],[/다선/,(P,U)=>SX.chime(P,U)],
+ [/용|룡/,(P,U)=>SX.dragon(P,U)],[/호$|오호|호형/,(P,U)=>SX.tiger(P,U)],
+ [/검강|검기|이기어검|무형/,(P,U)=>SX.qi(P,U)],[/일섬|청천|섬$/,(P,U)=>SX.beam(P,U)],
+ [/바람|풍|광풍/,(P,U)=>{SX.wind(P,U);SX.slash(P,U,.15)}],[/폭포|분수|소파|운하|물/,(P,U)=>{SX.water(P,U);SX.slash(P*1.1,U,.05)}],
+ [/낙화|산화|백련|월하|설화|꽃/,(P,U)=>SX.petal(P,U)],[/설|빙|한빙|한기/,(P,U)=>SX.snow(P,U)],
+ [/그림자|흑영|암수|무영|야행/,(P,U)=>SX.dark(P,U)],[/혈|천마/,(P,U)=>SX.blood(P,U)],[/부$/,(P,U)=>SX.axe(P,U)],[/봉$/,(P,U)=>{SX.whoosh(P*.8,U);SX.wood(P,U,.18)}],
+ [/취/,(P,U)=>SX.drunk(P,U)],[/발차기|각/,(P,U)=>SX.kick(P,U)],[/난타|연환|쌍장|쾌검/,(P,U)=>null]
+];
+const SX_CAT={sword:SX.slash,blade:SX.blade,fist:SX.punch,fire:SX.fire,ice:SX.ice,poison:SX.poison,step:SX.whoosh,guard:SX.clang,mind:SX.hum,heal:SX.chime,my:SX.slash};
+function sxHash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+sfx.skill=function(k,ult){const a=ARTS[k];if(!a)return;const cat=a.t==='heal'?'heal':catOf(k),e=a.ef||{},h=sxHash(k),n=a.n.replace(/^청운검법 (비전 )?제\d식 · /,'');
+  const P=.82+(h%37)/100,U=(ult?1.35:1)*(.9+Math.min(.5,(a.pw||100)/600)),hits=/난타|연환|쌍장|쾌검|폭우|비우/.test(n)?3:/쌍|양의/.test(n)?2:1;
+  let done=false;if(a.t==='step'){(/취/.test(n)?SX.drunk:/혈영|야행|탈혼|이형|섬수/.test(n)?SX.ghost:/능공|초상|운|칠성/.test(n)?SX.wind:SX.whoosh)(P,U);done=true}
+  else for(const [re,fn] of SX_NAME){if(re.test(n)){if(fn(P,U)!==null)done=true;break}}
+  const base=SX_CAT[cat]||SX.slash,form=/권$|권법$|권각$/.test(n)?SX.punch:/장$|독$/.test(n)||(/수$/.test(n)&&cat!=='sword')?SX.palm:/도$|도법$/.test(n)?SX.blade:/검$|검법$|검결$/.test(n)?SX.slash:/지$/.test(n)?((P,U,at)=>SX.taps(P,U,at,2)):null,elem={fire:SX.fire,ice:SX.ice,poison:SX.poison}[cat];
+  if(!done){for(let i=0;i<hits;i++)(form||base)(P*(1+i*.07),U,i*.11);if(form&&elem&&elem!==form)elem(P,U*.7,.1)}
+  else if(a.t!=='step'){if(cat==='fire')SX.fire(P,U*.6,.08);else if(cat==='ice')SX.ice(P,U*.5,.06)}
+  /* 효과가 있으면 꼬리 소리 */
+  if(e.poison&&cat!=='poison')SX.poison(P*1.2,.6,.2);if(e.bleed&&!done)SX.slash(P*1.25,.6,.18);if(e.pierce&&!/검기|검강/.test(n))sTone({at:.12,f0:2400*P,f1:4200*P,dur:.18,vol:.05,w:'sine'});
+  if(e.stun)sTone({at:.22,f0:65*P,f1:40,dur:.25,vol:.35});if(e.drain)sTone({at:.25,f0:300*P,f1:900*P,dur:.35,vol:.06,w:'triangle'});
+    if(ult){try{gong(.15,.18,98*P)}catch(_){}}};
 sfx.hit=function(big){sTone({f0:big?120:180,f1:50,dur:big?.3:.18,vol:big?.55:.4});sNoise({type:'lowpass',f0:2500,f1:300,dur:.12,vol:big?.4:.25})};
 sfx.hurt=function(){sTone({f0:90,f1:40,dur:.3,vol:.5});sNoise({type:'bandpass',f0:800,f1:200,dur:.2,vol:.3})};
 sfx.coin=function(){[1568,2093].forEach((f,i)=>sTone({f0:f,dur:.25,vol:.12,at:i*.07,w:'triangle'}))};
