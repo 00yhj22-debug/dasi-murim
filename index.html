@@ -3060,17 +3060,20 @@ function fusePlan(a,b){const A=ARTS[a],Bx=ARTS[b];if(!A||!Bx||a===b)return null;
   let s1=shortN(A.n),s2=shortN(Bx.n);if(s1===s2)s2=Bx.n.replace(/[「」\s·]/g,'').slice(-2);if(s1===s2)s2='';
   return {id,def:{n:s1+s2+suf,hz:(A.hz||'?')[0]+(Bx.hz||'?')[0],sch:'나의 무공',t,rq:Math.max(A.rq||0,Bx.rq||0),mp,pw:pwv||0,ef,c:A.c||'#ffd76a',
    d:`「${A.n}」과 「${Bx.n}」을 섞어 내가 처음 만든 초식. ${note||'두 무공의 좋은 점을 함께 쓴다'}.`,how:'무공 합성'}}}
-function fuseCand(){const r=run;return Object.keys(r.arts||{}).filter(k=>ARTS[k])}
+function fuseCand(){const r=run;return Object.keys(r.arts||{}).filter(k=>ARTS[k]&&(ARTS[k].t==='mind'||artLv(k)>=2))}
+const fuseMax=()=>Math.max(0,(run.gy||0)-1),fuseUsed=()=>Object.keys(run.myDefs||{}).length;
 function fuseBox(){const r=run,C=fuseCand();fuseSel=fuseSel.filter(k=>C.includes(k));
-  let h=`<div class="box fuse"><div class="lbl">무공 합성 · 수련점 ${FUSE_SP}점</div><p class="sub">익힌 무공 두 개를 고르면, 무엇이든 둘을 섞은 나만의 초식이 생긴다. 공격끼리는 더 센 공격, 막기끼리는 더 단단한 막기, 심법끼리는 회복 기술이 된다. 특수 효과는 모두 가진다.</p>`;
-  if(C.length<2)return h+`<p class="sub" style="color:var(--gold)">무공을 두 개 이상 익히면 열린다. (지금 ${C.length}개)</p></div>`;
+  let h=`<div class="box fuse"><div class="lbl">무공 합성 · 수련점 ${FUSE_SP}점</div><p class="sub">익힌 무공 두 개를 고르면, 둘을 섞은 나만의 초식이 생긴다. 공격끼리는 더 센 공격, 막기끼리는 더 단단한 막기, 심법끼리는 회복 기술이 된다. 특수 효과는 모두 가진다.</p>`;
+  h+=`<p class="sub">조건: 섞을 무공이 2단계(소성) 이상 · 만들 수 있는 수는 경지마다 하나(일류 1개, 절정 2개, 초절정 3개, 화경 4개) · 심법은 단계 상관없음</p><p class="sub" style="color:var(--gold)">지금 만든 초식 ${fuseUsed()}/${fuseMax()}개</p>`;
+  if(fuseUsed()>=fuseMax())return h+`<p class="sub" style="color:var(--gold)">${fuseMax()?'이번 경지에서 만들 수 있는 만큼 다 만들었다. 다음 경지에 오르면 하나 더 만들 수 있다.':'일류에 오르면 첫 합성을 할 수 있다.'}</p></div>`;
+  if(C.length<2)return h+`<p class="sub" style="color:var(--gold)">2단계 이상 익힌 무공이 두 개 있어야 한다. (지금 ${C.length}개)</p></div>`;
   h+=`<div class="fchips">${C.map(k=>`<button data-a="fsel" data-v="${k}" class="${fuseSel.includes(k)?'sel':''}"><i style="color:${ARTS[k].c||'#fff'}">${ARTS[k].hz}</i><span>${ARTS[k].n.replace(/^청운검법 /,'')}</span></button>`).join('')}</div>`;
   if(fuseSel.length===2){const P=fusePlan(fuseSel[0],fuseSel[1]);const had=knowArt(P.id)||(r.myDefs||{})[P.id];
     h+=`<div class="memo" style="margin-top:8px"><i style="color:${P.def.c}">${P.def.hz}</i><div><p><b>${had?(ARTS[P.id]||P.def).n:P.def.n}</b> · ${({ult:'승부수',atk:'공격',def:'막기',step:'피하기',heal:'회복'})[P.def.t]}</p><small>${had?'이미 만든 초식이다':(P.def.t==='def'?`막기 ${Math.round(P.def.ef.guard*100)}%`:P.def.t==='step'?`피하기 ${Math.round(P.def.ef.dodge*100)}%`:P.def.t==='heal'?`몸 ${Math.round(P.def.ef.heal*100)}% 회복`:`위력 ${P.def.pw}`)+` · 기운 ${P.def.mp}${Object.keys(P.def.ef).filter(q=>EFN[q]).length?' · '+Object.keys(P.def.ef).map(q=>EFN[q]).filter(Boolean).join('·'):''}<br>${P.def.d.split('. ').slice(1).join('. ')}`}</small></div></div>`;
     h+=B('fuse','',had?'이미 만든 초식':`합성한다 (수련점 ${FUSE_SP}점)`,had?'':'하루를 쓴다','go',had||r.sp<FUSE_SP)}
   else h+=`<p class="sub">섞을 무공 ${2-fuseSel.length}개를 더 고른다.</p>`;
   return h+'</div>'}
-function fuseDo(){const r=run;if(fuseSel.length!==2||r.sp<FUSE_SP)return;const P=fusePlan(fuseSel[0],fuseSel[1]);if(!P||knowArt(P.id))return;
+function fuseDo(){const r=run;if(fuseSel.length!==2||r.sp<FUSE_SP||fuseUsed()>=fuseMax())return;const P=fusePlan(fuseSel[0],fuseSel[1]);if(!P||knowArt(P.id))return;
   r.myDefs=r.myDefs||{};r.myDefs[P.id]=P.def;myReg();r.sp-=FUSE_SP;learnArt(P.id,'무공 합성으로 내가 만들었다');if(meta.codex&&meta.codex.art)delete meta.codex.art[P.id];
   fuseSel=[];r.lastCast={hz:P.def.hz,n:P.def.n,c:P.def.c,st:'새 무공',ult:P.def.t==='ult'};r.toast=`새 무공 「${P.def.n}」을 만들었다!`;try{sfx.level()}catch(_){}
   addDays(1);save();render()}
