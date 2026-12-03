@@ -1869,7 +1869,7 @@ function visitChoose(k){const r=run,v=VISITORS.find(x=>x.id===r.visit);if(!v){r.
   r.visit=null;r.duelRes=null;done(v.t,'dawn',x,b,warn,sub,0)}
 /* ── 그리기 ── */
 const bar=(v,m,c,lbl)=>`<div class="bar"><span>${lbl} <b>${Math.max(0,Math.round(v))}</b>/${m}</span><i style="width:${clamp(v/m,0,1)*100}%;background:${c}"></i></div>`;
-function castFx(c){const im=c.k&&ARTS[c.k]?artImg(c.k):null;return `<div class="cast ${c.ult?'ult':''} ${im?'img':''}" style="--c:${c.c};--fs:${Math.min(c.ult?22:18,Math.floor(86/Math.max(1,String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'').length)))}vw">${im?`<img class="castimg" alt="" src="${IMG[im]}">`:''}<i class="sl a"></i><i class="sl b"></i>${c.ult?'<i class="sl e"></i>':''}<b style="font-family:var(--title)">${String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'')}</b><span>${c.n&&/^청운검법/.test(c.n)?c.n.replace(/ · .*$/,''):''}</span><small>${c.st||''}</small></div>`}
+function castFx(c){const im=c.k&&ARTS[c.k]?artImg(c.k):null;return `<div class="cast ${c.ult?'ult':''} ${im?'img':''}" style="--c:${c.c};--fs:${Math.min(c.ult?22:18,Math.floor(86/Math.max(1,String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'').length)))}vw">${im?`<img class="castimg" alt="" src="${IMG[im]}"${artImgSt(c.k)}>`:''}<i class="sl a"></i><i class="sl b"></i>${c.ult?'<i class="sl e"></i>':''}<b style="font-family:var(--title)">${String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'')}</b><span>${c.n&&/^청운검법/.test(c.n)?c.n.replace(/ · .*$/,''):''}</span><small>${c.st||''}</small></div>`}
 function duelChoices(){const r=run,d=r.duel,me=d.me,f=d.f,T=k=>ARTS[k].t,all=Object.keys(r.arts).filter(k=>T(k)!=='mind'&&r.gy>=ARTS[k].rq);
   const sc=k=>ARTS[k].pw*(1+(r.arts[k]||0)*.005)+((ARTS[k].ef||{}).stun?30:0);
   if(d.phase==='def'){const df=all.filter(k=>T(k)==='def').sort((a,b)=>ARTS[b].ef.guard-ARTS[a].ef.guard),st=all.filter(k=>T(k)==='step').sort((a,b)=>ARTS[b].ef.dodge-ARTS[a].ef.dodge);return {top:[...df.slice(0,2),...st.slice(0,2)],rest:[]}}
@@ -2147,7 +2147,7 @@ function artCard(k){const r=run,a=ARTS[k],L=artLv(k),own=L>0,c=CATM[catOf(k)],se
   const T=TYPE_INFO[a.t],s=statOf(k),nb=whyNotBuy(k),nl=whyNotLv(k),ef=efWords(a).slice(0,3);
   let btn='';if(!own)btn=a.base?B('abuy',k,nb?'배울 수 없다':`배운다 (수련점 ${buyCost(k)}점)`,nb||'',nb?'':'go',!!nb):`<p class="sub">${a.how} — 숨은 무공은 만나야 익힌다</p>`;
   else if(a.t!=='mind')btn=B('alv',k,nl?(L>=5?'극의':'올릴 수 없다'):`${L+1}단계 ${['','소성','대성','화후','극의'][L]}으로 올린다 (수련점 ${lvCost(k)}점)`,nl&&L<5?nl:'',nl?'':'go',!!nl);
-  const im=artImg(k);return `<div class="acard ${own?'own':''} ${im?'hasimg':''}" style="--c:${a.c||c.c}">${im?`<div class="aimg"><img alt="" src="${IMG[im]}"></div>`:''}<b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${T[0]}${a.t!=='mind'?` · ${own?stars(L)+' '+L+'단계 '+MASTERY[L-1][1]:'아직 안 배움'}`:own?' · 익힘':''}</div>
+  const im=artImg(k);return `<div class="acard ${own?'own':''} ${im?'hasimg':''}" style="--c:${a.c||c.c}">${im?`<div class="aimg"><img alt="" src="${IMG[im]}"${artImgSt(k)}></div>`:''}<b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${T[0]}${a.t!=='mind'?` · ${own?stars(L)+' '+L+'단계 '+MASTERY[L-1][1]:'아직 안 배움'}`:own?' · 익힘':''}</div>
    <p class="ad">${a.d}</p>${a.pw?`<div class="chips"><span>위력 ${a.pw}</span><span>쓰는 기운 ${a.mp}</span></div>`:''}${ef.length?`<div class="efs">${ef.map(t=>`<p>${t}</p>`).join('')}</div>`:''}
    <div class="chips"><span class="${r.stat[s]>=artNeed(k)?'ok':'no'}">${STATN[s][0]} ${artNeed(k)} 필요</span>${a.rq?`<span class="${r.gy>=a.rq?'ok':'no'}">${RANK[a.rq]} 이상</span>`:''}${a.pre?`<span class="${preOk(k)?'ok':'no'}">${ARTS[a.pre].n.replace(/^청운검법 /,'')} 소성</span>`:''}</div>
    ${btn}${B('artinfo',k,'자세히 ›','','ghost')}</div>`}
@@ -2244,6 +2244,10 @@ function spkImg(sp){if(!sp||sp==='나')return null;{const q=pathSpk(sp);if(q)ret
   for(const k in NPC)if((NPC[k].n===sp||NPC[k].n.endsWith(' '+sp)||sp===NPC[k].n.split(' ')[0])&&IMG['npc_'+k])return 'npc_'+k;
   if(sp==='사형'&&IMG.npc_senior)return 'npc_senior';return null}
 const artImg=k=>IMG['art_'+k]?'art_'+k:(IMG['cat_'+catOf(k)]?'cat_'+catOf(k):null);
+/* 제 그림이 아직 없는 초식은 갈래 그림을 초식마다 다르게 비틀어 쓴다(뒤집기·잘라 보기·빛깔) — 같은 그림이 겹쳐 보이지 않게 */
+const artImgSt=k=>{if(IMG['art_'+k])return '';let h=2166136261;for(const ch of k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h>>>=0;const fl=h%2?-1:1,z=1.2+(h>>>1)%4*.1,x=20+(h>>>3)%7*10,y=20+(h>>>6)%7*10,hu=((h>>>9)%9-4)*9,sat=.85+(h>>>13)%5*.1;
+  return ` style="scale:${(fl*z).toFixed(2)} ${z.toFixed(2)};transform-origin:${x}% ${y}%;object-position:${x}% ${y}%;filter:hue-rotate(${hu}deg) saturate(${sat.toFixed(2)})"`};
+const artImgOwn=k=>!!IMG['art_'+k];
 
 /* ═════════ 타고난 무공 (태어날 때 무작위 둘) ═════════ */
 const START_COMMON=['ic1','fr1','bl1','fs1','po1','gd1','mn2','bk_willow','qy_palm'],START_RARE=['fx_g1','tg_stone','el_drunk','bk_nameless','bk_iron','gb_drunk','py_sand','md_heal','mn1','sl_arhat','hr_dance'];
