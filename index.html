@@ -251,7 +251,7 @@ button.go:not(:disabled){box-shadow:0 0 0 0 rgba(204,68,49,.5);animation:glowpul
 @keyframes firefly{0%{transform:translate(0,40vh);opacity:0}20%{opacity:.9}50%{transform:translate(40px,30vh);opacity:.2}80%{opacity:.9}100%{transform:translate(-20px,20vh);opacity:0}}
 @media (prefers-reduced-motion:reduce){#amb{display:none}.stage>*,.foot>*{animation:none!important}.dayfx,.arrive,.cast{display:none!important}}
 .menu{position:fixed;inset:0;z-index:60;background:rgba(5,4,3,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:60px 16px;overflow-y:auto;animation:fade .25s both}
-.menu.still,.menu.still .menu-in{animation:none!important}.ask{position:fixed;inset:0;z-index:70;background:rgba(5,4,3,.72);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s both}.ask-in{width:100%;max-width:380px;background:var(--paper,#1a1612);border:1px solid var(--gold);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}.ask-in b{font-size:19px}.ask-in p{margin:0 0 6px;color:var(--dim)}.memo.inter{border-color:#9ad0ff;background:rgba(154,208,255,.07);margin-top:10px}.memo.inter .seg3{margin-top:8px}.mgq .line{font-size:18px}.mgq-o{display:flex;flex-direction:column;gap:8px}.mgq-o button{text-align:left}.memo.flash{margin:6px 0 10px;border-color:var(--gold);background:rgba(232,180,86,.08);animation:enter .35s both}.memo.flash p{margin:0 0 4px}.memo.flash .deltas{margin:4px 0}.sense p{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hb{position:relative;display:inline-block;width:72px;height:7px;border-radius:4px;background:rgba(255,255,255,.1);flex:0 0 auto;font-style:normal}.hb b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#6fcf97;transition:width .5s ease}.hb.foe b{background:#e0482a}.hb.qi b{background:#e8b456}.hb.hit{animation:hbhit .4s}@keyframes hbhit{0%,40%{filter:brightness(3)}100%{filter:none}}.dpop{position:absolute;right:-6px;top:-22px;font-style:normal;font-weight:900;font-size:17px;color:#ffd76a;text-shadow:0 1px 4px #000;animation:dpop 1.3s ease-out both;pointer-events:none}.dpop.bad{color:#ff6b5a}@keyframes dpop{0%{transform:translateY(6px) scale(1.4);opacity:0}15%{opacity:1}100%{transform:translateY(-14px) scale(1);opacity:0}}.twob{display:flex;gap:6px;flex:0 0 auto}.twob button{min-width:0!important;width:auto!important;padding-inline:12px}small .cost{color:var(--faint);font-size:.92em}img{transition:opacity .35s}.art img:not(.ok),.vimg img:not(.ok),.lthumb:not(.ok),.aimg img:not(.ok){opacity:0}
+.menu.still,.menu.still .menu-in{animation:none!important}.stt{font-style:normal;font-size:12px;font-weight:700;padding:1px 6px;border-radius:6px;margin-left:4px}.stt.b{background:rgba(255,107,90,.18);color:#ff8a7a}.stt.p{background:rgba(143,220,106,.18);color:#9fe27e}.stt.s{background:rgba(154,208,255,.18);color:#9ad0ff}.ask{position:fixed;inset:0;z-index:70;background:rgba(5,4,3,.72);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s both}.ask-in{width:100%;max-width:380px;background:var(--paper,#1a1612);border:1px solid var(--gold);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}.ask-in b{font-size:19px}.ask-in p{margin:0 0 6px;color:var(--dim)}.memo.inter{border-color:#9ad0ff;background:rgba(154,208,255,.07);margin-top:10px}.memo.inter .seg3{margin-top:8px}.mgq .line{font-size:18px}.mgq-o{display:flex;flex-direction:column;gap:8px}.mgq-o button{text-align:left}.memo.flash{margin:6px 0 10px;border-color:var(--gold);background:rgba(232,180,86,.08);animation:enter .35s both}.memo.flash p{margin:0 0 4px}.memo.flash .deltas{margin:4px 0}.sense p{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hb{position:relative;display:inline-block;width:72px;height:7px;border-radius:4px;background:rgba(255,255,255,.1);flex:0 0 auto;font-style:normal}.hb b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#6fcf97;transition:width .5s ease}.hb.foe b{background:#e0482a}.hb.qi b{background:#e8b456}.hb.hit{animation:hbhit .4s}@keyframes hbhit{0%,40%{filter:brightness(3)}100%{filter:none}}.dpop{position:absolute;right:-6px;top:-22px;font-style:normal;font-weight:900;font-size:17px;color:#ffd76a;text-shadow:0 1px 4px #000;animation:dpop 1.3s ease-out both;pointer-events:none}.dpop.bad{color:#ff6b5a}@keyframes dpop{0%{transform:translateY(6px) scale(1.4);opacity:0}15%{opacity:1}100%{transform:translateY(-14px) scale(1);opacity:0}}.twob{display:flex;gap:6px;flex:0 0 auto}.twob button{min-width:0!important;width:auto!important;padding-inline:12px}small .cost{color:var(--faint);font-size:.92em}img{transition:opacity .35s}.art img:not(.ok),.vimg img:not(.ok),.lthumb:not(.ok),.aimg img:not(.ok){opacity:0}
 .menu-in{width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px;animation:enter .3s both}.menu-h{display:flex;align-items:center;justify-content:space-between}.menu-h b{font-family:var(--title);font-weight:var(--tw);font-size:calc(30px * var(--ts));color:var(--gold)}.menu-h .tiny{width:auto}
 .title{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px 0}.tlogo{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
 .tlogo b{font-family:var(--title);font-weight:var(--tw);font-size:calc(40px * var(--ts));color:#e9e1d3;animation:fade 1s both}.tlogo b.big{font-size:calc(96px * var(--ts));line-height:1;color:#fff;text-shadow:0 0 24px rgba(204,68,49,.7),0 0 60px rgba(204,68,49,.4);animation:pop .9s .3s both}
@@ -825,72 +825,72 @@ const ENC=[
    c: 초식 빛깔 · how: 익히는 길(익히기 전엔 안 보임) */
 const ARTS={
  /* ── 청운문 ── */
- qy_mind:{n:'청운심법',hz:'靑雲',sch:'청운문',t:'mind',rq:0,d:'청운문의 근본 심법. 구름이 산을 감싸듯 기운을 단전에 모은다.',how:'청운문 제자의 시작'},
+ qy_mind:{n:'청운심법',hz:'靑雲',sch:'청운문',t:'mind',rq:0,d:'청운문 무공의 바탕이 되는 호흡법. 구름이 산을 감싸듯 기운을 아랫배에 모은다.',how:'청운문 제자의 시작'},
  qy1:{n:'청운검법 제1식 · 청운출수',hz:'出岫',sch:'청운문',t:'atk',rq:0,mp:4,pw:115,c:'#9ad0ff',d:'구름이 골짜기를 빠져나오듯 곧게 찌른다.',how:'청운문 제자의 시작'},
- qy2:{n:'청운검법 제2식 · 운중섬',hz:'雲閃',sch:'청운문',t:'atk',rq:0,mp:6,pw:135,ef:{dodge:.15},c:'#a8d8ff',d:'구름 속 번개처럼 사선으로 베고 빠진다.',how:'제1식 숙련 소성'},
- qy3:{n:'청운검법 제3식 · 운해번천',hz:'雲海',sch:'청운문',t:'atk',rq:1,mp:9,pw:165,ef:{bleed:6},c:'#b8e0ff',d:'구름바다가 뒤집히듯 연달아 세 번 휘몰아친다.',how:'제2식 숙련 대성 · 이류'},
- qy4:{n:'청운검법 제4식 · 청운만리',hz:'萬里',sch:'청운문',t:'atk',rq:2,mp:13,pw:200,ef:{pierce:1},c:'#cde9ff',d:'검기를 실어 만 리를 가르는 일직선의 찌르기.',how:'제3식 숙련 대성 · 일류'},
- qy5:{n:'청운검법 제5식 · 운무폐일',hz:'蔽日',sch:'청운문',t:'atk',rq:3,mp:17,pw:230,ef:{stun:.3},c:'#e0f2ff',d:'검의 그림자가 해를 가린다. 상대의 눈이 먼저 멈춘다.',how:'제4식 숙련 화후 · 절정'},
- qy6:{n:'청운검법 제6식 · 일검운산',hz:'雲散',sch:'청운문',t:'ult',rq:4,mp:26,pw:300,ef:{pierce:1,bleed:10},c:'#ffffff',d:'한 번 휘두르면 하늘의 구름이 흩어진다. 검강이 실린다.',how:'제5식 숙련 화후 · 초절정'},
- qy7:{n:'청운검법 비전 제7식 · 청천일섬',hz:'靑天',sch:'청운문',t:'ult',rq:4,mp:34,pw:380,ef:{pierce:1,stun:.4},c:'#7fd4ff',d:'사라진 줄 알았던 마지막 초식. 푸른 하늘을 한 줄기 빛이 가른다.',how:'??? (청운의 옛 고수)'},
+ qy2:{n:'청운검법 제2식 · 운중섬',hz:'雲閃',sch:'청운문',t:'atk',rq:0,mp:6,pw:135,ef:{dodge:.15},c:'#a8d8ff',d:'구름 속 번개처럼 비스듬히 베고 빠진다.',how:'제1식 숙련 소성'},
+ qy3:{n:'청운검법 제3식 · 운해번천',hz:'雲海',sch:'청운문',t:'atk',rq:1,mp:9,pw:165,ef:{bleed:6},c:'#b8e0ff',d:'구름이 뒤집히듯 칼을 연달아 세 번 휘두른다.',how:'제2식 숙련 대성 · 이류'},
+ qy4:{n:'청운검법 제4식 · 청운만리',hz:'萬里',sch:'청운문',t:'atk',rq:2,mp:13,pw:200,ef:{pierce:1},c:'#cde9ff',d:'칼에 기운을 실어 멀리까지 곧게 찌른다.',how:'제3식 숙련 대성 · 일류'},
+ qy5:{n:'청운검법 제5식 · 운무폐일',hz:'蔽日',sch:'청운문',t:'atk',rq:3,mp:17,pw:230,ef:{stun:.3},c:'#e0f2ff',d:'칼 그림자로 상대의 눈을 가린다. 눈이 멈추면 몸도 멈춘다.',how:'제4식 숙련 화후 · 절정'},
+ qy6:{n:'청운검법 제6식 · 일검운산',hz:'雲散',sch:'청운문',t:'ult',rq:4,mp:26,pw:300,ef:{pierce:1,bleed:10},c:'#ffffff',d:'한 번 휘두르면 하늘의 구름이 흩어진다. 칼날에 기운이 단단히 맺힌다.',how:'제5식 숙련 화후 · 초절정'},
+ qy7:{n:'청운검법 비전 제7식 · 청천일섬',hz:'靑天',sch:'청운문',t:'ult',rq:4,mp:34,pw:380,ef:{pierce:1,stun:.4},c:'#7fd4ff',d:'한 줄기 빛이 푸른 하늘을 가른다. 사라진 줄 알았던 마지막 초식.',how:'??? (청운의 옛 고수)'},
  qy_step:{n:'운영보',hz:'雲影',sch:'청운문',t:'step',rq:1,mp:5,ef:{dodge:.45},c:'#c0d8f0',d:'구름 그림자처럼 발자국 없이 미끄러진다.',how:'장문인의 과제를 마치면'},
- qy_palm:{n:'청운장',hz:'靑掌',sch:'청운문',t:'atk',rq:0,mp:3,pw:105,ef:{stun:.12},c:'#8fc7ef',d:'손바닥에 기를 실어 가슴을 친다.',how:'사형제와 대련을 열 번'},
+ qy_palm:{n:'청운장',hz:'靑掌',sch:'청운문',t:'atk',rq:0,mp:3,pw:105,ef:{stun:.12},c:'#8fc7ef',d:'손바닥에 기운을 실어 가슴을 친다.',how:'사형제와 대련을 열 번'},
  /* ── 경지 각성 ── */
- aw_qigong:{n:'기합',hz:'氣合',sch:'각성',t:'def',rq:1,mp:4,ef:{guard:.5},c:'#f2d48a',d:'기를 끌어올려 몸을 단단히 한다. 이류의 증표.',how:'이류에 오르면'},
- aw_sword:{n:'검기',hz:'劍氣',sch:'각성',t:'atk',rq:2,mp:10,pw:190,ef:{pierce:1},c:'#ffe9a8',d:'검신에 서린 빛이 쇠를 가른다.',how:'일류에 오르면'},
- aw_shift:{n:'이형환위',hz:'換位',sch:'각성',t:'step',rq:3,mp:10,ef:{dodge:.7},c:'#ffffff',d:'몸이 사라졌다 나타난다. 잔상만 남는다.',how:'절정에 오르면'},
- aw_gang:{n:'검강',hz:'劍罡',sch:'각성',t:'ult',rq:4,mp:30,pw:340,ef:{pierce:1},c:'#fff3c4',d:'기가 굳어 칼날이 된다. 막을 수 있는 것이 없다.',how:'초절정에 오르면'},
- aw_mind:{n:'이기어검',hz:'御劍',sch:'각성',t:'ult',rq:5,mp:40,pw:460,ef:{pierce:1,stun:.5},c:'#ffffff',d:'손을 대지 않고 기로 검을 부린다. 화경의 경지.',how:'화경에 오르면'},
+ aw_qigong:{n:'기합',hz:'氣合',sch:'각성',t:'def',rq:1,mp:4,ef:{guard:.5},c:'#f2d48a',d:'기운을 끌어올려 몸을 단단하게 만든다. 이류에 오른 증표.',how:'이류에 오르면'},
+ aw_sword:{n:'검기',hz:'劍氣',sch:'각성',t:'atk',rq:2,mp:10,pw:190,ef:{pierce:1},c:'#ffe9a8',d:'칼날에 맺힌 빛이 쇠까지 자른다.',how:'일류에 오르면'},
+ aw_shift:{n:'이형환위',hz:'換位',sch:'각성',t:'step',rq:3,mp:10,ef:{dodge:.7},c:'#ffffff',d:'몸이 사라졌다가 옆에 나타난다. 흐릿한 그림자만 남는다.',how:'절정에 오르면'},
+ aw_gang:{n:'검강',hz:'劍罡',sch:'각성',t:'ult',rq:4,mp:30,pw:340,ef:{pierce:1},c:'#fff3c4',d:'기운이 굳어 칼날이 된다. 무엇으로도 막지 못한다.',how:'초절정에 오르면'},
+ aw_mind:{n:'이기어검',hz:'御劍',sch:'각성',t:'ult',rq:5,mp:40,pw:460,ef:{pierce:1,stun:.5},c:'#ffffff',d:'손대지 않고 기운만으로 칼을 날려 부린다. 화경에 올라야 쓴다.',how:'화경에 오르면'},
  /* ── 소림 ── */
- sl_arhat:{n:'나한권',hz:'羅漢',sch:'소림',t:'atk',rq:0,mp:5,pw:130,ef:{stun:.15},c:'#f0b060',d:'우직한 정권. 한 방 한 방이 바위를 친다.',how:'소림 사람과 깊은 인연'},
+ sl_arhat:{n:'나한권',hz:'羅漢',sch:'소림',t:'atk',rq:0,mp:5,pw:130,ef:{stun:.15},c:'#f0b060',d:'곧게 내지르는 묵직한 주먹. 한 방 한 방이 바위를 친다.',how:'소림 사람과 깊은 인연'},
  sl_bell:{n:'금종조',hz:'金鐘',sch:'소림',t:'def',rq:1,mp:8,ef:{guard:.75},c:'#ffd27a',d:'몸에 금빛 종을 두른 듯 칼이 튕겨 나간다.',how:'소림 사람과 깊은 인연'},
- sl_lion:{n:'사자후',hz:'獅吼',sch:'소림',t:'atk',rq:2,mp:14,pw:150,ef:{stun:.55},c:'#ffb347',d:'내공을 실은 고함. 귀로 들어와 오장을 흔든다.',how:'초원의 사내 또는 소림'},
+ sl_lion:{n:'사자후',hz:'獅吼',sch:'소림',t:'atk',rq:2,mp:14,pw:150,ef:{stun:.55},c:'#ffb347',d:'기운을 실어 크게 외친다. 소리가 귀로 들어가 속을 뒤흔든다.',how:'초원의 사내 또는 소림'},
  /* ── 무당 ── */
- wd_taiji:{n:'태극권',hz:'太極',sch:'무당',t:'def',rq:1,mp:7,ef:{guard:.6,drain:.3},c:'#d8e8f8',d:'부드럽게 받아 흘려보내고, 그 힘으로 되친다.',how:'무당 사람과 깊은 인연'},
- wd_twin:{n:'양의검',hz:'兩儀',sch:'무당',t:'atk',rq:1,mp:9,pw:155,ef:{dodge:.2},c:'#e8f0ff',d:'음과 양 두 갈래로 갈라지는 검.',how:'무당 사람과 깊은 인연'},
- wd_cloud:{n:'운룡보',hz:'雲龍',sch:'무당',t:'step',rq:2,mp:8,ef:{dodge:.55},c:'#cfe3ff',d:'허공을 딛고 한 번 더 솟는다.',how:'무당 사람과 깊은 인연'},
+ wd_taiji:{n:'태극권',hz:'太極',sch:'무당',t:'def',rq:1,mp:7,ef:{guard:.6,drain:.3},c:'#d8e8f8',d:'부드럽게 받아 흘리고, 그 힘으로 되받아친다.',how:'무당 사람과 깊은 인연'},
+ wd_twin:{n:'양의검',hz:'兩儀',sch:'무당',t:'atk',rq:1,mp:9,pw:155,ef:{dodge:.2},c:'#e8f0ff',d:'칼끝이 두 갈래로 갈라져 들어온다.',how:'무당 사람과 깊은 인연'},
+ wd_cloud:{n:'운룡보',hz:'雲龍',sch:'무당',t:'step',rq:2,mp:8,ef:{dodge:.55},c:'#cfe3ff',d:'공중에서 한 번 더 발을 굴러 솟아오른다.',how:'무당 사람과 깊은 인연'},
  /* ── 개방 ── */
- gb_drunk:{n:'취팔선보',hz:'醉仙',sch:'개방',t:'step',rq:0,mp:4,ef:{dodge:.4},c:'#c9a46a',d:'술 취한 듯 비틀거리며 칼끝을 흘린다.',how:'개방 사람과 깊은 인연'},
+ gb_drunk:{n:'취팔선보',hz:'醉仙',sch:'개방',t:'step',rq:0,mp:4,ef:{dodge:.4},c:'#c9a46a',d:'술 취한 듯 비틀거리며 칼끝을 비켜 간다.',how:'개방 사람과 깊은 인연'},
  gb_staff:{n:'걸개봉',hz:'乞棒',sch:'개방',t:'atk',rq:0,mp:4,pw:120,ef:{stun:.2},c:'#b8925a',d:'막대기 하나로 개를 쫓고 사람을 쫓는다.',how:'개방 사람과 깊은 인연'},
  /* ── 사천의 독 ── */
  tg_stone:{n:'비황석',hz:'飛蝗',sch:'암기',t:'atk',rq:0,mp:3,pw:95,ef:{pierce:1},c:'#a0e0a0',d:'메뚜기 떼처럼 돌멩이가 날아든다.',how:'독을 다루는 사람과 깊은 인연'},
- tg_needle:{n:'독사침',hz:'毒針',sch:'암기',t:'atk',rq:1,mp:7,pw:90,ef:{poison:9},c:'#70e070',d:'털끝만 한 침에 독사의 독.',how:'독을 다루는 사람과 깊은 인연'},
- tg_hand:{n:'독수',hz:'毒手',sch:'암기',t:'atk',rq:0,mp:6,pw:110,ef:{poison:7},c:'#50c050',d:'손끝에 밴 독이 혈도로 스민다.',how:'독왕의 기억'},
+ tg_needle:{n:'독사침',hz:'毒針',sch:'암기',t:'atk',rq:1,mp:7,pw:90,ef:{poison:9},c:'#70e070',d:'털끝만 한 바늘에 독사의 독을 묻혀 쏜다.',how:'독을 다루는 사람과 깊은 인연'},
+ tg_hand:{n:'독수',hz:'毒手',sch:'암기',t:'atk',rq:0,mp:6,pw:110,ef:{poison:7},c:'#50c050',d:'손끝에 밴 독이 상대 몸속으로 스민다.',how:'독왕의 기억'},
  /* ── 세가 ── */
- nk_lotus:{n:'백련검결',hz:'白蓮',sch:'세가',t:'atk',rq:1,mp:10,pw:170,ef:{bleed:5},c:'#fff0f5',d:'흰 연꽃잎이 흩날리듯 열두 갈래로 갈라지는 검.',how:'세가 검객과 깊은 인연'},
- sj_house:{n:'가전검법',hz:'家傳',sch:'세가',t:'atk',rq:0,mp:6,pw:135,c:'#e6d0a0',d:'서자에게는 가르쳐 주지 않던 가문의 검. 몰래 보고 익혔다.',how:'몰락세가 서자의 기억'},
- jg_maze:{n:'팔문진',hz:'八門',sch:'세가',t:'def',rq:1,mp:9,ef:{guard:.5,dodge:.25},c:'#d0c0ff',d:'여덟 개의 문 중 하나만 생문(生門)이다.',how:'책사와 깊은 인연'},
+ nk_lotus:{n:'백련검결',hz:'白蓮',sch:'세가',t:'atk',rq:1,mp:10,pw:170,ef:{bleed:5},c:'#fff0f5',d:'흰 연꽃잎이 흩날리듯 칼이 열두 갈래로 갈라진다.',how:'세가 검객과 깊은 인연'},
+ sj_house:{n:'가전검법',hz:'家傳',sch:'세가',t:'atk',rq:0,mp:6,pw:135,c:'#e6d0a0',d:'집안에서 나만 빼고 가르치던 가문의 칼. 몰래 보고 익혔다.',how:'몰락세가 서자의 기억'},
+ jg_maze:{n:'팔문진',hz:'八門',sch:'세가',t:'def',rq:1,mp:9,ef:{guard:.5,dodge:.25},c:'#d0c0ff',d:'여덟 개의 문을 세워 상대를 헤매게 한다. 살아 나갈 문은 하나뿐이다.',how:'책사와 깊은 인연'},
  /* ── 표국 ── */
- py_tiger:{n:'오호단문도',hz:'五虎',sch:'표국',t:'atk',rq:0,mp:6,pw:145,ef:{bleed:4},c:'#ff9a5a',d:'다섯 마리 범이 문을 끊듯 내리찍는 도법.',how:'표국 사람과 깊은 인연'},
- py_sand:{n:'철사장',hz:'鐵砂',sch:'표국',t:'atk',rq:0,mp:5,pw:125,ef:{pierce:1},c:'#d8a070',d:'쇠모래를 쳐서 단련한 손바닥.',how:'표국 사람과 깊은 인연'},
+ py_tiger:{n:'오호단문도',hz:'五虎',sch:'표국',t:'atk',rq:0,mp:6,pw:145,ef:{bleed:4},c:'#ff9a5a',d:'다섯 마리 호랑이가 덮치듯 큰 칼을 내리찍는다.',how:'표국 사람과 깊은 인연'},
+ py_sand:{n:'철사장',hz:'鐵砂',sch:'표국',t:'atk',rq:0,mp:5,pw:125,ef:{pierce:1},c:'#d8a070',d:'쇳가루를 수없이 내리쳐 단단해진 손바닥으로 친다.',how:'표국 사람과 깊은 인연'},
  /* ── 의술 ── */
- md_point:{n:'점혈수',hz:'點穴',sch:'의술',t:'atk',rq:1,mp:8,pw:70,ef:{stun:.65},c:'#ffd0e0',d:'혈도 한 곳을 찍어 몸을 굳힌다.',how:'의원과 깊은 인연'},
- md_heal:{n:'회춘공',hz:'回春',sch:'의술',t:'heal',rq:0,mp:10,ef:{heal:.3},c:'#ffc0d0',d:'기운을 돌려 상처를 아문다.',how:'의원과 깊은 인연 · 의선의 기억'},
+ md_point:{n:'점혈수',hz:'點穴',sch:'의술',t:'atk',rq:1,mp:8,pw:70,ef:{stun:.65},c:'#ffd0e0',d:'몸의 급소 한 곳을 손가락으로 찍어 몸을 굳힌다.',how:'의원과 깊은 인연'},
+ md_heal:{n:'회춘공',hz:'回春',sch:'의술',t:'heal',rq:0,mp:10,ef:{heal:.3},c:'#ffc0d0',d:'기운을 돌려 상처를 아물게 한다.',how:'의원과 깊은 인연 · 의선의 기억'},
  /* ── 북방 ── */
- nb_bow:{n:'낙일시',hz:'落日',sch:'북방',t:'atk',rq:1,mp:9,pw:175,ef:{pierce:1},c:'#ffcf70',d:'해를 떨어뜨린다는 초원의 화살.',how:'초원의 사내와 깊은 인연'},
+ nb_bow:{n:'낙일시',hz:'落日',sch:'북방',t:'atk',rq:1,mp:9,pw:175,ef:{pierce:1},c:'#ffcf70',d:'해도 떨어뜨린다는 초원의 화살을 쏜다.',how:'초원의 사내와 깊은 인연'},
  /* ── 마교 ── */
- mg_palm:{n:'흑염장',hz:'黑焰',sch:'마교',t:'atk',rq:1,mp:10,pw:175,ef:{bleed:8},c:'#ff4a2a',d:'검은 불꽃이 손바닥에서 일어난다. 몸에 해롭다.',how:'마교와 얽힌 인연'},
+ mg_palm:{n:'흑염장',hz:'黑焰',sch:'마교',t:'atk',rq:1,mp:10,pw:175,ef:{bleed:8},c:'#ff4a2a',d:'손바닥에서 검은 불꽃이 일어난다. 쓰는 사람 몸에도 해롭다.',how:'마교와 얽힌 인연'},
  mg_step:{n:'혈영보',hz:'血影',sch:'마교',t:'step',rq:1,mp:8,ef:{dodge:.5,drain:.2},c:'#c83020',d:'핏빛 그림자를 남기며 파고든다.',how:'마교와 얽힌 인연'},
- mg_ult:{n:'천마군림',hz:'君臨',sch:'마교',t:'ult',rq:4,mp:36,pw:360,ef:{stun:.4,drain:.3},c:'#ff2020',d:'마교 장로였던 시절의 절기. 하늘 아래 군림한다.',how:'마교 장로의 기억 · 초절정'},
+ mg_ult:{n:'천마군림',hz:'君臨',sch:'마교',t:'ult',rq:4,mp:36,pw:360,ef:{stun:.4,drain:.3},c:'#ff2020',d:'하늘 아래 모두를 짓누르는 기세로 친다. 마교 장로 시절의 최고 기술.',how:'마교 장로의 기억 · 초절정'},
  /* ── 그 밖의 인연 ── */
  el_drunk:{n:'취권',hz:'醉拳',sch:'사부',t:'atk',rq:0,mp:5,pw:125,ef:{dodge:.3},c:'#e0b080',d:'비틀거림 속에 주먹이 숨어 있다.',how:'술 마시는 노인과 깊은 인연'},
- el_flash:{n:'일섬',hz:'一閃',sch:'사부',t:'ult',rq:2,mp:20,pw:260,ef:{pierce:1},c:'#ffffff',d:'칼집에서 한 번. 그걸로 끝이다.',how:'술 마시는 노인과 깊은 인연'},
+ el_flash:{n:'일섬',hz:'一閃',sch:'사부',t:'ult',rq:2,mp:20,pw:260,ef:{pierce:1},c:'#ffffff',d:'칼집에서 칼을 딱 한 번 뽑는다. 그걸로 끝이다.',how:'술 마시는 노인과 깊은 인연'},
  rn_blade:{n:'낭인도',hz:'浪刀',sch:'낭인',t:'atk',rq:1,mp:7,pw:150,c:'#c0a080',d:'이름 없는 떠돌이들이 피로 다듬은 칼.',how:'떠돌이 낭인과 깊은 인연'},
  bb_shadow:{n:'흑영검',hz:'黑影',sch:'사파',t:'atk',rq:2,mp:12,pw:185,ef:{dodge:.2,bleed:5},c:'#7060a0',d:'그림자에서 그림자로 옮겨 가며 벤다.',how:'흑의 검객과 깊은 인연'},
- sm_iron:{n:'단철검',hz:'斷鐵',sch:'대장간',t:'atk',rq:1,mp:9,pw:160,ef:{pierce:1},c:'#ff8a3d',d:'쇠의 결을 아는 자의 검. 칼을 부러뜨린다.',how:'대장간 사람과 깊은 인연'},
- jn_cloud:{n:'운하검',hz:'雲霞',sch:'인연',t:'atk',rq:1,mp:9,pw:160,ef:{bleed:4},c:'#ffc0d8',d:'노을빛 검. 둘이 맞춰 휘두르던 초식.',how:'꽃무늬 무복의 검수와 연인'},
+ sm_iron:{n:'단철검',hz:'斷鐵',sch:'대장간',t:'atk',rq:1,mp:9,pw:160,ef:{pierce:1},c:'#ff8a3d',d:'쇠의 약한 곳을 아는 사람의 칼. 상대의 칼을 부러뜨린다.',how:'대장간 사람과 깊은 인연'},
+ jn_cloud:{n:'운하검',hz:'雲霞',sch:'인연',t:'atk',rq:1,mp:9,pw:160,ef:{bleed:4},c:'#ffc0d8',d:'노을빛으로 물든 칼. 둘이 맞춰 휘두르던 초식.',how:'꽃무늬 무복의 검수와 연인'},
  yb_song:{n:'청심곡',hz:'淸心',sch:'인연',t:'heal',rq:0,mp:8,ef:{heal:.25},c:'#c0ffd8',d:'퉁소 가락을 떠올리며 마음을 가라앉힌다.',how:'떠돌이 악사와 연인'},
  cs_bind:{n:'포박술',hz:'捕縛',sch:'관아',t:'atk',rq:0,mp:6,pw:80,ef:{stun:.5},c:'#a0b0c0',d:'포승줄 한 줄로 팔다리를 묶는다.',how:'포두와 깊은 인연'},
- gs_coin:{n:'금전표',hz:'金錢',sch:'상인',t:'atk',rq:0,mp:3,pw:100,ef:{pierce:1},c:'#ffd700',d:'엽전을 날린다. 돈으로 사람을 치는 상인의 무공.',how:'천하거상의 기억'},
- sl_shade:{n:'그림자 일격',hz:'暗擊',sch:'살수',t:'atk',rq:0,mp:6,pw:150,ef:{pierce:1,bleed:4},c:'#808090',d:'등 뒤에서 한 번. 살수의 몸이 기억한다.',how:'살수의 기억'},
- gy_formless:{n:'무형검',hz:'無形',sch:'검신',t:'ult',rq:3,mp:28,pw:320,ef:{pierce:1,stun:.3},c:'#ffffff',d:'지난 생 천하제일 검객의 검. 형태가 없다.',how:'검신의 기억 · 절정'},
+ gs_coin:{n:'금전표',hz:'金錢',sch:'상인',t:'atk',rq:0,mp:3,pw:115,ef:{pierce:1},c:'#ffd700',d:'엽전을 날린다. 돈으로 사람을 치는 상인의 무공.',how:'천하거상의 기억'},
+ sl_shade:{n:'그림자 일격',hz:'暗擊',sch:'살수',t:'atk',rq:0,mp:6,pw:150,ef:{pierce:1,bleed:4},c:'#808090',d:'등 뒤에서 단 한 번 찌른다. 암살자였던 몸이 기억한다.',how:'살수의 기억'},
+ gy_formless:{n:'무형검',hz:'無形',sch:'검신',t:'ult',rq:3,mp:28,pw:320,ef:{pierce:1,stun:.3},c:'#ffffff',d:'보이지 않는 칼날이 벤다. 지난 생, 천하제일 검객이던 시절의 칼.',how:'검신의 기억 · 절정'},
  /* ── 비급·벽화 ── */
  bk_nameless:{n:'무명검결',hz:'無名',sch:'비급',t:'atk',rq:0,mp:7,pw:145,c:'#d0d0d0',d:'이름 없는 비급에 적힌 검. 의외로 쓸 만하다.',how:'낡은 비급'},
  bk_flower:{n:'산화수',hz:'散花',sch:'비급',t:'atk',rq:1,mp:8,pw:120,ef:{bleed:7},c:'#ffb0c0',d:'꽃잎 흩뿌리듯 손가락을 튕긴다.',how:'낡은 비급'},
  bk_willow:{n:'유운보',hz:'流雲',sch:'비급',t:'step',rq:0,mp:5,ef:{dodge:.35},c:'#d0e8ff',d:'흘러가는 구름처럼 걷는 법.',how:'낡은 비급'},
- bk_iron:{n:'철포삼',hz:'鐵布',sch:'비급',t:'def',rq:0,mp:6,ef:{guard:.55},c:'#b0b0b0',d:'쇠 적삼을 입은 듯 살갗이 단단해진다.',how:'낡은 비급'},
+ bk_iron:{n:'철포삼',hz:'鐵布',sch:'비급',t:'def',rq:0,mp:6,ef:{guard:.55},c:'#b0b0b0',d:'쇠옷을 입은 듯 살갗이 단단해진다.',how:'낡은 비급'},
  cv_mural:{n:'벽화검',hz:'壁畵',sch:'기연',t:'atk',rq:2,mp:14,pw:220,ef:{pierce:1,bleed:6},c:'#9fe0d0',d:'폭포 뒤 동굴 벽에 새겨진 이름 모를 고수의 검.',how:'숨은 동굴의 벽화'},
- cv_breath:{n:'귀식대법',hz:'龜息',sch:'기연',t:'mind',rq:1,d:'거북처럼 숨을 늦춰 기를 아낀다. 내공이 더 잘 쌓인다.',how:'숨은 동굴에서 폐관'}
+ cv_breath:{n:'귀식대법',hz:'龜息',sch:'기연',t:'mind',rq:1,d:'거북처럼 숨을 천천히 쉬어 기운을 아낀다. 내공이 더 잘 쌓인다.',how:'숨은 동굴에서 폐관'}
 };
 /* 숙련 단계 */
 const MASTERY=[[0,'입문'],[20,'소성'],[45,'대성'],[70,'화후'],[95,'극의']];
@@ -935,64 +935,64 @@ Object.assign(ARTS,{
  fx_ronin:{n:'취중일도',hz:'醉刀',sch:'적에게서',t:'atk',rq:0,mp:5,pw:130,ef:{dodge:.15},c:'#d8b080',d:'술 취한 낭인의 칼. 비틀거리는 척 목을 노린다.',how:'시비 건 낭인에게서'},
  fx_bandit:{n:'개산부',hz:'開山',sch:'적에게서',t:'atk',rq:0,mp:6,pw:150,ef:{stun:.15},c:'#c08850',d:'산을 쪼개듯 도끼를 내리찍는 산적의 기술.',how:'산적 두목에게서'},
  fx_brawl:{n:'탁자 던지기',hz:'擲桌',sch:'적에게서',t:'atk',rq:0,mp:3,pw:110,ef:{stun:.25},c:'#b89070',d:'객잔에서 배운 가장 실전적인 무공. 탁자는 어디에나 있다.',how:'객잔에서 난투를 벌인 무사에게서'},
- fx_gang:{n:'난타권',hz:'亂打',sch:'적에게서',t:'atk',rq:0,mp:4,pw:120,c:'#a08878',d:'초식이랄 것도 없다. 그냥 많이 때린다.',how:'뒷골목 패거리에게서'},
+ fx_gang:{n:'난타권',hz:'亂打',sch:'적에게서',t:'atk',rq:0,mp:4,pw:120,c:'#a08878',d:'그냥 많이 때린다. 기술이랄 것도 없다.',how:'뒷골목 패거리에게서'},
  fx_tiger:{n:'호형권',hz:'虎形',sch:'깨달음',t:'atk',rq:1,mp:7,pw:155,ef:{bleed:4},c:'#ffb040',d:'산짐승의 덮치는 몸놀림에서 깨친 권법.',how:'산짐승과 싸운 뒤'},
  fx_river:{n:'분수자',hz:'分水',sch:'적에게서',t:'atk',rq:1,mp:6,pw:140,ef:{pierce:1},c:'#70b8e0',d:'물살을 가르듯 단검으로 찌른다. 수적의 칼.',how:'수적에게서'},
  fx_thief:{n:'섬수',hz:'閃手',sch:'적에게서',t:'step',rq:0,mp:3,ef:{dodge:.4},c:'#c0c0a0',d:'소매치기의 손놀림. 눈보다 손이 빠르다.',how:'붙잡은 소매치기에게서'},
- fx_test:{n:'정검',hz:'正劍',sch:'적에게서',t:'atk',rq:0,mp:4,pw:125,c:'#e0e0e0',d:'정파 무관의 바른 검. 기본이 단단하다.',how:'시험 대련 상대에게서'},
- fx_prison:{n:'쇄골수',hz:'碎骨',sch:'적에게서',t:'atk',rq:1,mp:8,pw:150,ef:{stun:.2,bleed:3},c:'#b0a0a0',d:'뼈를 부수는 손. 옥에서 다듬은 기술.',how:'탈옥수에게서'},
+ fx_test:{n:'정검',hz:'正劍',sch:'적에게서',t:'atk',rq:0,mp:4,pw:125,c:'#e0e0e0',d:'무술 도장에서 배우는 바른 칼. 기본이 단단하다.',how:'시험 대련 상대에게서'},
+ fx_prison:{n:'쇄골수',hz:'碎骨',sch:'적에게서',t:'atk',rq:1,mp:8,pw:150,ef:{stun:.2,bleed:3},c:'#b0a0a0',d:'뼈를 부수는 손. 감옥에서 다듬은 기술.',how:'탈옥수에게서'},
  fx_chal:{n:'쾌검',hz:'快劍',sch:'적에게서',t:'atk',rq:1,mp:7,pw:140,ef:{dodge:.2},c:'#e8f0ff',d:'빠르기만 한 검. 그러나 빠르면 이긴다.',how:'도전자에게서'},
- fx_black:{n:'무영비도',hz:'無影',sch:'적에게서',t:'atk',rq:2,mp:10,pw:175,ef:{pierce:1,bleed:5},c:'#8070b0',d:'그림자 없이 날아드는 비도.',how:'흑의인에게서'},
- fx_demon:{n:'혈조공',hz:'血爪',sch:'마교',t:'atk',rq:3,mp:14,pw:210,ef:{bleed:9,drain:.15},c:'#e03020',d:'마교 정찰대의 핏빛 손톱.',how:'마교 정찰대에게서'},
+ fx_black:{n:'무영비도',hz:'無影',sch:'적에게서',t:'atk',rq:2,mp:10,pw:175,ef:{pierce:1,bleed:5},c:'#8070b0',d:'눈에 보이지도 않게 날아드는 던지는 칼.',how:'흑의인에게서'},
+ fx_demon:{n:'혈조공',hz:'血爪',sch:'마교',t:'atk',rq:3,mp:14,pw:210,ef:{bleed:9,drain:.15},c:'#e03020',d:'마교 정찰대의 핏빛 손톱으로 할퀸다.',how:'마교 정찰대에게서'},
  fx_grudge:{n:'원한검',hz:'怨劍',sch:'적에게서',t:'atk',rq:1,mp:8,pw:160,c:'#a06070',d:'원한으로 다듬은 검. 끝까지 따라온다.',how:'원한을 품은 자에게서'},
  fx_wanted:{n:'살인도',hz:'殺刀',sch:'적에게서',t:'atk',rq:1,mp:9,pw:165,ef:{bleed:5},c:'#c04040',d:'수배 방에 이름이 붙은 자의 칼. 망설임이 없다.',how:'수배범에게서'},
- fx_nokrim:{n:'녹림패도',hz:'覇刀',sch:'녹림',t:'atk',rq:1,mp:10,pw:175,ef:{stun:.15},c:'#80a060',d:'녹림 두목들이 대대로 물려받는 큰 칼.',how:'녹림 두목에게서'},
- fx_target:{n:'독문비침',hz:'毒門',sch:'사파',t:'atk',rq:2,mp:9,pw:120,ef:{poison:10},c:'#60d060',d:'사파 독문의 침. 맞으면 숨이 짧아진다.',how:'맹의 표적에게서'},
+ fx_nokrim:{n:'녹림패도',hz:'覇刀',sch:'녹림',t:'atk',rq:1,mp:10,pw:175,ef:{stun:.15},c:'#80a060',d:'산적 두목들이 대대로 물려받는 큰 칼.',how:'녹림 두목에게서'},
+ fx_target:{n:'독문비침',hz:'毒門',sch:'사파',t:'atk',rq:2,mp:9,pw:120,ef:{poison:10},c:'#60d060',d:'독을 쓰는 나쁜 문파의 바늘. 맞으면 숨이 가빠진다.',how:'맹의 표적에게서'},
  fx_rival:{n:'연적검',hz:'戀敵',sch:'적에게서',t:'atk',rq:0,mp:6,pw:135,ef:{bleed:3},c:'#ff90b0',d:'질투로 날을 세운 검. 의외로 날카롭다.',how:'연적에게서'},
  fx_night:{n:'야행술',hz:'夜行',sch:'적에게서',t:'step',rq:0,mp:4,ef:{dodge:.45},c:'#506080',d:'밤도둑의 걸음. 기와 위에서도 소리가 없다.',how:'밤도둑에게서'},
  fx_foe:{n:'음풍장',hz:'陰風',sch:'적에게서',t:'atk',rq:2,mp:12,pw:190,ef:{poison:6,stun:.15},c:'#7090a0',d:'지난 생, 나를 죽인 손바닥.',how:'지난 생의 원수에게서'},
  fx_g0:{n:'막싸움 발차기',hz:'蹴',sch:'적에게서',t:'atk',rq:0,mp:2,pw:110,c:'#a09080',d:'정강이를 노린다. 품위는 없다.',how:'이름 없는 싸움꾼에게서'},
- fx_g1:{n:'삼재검',hz:'三才',sch:'적에게서',t:'atk',rq:0,mp:5,pw:130,c:'#c0c8d0',d:'하늘·땅·사람 세 갈래. 무관에서 다 배우는 검.',how:'무관 출신 무사에게서'},
- fx_g2:{n:'연환도',hz:'連環',sch:'적에게서',t:'atk',rq:1,mp:8,pw:160,ef:{bleed:4},c:'#d0a070',d:'고리처럼 이어지는 도법.',how:'강호의 도객에게서'},
+ fx_g1:{n:'삼재검',hz:'三才',sch:'적에게서',t:'atk',rq:0,mp:5,pw:130,c:'#c0c8d0',d:'하늘·땅·사람 세 갈래로 벤다. 도장에서 누구나 배우는 칼.',how:'무관 출신 무사에게서'},
+ fx_g2:{n:'연환도',hz:'連環',sch:'적에게서',t:'atk',rq:1,mp:8,pw:160,ef:{bleed:4},c:'#d0a070',d:'고리처럼 끊기지 않고 이어 베는 칼.',how:'강호의 도객에게서'},
  fx_g3:{n:'쌍장',hz:'雙掌',sch:'적에게서',t:'atk',rq:2,mp:11,pw:185,ef:{stun:.2},c:'#e0c090',d:'두 손바닥을 한꺼번에 밀어낸다.',how:'고수에게서'},
  fx_g4:{n:'파천권',hz:'破天',sch:'적에게서',t:'atk',rq:3,mp:16,pw:230,ef:{pierce:1},c:'#ffe0a0',d:'하늘을 깨뜨린다는 주먹.',how:'절정 고수에게서'},
  /* ── 인연의 두 번째 무공 ── */
- hm_whip:{n:'홍편',hz:'紅鞭',sch:'인연',t:'atk',rq:0,mp:6,pw:140,ef:{stun:.2},c:'#ff6060',d:'붉은 채찍이 손목을 감는다. 홍매가 가르쳐 준 표사의 기술.',how:'홍매와 연인'},
- yh_tray:{n:'쟁반술',hz:'盤',sch:'인연',t:'def',rq:0,mp:3,ef:{guard:.5,dodge:.15},c:'#f0d090',d:'객잔에서 술병 날아올 때 쓰는 쟁반 막기. 연화 직전(直傳).',how:'연화와 연인'},
- nk_storm:{n:'백련폭우',hz:'暴雨',sch:'세가',t:'ult',rq:3,mp:28,pw:310,ef:{bleed:8},c:'#fff0f8',d:'연꽃잎이 소나기처럼 쏟아진다. 세가의 비전.',how:'남궁서현과 연인 · 절정'},
- jg_mist:{n:'미혼진',hz:'迷魂',sch:'세가',t:'def',rq:1,mp:10,ef:{guard:.4,dodge:.4},c:'#c0b0ff',d:'안개 속에서 길을 잃게 하는 진법.',how:'제갈현과 연인'},
+ hm_whip:{n:'홍편',hz:'紅鞭',sch:'인연',t:'atk',rq:0,mp:6,pw:140,ef:{stun:.2},c:'#ff6060',d:'붉은 채찍이 손목을 감는다. 홍매가 가르쳐 준 기술.',how:'홍매와 연인'},
+ yh_tray:{n:'쟁반술',hz:'盤',sch:'인연',t:'def',rq:0,mp:3,ef:{guard:.5,dodge:.15},c:'#f0d090',d:'객잔에서 술병이 날아올 때 쟁반으로 막는다. 연화에게 직접 배웠다.',how:'연화와 연인'},
+ nk_storm:{n:'백련폭우',hz:'暴雨',sch:'세가',t:'ult',rq:3,mp:28,pw:310,ef:{bleed:8},c:'#fff0f8',d:'연꽃잎이 소나기처럼 쏟아진다. 세가가 숨겨 온 기술.',how:'남궁서현과 연인 · 절정'},
+ jg_mist:{n:'미혼진',hz:'迷魂',sch:'세가',t:'def',rq:1,mp:10,ef:{guard:.4,dodge:.4},c:'#c0b0ff',d:'안개를 피워 상대가 길을 잃게 한다.',how:'제갈현과 연인'},
  kh_bear:{n:'웅패권',hz:'熊覇',sch:'표국',t:'atk',rq:1,mp:8,pw:170,ef:{stun:.2},c:'#c08040',d:'곰처럼 끌어안고 들어 메친다.',how:'강호와 연인'},
  dm_hammer:{n:'철추',hz:'鐵鎚',sch:'대장간',t:'atk',rq:1,mp:9,pw:180,ef:{pierce:1},c:'#ff8a3d',d:'망치질로 단련된 팔. 방패째 부순다.',how:'단목과 연인'},
- yy_step:{n:'천마보',hz:'天魔',sch:'마교',t:'step',rq:2,mp:9,ef:{dodge:.65,drain:.2},c:'#ff3030',d:'소교주만 익히는 걸음. 한 걸음에 열 장.',how:'야율과 연인'},
+ yy_step:{n:'천마보',hz:'天魔',sch:'마교',t:'step',rq:2,mp:9,ef:{dodge:.65,drain:.2},c:'#ff3030',d:'한 걸음에 수십 걸음을 건너뛴다. 마교 후계자만 익히는 걸음.',how:'야율과 연인'},
  yb_wave:{n:'소파',hz:'簫波',sch:'인연',t:'atk',rq:1,mp:9,pw:130,ef:{stun:.35},c:'#a0ffd0',d:'퉁소 소리에 기를 실어 귀를 찌른다.',how:'유백과 가까워지면'},
  jn_fall:{n:'낙화검',hz:'落花',sch:'인연',t:'atk',rq:1,mp:9,pw:165,ef:{bleed:5},c:'#ffb0d0',d:'꽃잎 떨어지듯 느리게, 그러나 피할 수 없게.',how:'진운과 가까워지면'},
  /* ── 인물에게서 더 ── */
- ck_knife:{n:'포정도',hz:'庖丁',sch:'사부',t:'atk',rq:0,mp:5,pw:140,ef:{bleed:5,pierce:1},c:'#e0e0e0',d:'뼈와 살 사이 빈틈으로 칼이 지나간다. 숙수의 칼질.',how:'숙수 왕씨와 깊은 인연'},
- gm_dice:{n:'투골',hz:'骰',sch:'사부',t:'atk',rq:0,mp:3,pw:100,ef:{stun:.35},c:'#f0f0f0',d:'주사위를 미간에 맞힌다. 운도 실력이다.',how:'노름꾼과 깊은 인연'},
+ ck_knife:{n:'포정도',hz:'庖丁',sch:'사부',t:'atk',rq:0,mp:5,pw:140,ef:{bleed:5,pierce:1},c:'#e0e0e0',d:'뼈와 살 사이 빈틈으로 칼이 지나간다. 요리사의 칼질.',how:'숙수 왕씨와 깊은 인연'},
+ gm_dice:{n:'투골',hz:'骰',sch:'사부',t:'atk',rq:0,mp:3,pw:100,ef:{stun:.35},c:'#f0f0f0',d:'주사위를 던져 눈썹 사이를 맞힌다. 운도 실력이다.',how:'노름꾼과 깊은 인연'},
  th_tea:{n:'다선공',hz:'茶禪',sch:'사부',t:'heal',rq:0,mp:7,ef:{heal:.22},c:'#a0d0a0',d:'차 한 잔 우리듯 숨을 고른다.',how:'찻집 주인과 깊은 인연'},
  mc_scale:{n:'칭추',hz:'秤錘',sch:'상인',t:'atk',rq:0,mp:4,pw:125,ef:{pierce:1},c:'#d0c080',d:'저울추를 줄에 매달아 휘두른다.',how:'소금 행수와 깊은 인연'},
  kd_copy:{n:'아이 권법',hz:'童',sch:'사부',t:'atk',rq:0,mp:2,pw:105,ef:{dodge:.15},c:'#ffe0a0',d:'아이가 내 자세를 흉내 내다 만든 권법. 엉망인데 이상하게 맞는다.',how:'다리 밑 아이와 깊은 인연'},
- cl_brush:{n:'판관필',hz:'判官',sch:'관아',t:'atk',rq:1,mp:8,pw:150,ef:{pierce:1,stun:.15},c:'#404040',d:'붓으로 혈도를 찍는다. 아전이 숨겨 온 솜씨.',how:'아전과 깊은 인연'},
- ar_body:{n:'금강신',hz:'金剛',sch:'대장간',t:'def',rq:1,mp:9,ef:{guard:.7},c:'#d0d0d0',d:'갑주장이 가르친 몸 단련. 살갗이 쇠가 된다.',how:'갑주장과 깊은 인연'},
+ cl_brush:{n:'판관필',hz:'判官',sch:'관아',t:'atk',rq:1,mp:8,pw:150,ef:{pierce:1,stun:.15},c:'#404040',d:'붓끝으로 몸의 급소를 찍는다. 아전이 숨겨 온 솜씨.',how:'아전과 깊은 인연'},
+ ar_body:{n:'금강신',hz:'金剛',sch:'대장간',t:'def',rq:1,mp:9,ef:{guard:.7},c:'#d0d0d0',d:'살갗이 쇠처럼 단단해진다. 갑주장이 가르친 몸 단련.',how:'갑주장과 깊은 인연'},
  hr_dance:{n:'검무',hz:'劍舞',sch:'세가',t:'atk',rq:0,mp:6,pw:145,ef:{dodge:.2},c:'#f0e0ff',d:'잔칫상 앞에서 추던 검무. 춤인 줄 알았다가 베인다.',how:'세가 공자와 깊은 인연'},
- sr_dark:{n:'암수',hz:'暗手',sch:'사파',t:'atk',rq:1,mp:8,pw:160,ef:{bleed:6},c:'#604050',d:'배신자 사형이 숨겨 온 손. 이제 내 것이다.',how:'배신자를 먼저 친 뒤'},
+ sr_dark:{n:'암수',hz:'暗手',sch:'사파',t:'atk',rq:1,mp:8,pw:160,ef:{bleed:6},c:'#604050',d:'배신한 사형이 숨겨 온 손기술. 이제 내 것이다.',how:'배신자를 먼저 친 뒤'},
  ht_wind:{n:'청풍검',hz:'淸風',sch:'청운문',t:'atk',rq:2,mp:12,pw:200,ef:{dodge:.25},c:'#c0f0ff',d:'백발 검객이 보여 준 옛 청운의 검. 바람처럼 지나간다.',how:'백발 검객과 가까워지면'},
  hw_herb:{n:'백초술',hz:'百草',sch:'의술',t:'heal',rq:0,mp:8,ef:{heal:.3},c:'#90e090',d:'풀 백 가지의 쓰임을 안다. 상처에 맞는 풀을 씹어 붙인다.',how:'약초꾼 노파와 깊은 인연'},
  df_flee:{n:'탈혼보',hz:'脫魂',sch:'마교',t:'step',rq:1,mp:7,ef:{dodge:.55},c:'#a04040',d:'마교를 빠져나온 자의 걸음.',how:'마교 탈주자와 가까워지면'},
  /* ── 숨은 수련 ── */
- cv_dragon:{n:'잠룡심법',hz:'潛龍',sch:'기연',t:'mind',rq:0,d:'물속에 숨은 용처럼 기를 기른다. 내공이 더 잘 쌓인다.',how:'기연을 찾아 헤매다'},
+ cv_dragon:{n:'잠룡심법',hz:'潛龍',sch:'기연',t:'mind',rq:0,d:'물속에 숨은 용처럼 조용히 기운을 기른다. 내공이 더 잘 쌓인다.',how:'기연을 찾아 헤매다'},
  cv_star:{n:'칠성보',hz:'七星',sch:'기연',t:'step',rq:2,mp:9,ef:{dodge:.6},c:'#e0e8ff',d:'북두칠성 자리를 밟는 걸음.',how:'두 번째 폐관에서'},
  mt_falls:{n:'폭포검',hz:'瀑布',sch:'수련',t:'atk',rq:1,mp:9,pw:170,ef:{stun:.2},c:'#90d0ff',d:'폭포를 서른 번 맞고 깨친 내리찍기.',how:'폭포 수련 서른 번'},
  mt_moon:{n:'월하검',hz:'月下',sch:'인연',t:'atk',rq:1,mp:8,pw:160,ef:{bleed:3},c:'#fff8c0',d:'달 아래서 둘이 맞춰 보던 검. 떠올리면 손이 가볍다.',how:'뒷산 달구경 세 번'},
- mt_sutra:{n:'역근공',hz:'易筋',sch:'소림',t:'mind',rq:0,d:'근육과 힘줄을 바꾼다. 대결에서 기혈이 늘어난다.',how:'역근경 조각을 읽고'},
- dn_wake:{n:'돈오',hz:'頓悟',sch:'깨달음',t:'mind',rq:1,d:'어느 날 갑자기 깨쳤다. 초식이 더 빨리 는다.',how:'오래 수련하다 어느 날'},
+ mt_sutra:{n:'역근공',hz:'易筋',sch:'소림',t:'mind',rq:0,d:'근육과 힘줄을 새로 단련한다. 싸울 때 체력이 늘어난다.',how:'역근경 조각을 읽고'},
+ dn_wake:{n:'돈오',hz:'頓悟',sch:'깨달음',t:'mind',rq:1,d:'어느 날 갑자기 깨쳤다. 기술이 더 빨리 는다.',how:'오래 수련하다 어느 날'},
  /* ── 셋을 모으면 열리는 비전 ── */
- sl_secret:{n:'나한복마장',hz:'伏魔',sch:'소림',t:'ult',rq:3,mp:30,pw:300,ef:{stun:.45},c:'#ffc060',d:'나한권·금종조·사자후가 하나로 합쳐졌다. 마를 엎드리게 한다.',how:'소림 무공 셋을 모두 익히면'},
+ sl_secret:{n:'나한복마장',hz:'伏魔',sch:'소림',t:'ult',rq:3,mp:30,pw:300,ef:{stun:.45},c:'#ffc060',d:'나한권·금종조·사자후가 하나로 합쳐졌다. 악한 자를 땅에 엎드리게 한다.',how:'소림 무공 셋을 모두 익히면'},
  wd_secret:{n:'태극검',hz:'太極劍',sch:'무당',t:'ult',rq:3,mp:26,pw:270,ef:{guard:.4,drain:.25},c:'#e8f4ff',d:'태극권·양의검·운룡보가 원을 그리며 하나가 됐다.',how:'무당 무공 셋을 모두 익히면'},
  mg_secret:{n:'혈마대법',hz:'血魔',sch:'마교',t:'ult',rq:3,mp:30,pw:290,ef:{drain:.4,bleed:8},c:'#ff1010',d:'마교의 손·발·손톱이 합쳐졌다. 피를 마시는 금단의 무공.',how:'마교 무공 셋을 모두 익히면'},
  gb_secret:{n:'취개장',hz:'醉丐',sch:'개방',t:'atk',rq:2,mp:14,pw:210,ef:{dodge:.3,stun:.2},c:'#d0a060',d:'취한 걸음 끝에서 날아오는 거지의 손바닥.',how:'개방 무공 둘과 소소의 마음'},
- tg_secret:{n:'천라비우',hz:'天羅',sch:'암기',t:'ult',rq:3,mp:24,pw:240,ef:{poison:9,pierce:1},c:'#80ff80',d:'하늘에 그물을 치듯 암기가 비처럼 쏟아진다.',how:'암기 무공 셋을 모두 익히면'},
- qy_secret:{n:'청운귀일',hz:'歸一',sch:'청운문',t:'ult',rq:4,mp:38,pw:400,ef:{pierce:1,bleed:10,stun:.3},c:'#bfe6ff',d:'청운검법 일곱 초식이 하나로 돌아간다. 청운문 개파조사 이후 처음.',how:'청운검법 일곱 초식을 모두 대성 이상'},
+ tg_secret:{n:'천라비우',hz:'天羅',sch:'암기',t:'ult',rq:3,mp:24,pw:240,ef:{poison:9,pierce:1},c:'#80ff80',d:'하늘에 그물을 치듯 바늘과 비수가 비처럼 쏟아진다.',how:'암기 무공 셋을 모두 익히면'},
+ qy_secret:{n:'청운귀일',hz:'歸一',sch:'청운문',t:'ult',rq:4,mp:38,pw:400,ef:{pierce:1,bleed:10,stun:.3},c:'#bfe6ff',d:'청운검법 일곱 초식이 하나로 합쳐진다. 청운문을 세운 조사 이후 처음이다.',how:'청운검법 일곱 초식을 모두 대성 이상'},
  /* ── 나만의 초식 (이름은 판마다 다르게 지어진다) ── */
  my_own:{n:'나만의 초식',hz:'我',sch:'자창',t:'ult',rq:2,mp:24,pw:285,ef:{pierce:1,bleed:6},c:'#ffd56a',d:'익힌 초식들을 녹여 내가 처음 만든 초식. 세상에 하나뿐이다.',how:'공격 초식 셋을 대성 이상으로 다듬으면'}
 });
@@ -1015,52 +1015,52 @@ const STATN={str:['근력','力','도법·권장의 위력, 기혈'],agi:['민�
 const STATK=['str','agi','wis','yin','yang'];
 const WHO_STAT={gs:{wis:3},gy:{agi:4,str:1},us:{wis:3,yin:1},dw:{yin:4},gb:{agi:2,wis:2},mg:{yang:4,str:2},sj:{wis:2,str:1},sl:{agi:3,yin:1}};
 const CATS=[
- {k:'sword',n:'검법',h:'劍',c:'#9ad0ff',st:'agi',d:'검 한 자루로 천하를 가른다. 청운문의 근본.'},
+ {k:'sword',n:'검법',h:'劍',c:'#9ad0ff',st:'agi',d:'칼 한 자루로 세상을 가른다. 청운문의 바탕.'},
  {k:'blade',n:'도법',h:'刀',c:'#ff9a5a',st:'str',d:'무겁게 내리찍는 칼. 막아도 밀려난다.'},
- {k:'fist',n:'권장',h:'拳',c:'#f0b060',st:'str',d:'주먹과 손바닥, 봉. 몸이 곧 병기다.'},
+ {k:'fist',n:'권장',h:'拳',c:'#f0b060',st:'str',d:'주먹과 손바닥, 막대기. 몸이 곧 무기다.'},
  {k:'step',n:'보법·경공',h:'步',c:'#cfe3ff',st:'agi',d:'맞지 않으면 지지 않는다.'},
  {k:'guard',n:'호신공',h:'護',c:'#ffd27a',st:'str',d:'몸을 쇠처럼 굳혀 받아 낸다.'},
  {k:'ice',n:'빙공',h:'冰',c:'#a8e8ff',st:'yin',d:'차가운 기운으로 상대를 얼린다. 맞으면 굳는다.'},
  {k:'fire',n:'화공',h:'火',c:'#ff5a3a',st:'yang',d:'뜨거운 기운을 불꽃으로 터뜨린다. 마교의 무공도 여기 있다.'},
  {k:'poison',n:'독·암기',h:'毒',c:'#80e080',st:'yin',d:'바늘 하나, 독 한 방울. 정파는 싫어한다.'},
- {k:'mind',n:'심법·의술',h:'心',c:'#e8c0ff',st:'wis',d:'기를 기르고 몸을 고친다. 싸우지 않아도 강해진다.'}];
+ {k:'mind',n:'심법·의술',h:'心',c:'#e8c0ff',st:'wis',d:'기운을 기르고 몸을 고친다. 싸우지 않아도 강해진다.'}];
 Object.assign(ARTS,{
  /* 빙공 */
- ic1:{n:'한빙지',hz:'寒氷',t:'atk',rq:0,mp:5,pw:120,ef:{stun:.18},c:'#a8e8ff',d:'손끝에 서리를 맺어 혈도를 찌른다. 맞은 자리가 얼어붙는다.',how:'기본 무공',base:1},
+ ic1:{n:'한빙지',hz:'寒氷',t:'atk',rq:0,mp:5,pw:120,ef:{stun:.18},c:'#a8e8ff',d:'손끝에 서리를 맺어 급소를 찌른다. 맞은 자리가 얼어붙는다.',how:'기본 무공',base:1},
  ic2:{n:'설화비',hz:'雪花',t:'atk',rq:1,mp:8,pw:150,ef:{stun:.22,bleed:3},c:'#e0f6ff',d:'눈송이 같은 얼음 조각을 흩뿌린다.',how:'기본 무공',base:1,pre:'ic1'},
- ic3:{n:'한기호체',hz:'寒體',t:'def',rq:1,mp:7,ef:{guard:.55,drain:.2},c:'#bfefff',d:'몸 둘레에 냉기를 둘러 받아 낸 힘을 얼린다.',how:'기본 무공',base:1,pre:'ic1'},
+ ic3:{n:'한기호체',hz:'寒體',t:'def',rq:1,mp:7,ef:{guard:.55,drain:.2},c:'#bfefff',d:'몸에 찬 기운을 둘러 날아온 힘을 얼려 막는다.',how:'기본 무공',base:1,pre:'ic1'},
  ic4:{n:'빙하장',hz:'氷河',t:'atk',rq:2,mp:12,pw:195,ef:{stun:.32},c:'#7fdcff',d:'손바닥에서 얼음 강이 흘러 나간다.',how:'기본 무공',base:1,pre:'ic2'},
  ic5:{n:'빙천세계',hz:'氷天',t:'ult',rq:3,mp:26,pw:285,ef:{stun:.45,pierce:1},c:'#ffffff',d:'사방이 얼어붙는다. 숨 쉬는 것조차 멈춘다.',how:'기본 무공',base:1,pre:'ic4'},
- ic_mind:{n:'빙심결',hz:'氷心',t:'mind',rq:1,d:'마음을 얼음처럼 가라앉힌다. 음기가 늘고 주화입마가 줄어든다.',how:'기본 무공',base:1,pre:'ic1'},
+ ic_mind:{n:'빙심결',hz:'氷心',t:'mind',rq:1,d:'마음을 얼음처럼 가라앉힌다. 음기가 늘고, 기운이 엇나가 몸을 상하는 일이 줄어든다.',how:'기본 무공',base:1,pre:'ic1'},
  /* 화공 */
  fr1:{n:'화염장',hz:'火焰',t:'atk',rq:0,mp:5,pw:125,ef:{bleed:4},c:'#ff7a4a',d:'손바닥에서 불꽃이 피어오른다. 맞은 자리가 탄다.',how:'기본 무공',base:1},
  fr2:{n:'열양권',hz:'烈陽',t:'atk',rq:1,mp:8,pw:155,ef:{bleed:5},c:'#ff9a3a',d:'한낮의 해처럼 뜨거운 주먹.',how:'기본 무공',base:1,pre:'fr1'},
  fr3:{n:'양강호체',hz:'陽剛',t:'def',rq:1,mp:7,ef:{guard:.5,drain:.25},c:'#ffb060',d:'몸에 열기를 둘러 닿는 칼을 달군다.',how:'기본 무공',base:1,pre:'fr1'},
- fr4:{n:'화룡출해',hz:'火龍',t:'atk',rq:2,mp:13,pw:205,ef:{bleed:7},c:'#ff4020',d:'불의 용이 바다를 박차고 나온다.',how:'기본 무공',base:1,pre:'fr2'},
+ fr4:{n:'화룡출해',hz:'火龍',t:'atk',rq:2,mp:13,pw:205,ef:{bleed:7},c:'#ff4020',d:'불로 된 용이 뛰쳐나와 상대를 덮친다.',how:'기본 무공',base:1,pre:'fr2'},
  fr5:{n:'열화요원',hz:'燎原',t:'ult',rq:3,mp:28,pw:300,ef:{bleed:9,pierce:1},c:'#ff2a00',d:'들불처럼 번져 모든 것을 태운다.',how:'기본 무공',base:1,pre:'fr4'},
- fr_mind:{n:'순양심법',hz:'純陽',t:'mind',rq:1,d:'순수한 양기를 기른다. 양기가 늘고 기혈이 단단해진다.',how:'기본 무공',base:1,pre:'fr1'},
+ fr_mind:{n:'순양심법',hz:'純陽',t:'mind',rq:1,d:'뜨거운 기운을 기른다. 양기가 늘고 체력이 단단해진다.',how:'기본 무공',base:1,pre:'fr1'},
  /* 도법 */
  bl1:{n:'기본 도법',hz:'刀',t:'atk',rq:0,mp:4,pw:125,c:'#e0b080',d:'내리찍고, 베고, 걷어 올린다. 도객의 첫걸음.',how:'기본 무공',base:1},
  bl2:{n:'파산도',hz:'破山',t:'atk',rq:1,mp:8,pw:165,ef:{stun:.15},c:'#ffa060',d:'산을 쪼갤 듯한 내리찍기.',how:'기본 무공',base:1,pre:'bl1'},
  bl3:{n:'광풍도',hz:'狂風',t:'atk',rq:2,mp:12,pw:195,ef:{bleed:5},c:'#ffc080',d:'미친 바람처럼 휘몰아치는 연속 베기.',how:'기본 무공',base:1,pre:'bl2'},
  bl4:{n:'천붕도',hz:'天崩',t:'ult',rq:3,mp:26,pw:285,ef:{stun:.3},c:'#ffd0a0',d:'하늘이 무너지듯 단 한 번 내리찍는다.',how:'기본 무공',base:1,pre:'bl3'},
  /* 권장 */
- fs1:{n:'기본 권각',hz:'拳脚',t:'atk',rq:0,mp:3,pw:115,c:'#e8c090',d:'주먹과 발. 모든 무공의 시작.',how:'기본 무공',base:1},
+ fs1:{n:'기본 권각',hz:'拳脚',t:'atk',rq:0,mp:3,pw:115,c:'#e8c090',d:'주먹과 발로 친다. 모든 무공의 시작.',how:'기본 무공',base:1},
  fs2:{n:'붕권',hz:'崩拳',t:'atk',rq:1,mp:7,pw:155,ef:{stun:.2},c:'#f0b060',d:'화살처럼 곧게 뻗는 주먹. 맞으면 무너진다.',how:'기본 무공',base:1,pre:'fs1'},
  fs3:{n:'철산고',hz:'鐵山',t:'atk',rq:2,mp:11,pw:185,ef:{stun:.3},c:'#d0a070',d:'어깨와 등으로 산을 밀듯 부딪친다.',how:'기본 무공',base:1,pre:'fs2'},
  fs4:{n:'뇌정권',hz:'雷霆',t:'ult',rq:3,mp:25,pw:270,ef:{stun:.4},c:'#fff0a0',d:'벼락이 떨어지듯 내려꽂는 주먹.',how:'기본 무공',base:1,pre:'fs3'},
  /* 보법 */
  st1:{n:'초상비',hz:'草上',t:'step',rq:2,mp:9,ef:{dodge:.6},c:'#d0f0d0',d:'풀잎 위를 달린다. 풀이 눕지도 않는다.',how:'기본 무공',base:1,pre:'bk_willow'},
- st2:{n:'능공허도',hz:'凌空',t:'step',rq:4,mp:12,ef:{dodge:.75},c:'#f0f8ff',d:'허공을 밟고 건넌다. 경공의 끝.',how:'기본 무공',base:1,pre:'st1'},
+ st2:{n:'능공허도',hz:'凌空',t:'step',rq:4,mp:12,ef:{dodge:.75},c:'#f0f8ff',d:'공중을 밟고 건넌다. 몸을 가볍게 하는 기술의 끝.',how:'기본 무공',base:1,pre:'st1'},
  /* 호신 */
- gd1:{n:'천근추',hz:'千斤',t:'def',rq:0,mp:4,ef:{guard:.45},c:'#d8c090',d:'발끝에 천 근 무게를 실어 꿈쩍도 않는다.',how:'기본 무공',base:1},
+ gd1:{n:'천근추',hz:'千斤',t:'def',rq:0,mp:4,ef:{guard:.45},c:'#d8c090',d:'발에 바위 같은 무게를 실어 꿈쩍도 하지 않는다.',how:'기본 무공',base:1},
  /* 독·암기 */
  po1:{n:'독장',hz:'毒掌',t:'atk',rq:0,mp:5,pw:100,ef:{poison:6},c:'#70d070',d:'손바닥에 독을 머금는다. 손이 푸르스름해진다.',how:'기본 무공',base:1},
  po2:{n:'비침술',hz:'飛針',t:'atk',rq:1,mp:6,pw:110,ef:{pierce:1,poison:4},c:'#a0f0a0',d:'소매에서 바늘 세 개가 동시에 나간다.',how:'기본 무공',base:1,pre:'po1'},
- po3:{n:'산공독',hz:'散功',t:'atk',rq:2,mp:10,pw:120,ef:{poison:12,stun:.15},c:'#50c050',d:'내공을 흩어 버리는 독. 고수일수록 무섭다.',how:'기본 무공',base:1,pre:'po2'},
+ po3:{n:'산공독',hz:'散功',t:'atk',rq:2,mp:10,pw:120,ef:{poison:12,stun:.15},c:'#50c050',d:'몸속 기운을 흩어 버리는 독. 고수일수록 무섭다.',how:'기본 무공',base:1,pre:'po2'},
  /* 심법·의술 */
- mn1:{n:'토납법',hz:'吐納',t:'mind',rq:0,d:'묵은 기를 뱉고 새 기를 들인다. 내공이 조금 더 잘 쌓인다.',how:'기본 무공',base:1},
- mn2:{n:'금창술',hz:'金瘡',t:'heal',rq:0,mp:6,ef:{heal:.2},c:'#ffd0d0',d:'칼에 베인 상처를 동여매고 지혈한다.',how:'기본 무공',base:1}
+ mn1:{n:'토납법',hz:'吐納',t:'mind',rq:0,d:'묵은 숨을 뱉고 새 숨을 들이쉰다. 내공이 조금 더 잘 쌓인다.',how:'기본 무공',base:1},
+ mn2:{n:'금창술',hz:'金瘡',t:'heal',rq:0,mp:6,ef:{heal:.2},c:'#ffd0d0',d:'칼에 베인 상처를 동여매고 피를 멎게 한다.',how:'기본 무공',base:1}
 });
 /* 기존 청운검법은 이제 수련점으로 배운다 (앞 초식 소성 이상) */
 Object.assign(ARTS.qy2,{base:1,pre:'qy1'});Object.assign(ARTS.qy3,{base:1,pre:'qy2'});Object.assign(ARTS.qy4,{base:1,pre:'qy3'});Object.assign(ARTS.qy5,{base:1,pre:'qy4'});Object.assign(ARTS.qy6,{base:1,pre:'qy5'});
@@ -1088,12 +1088,12 @@ const QI=[0,10,20,40,60,120];  /* 경지마다 필요한 내공(년). 60년 = 1�
 const CHN={1:'제1장 · 다시 깨어난 봄',2:'제2장 · 강호에 발을 딛다',3:'제3장 · 검은 바람',4:'제4장 · 청운의 밤'};
 const SN='청허 진인';
 const BT={
- 1:{t:'이류 · 기(氣)를 느끼다',s:'hall',pre:'단전 깊은 곳에서 무언가 꿈틀거린다.',ok:['숨을 들이쉬자 아랫배가 뜨거워졌다.','실 같은 기운이 단전에서 피어올라 팔다리로 번진다.','지난 생에 처음 기를 느꼈던 밤이 떠오른다.','이번엔 그때보다 빠르다.']},
- 2:{t:'일류 · 검에 기가 맺히다',s:'herbs',pre:'검 끝이 떨린다. 기가 손끝까지 차올랐다.',ok:['검을 내질렀다.','검신을 타고 희미한 빛이 흘렀다. 검기(劍氣)다.','바위에 한 뼘 깊이 금이 갔다.','이제 뒷골목 낭인들은 상대가 아니다.']},
- 3:{t:'절정 · 임독양맥을 뚫다',s:'cave',pre:'막혀 있던 두 줄기 맥이 두드려진다.',ok:['임맥과 독맥, 두 혈도가 하나로 이어졌다.','기운이 몸을 한 바퀴 돌 때마다 내공이 불어난다.','숨 한 번에 열 걸음. 경공이 몸에 붙었다.','강호는 이 경지를 절정이라 부른다.']},
- 4:{t:'초절정 · 검강(劍罡)이 서다',s:'hall',pre:'일갑자의 내공이 단전에서 끓는다.',ok:['검기가 굳어 형체를 얻었다.','칼날 위로 한 자 남짓한 빛의 날이 섰다. 검강이다.','쇠도 바위도 두부처럼 갈라진다.','이제 장문인들과 어깨를 나란히 한다.']},
- 5:{t:'화경 · 자연과 하나 되다',s:'dawn',pre:'이갑자의 기운이 몸 안에서 고요해졌다.',ok:['세 송이 꽃이 정수리에 모이고, 다섯 기운이 근원으로 돌아간다.','뼈가 바뀌고 몸이 새로 태어난다. 환골탈태.','손짓 하나에 떨어진 검이 날아와 손에 감긴다.','지난 생엔 끝내 닿지 못한 곳이다.']}};
-const FAILL=['기운이 거꾸로 솟구쳤다.','핏줄이 터질 듯 부풀고 의식이 끊겼다.','사흘 밤낮을 혼절했다. 주화입마(走火入魔).'];
+ 1:{t:'이류 · 기를 느끼다',s:'hall',pre:'배꼽 아래 깊은 곳에서 무언가 꿈틀거린다.',ok:['숨을 들이쉬자 아랫배가 뜨거워졌다.','실처럼 가는 기운이 아랫배에서 올라와 팔다리로 퍼진다.','지난 생에 처음 기를 느꼈던 밤이 떠오른다.','이번엔 그때보다 빠르다.']},
+ 2:{t:'일류 · 검에 기가 맺히다',s:'herbs',pre:'검 끝이 떨린다. 기가 손끝까지 차올랐다.',ok:['검을 앞으로 힘껏 찔렀다.','칼날을 타고 희미한 빛이 흘렀다. 검에 기가 실린 것이다.','바위에 한 뼘 깊이 금이 갔다.','이제 뒷골목 떠돌이 칼잡이들은 상대가 안 된다.']},
+ 3:{t:'절정 · 몸속 두 길을 뚫다',s:'cave',pre:'막혀 있던 몸속 두 길을 기운이 두드린다.',ok:['몸 앞뒤로 흐르는 두 기의 길이 하나로 이어졌다.','기운이 몸을 한 바퀴 돌 때마다 내공이 불어난다.','숨 한 번에 열 걸음을 간다. 몸이 깃털처럼 가볍다.','무림 사람들은 이 경지를 절정이라 부른다.']},
+ 4:{t:'초절정 · 빛의 칼날이 서다',s:'hall',pre:'육십 년 치 내공이 아랫배에서 끓는다.',ok:['칼날에 실린 빛이 단단하게 굳었다.','칼날 위로 팔뚝만 한 빛의 날이 섰다. 이것을 검강이라 한다.','쇠도 바위도 두부처럼 갈라진다.','이제 큰 문파의 우두머리들과 맞먹는다.']},
+ 5:{t:'화경 · 자연과 하나 되다',s:'dawn',pre:'백이십 년 치 기운이 몸 안에서 고요해졌다.',ok:['머리 꼭대기에 기운이 꽃처럼 모였다. 온몸의 기운이 하나가 된다.','뼈가 바뀌고 몸이 새로 태어났다. 완전히 다른 몸이다.','손짓 하나에 떨어진 검이 날아와 손에 감긴다.','지난 생엔 끝내 닿지 못한 곳이다.']}};
+const FAILL=['기운이 거꾸로 솟구쳤다.','핏줄이 터질 듯 부풀었다. 그대로 정신을 잃었다.','사흘 밤낮을 깨어나지 못했다. 기가 꼬여 앓아누운 것이다.'];
 const LAST=24, APM=2, NEED={2:40,3:280,4:800}, COST4=650;
 const STN={1:'허드렛일',2:'가게',3:'큰 장사',4:'청운문 재건'};
 const rnd=Math.random, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), won=n=>Math.round(n).toLocaleString('ko-KR');
@@ -1120,7 +1120,7 @@ const SC2P={market:'market',festival:'market',bank:'market',arena:'market',fate:
 /* ═════════ 물건 (hid = 숨은 보물, 가게에선 안 팖) ═════════ */
 const ITEMS={
  hwan:{n:'소환단',d:'먹으면 내공 +6년',price:35,use:1},
- dae:{n:'대환단',d:'소림 영약. 내공 +25년',price:300,use:1},
+ dae:{n:'대환단',d:'소림사의 귀한 약. 내공 +25년',price:300,use:1},
  sword1:{n:'철검',d:'싸움 한 단계 위',price:60,fb:1,cl:3},
  sword2:{n:'명검',d:'싸움 두 단계 위 · 대침공 +8',price:260,fb:2,cl:8},
  anti:{n:'해독제',d:'독 사건을 한 번 막는다',price:20},
@@ -1141,28 +1141,28 @@ const ITEMS={
 
 /* ═════════ 인물 (숨어 있다가 그 장소에 가면 만난다. from=나타나는 달, st=단계, ch=마주칠 확률) ═════════ */
 const NPC={
- elder:{n:'술 노인',h:'老',p:'inn',from:2,cost:2,lines:['술잔만 비우고 말이 없다.','"숨이 얕구나." 손목을 잡아 준다.','"새벽에 폭포로 와라."','노인이 사부가 되었다.'],rw:{1:{gx:1},2:{gx:1},3:{g:1,fl:'master'}}},
+ elder:{n:'술 노인',h:'老',p:'inn',from:2,cost:2,lines:['술잔만 비우고 말이 없다.','"숨이 얕구나." 노인이 내 손목을 잡아 본다.','"새벽에 폭포로 와라."','노인이 내 사부가 되었다.'],rw:{1:{gx:1},2:{gx:1},3:{g:1,fl:'master'}}},
  kid:{n:'다리 밑 아이',h:'童',p:'bridge',from:2,cost:3,lines:['떡을 받아 들고 도망쳤다.','멀찍이서 따라온다.','내 자세를 흉내 낸다.','"사부." 아이가 처음 웃었다.'],rw:{3:{fl:'orphan',p:10}}},
- smith:{n:'대장장이',h:'匠',p:'smithy',from:2,cost:0,lines:['풀무만 밟는다.','"쇠를 볼 줄 아는군."','밤새 쇠 이야기를 했다.','"자네 검은 내가 벼리지." 명검!'],rw:{3:{fl:'smith',item:'sword2'}}},
- herbwoman:{n:'약초꾼 노파',h:'婆',p:'hill',from:2,cost:0,lines:['광주리만 챙긴다.','약초 자리를 하나 알려 준다.','"너, 손이 곱구나."','깊은 골짜기 하수오를 내준다.'],rw:{1:{m:10},2:{m:15},3:{item:'ginseng'}}},
- beggar:{n:'개방 거지',h:'丐',p:'bridge',from:3,cost:2,lines:['동전을 받고 씩 웃는다.','귓속말로 소문 하나.','"고을 일은 다 우리 귀에 들어와."','매달 소문이 들어온다.'],rw:{1:{peek:1},2:{peek:1},3:{fl:'beggarNet',peek:2}}},
+ smith:{n:'대장장이',h:'匠',p:'smithy',from:2,cost:0,lines:['불 피우는 풀무만 밟는다.','"쇠를 볼 줄 아는군."','밤새 쇠 이야기를 했다.','"자네 검은 내가 만들어 주지." 명검이다!'],rw:{3:{fl:'smith',item:'sword2'}}},
+ herbwoman:{n:'약초꾼 노파',h:'婆',p:'hill',from:2,cost:0,lines:['바구니만 챙긴다.','약초가 나는 자리를 하나 알려 준다.','"너, 손이 곱구나."','깊은 골짜기에서 캔 귀한 약뿌리를 내준다.'],rw:{1:{m:10},2:{m:15},3:{item:'ginseng'}}},
+ beggar:{n:'개방 거지',h:'丐',p:'bridge',from:3,cost:2,lines:['동전을 받고 씩 웃는다.','귓속말로 소문 하나를 들려준다.','"고을 일은 다 우리 귀에 들어와."','이제 거지들이 소문을 꼬박꼬박 전해 준다.'],rw:{1:{peek:1},2:{peek:1},3:{fl:'beggarNet',peek:2}}},
  teahost:{n:'찻집 주인 월향',h:'月',p:'market',from:3,cost:5,lines:['차 한 잔을 내준다.','"요즘 장터 공기가 이상해요."','손님들 이야기를 들려준다.','"우리 집 손님이 다 당신 편이에요."'],rw:{1:{peek:1},2:{f:5},3:{f:15,peek:2}}},
  gambler:{n:'노름꾼 장삼',h:'賭',p:'bridge',from:3,cost:5,lines:['패를 섞으며 눈만 굴린다.','"한 판 하고 가."','"자네, 운이 있어."','"이건 자네가 가져." 주사위를 건넨다.'],rw:{3:{item:'dice'}}},
- senior:{n:'사형',h:'兄',p:'sect',from:4,cost:0,lines:['웃으며 어깨를 두드린다.','소매에서 낯선 향 냄새.','밤마다 산을 내려간다.','마교 서신을 찾았다!'],rw:{3:{fl:'avenged',f:15,m:60}}},
- ronin:{n:'떠돌이 낭인',h:'浪',p:'road',from:4,cost:5,lines:['칼집에 손을 얹고 노려본다.','술 한 병에 말문이 트였다.','함께 녹림을 쫓았다.','"네 등은 내가 맡지." 동료가 됐다.'],rw:{3:{fl:'ronin'}}},
- constable:{n:'포두 강철',h:'捕',p:'office',from:4,cost:5,lines:['수상한 눈으로 훑어본다.','"자네 소문은 들었네."','함께 수배범을 잡았다.','"관아 일은 내가 막아 주지."'],rw:{2:{s:-10},3:{fl:'constable',s:-15}}},
- monk:{n:'소림 탁발승',h:'僧',p:'road',from:5,cost:3,lines:['합장만 하고 지나간다.','"시주의 기가 맑구려."','함께 산길을 걸었다.','역근경 한 장을 건넨다.'],rw:{3:{fl:'monk',item:'sutra'}}},
- heir:{n:'세가 공자',h:'貴',p:'market',from:5,cost:10,lines:['거만하게 고개를 돌린다.','바둑 한 판에 표정이 풀렸다.','"자네, 재미있군."','세가가 뒤를 봐준다.'],rw:{3:{fl:'heir',m:150,p:10}}},
- escort:{n:'표국주',h:'鏢',p:'ferry',from:6,cost:5,lines:['바쁘다며 손을 젓는다.','표국 사정을 털어놓는다.','"믿을 만한 친구군."','표국과 손을 잡았다.'],rw:{3:{fl:'escort'}}},
+ senior:{n:'사형',h:'兄',p:'sect',from:4,cost:0,lines:['웃으며 어깨를 두드린다.','소매에서 낯선 향 냄새가 난다.','사형은 밤마다 몰래 산을 내려간다.','마교와 주고받은 편지를 찾았다!'],rw:{3:{fl:'avenged',f:15,m:60}}},
+ ronin:{n:'떠돌이 낭인',h:'浪',p:'road',from:4,cost:5,lines:['칼집에 손을 얹고 노려본다.','술 한 병에 말문이 트였다.','함께 산적을 쫓았다.','"네 등은 내가 맡지." 동료가 됐다.'],rw:{3:{fl:'ronin'}}},
+ constable:{n:'포두 강철',h:'捕',p:'office',from:4,cost:5,lines:['나를 수상하다는 눈으로 훑어본다.','"자네 소문은 들었네."','함께 수배범을 잡았다.','"관아에서 오는 일은 내가 막아 주지."'],rw:{2:{s:-10},3:{fl:'constable',s:-15}}},
+ monk:{n:'소림 탁발승',h:'僧',p:'road',from:5,cost:3,lines:['두 손을 모아 인사만 하고 지나간다.','"그대의 기가 맑구려."','함께 산길을 걸었다.','소림 무공 책 한 장을 건넨다.'],rw:{3:{fl:'monk',item:'sutra'}}},
+ heir:{n:'세가 공자',h:'貴',p:'market',from:5,cost:10,lines:['거만하게 고개를 돌린다.','바둑 한 판에 표정이 풀렸다.','"자네, 재미있군."','공자의 큰 가문이 내 뒤를 봐준다.'],rw:{3:{fl:'heir',m:150,p:10}}},
+ escort:{n:'표국주',h:'鏢',p:'ferry',from:6,cost:5,lines:['바쁘다며 손을 젓는다.','자기 상단 사정을 털어놓는다.','"믿을 만한 친구군."','짐 지켜 주는 상단과 손을 잡았다.'],rw:{3:{fl:'escort'}}},
  clerk:{n:'아전 최씨',h:'吏',p:'office',from:6,cost:8,lines:['장부만 넘긴다.','관아 소식을 슬쩍 흘린다.','"서류는 내가 빨리 처리해 주지."','허가가 술술 나온다. 수입이 는다.'],rw:{1:{peek:1},3:{i:8}}},
- cook:{n:'숙수 왕씨',h:'庖',p:'inn',from:6,st:2,cost:0,lines:['칼질만 한다.','"간이 좀 세군."','비법 하나를 알려 준다.','"내가 자네 가게 부엌을 맡지."'],rw:{3:{i:8}}},
- doctor:{n:'떠돌이 의원',h:'醫',p:'inn',from:7,cost:5,lines:['약상자를 정리한다.','맥을 짚어 준다.','약재 이야기로 밤을 새웠다.','해독 비방을 적어 준다.'],rw:{3:{fl:'doctor',item:'recipe'}}},
+ cook:{n:'숙수 왕씨',h:'庖',p:'inn',from:6,st:2,cost:0,lines:['칼질만 한다.','"음식이 좀 짜군."','요리 비법 하나를 알려 준다.','"내가 자네 가게 부엌을 맡지."'],rw:{3:{i:8}}},
+ doctor:{n:'떠돌이 의원',h:'醫',p:'inn',from:7,cost:5,lines:['약상자를 정리한다.','손목을 짚어 몸을 살펴 준다.','약 이야기로 밤을 새웠다.','독을 푸는 비법을 적어 준다.'],rw:{3:{fl:'doctor',item:'recipe'}}},
  taoist:{n:'무당 도사',h:'道',p:'hill',from:8,ch:.5,cost:0,lines:['바위 위에서 눈을 감고 있다.','"서두르는구나."','함께 숨을 골랐다.','태극 부적을 쥐여 준다.'],rw:{2:{gx:1},3:{item:'talisman'}}},
- merchant:{n:'소금 행수',h:'鹽',p:'ferry',from:8,st:2,cost:10,lines:['짐 세느라 바쁘다.','소금 시세를 알려 준다.','"자네랑은 말이 통해."','상단 인장을 맡긴다.'],rw:{3:{item:'seal'}}},
- blackblade:{n:'흑의 검객',h:'黑',p:'bridge',from:10,st:2,ch:.5,cost:0,lines:['어둠 속에서 칼날만 번뜩인다.','"사파라고 다 같은 줄 아나."','같이 술을 마셨다.','"대침공 날, 내가 가지."'],rw:{3:{fl:'blackblade',s:10}}},
- armorer:{n:'갑주장 노씨',h:'甲',p:'smithy',from:10,st:3,cost:20,lines:['쇠비늘을 엮고 있다.','"갑옷은 목숨이야."','치수를 재 간다.','금강 호신갑을 내준다.'],rw:{3:{item:'armor'}}},
- hermit:{n:'백발 검객',h:'白',p:'hill',from:12,st:2,ch:.35,cost:0,lines:['폭포 아래 백발이 앉아 있다.','"청운문… 오랜만에 듣는구나."','한 수를 보여 준다.','"이 검은 원래 청운문 것이다." 청운검!'],rw:{2:{gx:2},3:{g:1,item:'cheongun'}}},
- defector:{n:'마교 탈주자',h:'逃',p:'road',from:14,st:3,ch:.6,cost:0,lines:['피투성이로 숨어 있다.','물과 떡을 받아 먹는다.','교의 배치를 털어놓는다.','침공로 지도를 그려 준다.'],rw:{3:{fl:'intel2',s:5}}}
+ merchant:{n:'소금 행수',h:'鹽',p:'ferry',from:8,st:2,cost:10,lines:['짐 세느라 바쁘다.','요즘 소금값을 알려 준다.','"자네랑은 말이 통해."','상단 인장을 맡긴다.'],rw:{3:{item:'seal'}}},
+ blackblade:{n:'흑의 검객',h:'黑',p:'bridge',from:10,st:2,ch:.5,cost:0,lines:['어둠 속에서 칼날만 번뜩인다.','"뒷골목 칼잡이라고 다 같은 줄 아나."','같이 술을 마셨다.','"대침공 날, 내가 가지."'],rw:{3:{fl:'blackblade',s:10}}},
+ armorer:{n:'갑주장 노씨',h:'甲',p:'smithy',from:10,st:3,cost:20,lines:['쇳조각을 엮어 갑옷을 만들고 있다.','"갑옷은 목숨이야."','내 몸 치수를 재 간다.','금강 호신갑을 내준다.'],rw:{3:{item:'armor'}}},
+ hermit:{n:'백발 검객',h:'白',p:'hill',from:12,st:2,ch:.35,cost:0,lines:['폭포 아래 머리가 하얀 사람이 앉아 있다.','"청운문… 오랜만에 듣는구나."','검법 한 동작을 보여 준다.','"이 검은 원래 청운문 것이다." 청운검이다!'],rw:{2:{gx:2},3:{g:1,item:'cheongun'}}},
+ defector:{n:'마교 탈주자',h:'逃',p:'road',from:14,st:3,ch:.6,cost:0,lines:['피투성이로 숨어 있다.','물과 떡을 받아 먹는다.','마교 무사들이 어디 있는지 털어놓는다.','마교가 쳐들어올 길을 지도로 그려 준다.'],rw:{3:{fl:'intel2',s:5}}}
 };
 const NPCN=Object.keys(NPC).length;
 
@@ -1318,7 +1318,7 @@ function schedule(who){const S=[];const busy=(p,m)=>S.some(x=>x.p===p&&Math.abs(
   WHO[who].sp.forEach(id=>place(ALL[id]));let n=0;for(const ev of shuffle(EV.slice())){if(n>=46)break;if(!S.some(x=>x.id===ev.id)&&place(ev))n++}return S}
 function stock(){return {market:shuffle(['hwan','anti','mask','gift','dae','hwan','gift']).slice(0,3),black:shuffle(['dae','sword2','recipe','talisman','mask','ginseng','oldbook','oldbook']).slice(0,3)}}
 function spawnNpc(){const S={};shuffle(Object.keys(NPC)).forEach((k,i)=>{if(i<17)S[k]=Math.max(2,NPC[k].from+Math.floor(rnd()*3)-1)});return S}
-function loverSpawn(){const S={};shuffle(Object.keys(LOVERS)).slice(0,11).forEach(k=>{S[k]=Math.max(2,(LOVERS[k].from||2)+Math.floor(rnd()*3)-1)});return S}
+function loverSpawn(){const S={},want=(meta&&meta.gender==='f')?'m':'f';shuffle(Object.keys(LOVERS).filter(k=>!LOVERS[k].g||LOVERS[k].g===want)).slice(0,11).forEach(k=>{S[k]=Math.max(2,(LOVERS[k].from||2)+Math.floor(rnd()*3)-1)});return S}
 function meetCheck(p){const r=run;r.newFound=[];r.newLover=[];
   Object.entries(NPC).forEach(([k,n])=>{if(n.p!==p||r.found[k]||!r.spawn[k]||r.month<r.spawn[k]||stg()<(n.st||1))return;if(rnd()<(n.ch||1)){r.found[k]=1;r.newFound.push(k);meta.codex.npc[k]=1}});
   Object.entries(LOVERS).forEach(([k,L])=>{if(L.p!==p||r.lfound[k]||!r.lspawn[k]||r.month<r.lspawn[k]||stg()<(L.st||1))return;if(rnd()<.8){r.lfound[k]=1;r.love[k]=r.love[k]||0;r.newLover.push(k);meta.codex.lover[k]=1}})}
@@ -1358,17 +1358,17 @@ function apply(e,cost){if(!e)return'';let note='';const r=run;
 const EVNPC={drunk:'elder',drunk2:'elder',orphan:'kid',orphan2:'kid',smith:'smith',gaebang:'beggar',thief2:'beggar'};
 
 /* ═════════ 이야기 ═════════ */
-function prologue(){const w=W();return {t:'지난 생의 마지막',s:'fate',hz:w.h,then:'vow',lines:[['',`지난 생, 나는 ${jo(w.prev,'이었다','였다')}.`,'who_'+run.who],...(DEATH[run.who]||[]).map((l,i)=>i===0&&IMG['death_'+run.who]?[l[0],l[1],'death_'+run.who]:l),...(meta.runs>0&&meta.lastEnd?[['',`……또다. 벌써 ${meta.runs+1}번째로 눈을 뜬다.`,'fate'],['',`지난번 삶은 「${meta.lastEnd.t}」. 그렇게 끝났었다.`,'fate'],['',meta.lastEnd.who===run.who?'같은 몸, 같은 하늘. 이번엔 다르게 산다.':'이번엔 다른 몸이다. 그래도 기억은 내 것이다.','fate']]:[]),['','……','dawn'],['','눈을 떴다. 낡은 천장, 익숙한 곰팡내.','home'],['',`이번 생의 나는 ${w.now}. ${LOOKS[run.gender][run.look]}.`,portraitKey()],['','삼백육십 일 전의 봄이다. 하늘이 한 해를 다시 주었다.','dawn'],['','지난 생엔 후회만 남았다. 이번 생은… 어떻게 살까.','fate']]}}
+function prologue(){const w=W();return {t:'지난 생의 마지막',s:'fate',hz:w.h,then:'vow',lines:[['',`지난 생, 나는 ${jo(w.prev,'이었다','였다')}.`,'who_'+run.who],...(DEATH[run.who]||[]).map((l,i)=>i===0&&IMG['death_'+run.who]?[l[0],l[1],'death_'+run.who]:l),...(meta.runs>0&&meta.lastEnd?[['',`……또다. 벌써 ${meta.runs+1}번째로 눈을 뜬다.`,'fate'],['',`지난번 삶은 「${meta.lastEnd.t}」. 그렇게 끝났었다.`,'fate'],['',meta.lastEnd.who===run.who?'같은 몸, 같은 하늘. 이번엔 다르게 산다.':'이번엔 다른 몸이다. 그래도 기억은 내 것이다.','fate']]:[]),['','……','dawn'],['','눈을 떴다. 낡은 천장에 익숙한 곰팡이 냄새.','home'],['',`이번 생의 나는 ${w.now}. ${LOOKS[run.gender][run.look]}.`,portraitKey()],['','삼백육십 일 전 봄으로 돌아왔다. 하늘이 한 해를 다시 주었다.','dawn'],['','지난 생엔 후회만 남았다. 이번 생은… 어떻게 살까.','fate']]}}
 function storyAt(m){const r=run;
- if(m===4)return {t:'장문인의 과제',s:'gate',lines:[['','장문인이 나를 불렀다.'],[SN,'청운문에 남은 제자는 너까지 셋뿐이다.'],[SN,'여름이 가기 전에 이류에 오르거라.'],[SN,'그래야 너를 믿고 무언가를 맡기겠다.'],['','지난 생엔 끝내 이 말을 듣지 못했다.']],quest:{t:'장문인의 과제 · 여름이 가기 전(120일)까지 이류'}};
- if(m===7)return {t:CHN[2],chapter:2,s:'market',lines:[['','계절이 바뀌었다. 고을에 낯선 무사들이 늘었다.'],['','무림맹이 문파마다 서신을 돌린다는 소문이다.'],[SN,'청운문 같은 작은 문파는 불러 주지도 않는다.'],['나','그럼 불러 줄 이름을 만들면 됩니다.']]};
- if(m===9){const ok=r.gy>=1;return ok?{t:'과제를 마치다',s:'gate',lines:[[SN,'…이류라. 이 짧은 사이에.'],[SN,'좋다. 오늘부터 청운심법 다음 장을 가르치마.'],['','장문인의 손바닥이 등에 닿았다. 뜨거운 기운이 흘러든다.']],fx:{qi:3,f:8},quest:null}:{t:'과제를 놓치다',s:'gate',lines:[[SN,'아직이냐.'],[SN,'…괜찮다. 다들 그렇게 시작한다.'],['','장문인의 등이 조금 더 굽어 보였다.']],fx:{f:-3},quest:null}}
- if(m===10)return {t:'사형과의 밤',s:'alley',lines:[['','늦은 밤, 사형이 술병을 들고 찾아왔다.'],['사형','요즘 너, 꼭 앞일을 아는 사람처럼 군다.'],['','웃는 얼굴. 그런데 눈은 웃지 않는다.'],['','지난 생, 산문 빗장을 연 손이 누구였는지 나는 안다.']]};
- if(m===13)return {t:CHN[3],chapter:3,s:'demon',lines:[['','이웃 고을 백학문이 하룻밤 새 사라졌다.'],['','살아 나온 사람은 없다. 벽마다 검은 불꽃 문양.'],[SN,'마교다…'],['','지난 생과 같다. 시간이 얼마 안 남았다.']],quest:{t:'대침공 전까지 청운문을 다시 세운다'}};
- if(m===16)return {t:'산길의 시체',s:'road',lines:[['','산길에서 정파 무사 셋의 시체가 나왔다.'],['','목덜미마다 검은 불꽃 낙인.'],['','마교의 정찰이 이 고을까지 왔다.'],['나','백이십 일. 그 안에 끝낸다.']]};
+ if(m===4)return {t:'장문인의 과제',s:'gate',lines:[['','문파의 우두머리, 장문인이 나를 불렀다.'],[SN,'청운문에 남은 제자는 너까지 셋뿐이다.'],[SN,'여름이 가기 전에 이류에 오르거라.'],[SN,'그래야 너를 믿고 무언가를 맡기겠다.'],['','지난 생엔 끝내 이 말을 듣지 못했다.']],quest:{t:'장문인의 과제 · 여름이 가기 전(120일)까지 이류'}};
+ if(m===7)return {t:CHN[2],chapter:2,s:'market',lines:[['','계절이 바뀌었다. 고을에 낯선 무사들이 늘었다.'],['','무림 문파들의 모임인 무림맹이 문파마다 편지를 보낸다는 소문이다.'],[SN,'청운문 같은 작은 문파는 불러 주지도 않는다.'],['나','그럼 안 부르고는 못 배기게 이름을 알리면 됩니다.']]};
+ if(m===9){const ok=r.gy>=1;return ok?{t:'과제를 마치다',s:'gate',lines:[[SN,'…벌써 이류라. 이 짧은 사이에.'],[SN,'좋다. 오늘부터 우리 문파 내공법의 다음 단계를 가르치마.'],['','장문인의 손바닥이 등에 닿았다. 뜨거운 기운이 흘러든다.']],fx:{qi:3,f:8},quest:null}:{t:'과제를 놓치다',s:'gate',lines:[[SN,'아직이냐.'],[SN,'…괜찮다. 다들 그렇게 시작한다.'],['','장문인의 등이 조금 더 굽어 보였다.']],fx:{f:-3},quest:null}}
+ if(m===10)return {t:'사형과의 밤',s:'alley',lines:[['','늦은 밤, 사형이 술병을 들고 찾아왔다.'],['사형','요즘 너, 꼭 앞일을 아는 사람처럼 군다.'],['','얼굴은 웃는다. 그런데 눈은 웃지 않는다.'],['','지난 생, 문파 대문을 안에서 열어 준 사람이 누구였는지 나는 안다.']]};
+ if(m===13)return {t:CHN[3],chapter:3,s:'demon',lines:[['','이웃 고을의 문파 백학문이 하룻밤 사이에 사라졌다.'],['','살아 나온 사람은 없다. 벽마다 검은 불꽃 무늬가 그려져 있었다.'],[SN,'마교다…'],['','지난 생과 같다. 시간이 얼마 안 남았다.']],quest:{t:'대침공 전까지 청운문을 다시 세운다'}};
+ if(m===16)return {t:'산길의 시체',s:'road',lines:[['','산길에서 무사 셋이 죽은 채 발견됐다.'],['','목덜미마다 검은 불꽃 자국이 찍혀 있다.'],['','마교가 보낸 염탐꾼들이 이 고을까지 왔다.'],['나','백이십 일. 그 안에 끝낸다.']]};
  if(m===19)return {t:CHN[4],chapter:4,s:'gate',lines:[['','바람에 피 냄새가 섞이기 시작했다.'],['','고을 사람들이 하나둘 짐을 싼다.'],['','남은 사람들은 청운문을 올려다본다.']]};
- if(m===20)return {t:'장문인의 유언',s:'hall',lines:[['','장문인이 쓰러졌다. 오래 묵은 내상이었다.'],[SN,'청운을… 부탁한다.'],[SN,'너는… 꼭 한 번 살아 본 사람처럼 검을 쓰는구나.'],['','장문인의 손에서 힘이 빠졌다.'],['','지난 생엔 이 손을 잡아 드리지 못했다.'],['','남은 내공이 손바닥을 타고 넘어왔다.']],fx:{qi:6,p:5,f:5}};
- if(m===23){const L=[['','대침공 전야. 산문 앞에 불을 피웠다.']],say={master:['술 노인','이 늙은이 검도 아직 녹슬진 않았다.'],orphan:['제자','사부, 저 안 떨어요.'],ronin:['떠돌이 낭인','네 등은 내가 맡는다 했지.'],blackblade:['흑의 검객','마교 놈들 피 맛 좀 보자.'],smith:['대장장이','검은 다 벼려 뒀네.'],heir:['세가 공자','세가 무사들이 새벽에 닿는다.'],escort:['표국주','표사들이 산길을 막고 있소.'],monk:['소림 탁발승','아미타불. 오늘 밤만은 계율을 접겠소.'],constable:['포두 강철','관군도 몇 데려왔네.'],doctor:['떠돌이 의원','다친 사람은 내게 보내게.']};
+ if(m===20)return {t:'장문인의 유언',s:'hall',lines:[['','장문인이 쓰러졌다. 오래전에 다친 몸속 상처 때문이다.'],[SN,'청운문을… 부탁한다.'],[SN,'너는… 꼭 한 번 살아 본 사람처럼 검을 쓰는구나.'],['','장문인의 손에서 힘이 빠졌다.'],['','지난 생엔 이 손을 잡아 드리지 못했다.'],['','장문인의 남은 내공이 손바닥을 타고 넘어왔다.']],fx:{qi:6,p:5,f:5}};
+ if(m===23){const L=[['','대침공 전날 밤. 문파 대문 앞에 불을 피웠다.']],say={master:['술 노인','이 늙은이 검도 아직 녹슬진 않았다.'],orphan:['제자','사부, 저 안 떨어요.'],ronin:['떠돌이 낭인','네 등은 내가 맡는다 했지.'],blackblade:['흑의 검객','마교 놈들 피 맛 좀 보자.'],smith:['대장장이','검은 다 날을 세워 뒀네.'],heir:['세가 공자','우리 가문 무사들이 새벽에 닿는다.'],escort:['표국주','우리 호위 무사들이 산길을 막고 있소.'],monk:['소림 탁발승','아미타불. 오늘 밤만은 싸우지 않겠다는 다짐을 접겠소.'],constable:['포두 강철','나라 군사도 몇 데려왔네.'],doctor:['떠돌이 의원','다친 사람은 내게 보내게.']};
    Object.keys(say).forEach(k=>{if(r.flags[k]&&!(k==='orphan'&&r.flags.orphanLost))L.push(say[k])});
    Object.keys(r.lovers).forEach(k=>L.push([LOVERS[k].n,pick(LOVERS[k].lover).replace(/^"|"$/g,'')]));
    if(L.length===1)L.push(['','곁에 선 사람이 없다. 혼자다.']);L.push(['나','이번엔 지킨다.']);return {t:'전야',s:'gate',lines:L}}
@@ -1383,7 +1383,7 @@ function sceneNext(){const r=run,sc=r.scene;sc.i++;if(sc.i<sc.lines.length){pluc
 function tryBreak(){const r=run,n=r.gy+1,bt=BT[n];r.wallTry=r.month;
   if(rnd()<breakChance()){r.gy=n;r.sp=(r.sp||0)+4;r.spGain=(r.spGain||0)+4;addDays(1);sfx.level();gong(.4,.22,110);playScene({t:bt.t,s:IMG['bt_'+n]?'bt_'+n:bt.s,lines:bt.ok.map(t=>['',t]),big:RANK[n]})}
   else{r.wallFail=(r.wallFail||0)+1;const loss=Math.round(QI[n]*.2);r.qi=Math.max(QI[r.gy],r.qi-loss);addDays(5);sfx.loss();
-    playScene({t:'주화입마',s:'fire',lines:FAILL.map(t=>['',t]).concat([['',`내공 ${loss}년이 흩어졌다. 닷새를 누워 지냈다.`],['','다음엔 더 다지고 오르자.']])})}}
+    playScene({t:'기가 꼬였다',s:'fire',lines:FAILL.map(t=>['',t]).concat([['',`내공 ${loss}년이 흩어졌다. 닷새를 누워 지냈다.`],['','다음엔 더 단단히 다지고 오르자.']])})}}
 
 /* ═════════ 사건 ═════════ */
 function openEvent(x){const ev=ALL[x.id];const c={sid:x,id:x.id,truth:!!ev.tr,flipped:false,pre:false};
@@ -1391,16 +1391,16 @@ function openEvent(x){const ev=ALL[x.id];const c={sid:x,id:x.id,truth:!!ev.tr,fl
   if(ev.k==='bet'&&ev.tr&&!ev.id.includes('_')&&known(ev.id)&&meta.runs>=3&&rnd()<.25)c.pre=true;
   run.cur=c;sfx.card();if(known(ev.id)&&ev.hint)sfx.memo()}
 function chooseEv(key){const r=run,cd=r.cur,ev=ALL[cd.id],b=snap(),isCr=!!r.crisis;let x='',warn='',sub='';
-  if(cd.pre){x='한발 늦었다. 누가 먼저 손을 썼다.';warn='"이번엔 내 차례다." 나 말고도 아는 자가 있다.';r.chg+=3}
+  if(cd.pre){x='한발 늦었다. 누가 먼저 손을 썼다.';warn='"이번엔 내 차례다." 나 말고도 앞일을 아는 사람이 있다.';r.chg+=3}
   else if(key==='pass'){x='돈이 없어 지켜보기만 했다.';sub=ev.hint?'나중에 알았다. '+ev.hint:''}
   else{const c=ev[key];if(ev.k==='fight'&&c&&c.ok&&c.req!=null&&r.duelRes==null){startDuel({lv:c.req,n:FOE_WHO[c.req],t:ev.t,key:ev.t,s:ev.s,b:ev.b,hz:'鬪',ctx:{type:'ev',key}});return}
     const cost=costOf(c),kn=known(ev.id);r.money=Math.max(0,r.money-cost);let out;
     if(ev.k==='poison'){const safe=mod('immune')||kn||has('anti')||has('recipe');if(has('anti')&&!mod('immune')&&!has('recipe'))r.bag.anti--;
-      out=key==='y'&&!safe?{x:'밤새 피를 토했다.',e:{m:-30}}:safe?{x:has('anti')?'해독제를 삼켰다. 살았다.':'독을 알아챘다. 범인도 짐작 간다.',e:{s:-5}}:{x:'조금 넘어갔다. 사흘을 앓았다.',e:{m:-10}}}
+      out=key==='y'&&!safe?{x:'밤새 피를 토했다.',e:{m:-30}}:safe?{x:has('anti')?'해독제를 삼켰다. 살았다.':'독을 알아챘다. 범인도 짐작 간다.',e:{s:-5}}:{x:'독이 조금 목으로 넘어갔다. 사흘을 앓았다.',e:{m:-10}}}
     else if(c.ok){let good;if(ev.k==='fight')good=r.duelRes==='win';else if(ev.k==='fame')good=r.fame>=c.fame;else if(ev.k==='gamble')good=rnd()<(ev.p||.45)+(has('dice')?.15:0);else good=!kn&&c.guess!=null?rnd()<c.guess:cd.truth;out=good?c.ok:c.ng}
     else out={x:c.x,e:c.e};
     if(ev.k==='bet'&&kn){const best=ev.best||(ev.tr?'y':'n');if(best==='any'||key===best){r.chg+=7;r.sus=clamp(r.sus+Math.round((cost>=50?5:2)*susMul()),0,100)}}
-    if(key==='z')r.chg+=5;if(cd.flipped)warn='기억과 다르다. 미래가 비틀렸다.';
+    if(key==='z')r.chg+=5;if(cd.flipped)warn='기억과 다르다. 앞일이 바뀌었다.';
     if(key==='y'&&EVNPC[ev.id]){const n=EVNPC[ev.id];r.npc[n]=Math.min(3,(r.npc[n]||0)+1);r.found[n]=1;meta.codex.npc[n]=1}
     x=out.x;sub=apply(out.e,cost)}
   if(cd.sid)cd.sid.done=1;if(!meta.mem[ev.id]){meta.mem[ev.id]=1;r.learned.push(ev.t)}if(isCr)r.crisis=null;
@@ -1413,11 +1413,11 @@ function chooseEnc(k){const r=run,e=ENC[r.enc],b=snap(),s=PL[r.place]?PL[r.place
   if(e.kind==='deal'){const c=e[k];r.money=Math.max(0,r.money-(c.c||0));if(c.ok){const good=rnd()<(c.odds==null?.5:c.odds);const o=good?c.ok:(c.ng||c.ok);x=o.x;sub=apply(o.e,0);if(o.item){getItem(o.item);sub=`${ul(ITEMS[o.item].n)} 얻었다.`}}else{x=c.x;sub=apply(c.e,0)}}
   else if(k==='fight'&&r.duelRes==null){startDuel({lv:e.lv,n:(FOES[e.t]||{}).who||e.t,t:e.t,key:e.t,s,b:e.b,hz:'鬪',ctx:{type:'enc'}});return}
   else if(k==='let'){x=pick(['칼을 내리고 길을 비켜 줬다. 상대가 허리를 숙이고 달아났다.','"가라." 한마디에 상대가 넘어지듯 도망쳤다.']);r.fame+=1}
-  else if(k==='escaped'){x='놈이 꽁무니를 빼고 사라졌다. 쫓던 길에 떨어진 엽전 몇 닢만 주웠다.';r.money+=2}
+  else if(k==='escaped'){x='놈이 도망쳐 사라졌다. 쫓던 길에 떨어진 동전 몇 닢만 주웠다.';r.money+=2}
   else if(k==='catch'&&r.duelRes==null){startDuel({lv:e.lv,n:(FOES[e.t]||{}).who||e.t,t:e.t,key:e.t,s,hz:'鬪',chase:1,ctx:{type:'enc'}});return}
   else if(k==='awe'){x=pick([`눈빛 한 번에 상대가 칼을 거뒀다. "${honTitle()}이신 줄 몰랐습니다!"`,'이름을 대자 상대의 얼굴이 하얘졌다. 슬금슬금 물러갔다.','검집에 손만 얹었다. 상대가 먼저 무릎을 꿇었다.']);r.fame+=1;sub='위명이 싸움을 막았다'}
   else if(k==='fight'||k==='catch'){const win=r.duelRes==='win';if(win){x=e.win.x;sub=apply(e.win.e,0);sub=(sub?sub+'<br>':'')+'싸우면서 내공과 초식이 늘었다'}else{x=e.lose.x;warn='졌다';apply(e.lose.e,0);days+=e.days||0}}
-  else if(k==='pay'){const py=encPay(e);r.money-=py;x=honorLv()===0?`"애송이 주제에." ${py}냥을 뜯기고서야 보내 줬다.`:`${py}냥을 던져 주자 물러갔다.`}
+  else if(k==='pay'){const py=encPay(e);r.money-=py;x=honorLv()===0?`"애송이 주제에." ${py}냥을 빼앗기고서야 풀려났다.`:`${py}냥을 던져 주자 물러갔다.`}
   else{x=e.flee;if(e.ff)r.fame=Math.max(0,r.fame+e.ff)}
   r.useSta=1;done(e.t,s,x,b,warn,sub,days)}
 
@@ -1447,7 +1447,7 @@ function placeActs(p){const r=run,L=[],tr={id:'train',n:'수련',m:`하루에 �
   L.unshift(...pathActs(p));
   return L}
 function actOnce(id){const r=run,pk=s=>pick(s.split('|'));let x='',warn='',sub='',stop=false;
-  if(id.startsWith('meet:')){const k=id.slice(5),n=NPC[k];if(['heir','escort','merchant','armorer','hermit'].includes(k)&&!(r.npc[k])&&honorLv()<1)return {x:`${n.n}에게 다가갔다. 쳐다보지도 않는다. "애송이가 무슨 볼일이지?"`,warn:'위명이 모자라다 · 젊은 무인↑',stop:true};r.money-=n.cost;const g=has('gift')?2:1;if(g===2)r.bag.gift--;const h0=r.npc[k]||0,h=Math.min(3,h0+g);r.npc[k]=h;x=n.lines[h];{const c=(meta.npcSeen||{})[k]||0;if(h0===0&&c>=1)x=pick(['"…자네, 어디서 본 것 같은데." 그가 고개를 갸웃한다.','"이상하군. 처음 보는 얼굴인데 낯이 익어."','눈이 마주치자 그가 잠깐 멈칫했다. 무언가 떠올리려는 듯.'])+(c>=3?' "…꿈에서 봤나."':'')+' '+x}
+  if(id.startsWith('meet:')){const k=id.slice(5),n=NPC[k];if(['heir','escort','merchant','armorer','hermit'].includes(k)&&!(r.npc[k])&&honorLv()<1)return {x:`${n.n}에게 다가갔다. 쳐다보지도 않는다. "애송이가 무슨 볼일이지?"`,warn:'위명이 모자라다 · 젊은 무인↑',stop:true};r.money-=n.cost;const g=has('gift')?2:1;if(g===2)r.bag.gift--;const h0=r.npc[k]||0,h=Math.min(3,h0+g);r.npc[k]=h;x=n.lines[h];{const c=(meta.npcSeen||{})[k]||0;if(h0===0&&c>=1)x=pick(['"…자네, 어디서 본 것 같은데." 그가 고개를 갸웃한다.','"이상하군. 처음 보는 얼굴인데 낯이 익어."','눈이 마주치자 그가 잠깐 멈칫했다. 무언가 떠올리려는 것 같다.'])+(c>=3?' "…꿈에서 봤나."':'')+' '+x}
     for(let i=h0+1;i<=h;i++){const rw=n.rw[i];if(rw)sub=(sub?sub+' ':'')+apply(rw,0)}
     if(k==='herbwoman'&&h>=2&&!r.places.cave2)sub=(sub?sub+' · ':'')+findPlace('cave2');
     if(k==='gambler'&&h>=2&&!r.places.blackmkt)sub=(sub?sub+' · ':'')+findPlace('blackmkt');
@@ -1456,39 +1456,39 @@ function actOnce(id){const r=run,pk=s=>pick(s.split('|'));let x='',warn='',sub='
    case 'today':return todayAct();
    case 'fish':case 'card':case 'alch':case 'forge':case 'hunt':return playAct(id);
    case 'yak':r.money+=jp(2,1);x=pk('새벽 산을 탔다.|이슬 젖은 비탈을 헤맸다.|약초 바구니가 묵직하다.');if(rnd()<.4){getItem('herb');sub='약초 다발 하나를 따로 챙겼다'}break;
-   case 'dish':r.money+=jp(2);x=pk('설거지 산을 무너뜨렸다.|술상을 날랐다.|단골이 팁을 줬다.');break;
-   case 'jim':r.money+=jp(3);x=pk('소금 가마니를 날랐다.|곡식 섬을 졌다.|어깨가 남아나질 않는다.');break;
-   case 'bellows':r.money+=jp(3);x='밤새 풀무를 밟았다.';break;
+   case 'dish':r.money+=jp(2);x=pk('산더미 같은 설거지를 해치웠다.|술상을 날랐다.|단골손님이 웃돈을 줬다.');break;
+   case 'jim':r.money+=jp(3);x=pk('소금 자루를 날랐다.|곡식 자루를 등에 졌다.|어깨가 빠질 것 같다.');break;
+   case 'bellows':r.money+=jp(3);x='밤새 풀무를 밟아 불을 키웠다.';break;
    case 'mingle':r.money+=2;x=pk('거지들과 국을 끓여 먹었다.|다리 밑 지붕을 고쳐 줬다.|거지 아이들에게 글을 가르쳤다.');if(rnd()<.25)sub=peekAhead(1);if(r.month>=6&&rnd()<.06&&!r.places.blackmkt)sub=(sub?sub+' · ':'')+findPlace('blackmkt');break;
-   case 'patrol':r.money+=2;r.sus=Math.max(0,r.sus-1);x='포졸들과 순찰을 돌았다.';break;
-   case 'train':r.qi+=.22*(mod('train')||1)*qiMul();sub=practice(r.focus,1);x=pk('검을 천 번 휘둘렀다. 손바닥이 터졌다.|새벽부터 밤까지 같은 초식.|숨을 고를 때마다 단전이 뜨거워진다.');break;
-   case 'meditate':r.qi+=.15*qiMul();x=pk('가부좌를 틀고 기운을 한 바퀴 돌렸다.|운기조식. 흩어진 기운이 단전으로 모인다.|고요한 밤, 숨이 길어졌다.');break;
-   case 'falls':{const big=rnd()<.25;r.cnt.falls=(r.cnt.falls||0)+1;r.qi+=(.33+(big?.22:0))*(mod('train')||1)*qiMul();sub=practice(r.focus,.5);if(!r.flags.master&&rnd()<.06){r.qi=Math.max(QI[r.gy],r.qi-1);x='폭포에 기운이 흐트러졌다. 가벼운 주화입마.';warn='내공 1년이 흩어졌다';stop=true}else x=big?'폭포 소리가 멀어지더니, 물줄기 하나하나가 보였다.':'폭포가 어깨를 내리쳤다. 버텼다.';break}
-   case 'spar':{r.qi+=.1;if(rnd()<.3)r.fame+=1;r.cnt.spar=(r.cnt.spar||0)+1;sub=practice(r.focus,1.3);const h=honorLv();x=h===0?pick(['사형들이 돌아가며 나를 바닥에 눕혔다. "막내, 또 졌네."','사제에게도 졌다. 웃음소리가 등 뒤를 따라왔다.']):h>=3?pick(['사제들이 줄을 서서 한 수를 청했다.','대련이 끝나자 사형들이 고개를 숙였다.']):pick(['사제들이 둘러서서 구경했다.','팽팽했다. 땀이 비 오듯 흘렀다.','한 번 이기고 한 번 졌다.']);break}
-   case 'drill':r.prep+=.5;practice(r.focus,.3);x='제자들과 진법을 맞췄다.';break;
-   case 'kiyeon':{const q=rnd();if(!knowArt('cv_dragon')&&rnd()<.07){learnArt('cv_dragon','무너진 사당 벽 속 비단 한 장');x='무너진 사당 벽이 허물어지며 오래된 비단 한 장이 나왔다. 심법이다!'}else if(!r.places.cave2&&q<.15){x='폭포 뒤에 숨은 동굴 입구를 찾았다!';sub=findPlace('cave2')}else if(q<.27&&!has('rusty')&&!has('cheongun')){getItem('rusty');x='바위틈에 녹슨 고검이 박혀 있었다!'}else if(q<.37){getItem('oldbook');x='무너진 사당에서 낡은 비급을 찾았다.'}else if(q<.45){getItem('jade');x='옛 무덤가에서 옥패를 주웠다.'}else if(q<.55){getItem('hwan');x='동굴 안에서 소환단 한 알을 찾았다!'}else x='종일 헤맸다. 다리만 아프다.';break}
-   case 'escortjob':{if(r.duelRes==='win'){r.money+=15+r.stage*20;r.fame+=3;x='녹림을 물리치고 짐을 지켰다.'}else{x='녹림에게 짐을 뺏겼다.';warn='호위비를 물어 줬다';r.money=Math.max(0,r.money-10)}break}
+   case 'patrol':r.money+=2;r.sus=Math.max(0,r.sus-1);x='관아 병사들과 마을을 돌며 지켰다.';break;
+   case 'train':r.qi+=.22*(mod('train')||1)*qiMul();sub=practice(r.focus,1);x=pk('검을 천 번 휘둘렀다. 손바닥이 터졌다.|새벽부터 밤까지 같은 동작만 했다.|숨을 고를 때마다 아랫배가 뜨거워진다.');break;
+   case 'meditate':r.qi+=.15*qiMul();x=pk('다리를 꼬고 앉아 기운을 몸에 한 바퀴 돌렸다.|눈을 감고 기를 돌렸다. 흩어진 기운이 아랫배로 모인다.|고요한 밤, 숨이 길어졌다.');break;
+   case 'falls':{const big=rnd()<.25;r.cnt.falls=(r.cnt.falls||0)+1;r.qi+=(.33+(big?.22:0))*(mod('train')||1)*qiMul();sub=practice(r.focus,.5);if(!r.flags.master&&rnd()<.06){r.qi=Math.max(QI[r.gy],r.qi-1);x='폭포에 맞다가 기운이 흐트러졌다. 기가 살짝 꼬였다.';warn='내공 1년이 흩어졌다';stop=true}else x=big?'폭포 소리가 멀어지더니, 물줄기 하나하나가 보였다.':'폭포가 어깨를 내리쳤다. 버텼다.';break}
+   case 'spar':{r.qi+=.1;if(rnd()<.3)r.fame+=1;r.cnt.spar=(r.cnt.spar||0)+1;sub=practice(r.focus,1.3);const h=honorLv();x=h===0?pick(['사형들이 돌아가며 나를 바닥에 눕혔다. "막내, 또 졌네."','후배에게도 졌다. 등 뒤에서 웃음소리가 들렸다.']):h>=3?pick(['후배들이 줄을 서서 한 번 겨뤄 달라고 했다.','겨루기가 끝나자 선배들이 고개를 숙였다.']):pick(['후배들이 둘러서서 구경했다.','팽팽했다. 땀이 비 오듯 흘렀다.','한 번 이기고 한 번 졌다.']);break}
+   case 'drill':r.prep+=.5;practice(r.focus,.3);x='제자들과 함께 싸울 때 설 자리를 맞췄다.';break;
+   case 'kiyeon':{const q=rnd();if(!knowArt('cv_dragon')&&rnd()<.07){learnArt('cv_dragon','무너진 사당 벽 속 비단 한 장');x='무너진 사당 벽 속에서 오래된 비단 한 장이 나왔다. 내공 쌓는 법이 적혀 있다!'}else if(!r.places.cave2&&q<.15){x='폭포 뒤에 숨은 동굴 입구를 찾았다!';sub=findPlace('cave2')}else if(q<.27&&!has('rusty')&&!has('cheongun')){getItem('rusty');x='바위틈에 녹슨 옛 검이 박혀 있었다!'}else if(q<.37){getItem('oldbook');x='무너진 사당에서 낡은 무공 책을 찾았다.'}else if(q<.45){getItem('jade');x='옛 무덤가에서 옥으로 된 패를 주웠다.'}else if(q<.55){getItem('hwan');x='동굴 안에서 내공 약 소환단 한 알을 찾았다!'}else x='종일 헤맸다. 다리만 아프다.';break}
+   case 'escortjob':{if(r.duelRes==='win'){r.money+=15+r.stage*20;r.fame+=3;x='산적을 물리치고 짐을 지켰다.'}else{x='산적에게 짐을 뺏겼다.';warn='짐값을 물어 줬다';r.money=Math.max(0,r.money-10)}break}
    case 'hunt':if(mod('fight')||fightLv()>=1){r.money+=6;x='멧돼지를 잡아 가죽을 팔았다.'}else x='빈손으로 돌아왔다.';break;
    case 'stall':{const v=2+Math.floor(rnd()*6)+Math.floor(r.fame/10);r.money+=v;x=v>6?'좌판에 사람이 몰렸다.':'그럭저럭 팔았다.';break}
-   case 'wander':if(rnd()<.4){r.money+=6;x='싸게 사서 되팔았다.'}else{x='장터 소문을 주웠다.';sub=peekAhead(1)}break;
-   case 'bounty':if(r.duelRes==='win'){r.money+=15+r.gy*10;r.fame+=4;x='수배범을 잡아 관아에 넘겼다.'}else{x='수배범에게 되레 당했다.';r.money=Math.max(0,r.money-5)}break;
-   case 'taxok':r.money-=20;r.sus=Math.max(0,r.sus-8);x='장부가 깨끗하다는 평을 들었다.';break;
+   case 'wander':if(rnd()<.4){r.money+=6;x='싸게 사서 되팔았다.'}else{x='장터에서 소문을 들었다.';sub=peekAhead(1)}break;
+   case 'bounty':if(r.duelRes==='win'){r.money+=15+r.gy*10;r.fame+=4;x='수배범을 잡아 관아에 넘겼다.'}else{x='수배범에게 오히려 당했다.';r.money=Math.max(0,r.money-5)}break;
+   case 'taxok':r.money-=20;r.sus=Math.max(0,r.sus-8);x='돈 기록이 깨끗하다는 말을 들었다.';break;
    case 'rumor':r.money-=8;x='거지가 귓속말을 했다.';sub=peekAhead(2);break;
    case 'dice':r.money-=10;if(rnd()<(has('dice')?.65:.48)){r.money+=22;x='이겼다.'}else x='잃었다.';break;
    case 'listen':x='옆자리 장사꾼들 이야기를 들었다.';sub=peekAhead(1);break;
-   case 'invest':{r.money-=100;const bk=Math.round(100*(.5+rnd()*1.35)*(mod('inv')||1)*(r.flags.escort?1.2:1)*(has('seal')?1.2:1));r.money+=bk;x=bk>=100?`닷새 뒤 상단이 돌아왔다. 100냥이 ${bk}냥이 됐다.`:`상단이 털렸다. ${bk}냥만 남았다.`;break}
+   case 'invest':{r.money-=100;const bk=Math.round(100*(.5+rnd()*1.35)*(mod('inv')||1)*(r.flags.escort?1.2:1)*(has('seal')?1.2:1));r.money+=bk;x=bk>=100?`닷새 뒤 상인 무리가 돌아왔다. 100냥이 ${bk}냥이 됐다.`:`상인 무리가 도둑을 맞았다. ${bk}냥만 남았다.`;break}
    case 'work':r.money+=Math.max(1,Math.round(income()*.12));x='직접 손님을 받았다.';break;
    case 'grow':r.money-=30*(r.shopLv+1);r.shopLv++;x=`${SHOPS[r.shop].n}을 넓혔다.`;break;
    case 'recruit':r.money-=80;r.prep+=7;x='고을에서 제자를 모았다.';break;
-   case 'gate':r.money-=150;r.prep+=12;x='무너진 산문을 다시 쌓았다.';break;
-   case 'arms':r.money-=120;r.prep+=r.flags.smith?14:9;x=r.flags.smith?'대장장이가 벼린 검을 나눠 줬다.':'제자들에게 검을 나눠 줬다.';break;
-   case 'closed':{const risk=r.flags.master?.05:.1;if(rnd()<risk){r.qi=Math.max(QI[r.gy],r.qi-2);x='이레째 밤, 기운이 거꾸로 솟구쳤다. 주화입마.';warn='내공 2년이 흩어졌다'}else{r.qi+=2.2*(mod('train')||1)*qiMul();r.cnt.closed=(r.cnt.closed||0)+1;practice(r.focus,5);x='이레 동안 벽만 봤다. 나왔을 때 세상이 느려 보였다.';if(learnArt('cv_breath','이레 동안 숨을 늦추는 법을 깨쳤다'))sub='귀식대법을 깨쳤다'}break}
-   case 'fence':if(rnd()<.5){r.money+=40;r.sus=clamp(r.sus+Math.round(5*susMul()),0,100);x='장물을 넘기고 두둑이 챙겼다.'}else{r.money=Math.max(0,r.money-20);x='가짜 장물을 떠안았다.'}break;
-   case 'mission':{if(r.duelRes==='win'){r.money+=60+r.stage*30;r.fame+=12;x='맹의 의뢰를 깔끔히 마쳤다. 맹의 장부에 이름이 올랐다.'}else{r.fame=Math.max(0,r.fame-3);x='의뢰에 실패했다. 맹 사람들이 혀를 찼다.';warn='실패'}break}
-   case 'form':{r.qi+=.03;sub=practice(r.focus,1);const a=ARTS[r.focus];x=a?pick([`마당에서 ${ARTS[r.focus].n}만 백 번.`,`${a.n}. 같은 동작을 해 질 녘까지.`,'초식이 끝나는 자리에서 다음 초식이 시작되는 걸 느꼈다.','발 디딤 하나를 고치는 데 하루가 갔다.']):'연마할 초식이 없다.';break}
-   case 'mural':if(r.gy>=2){learnArt('cv_mural','벽화 속 검객의 검로를 따라 그렸다');x='횃불을 비추자 벽화의 검이 움직이는 것 같았다.'}else{x='벽화의 검이 너무 빠르다. 눈이 따라가지 못한다.';warn='일류↑에 다시 보자'}stop=true;break;
-   case 'up3':r.stage=3;sfx.stage();x='큰 상인들과 술잔을 나눴다. 판이 커진다.';stop=true;break;
-   case 'up4':r.money-=COST4;r.stage=4;r.prep+=15;r.fame+=10;sfx.stage();x='장문인이 재건을 맡겼다.';stop=true;break;
+   case 'gate':r.money-=150;r.prep+=12;x='무너진 문파 대문을 다시 쌓았다.';break;
+   case 'arms':r.money-=120;r.prep+=r.flags.smith?14:9;x=r.flags.smith?'대장장이가 만든 검을 나눠 줬다.':'제자들에게 검을 나눠 줬다.';break;
+   case 'closed':{const risk=r.flags.master?.05:.1;if(rnd()<risk){r.qi=Math.max(QI[r.gy],r.qi-2);x='칠 일째 밤, 기운이 거꾸로 솟구쳤다. 기가 꼬였다.';warn='내공 2년이 흩어졌다'}else{r.qi+=2.2*(mod('train')||1)*qiMul();r.cnt.closed=(r.cnt.closed||0)+1;practice(r.focus,5);x='칠 일 동안 벽만 보고 앉아 있었다. 나와 보니 세상이 느려 보였다.';if(learnArt('cv_breath','칠 일 동안 숨을 늦추는 법을 깨쳤다'))sub='귀식대법을 깨쳤다'}break}
+   case 'fence':if(rnd()<.5){r.money+=40;r.sus=clamp(r.sus+Math.round(5*susMul()),0,100);x='훔친 물건을 팔아 두둑이 챙겼다.'}else{r.money=Math.max(0,r.money-20);x='가짜 물건을 사고 말았다.'}break;
+   case 'mission':{if(r.duelRes==='win'){r.money+=60+r.stage*30;r.fame+=12;x='무림맹이 맡긴 일을 깔끔히 마쳤다. 무림맹 명단에 이름이 올랐다.'}else{r.fame=Math.max(0,r.fame-3);x='맡은 일에 실패했다. 무림맹 사람들이 혀를 찼다.';warn='실패'}break}
+   case 'form':{r.qi+=.03;sub=practice(r.focus,1);const a=ARTS[r.focus];x=a?pick([`마당에서 ${ARTS[r.focus].n}만 백 번 했다.`,`${a.n}. 같은 동작을 해가 질 때까지 했다.`,'한 동작이 끝나는 자리에서 다음 동작이 이어지는 걸 느꼈다.','발 딛는 자리 하나를 고치는 데 하루가 갔다.']):'연마할 초식이 없다.';break}
+   case 'mural':if(r.gy>=2){learnArt('cv_mural','벽화 속 검객의 칼이 지나간 길을 따라 그렸다');x='횃불을 비추자 벽화의 검이 움직이는 것 같았다.'}else{x='벽화의 검이 너무 빠르다. 눈이 따라가지 못한다.';warn='일류↑에 다시 보자'}stop=true;break;
+   case 'up3':r.stage=3;sfx.stage();x='큰 상인들과 술잔을 나눴다. 장사 판이 커진다.';stop=true;break;
+   case 'up4':r.money-=COST4;r.stage=4;r.prep+=15;r.fame+=10;sfx.stage();x='장문인이 문파를 다시 세우는 일을 맡겼다.';stop=true;break;
   }
   return {x,warn,sub,stop}}
 const ACTDAYS={kiyeon:2,escortjob:3,bounty:2,invest:5,recruit:3,gate:5,arms:3,closed:7,mission:3};
@@ -1513,7 +1513,7 @@ function openShop(t){const r=run,b=snap();r.money-=NEED[2];r.shop=t;r.stage=2;sf
 function buy(k){const it=ITEMS[k],pr=Math.round((it.price||200)*(run.place==='blackmkt'?1.3:1)*HMUL[honorLv()]);if(run.money<pr)return;run.money-=pr;getItem(k);
   const st=run.place==='market'?run.stock.market:run.place==='blackmkt'?run.stock.black:null;if(st){const i=st.indexOf(k);if(i>=0)st.splice(i,1)}sfx.buy();save();render()}
 function useItem(k){const r=run;if(!has(k))return;const b=snap();r.bag[k]--;
-  if(k==='hwan')r.qi+=6;if(k==='dae')r.qi+=25;if(k==='ginseng')r.qi+=20;if(k==='mask')r.sus=Math.max(0,r.sus-15);if(k==='sutra'){r.qi+=10;learnArt('mt_sutra','역근경 조각을 소리 내어 읽었다')}if(k==='oldbook'){const bk=['bk_nameless','bk_flower','bk_willow','bk_iron','fx_g1','fx_g2','fx_g3'].filter(q=>!knowArt(q));if(bk.length)learnArt(pick(bk),'낡은 비급을 밤새 읽었다');else r.qi+=6}if(k==='jade')r.money+=80;
+  if(k==='hwan')r.qi+=6;if(k==='dae')r.qi+=25;if(k==='ginseng')r.qi+=20;if(k==='mask')r.sus=Math.max(0,r.sus-15);if(k==='sutra'){r.qi+=10;learnArt('mt_sutra','역근경 조각을 소리 내어 읽었다')}if(k==='oldbook'){const bk=['bk_nameless','bk_flower','bk_willow','bk_iron','fx_g1','fx_g2','fx_g3'].filter(q=>!knowArt(q));if(bk.length)learnArt(pick(bk),'낡은 무공 책을 밤새 읽었다');else r.qi+=6}if(k==='jade')r.money+=80;
   artCheck();sfx.buy();r.toast=`${ul(ITEMS[k].n)} 썼다.`+(r.qi>b.q?` 내공 +${fmtQi(r.qi-b.q)}`:'');save();render()}
 
 /* ═════════ 연모 ═════════ */
@@ -1544,19 +1544,19 @@ function monthEnd(){const r=run,log=[];
   const inc=income();if(inc>0){r.money+=inc;log.unshift(`가게 수입 <b class="g">+${inc}냥</b>`)}
   if(r.shop){const f=PRICE[r.price].f;if(f)r.fame=Math.max(0,r.fame+f)}
   if(r.allow>0){r.money+=r.allow;log.unshift(`가문 용돈 +${r.allow}냥`)}
-  if(r.shop==='py'&&rnd()<.12){if(mod('fight')||fightLv()>=2)log.push('표물 노린 녹림을 쫓아냈다.');else{r.money=Math.max(0,r.money-25);log.push('표물 사고 -25냥')}}
+  if(r.shop==='py'&&rnd()<.12){if(mod('fight')||fightLv()>=2)log.push('짐을 노린 산적을 쫓아냈다.');else{r.money=Math.max(0,r.money-25);log.push('맡은 짐을 잃었다 -25냥')}}
   if((mod('peek')&&r.month%mod('peek')===0)||r.flags.beggarNet){const p=peekAhead(r.flags.beggarNet?1:2);if(p)log.push(p)}
   const lv=Object.keys(r.lovers);lv.forEach(k=>{if(!r.lmet[k]){r.love[k]=Math.max(0,r.love[k]-4);log.push(`${jo(LOVERS[k].n,'이','가')} 보름 내내 기다렸다. 정 -4`)}});
   if(lv.length>=2&&rnd()<.3){lv.forEach(k=>r.love[k]=Math.max(0,r.love[k]-20));log.push(`<b>들켰다.</b> ${lv.map(k=>LOVERS[k].n).join('와 ')}… 둘이 마주쳤다.`);
     lv.forEach(k=>{if(r.love[k]<60){delete r.lovers[k];log.push(`${jo(LOVERS[k].n,'이','가')} 떠났다.`)}})}
   r.lmet={};
-  if(r.fame>=40&&!r.places.maeng)log.push(findPlace('maeng')+(isSu()?' — 무림맹이 청운의 이름을 들었다.':' — 무림맹이 내 이름을 들었다.'));
-  if(!isSu()){const N={7:'소문 · 무림맹이 문파마다 서신을 돌린다. 강호가 술렁인다.',13:'소문 · 이웃 고을 백학문이 하룻밤 새 사라졌다. 벽마다 검은 불꽃 문양이 있었다고 한다.',19:'소문 · 마교의 정찰이 이 고을 근처까지 왔다. 청운문 사람들이 밤마다 산문을 지킨다.'};if(N[r.month])log.push(N[r.month])}
+  if(r.fame>=40&&!r.places.maeng)log.push(findPlace('maeng')+(isSu()?' — 무림맹이 청운문의 이름을 들었다.':' — 무림맹이 내 이름을 들었다.'));
+  if(!isSu()){const N={7:'소문 · 무림맹이 문파마다 편지를 보낸다. 무림 사람들이 웅성거린다.',13:'소문 · 이웃 고을 문파 백학문이 하룻밤 사이에 사라졌다. 벽마다 검은 불꽃 무늬가 있었다고 한다.',19:'소문 · 마교 염탐꾼들이 이 고을 근처까지 왔다. 청운문 사람들이 밤마다 대문을 지킨다.'};if(N[r.month])log.push(N[r.month])}
   if(!log.some(l=>/^<b>/.test(l))&&rnd()<.75)r.inter=interPick();
   r.monthLog=log;r.view='monthend';save();render()}
 function nextMonth(){const r=run;r.pendingMonth=false;r.month=Math.ceil(r.day/PER);r.stock=stock();r.view='home';r.place=null;r.toast='';
   if(r.month>LAST||r.day>LASTDAY){if(!isSu()){pathYearEnd();return}if(r.flags.bossWin===undefined){const comp=['master','ronin','blackblade','monk','heir','escort','constable'].filter(k=>r.flags[k]).length+Object.keys(r.lovers).length;
-    startDuel({lv:4,n:r.who==='mg'?'새 마교 장로':'마교 장로',hz:'魔',s:'demon',boss:true,hpMul:clamp(2.8-r.prep/250-comp*.05,1.5,2.8),atkMul:1.65,b:'횃불의 강 끝에서 그가 걸어 나왔다. 지난 생 나를 죽인 자. 동료들과 제자들이 길을 열어 주었다. 이제 나 혼자다.',ctx:{type:'boss'}});return}climax();return}
+    startDuel({lv:4,n:r.who==='mg'?'새 마교 장로':'마교 장로',hz:'魔',s:'demon',boss:true,hpMul:clamp(2.8-r.prep/250-comp*.05,1.5,2.8),atkMul:1.65,b:'강처럼 늘어선 횃불 끝에서 그가 걸어 나왔다. 지난 생에 나를 죽인 자다. 동료와 제자들이 길을 열어 주었다. 이제 나 혼자다.',ctx:{type:'boss'}});return}climax();return}
   let then='home';
   if(r.sus>=55&&rnd()<.35){const c=pick(CRISIS.filter(c=>(c.id!=='rival'||meta.runs>=3)&&!(r.flags.constable&&(c.id==='summon'||c.id==='threat'))));r.crisis=c.id;r.cur=null;openEvent({id:c.id,p:null,done:0});r.cur.sid=null;then='crisis'}
   const st=isSu()?storyAt(r.month):null;if(st){drum(0,.4);playScene(st,then);return}
@@ -1576,14 +1576,14 @@ function climax(){const r=run,w=W(),L=[];let sc=0;const add=(t,v)=>{if(!v)return
   const lv=Object.keys(r.lovers);if(lv.length)add('연인이 곁에',Math.min(2,lv.length)*8);
   const tier=sc>=230?2:sc>=140?1:0,comp=['master','ronin','blackblade','monk','heir','escort','constable'].filter(k=>r.flags[k]).length+(r.flags.orphanSafe?1:0)+lv.length;
   const ph1=r.prep>=30,ph2=r.flags.spyCaught||!(r.flags.spyIn||r.flags.traitorGone),ph3=!!r.flags.bossWin,wpn=bestWeapon();
-  const lines=[['','자정. 산 아래서 횃불이 강처럼 흘러온다.'],['','마교의 선봉이다.'],
-   ph1?['','다시 쌓은 산문과 제자들이 첫 물결을 막아 냈다.']:['','산문이 무너졌다. 제자들이 밀린다.'],
-   ph2?['',r.flags.spyCaught?'안에서 빗장을 열려던 자는 이미 묶여 있었다.':(r.flags.avenged?'배신자는 이미 없다. 빗장은 굳게 닫혀 있다.':'안쪽 빗장은 굳게 닫혀 있었다.')]:['','안쪽에서 빗장이 열렸다. 배신이다.'],
-   ['','그리고 그가 왔다. 지난 생 나를 죽인 마교 장로.']];
+  const lines=[['','한밤중. 산 아래에서 횃불이 강물처럼 밀려온다.'],['','마교의 맨 앞 부대다.'],
+   ph1?['','다시 쌓은 대문과 제자들이 첫 공격을 막아 냈다.']:['','대문이 무너졌다. 제자들이 밀린다.'],
+   ph2?['',r.flags.spyCaught?'안에서 대문을 열려던 자는 이미 묶여 있었다.':(r.flags.avenged?'배신자는 이미 없다. 대문은 굳게 잠겨 있다.':'대문은 안쪽에서 굳게 잠겨 있었다.')]:['','안쪽에서 누가 대문을 열었다. 배신이다.'],
+   ['','그리고 그가 왔다. 지난 생에 나를 죽인 마교 장로다.']];
   if(lv.length)lines.push([LOVERS[lv[0]].n,'뒤는 내가 지킬게.']);
   lines.push(['나',wpn?`${jo(ITEMS[wpn].n,'을','를')} 뽑았다. 이번엔 다르다.`:'검을 뽑았다. 이번엔 다르다.'],
-   ph3?['',r.gy>=4?'검강이 밤을 갈랐다. 장로가 무릎을 꿇었다.':'마지막 초식이 장로의 가슴에 닿았다. 장로가 물러났다.']:['','검이 밀렸다. 장로의 손이 내 목을 향했다.'],
-   [['','새벽이 오기 전, 불길이 청운문을 삼켰다.'],['','동이 텄다. 청운문은 아직 서 있다.'],['','동이 텄다. 마교의 깃발이 산 아래로 물러간다.']][tier]);
+   ph3?['',r.gy>=4?'빛의 칼날이 밤을 갈랐다. 장로가 무릎을 꿇었다.':'마지막 초식이 장로의 가슴에 닿았다. 장로가 물러났다.']:['','검이 밀렸다. 장로의 손이 내 목을 향했다.'],
+   [['','새벽이 오기 전, 불길이 청운문을 삼켰다.'],['','날이 밝았다. 청운문은 아직 서 있다.'],['','날이 밝았다. 마교의 깃발이 산 아래로 물러간다.']][tier]);
   r.pendingEnd={tier,L,sc};sfx.climax();BGM.battle=1;playScene({t:'대침공',s:'demon',lines},'endrun')}
 function pickEnding(reason,tier){const r=run,lv=Object.keys(r.lovers).sort((a,b)=>(r.love[b]||0)-(r.love[a]||0))[0],comp=['master','ronin','blackblade','monk','heir','escort','constable'].some(k=>r.flags[k]);
   if(reason==='assassin')return {k:'assassin'};
@@ -1623,7 +1623,7 @@ function learnArt(k,why){const r=run;if(!ARTS[k]||knowArt(k))return false;r.arts
   (r.celeb=r.celeb||[]).push({kind:'learn',k,why:why||ARTS[k].how});if(!r.focus&&ARTS[k].t!=='mind')r.focus=k;return true}
 function artCheck(){const r=run;if(!r.arts)return;const a=r.arts,n=k=>r.npc[k]||0;
   const R=[['qy7',n('hermit')>=3&&r.gy>=4,'백발 검객이 마지막 초식을 보여 주었다'],
-   ['aw_qigong',r.gy>=1,'이류의 벽을 넘자 기가 몸을 감쌌다'],['aw_sword',r.gy>=2,'검신에 빛이 서렸다'],['aw_shift',r.gy>=3,'몸이 기를 따라 움직였다'],['aw_gang',r.gy>=4,'기가 굳어 날이 되었다'],['aw_mind',r.gy>=5,'검이 손을 떠나 떠올랐다']];
+   ['aw_qigong',r.gy>=1,'이류의 벽을 넘자 기가 몸을 감쌌다'],['aw_sword',r.gy>=2,'칼날에 빛이 맺혔다'],['aw_shift',r.gy>=3,'몸이 기운을 따라 움직였다'],['aw_gang',r.gy>=4,'기운이 굳어 칼날이 되었다'],['aw_mind',r.gy>=5,'검이 손을 떠나 떠올랐다']];
   R.forEach(([k,c,w])=>{if(c)learnArt(k,w)});
   Object.entries(NPC_ART).forEach(([p,[a2,a3]])=>{if(a2&&n(p)>=2)learnArt(a2,`${NPC[p].n}에게서 배웠다`);if(a3&&n(p)>=3&&(a3!=='el_flash'||r.gy>=2))learnArt(a3,`${NPC[p].n}에게서 배웠다`)});
   Object.entries(LOVE_ART).forEach(([p,[a1,a2]])=>{if(!r.lfound[p])return;const v=r.love[p]||0;if(a1&&v>=60)learnArt(a1,`${LOVERS[p].n}이 가르쳐 주었다`);if(a2&&r.lovers[p])learnArt(a2,`${LOVERS[p].n}과 함께 익혔다`)});
@@ -1680,8 +1680,8 @@ function autoPick(){const r=run,d=r.duel,me=d.me,f=d.f,av=usable(),T=k=>ARTS[k].
 const NUM=['첫째','둘째','셋째','넷째','다섯째','여섯째','일곱째','여덟째','아홉째','열째','열한째','열두째'];
 const FOE_ATK={street:['몽둥이를 휘둘렀다','주먹을 날려 왔다','소매에서 단검을 꺼내 찔렀다','발길질로 정강이를 노렸다'],bandit:['도끼를 내리찍었다','큰칼을 옆으로 휘둘렀다','몸통으로 들이받았다'],
  inn:['의자를 집어 던졌다','깨진 술병으로 찔러 왔다','탁자를 뒤집어 밀어붙였다'],river:['갈고리를 던졌다','단검으로 옆구리를 노렸다','물을 끼얹고 파고들었다'],beast:['어금니를 들이밀며 돌진했다','앞발로 할퀴었다','온몸으로 부딪쳐 왔다'],
- shadow:['비도 세 자루가 날아들었다','그림자처럼 등 뒤로 돌아 찔렀다','독 묻은 손톱이 목을 스쳤다'],duel:['정면으로 검을 찔러 왔다','검을 비틀어 손목을 노렸다','연환 삼검을 펼쳤다'],demon:['붉은 장력이 밀려왔다','핏빛 그림자가 목을 노렸다','마기가 땅을 타고 번졌다']};
-const INNER={gy:'손은 검을 기억한다. 몸이 늦을 뿐.',us:'의원의 눈에는 급소가 보인다.',sl:'등 뒤를 내주지 않는다. 살수의 첫째 규칙.',mg:'마교의 수법은 내가 제일 잘 안다.',gb:'싸움은 달아날 길부터 보고 하는 거다.',gs:'이 싸움, 남는 장사인가.',dw:'손톱 밑에 독이 없다는 게 아쉽다.',sj:'형들에게 맞으며 배운 게 있다면, 버티는 법이다.'};
+ shadow:['던지는 칼 세 자루가 날아들었다','그림자처럼 등 뒤로 돌아 찔렀다','독 묻은 손톱이 목을 스쳤다'],duel:['정면으로 검을 찔러 왔다','검을 비틀어 손목을 노렸다','칼을 세 번 이어 찔러 왔다'],demon:['붉은 손바닥 힘이 밀려왔다','핏빛 그림자가 목을 노렸다','사악한 기운이 땅을 타고 번졌다']};
+const INNER={gy:'손은 검을 기억한다. 몸이 늦을 뿐.',us:'의원의 눈에는 급소가 보인다.',sl:'등 뒤를 내주지 않는다. 암살자의 첫째 규칙.',mg:'마교의 수법은 내가 제일 잘 안다.',gb:'싸움은 달아날 길부터 보고 하는 거다.',gs:'이 싸움, 남는 장사인가.',dw:'손톱 밑에 독이 없다는 게 아쉽다.',sj:'형들에게 맞으며 배운 게 있다면, 버티는 법이다.'};
 const INNER_G=['지난 생엔 이런 싸움을 수도 없이 했다. 몸만 따라오면 된다.','숨을 고른다. 발끝에 무게를 싣는다.','상대의 어깨가 먼저 움직인다. 그걸 본다.','지난 생엔 이 수에 당했다. 이번엔 아니다.'];
 const CROWD=['구경꾼들 사이에서 탄성이 터졌다.','"저, 저게 무슨 초식이야?" 누군가 중얼거렸다.','어디선가 휘파람 소리가 났다.','아이 하나가 엄마 치마 뒤에서 고개를 내밀었다.'];
 const foeKind=d=>d.boss?'demon':((FIGHT_ART[d.key]||'').replace('fight_','')||'gen');
@@ -1689,26 +1689,26 @@ const foeSt=x=>x>.75?'아직 여유롭다':x>.5?'눈빛이 달라졌다':x>.25?'
 const meSt=x=>x>.75?'아직 버틸 만하다':x>.5?'숨이 가빠진다':x>.25?'시야가 흔들린다':'다리에 힘이 빠진다. 한 번 더 맞으면 끝이다';
 const qiSt=(v,m)=>v/m>.6?'넉넉하다':v/m>.3?'절반쯤 남았다':v/m>.12?'바닥이 보인다':'다 말랐다';
 const hitW=(x,crit)=>(crit?'<b class="crit">급소였다!</b> ':'')+pick(x<.1?['칼끝이 옷자락만 스쳤다.','살짝 빗나갔다.','소매가 찢겼을 뿐이다.']:x<.2?['어깨를 베었다.','허벅지를 스치고 지나갔다.','손등을 쳐 냈다.']:x<.32?['정통으로 들어갔다.','옆구리에 꽂혔다.','가슴팍을 제대로 쳤다.']:['상대가 나가떨어졌다.','놈이 세 걸음이나 밀려났다.','둔탁한 소리와 함께 놈이 고꾸라졌다.']);
-const foeLine=f=>{const x=f.hp/f.mh,fn=jo(f.n,'이','가');return x>.75?`${fn} 아직 여유롭다.`:x>.5?`${f.n}의 눈빛이 달라졌다.`:x>.25?`${fn} 숨을 몰아쉰다.`:`${f.n}의 다리가 풀렸다. 한 수면 끝난다.`};
+const foeLine=f=>{const x=f.hp/f.mh,fn=jo(f.n,'이','가');return x>.75?`${fn} 아직 여유롭다.`:x>.5?`${f.n}의 눈빛이 달라졌다.`:x>.25?`${fn} 숨을 몰아쉰다.`:`${f.n}의 다리가 풀렸다. 한 번만 더 치면 끝난다.`};
 const firstS=t=>(t.match(/^[^.!?]*[.!?]/)||[t])[0];
 const hurtW=x=>x<.1?'살짝 스쳤다.':x<.2?'팔뚝이 찢겼다.':x<.32?'옆구리에 제대로 박혔다.':'가슴을 정통으로 맞았다. 숨이 멎는다.';
 const qn=n=>`「${n}」`, qro=n=>`「${n}」${ro(n).slice(n.length)}`, qul=n=>`「${n}」${ul(n).slice(n.length)}`;
 function duelOpen(o,f){const r=run,h=honorLv(),L=[o.chase?`${jo(f.n,'이','가')} 등을 보이고 달아난다. 쫓아가 붙잡아야 한다!`:(o.b||`${jo(f.n,'이','가')} 앞을 막았다.`)];
   if(f.fear&&!o.chase)L.push(`<b style="color:#9ad0ff">${f.n}의 칼끝이 떨린다. 겁을 먹었다.</b>`);
   else if(o.ctx&&o.ctx.type==='ep'){const s=namedSay(f.n);if(s)L.push(s)}
-  else if(!o.boss&&!o.chase){const k=FOE_KIND_BEAST(o.key)?['콧김이 흙을 파헤친다. 눈이 붉다.','낮게 으르렁거린다. 침이 뚝뚝 떨어진다.']:h===0?['"애송이가 겁도 없이."','"지갑 두고 가면 살려는 주마."','"얼굴 반반한데, 상처 나면 아깝겠어."','"오늘 운이 없구나, 꼬맹아."','"칼은 쥘 줄 아냐?"','상대가 침을 퉤 뱉었다. "빨리 끝내자."','"울면서 집에 갈 준비나 해라."']:h===1?['"어디서 굴러먹던 놈이야?"','"좀 한다는 놈이군."','"네 이름, 어디서 들어 본 것 같은데."','상대가 말없이 자세를 낮췄다. 가볍게 볼 상대가 아니라는 눈빛이다.','"소문만큼인지 보자."']:[`"…${honTitle()}이라 들었소. 한 수 배우겠소."`,'"이름값을 하는지 보지."'];L.push(pick(k))}
+  else if(!o.boss&&!o.chase){const k=FOE_KIND_BEAST(o.key)?['콧김이 흙을 파헤친다. 눈이 붉다.','낮게 으르렁거린다. 침이 뚝뚝 떨어진다.']:h===0?['"애송이가 겁도 없이."','"지갑 두고 가면 살려는 주마."','"얼굴 반반한데, 상처 나면 아깝겠어."','"오늘 운이 없구나, 꼬맹아."','"칼은 쥘 줄 아냐?"','상대가 침을 퉤 뱉었다. "빨리 끝내자."','"울면서 집에 갈 준비나 해라."']:h===1?['"어디서 굴러먹던 놈이야?"','"좀 한다는 놈이군."','"네 이름, 어디서 들어 본 것 같은데."','상대가 말없이 자세를 낮췄다. 가볍게 볼 상대가 아니라는 눈빛이다.','"소문만큼인지 보자."']:[`"…${honTitle()}이라 들었소. 한번 겨뤄 봅시다."`,'"이름값을 하는지 보지."'];L.push(pick(k))}
   L.push(`<i class="inner"><u>속마음</u>${rnd()<.5&&INNER[r.who]?INNER[r.who]:pick(INNER_G)}</i>`);return L}
 const FOE_KIND_BEAST=k=>!!(FOES[k]&&FOES[k].beast);
 /* ── 공방: 나의 차례(공격) ↔ 적의 차례(의도를 보고 대응) ── */
 const INTENT={heavy:{n:'내리찍으려 한다',tell:'칼을 높이 치켜든다',mul:1.8,best:'def',hint:'막는 게 좋겠다',ic:'劈'},
  quick:{n:'빠르게 찔러 온다',tell:'몸을 낮추고 칼끝을 겨눈다',mul:1.3,best:'step',hint:'피하는 게 좋겠다',ic:'刺'},
- charge:{n:'필살기를 노린다',tell:'숨을 깊이 들이쉰다. 어깨로 기가 몰린다',mul:2.7,best:'any',hint:'무조건 막거나 피해야 한다',ic:'殺'},
- feint:{n:'허초를 섞는다',tell:'칼끝이 이리저리 흔들린다',mul:.9,best:'counter',hint:'허초다. 맞받아쳐라',ic:'幻'},
+ charge:{n:'필살기를 노린다',tell:'숨을 깊이 들이쉰다. 어깨로 기운이 몰린다',mul:2.7,best:'any',hint:'무조건 막거나 피해야 한다',ic:'殺'},
+ feint:{n:'속임수를 섞는다',tell:'칼끝이 이리저리 흔들린다',mul:.9,best:'counter',hint:'속임수다. 맞받아쳐라',ic:'幻'},
  open:{n:'숨을 고른다 · 빈틈',tell:'한 발 물러나 숨을 몰아쉰다',mul:0,best:'counter',hint:'빈틈이다. 지금 쳐라',ic:'隙'}};
 function pickIntent(d){const f=d.f,w=[['heavy',30],['quick',30],['feint',f.lv>=1?14:6],['charge',f.lv>=1?(d.boss?18:12):0],['open',f.fear?20:7]];let t=w.reduce((a,x)=>a+x[1],0)*rnd();for(const [k,v] of w){if((t-=v)<0)return k}return 'heavy'}
 const canRead=d=>run.gy>=d.f.lv||honorLv()>=2;
 function foeTurnSetup(d,L){const f=d.f,fn=jo(f.n,'이','가');
-  if(f.fear&&!f.beg&&f.hp<=f.mh*.3&&rnd()<.6){f.beg=1;f.run=0;L.push(`<b style="color:#ffcf70">${fn} 칼을 내던지고 무릎을 꿇었다.</b> "살려 주십시오, ${honorLv()>=2?honTitle():'나리'}! 눈이 삐었습니다!"`);return}
+  if(f.fear&&!f.beg&&f.hp<=f.mh*.3&&rnd()<.6){f.beg=1;f.run=0;L.push(`<b style="color:#ffcf70">${fn} 칼을 내던지고 무릎을 꿇었다.</b> "살려 주십시오, ${honorLv()>=2?honTitle():'나리'}! 몰라뵀습니다!"`);return}
   if(f.fear&&!f.run&&f.hp<f.mh*.55&&rnd()<.4){f.run=1;L.push(`<b style="color:#ffcf70">${fn} 등을 보이고 달아나려 한다!</b>`);return}
   if(f.stun){f.stun=0;L.push(`${fn} 비틀거린다. <b style="color:#9ad0ff">한 번 더 칠 틈이 생겼다.</b>`);d.phase='atk';return}
   const it=pickIntent(d),I=INTENT[it];d.intent=it;d.phase='def';
@@ -1717,9 +1717,9 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
   const finish=(res,line)=>{if(line)L.push(line);d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});d.over=res;BGM.battle=0;if(res==='win')gong(0,.16,131);else if(res==='lose')sfx.loss();if(!quiet){save();render()}};
   const push=()=>{d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});if(!quiet){save();render()}};
   if(f.beg){if(!['spare','beat','hand'].includes(k))return;r.dbeg=k;endDuel('win');return}
-  const strike=(a,k2,mult)=>{const mast=k2?(r.arts[k2]||0):0,ef=a.ef||{},crit=rnd()<.08+mast/1000;let dmg=p.atk*pwMul(a.pw)*(1+mast*.005)*(k2?statMul(k2):1)*(.85+rnd()*.3)*(crit?1.6:1)*(mult||1)-(ef.pierce?0:f.def);dmg=Math.max(1,Math.round(dmg));f.hp-=dmg;
+  const strike=(a,k2,mult)=>{const mast=k2?(r.arts[k2]||0):0,ef=a.ef||{},crit=rnd()<.08+mast/1000;let dmg=p.atk*pwMul(a.pw)*(1+mast*.005)*(k2?statMul(k2):1)*(.85+rnd()*.3)*(crit?1.6:1)*(mult||1)*(k2==='gs_coin'?1+Math.min(.6,(r.money||0)/800):1)-(ef.pierce?0:f.def);dmg=Math.max(1,Math.round(dmg));f.hp-=dmg;
     const out=[hitW(dmg/f.mh,crit)];const yb=k2&&['ice','poison'].includes(catOf(k2))?(r.stat.yin-3)*.01:0;
-    if(ef.stun&&rnd()<ef.stun+yb){f.stun=1;out.push(`${fn} 휘청이며 중심을 잃었다.`)}if(ef.bleed){f.bleed=Math.max(f.bleed,ef.bleed);f.bt=3}if(ef.poison){f.poison=Math.max(f.poison,ef.poison);f.pt=4;out.push('독이 혈도로 스몄다.')}
+    if(ef.stun&&rnd()<ef.stun+yb){f.stun=1;out.push(`${fn} 휘청이며 중심을 잃었다.`)}if(ef.bleed){f.bleed=Math.max(f.bleed,ef.bleed);f.bt=3}if(ef.poison){f.poison=Math.max(f.poison,ef.poison);f.pt=4;out.push('독이 몸속으로 스몄다.')}
     if(ef.drain){me.hp=Math.min(me.mh,me.hp+Math.round(dmg*ef.drain));out.push('놈의 기운이 손끝으로 빨려 든다.')}return out.join(' ')};
   const useArt=k2=>{const a=ARTS[k2],cost=artCost(k2);if(me.mp<cost||r.gy<a.rq)return null;me.mp-=cost;d.cast={k:k2,hz:a.hz,n:a.n,c:a.c||'#fff',ult:a.t==='ult',st:mName(r.arts[k2])};d.used[k2]=(d.used[k2]||0)+1;(r.artUse=r.artUse||{})[k2]=(r.artUse[k2]||0)+1;practice(k2,.45);sfx.slash(a.t==='ult');return a};
   const nmOf=a=>`<b style="color:${a.c}">${qn(a.n)}</b>`;
@@ -1734,9 +1734,9 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
       else{let dg=(ef.dodge||.4)*(I.best==='step'?1.4:it==='heavy'?.85:1)*(it==='feint'?.4:1);me.dodge=Math.min(.95,dg);perfect=I.best==='step';L.push(`${nmOf(a)} — ${firstS(a.d)}`)}
       if(it==='open'){L.push('…그런데 놈은 치지 않았다. 빈틈을 놓쳤다.');dmgMul=0;perfect=false}}
     if(f.hp<=0)return finish('win',`${fn} 그 자리에 무너졌다.`);
-    if(dmgMul>0){const nm=`${jo(f.n,'이','가')} ${it==='charge'?'<b>모은 기를 터뜨렸다!</b>':(FOE_ATK[kind]?pick(FOE_ATK[kind]):`${ul(pick(FOE_SK[f.lv]))} 펼쳤다`)}`;
+    if(dmgMul>0){const nm=`${jo(f.n,'이','가')} ${it==='charge'?'<b>모은 기운을 터뜨렸다!</b>':(FOE_ATK[kind]?pick(FOE_ATK[kind]):`${ul(pick(FOE_SK[f.lv]))} 펼쳤다`)}`;
       const dg=Math.max(me.dodge||0,((r.stat||{}).agi-3||0)*.012);
-      if(dg>0&&rnd()<dg){L.push(`${nm} — <b style="color:#9ad0ff">몸을 틀어 흘렸다.</b>`);if(perfect){d.bonus=1.35;L.push('<b class="crit">반격 기회!</b> 다음 수가 강해진다.')}}
+      if(dg>0&&rnd()<dg){L.push(`${nm} — <b style="color:#9ad0ff">몸을 틀어 피했다.</b>`);if(perfect){d.bonus=1.35;L.push('<b class="crit">반격 기회!</b> 다음 수가 강해진다.')}}
       else{let dmg=Math.round(f.atk*dmgMul*(.85+rnd()*.3)*(1-(me.guard||0))*(has('armor')?.85:1));me.hp-=dmg;d.hitMe=1;
         L.push(`${nm} — ${me.guard>=.5?'막아 냈다. 팔이 저릿하다.':hurtW(dmg/me.mh)}${me.hp>0?' '+meSt(me.hp/me.mh)+'.':''}`);
         if(me.refl&&me.guard){const rf=Math.round(dmg*me.refl*2+f.atk*.3);f.hp-=rf;L.push('받은 힘을 그대로 되돌려 보냈다. 놈이 뒤로 밀려난다.')}
@@ -1749,18 +1749,18 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
     d.phase='atk';d.intent=null;L.push(`<b class="intent me">나의 차례</b>`);d.turn++;return push()}
   /* ── 나의 차례: 공격 ── */
   if(k==='catch'){if(!f.run)return;const st=Object.keys(r.arts).some(a=>ARTS[a].t==='step'),ch=clamp(.6+(st?.25:0)+(r.gy-f.lv)*.08,.3,.97);
-    if(rnd()<ch){f.run=0;f.stun=1;d.cast={hz:'擒',n:'덜미를 낚아챘다',c:'#ffcf70',st:'',ult:0};sfx.slash(false);drum(.1,.6);L.push(`몸을 날렸다. <b style="color:#ffcf70">덜미를 낚아채 바닥에 메쳤다!</b> ${fn} 버둥거린다.`)}
+    if(rnd()<ch){f.run=0;f.stun=1;d.cast={hz:'擒',n:'뒷덜미를 잡아챘다',c:'#ffcf70',st:'',ult:0};sfx.slash(false);drum(.1,.6);L.push(`몸을 날렸다. <b style="color:#ffcf70">뒷덜미를 잡아채 바닥에 메쳤다!</b> ${fn} 버둥거린다.`)}
     else return finish('escaped',`손끝이 옷자락을 스쳤다. ${fn} 담을 넘어 사라졌다.`)}
   else if(k==='flee'){if(d.boss)return;const st=Object.keys(r.arts).some(a=>ARTS[a].t==='step'),ch=clamp(.35+(st?.2:0)+(r.gy-f.lv)*.15,.1,.9);
     if(rnd()<ch)return finish('flee','틈을 보아 몸을 날렸다. 등 뒤로 욕설이 멀어진다.');L.push('등을 돌렸지만 길이 막혔다.')}
-  else if(k==='rest'){const g=Math.round(me.mm*.3);me.mp=Math.min(me.mm,me.mp+g);L.push('한 발 물러나 숨을 고른다. 흩어졌던 기가 단전으로 돌아온다.');pluck(PENT[2],0,.08)}
+  else if(k==='rest'){const g=Math.round(me.mm*.3);me.mp=Math.min(me.mm,me.mp+g);L.push('한 발 물러나 숨을 고른다. 흩어졌던 기운이 다시 몸에 차오른다.');pluck(PENT[2],0,.08)}
   else if(k==='basic'){sfx.slash(false,1);L.push(`${pick(['검을 내질렀다.','몸을 낮춰 정강이를 걷어찼다.','어깨로 밀고 들어가 주먹을 꽂았다.'])} ${strike({pw:85},null,d.bonus||1)}`);d.bonus=0}
   else{const a0=ARTS[k];if(!a0)return;if(['def','step'].includes(a0.t))return;const again=d.used[k]>0,a=useArt(k);if(!a)return;
     if(a.t==='heal'){const h=Math.round(me.mh*((a.ef||{}).heal||.25)*(1+(r.arts[k]||0)*.004));me.hp=Math.min(me.mh,me.hp+h);L.push(`${nmOf(a)} — ${firstS(a.d)} 숨이 돌아온다.`)}
     else{const head=`${a.t==='ult'?'<b>승부수.</b> ':''}${d.bonus?'<b class="crit">반격!</b> ':''}${again?pick([`다시 ${nmOf(a)}.`,`${nmOf(a)}, 한 번 더.`,`같은 수다. ${nmOf(a)}.`]):`${nmOf(a)} — ${firstS(a.d)}`}`;
       L.push(`${head} ${strike(a,k,d.bonus||1)}`);d.bonus=0}}
-  if(f.bt>0&&f.hp>0){f.hp-=f.bleed;f.bt--}if(f.pt>0&&f.hp>0){f.hp-=f.poison;f.pt--}
-  if(f.hp<=0)return finish('win',`${pick(['마지막 일격이 꽂혔다.','놈의 무기가 허공으로 날아갔다.','한 걸음 더 들어가 끝을 냈다.'])} ${fn} 쓰러졌다.`);
+  if(f.bt>0&&f.hp>0){f.hp-=f.bleed;f.bt--;L.push(`<b style="color:#ff6b5a">출혈</b> — 상처에서 피가 흐른다 (-${f.bleed})`)}if(f.pt>0&&f.hp>0){f.hp-=f.poison;f.pt--;L.push(`<b style="color:#8fdc6a">중독</b> — 독이 온몸에 퍼진다 (-${f.poison})`)}
+  if(f.hp<=0)return finish('win',`${pick(['마지막 한 방이 꽂혔다.','놈의 무기가 허공으로 날아갔다.','한 걸음 더 들어가 끝을 냈다.'])} ${fn} 쓰러졌다.`);
   if(f.run&&k!=='catch'&&!f.stun)return finish('escaped',`그사이 ${fn} 골목 끝으로 사라졌다.`);
   L.push(foeLine(f));
   if(rnd()<.12&&!d.boss&&kind!=='beast'&&kind!=='shadow')L.push(`<i class="crowd">${pick(CROWD)}</i>`);else if(rnd()<.1)L.push(`<i class="inner"><u>속마음</u>${pick(INNER_G)}</i>`);
@@ -1769,14 +1769,14 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
 function duelAuto(){const r=run;for(let i=0;i<40&&r.duel&&!r.duel.over&&!r.duel.f.beg;i++)duelAct(autoPick(),true);if(r.duel&&r.duel.f.beg&&!r.duel.over)duelAct('spare',true);if(run.duel){save();render()}}
 function endDuel(res){const r=run,d=r.duel,c=d.ctx||{};BGM.battle=0;if(res==='escaped'&&c.type!=='enc'){res='win'}
   if(r.dbeg){const lv=d.f.lv,ch=r.dbeg;r.dbeg=null;
-    if(ch==='spare'){r.fame+=3;r.begNote='목숨을 살려 줬다. 상대가 이마를 땅에 찧고 갔다. "의협"이라는 소문이 돈다'}
-    else if(ch==='beat'){const m=6+lv*8;r.money+=m;r.fame=Math.max(0,r.fame-1);r.begNote=`흠씬 두들겨 팼다. 품에서 전낭이 나왔다 (+${m}냥). 구경꾼들이 수군댄다`;r.lastCast={hz:'打',n:'흠씬 두들겨 팼다',c:'#ff9a5a',st:'',ult:0};[0,.15,.3,.5].forEach(t=>drum(t,.55))}
+    if(ch==='spare'){r.fame+=3;r.begNote='목숨을 살려 줬다. 상대가 이마를 땅에 찧고 갔다. 의롭다는 소문이 돈다'}
+    else if(ch==='beat'){const m=6+lv*8;r.money+=m;r.fame=Math.max(0,r.fame-1);r.begNote=`흠씬 두들겨 팼다. 품에서 돈주머니가 나왔다 (+${m}냥). 구경꾼들이 수군댄다`;r.lastCast={hz:'打',n:'흠씬 두들겨 팼다',c:'#ff9a5a',st:'',ult:0};[0,.15,.3,.5].forEach(t=>drum(t,.55))}
     else{const m=5+lv*5;r.money+=m;r.sus=Math.max(0,r.sus-3);r.begNote=`포승줄로 묶어 관아에 넘겼다. 포졸이 사례금을 줬다 (+${m}냥)`}}
   else r.lastCast=r.lastCast||d.cast;
   r.dlast={res,turn:d.turn,used:Object.keys(d.used).map(k=>ARTS[k].n),f:d.f.n,lv:d.f.lv,log:d.log};r.duel=null;r.duelRes=res;
   if(res==='win'&&!r.begNote&&['enc','act','vis','ev'].includes(c.type)&&!(c.type==='act'&&c.id==='today')){const nm=d.f.n,P=FOES[d.key]||{},hum=!P.beast;
     r.spoil={n:nm,lv:d.f.lv,sig:P.sig||FOE_GEN[d.f.lv],loot:P.loot||(d.f.lv>=2?['hwan','sword1']:['gift']),beast:!hum,demon:!!P.demon,fear:!!d.f.fear,s:fightArt(d.key),hz:d.f.hz,notes:[],ctx:c,res}}
-  if(res==='lose'&&['enc','act','vis','ev'].includes(c.type)&&!(c.type==='act'&&c.id==='today')){const lost=Math.min(r.money,Math.max(3,Math.round(r.money*.15)));r.money-=lost;r.hurt=3;r.begNote=`쓰러진 사이 전낭을 털렸다 (-${lost}냥). 몸을 다쳐 사흘 동안 기력이 한 칸 적다`}
+  if(res==='lose'&&['enc','act','vis','ev'].includes(c.type)&&!(c.type==='act'&&c.id==='today')){const lost=Math.min(r.money,Math.max(3,Math.round(r.money*.15)));r.money-=lost;r.hurt=3;r.begNote=`쓰러진 사이 돈주머니를 털렸다 (-${lost}냥). 몸을 다쳐 사흘 동안 기력이 한 칸 적다`}
   if(res==='win'){r.wins=(r.wins||0)+1;r.qi+=(.05+d.f.lv*.03)*qiMul();Object.keys(d.used).forEach(k=>practice(k,.3*Math.min(3,d.used[k])));gong(0,.16,131)}
   if(r.spoil){r.view='spoils';save();render();return}
   resolveDuel(res,c)}
@@ -1813,12 +1813,12 @@ function duelChoices(){const r=run,d=r.duel,me=d.me,f=d.f,T=k=>ARTS[k].t,all=Obj
 function artVerb(k){const a=ARTS[k],e=a.ef||{};if(a.t==='ult')return `${qro(a.n)} 승부를 건다`;if(a.t==='def')return `${qro(a.n)} 막는다`;if(a.t==='step')return `${qro(a.n)} 피한다`;if(a.t==='heal')return `${qro(a.n)} 숨을 돌린다`;
   return `${qro(a.n)} ${e.pierce?'꿰뚫는다':e.stun?'내리친다':e.poison?'독을 먹인다':e.bleed?(['fist','fire'].includes(catOf(k))?'후려친다':'벤다'):e.dodge?'베고 빠진다':'친다'}`}
 const EFN={stun:'휘청',bleed:'출혈',poison:'중독',pierce:'방어 무시',drain:'흡수',heal:'회복'};
-function skInfo(k){const a=ARTS[k],e=a.ef||{},c=artCost(k);if(a.t==='def')return `막기 ${Math.round((e.guard||.5)*100)}% · 기운 ${c}`;if(a.t==='step')return `피하기 ${Math.round((e.dodge||.4)*100)}% · 기운 ${c}`;const x=Object.keys(EFN).filter(q=>e[q]).map(q=>EFN[q]).slice(0,2);return `위력 ${a.pw||85} · 기운 ${c}${x.length?' · '+x.join('·'):''}`}
+function skInfo(k){const a=ARTS[k],e=a.ef||{},c=artCost(k);if(a.t==='def')return `막기 ${Math.round((e.guard||.5)*100)}% · 기운 ${c}`;if(a.t==='step')return `피하기 ${Math.round((e.dodge||.4)*100)}% · 기운 ${c}`;const x=Object.keys(EFN).filter(q=>e[q]).map(q=>EFN[q]).slice(0,2);return `위력 ${a.pw||85} · 기운 ${c}${x.length?' · '+x.join('·'):''}${k==='gs_coin'?' · 돈이 많을수록 세다':''}`}
 function skBtn(k,hint,good){const r=run,d=r.duel,a=ARTS[k],c=artCost(k),lack=d.me.mp<c;return `<button data-a="dk" data-v="${k}" class="sk ${a.t} ${good?'good':''}" style="--c:${a.c}" ${lack?'disabled':''}><b><i>${a.hz}</i>${artVerb(k)}</b><small>${lack?`기운이 모자라다 (기운 ${c} 필요)`:hint||`${skInfo(k)} · ${MSTEP(r.arts[k])}`}</small></button>`}
 function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
   const blocks=d.story.slice(-6),old=d.story.length>6;
   let main=artBox(d.boss?'demon':fightArt(d.key),d.over?'승부':`${NUM[d.turn-1]||d.turn+'번째'} 합`,d.t,f.hz,'mini danger')+`<div class="story ${d.hitMe?'shake':''}">${old?'<p class="old">……</p>':''}${blocks.map((b,i)=>`<div class="blk ${i<blocks.length-2?'old':''}">${b.h?`<div class="th">${b.h} 합</div>`:''}${b.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('')}</div>`;
-  const pc=(a,b)=>Math.max(0,Math.min(100,Math.round(a/b*100))),dl=d.h0?[d.h0[0]-f.hp,d.h0[1]-me.hp]:[0,0];d.h0=null;const cd=d.cast?`style="animation-delay:1.7s"`:'';if(!d.over)main+=`<div class="sense"><div class="lbl">지금 형세</div><p><span>내 몸</span><i class="hb me"><b style="width:${pc(me.hp,me.mh)}%"></b>${dl[1]>0?`<em class="dpop bad" ${cd}>-${dl[1]}</em>`:''}</i>${meSt(me.hp/me.mh)}</p><p><span>상대</span><i class="hb foe ${dl[0]>0?'hit':''}"><b style="width:${pc(f.hp,f.mh)}%"></b>${dl[0]>0?`<em class="dpop" ${cd}>-${dl[0]}</em>`:''}</i>${foeSt(f.hp/f.mh).replace(/\. 한 수면 끝난다/,'')}</p><p><span>남은 기운</span><i class="hb qi"><b style="width:${pc(me.mp,me.mm)}%"></b></i>${qiSt(me.mp,me.mm)}<em> (초식을 쓰면 줄고, 숨을 고르면 찬다)</em></p>${d.bonus?'<p><span>반격 기회</span><b class="crit">다음 공격이 강해진다</b></p>':''}</div>`;
+  const pc=(a,b)=>Math.max(0,Math.min(100,Math.round(a/b*100))),dl=d.h0?[d.h0[0]-f.hp,d.h0[1]-me.hp]:[0,0];d.h0=null;const cd=d.cast?`style="animation-delay:1.7s"`:'';if(!d.over)main+=`<div class="sense"><div class="lbl">지금 형세</div><p><span>내 몸</span><i class="hb me"><b style="width:${pc(me.hp,me.mh)}%"></b>${dl[1]>0?`<em class="dpop bad" ${cd}>-${dl[1]}</em>`:''}</i>${meSt(me.hp/me.mh)}</p><p><span>상대</span><i class="hb foe ${dl[0]>0?'hit':''}"><b style="width:${pc(f.hp,f.mh)}%"></b>${dl[0]>0?`<em class="dpop" ${cd}>-${dl[0]}</em>`:''}</i>${foeSt(f.hp/f.mh).replace(/\. 한 수면 끝난다/,'')}${f.bt>0?`<em class="stt b">출혈 ${f.bt}</em>`:''}${f.pt>0?`<em class="stt p">중독 ${f.pt}</em>`:''}${f.stun?'<em class="stt s">휘청</em>':''}</p><p><span>남은 기운</span><i class="hb qi"><b style="width:${pc(me.mp,me.mm)}%"></b></i>${qiSt(me.mp,me.mm)}<em> (초식을 쓰면 줄고, 숨을 고르면 찬다)</em></p>${d.bonus?'<p><span>반격 기회</span><b class="crit">다음 공격이 강해진다</b></p>':''}</div>`;
   main+=d.cast?castFx(d.cast):'';d.hitMe=0;d.cast=null;
   setTimeout(()=>{try{const e=document.querySelector('.story .blk:last-child');if(e)e.scrollIntoView({block:'center'})}catch(_){}},60);
   if(d.over)return [main,B('dk','end',d.over==='win'?'쓰러진 상대에게 다가간다':'계속','','go')];
@@ -1844,7 +1844,7 @@ function visitView(){const r=run,v=VISITORS.find(x=>x.id===r.visit);let main=art
   if(v.n)foot+=CB('vis','n','拒',v.n.l,'','','');return [main,'<div class="cbgrid">'+foot+'</div>']}
 function celebFx(list){if(!list||!list.length)return '';const c=list[list.length-1];
   const box=list.map(o=>o.kind==='hon'?`<div class="memo celeb"><i>名</i><div><p><b>위명 · ${HONOR[o.lv]}</b></p><small>${HONLINE[o.lv]}</small></div></div>`:
-    `<div class="memo celeb" style="--c:${ARTS[o.k].c||'#e8b456'}"><i>${ARTS[o.k].hz}</i><div><p><b>${o.kind==='learn'?'새 무공 · ':''}${ARTS[o.k].n}${o.kind==='up'?` · ${MASTERY[o.st][1]}`:''}</b></p><small>${o.kind==='learn'?`${o.why}. ${ARTS[o.k].d}`:['','손에 익었다. 내력이 덜 든다.','초식이 몸에 붙었다. 위력이 늘었다.','초식을 마음대로 비튼다.','더 배울 것이 없다. 이 초식의 끝을 보았다.'][o.st]}</small></div></div>`).join('');
+    `<div class="memo celeb" style="--c:${ARTS[o.k].c||'#e8b456'}"><i>${ARTS[o.k].hz}</i><div><p><b>${o.kind==='learn'?'새 무공 · ':''}${ARTS[o.k].n}${o.kind==='up'?` · ${MASTERY[o.st][1]}`:''}</b></p><small>${o.kind==='learn'?`${o.why}. ${ARTS[o.k].d}`:['','손에 익었다. 기운이 덜 든다.','초식이 몸에 붙었다. 위력이 늘었다.','초식을 마음대로 바꿔 쓴다.','더 배울 것이 없다. 이 초식의 끝을 보았다.'][o.st]}</small></div></div>`).join('');
   const fx=c.kind==='hon'?{hz:'名',n:HONOR[c.lv],c:'#e8b456',st:'위명이 올랐다',ult:1}:{hz:ARTS[c.k].hz,n:ARTS[c.k].n,c:ARTS[c.k].c||'#e8b456',st:c.kind==='learn'?'새 무공':MASTERY[c.st][1],ult:c.kind==='up'&&c.st>=3};
   setTimeout(()=>{gong(0,.2,c.kind==='hon'?98:131);[5,7,9].forEach((q,i)=>pluck(PENT[q],.2+i*.12,.1,1.6))},50);
   return castFx(fx).replace('class="cast','class="cast celebcast')+box}
@@ -1866,9 +1866,9 @@ function spoilAct(k){const r=run,S=r.spoil;if(!S)return;const lv=S.lv,h=honorLv(
   else if(k==='hand'){const m=5+lv*5;r.money+=m;r.sus=Math.max(0,r.sus-3);N(`묶어서 관아에 넘겼다. 사례금 +${m}냥`)}
   else if(k==='recruit'){r.followers=(r.followers||0)+1;r.prep+=3;N(`"이 목숨, 거두어 주십시오." ${fn} 수하가 됐다 (수하 ${r.followers}명 · 문파 준비 +3)`)}
   else if(k==='leave'){N('자리를 떴다')}
-  else if(k==='rob'){const m=Math.round((4+lv*9)*(.8+rnd()*.8));r.money+=m;r.fame=Math.max(0,r.fame-(h>=2?2:1));N(h>=2?`전낭을 털었다 +${m}냥. "${honTitle()}이 강도질을?" 구경꾼이 수군댄다`:`전낭을 털었다 +${m}냥`);[0,.12].forEach(t=>drum(t,.4))}
+  else if(k==='rob'){const m=Math.round((4+lv*9)*(.8+rnd()*.8));r.money+=m;r.fame=Math.max(0,r.fame-(h>=2?2:1));N(h>=2?`돈주머니를 털었다 +${m}냥. "${honTitle()}이 강도질을?" 구경꾼이 수군댄다`:`돈주머니를 털었다 +${m}냥`);[0,.12].forEach(t=>drum(t,.4))}
   else if(k==='skin'){const m=6+lv*6;r.money+=m;N(`가죽과 고기를 팔 만큼 챙겼다 +${m}냥`)}
-  else if(k==='core'){if(lv>=2&&rnd()<.35){r.qi+=1.5*qiMul();N('배 속에서 붉은 내단이 나왔다! 삼키자 내공이 1년 반 늘었다');gong(0,.18,131)}else N('내단은 없었다. 그냥 짐승이었다')}
+  else if(k==='core'){if(lv>=2&&rnd()<.35){r.qi+=1.5*qiMul();N('배 속에서 붉은 구슬, 내단이 나왔다! 삼키자 내공이 1년 반 늘었다');gong(0,.18,131)}else N('내단은 없었다. 그냥 짐승이었다')}
   else if(k==='weapon'){if(rnd()<.6&&S.loot.length){const it=pick(S.loot);getItem(it);N(`${ul(ITEMS[it].n)} 빼앗았다`)}else{r.money+=3;N('쓸 만한 게 없다. 이 빠진 칼을 엿장수에게 넘겼다 +3냥')}}
   else if(k==='learn'){const a=ARTS[S.sig];
     if(knowArt(S.sig)){practice(S.sig,3);N(`이미 아는 ${qn(a.n)}. 상대의 버릇에서 한 수를 더 배웠다`)}
@@ -1884,7 +1884,7 @@ function spoilAct(k){const r=run,S=r.spoil;if(!S)return;const lv=S.lv,h=honorLv(
       if(nf.length)O.push(()=>{const q=pick(nf),M=NPC[q];r.spawn[q]=Math.min(r.spawn[q],r.month);return `"${PL[M.p].n}에 가 보시오. ${M.n}이라고, 한번 만나 볼 만한 사람이 있소."`});
       if(!r.places.blackmkt&&r.month>=3)O.push(()=>{const t=findPlace('blackmkt');return `"다리 밑 셋째 기둥을 두드리면 문이 열리오." ${t}`});
       if(!r.places.cave2)O.push(()=>{if(rnd()<.5){const t=findPlace('cave2');return `"뒷산 폭포 뒤에 동굴이 있소." ${t}`}return '"뒷산에 뭐가 숨어 있다는 소문은 들었는데…" 거기까지였다'});
-      if(lk.length)O.push(()=>{const q=pick(lk),L=LOVERS[q],i=pick(L.likes.filter(x=>!r.likeKnown[q+'_'+x]));r.likeKnown[q+'_'+i]=1;return `"${L.n}? 그 사람 ${ITEMS[i].n}라면 사족을 못 쓰지."`});
+      if(lk.length)O.push(()=>{const q=pick(lk),L=LOVERS[q],i=pick(L.likes.filter(x=>!r.likeKnown[q+'_'+x]));r.likeKnown[q+'_'+i]=1;return `"${L.n}? 그 사람 ${ITEMS[i].n}라면 정신을 못 차리지."`});
       O.push(()=>{const m=8+lv*6;r.money+=m;return `"숨겨 둔 돈 자리를 알려 주지." 정말 있었다 +${m}냥`});
       if(rnd()<.12)O.push(()=>{getItem('oldbook');return '"내 사부가 남긴 책이오. 난 글을 못 읽어서…" 낡은 비급을 받았다'});
       N(`${pick(TALK_OPEN)} ${pick(O)()}`)}}
@@ -1904,9 +1904,9 @@ function spoilView(){const r=run,S=r.spoil,h=honorLv(),a=ARTS[S.sig],kn=knowArt(
   return [main,foot+'</div>']}
 /* ── 무공 상세 ── */
 let artSel=null;
-const TYPE_INFO={atk:['공격','상대에게 피해를 준다.'],ult:['절초','내력을 많이 먹는 대신 가장 센 한 방. 아껴 두었다가 끝낼 때 쓴다.'],def:['막기','이번 합에 받는 피해를 줄인다. 상대가 기를 모을 때 쓰면 필살기를 받아 낸다.'],
- step:['보법','이번 합에 상대 공격을 피할 확률이 생긴다. 기를 모은 상대의 필살기를 흘릴 때 좋다.'],heal:['회복','기혈을 되찾는다. 기혈이 3할 아래로 떨어졌을 때 쓴다.'],mind:['심법','대결에서 쓰는 초식이 아니다. 지니고만 있어도 몸이 달라진다.']};
-const MIND_EF={qy_mind:'청운문 모든 무공의 바탕. 이것이 있어 다른 무공을 익힐 수 있다.',cv_breath:'내공이 쌓이는 속도 +25% (수련·운기조식·폭포·폐관·대결 모두)',cv_dragon:'내공이 쌓이는 속도 +15% (다른 심법과 겹친다)',mt_sutra:'대결에서 기혈 +20%',dn_wake:'모든 초식의 연마 속도 +20%'};
+const TYPE_INFO={atk:['공격','상대에게 피해를 준다.'],ult:['절초','기운을 많이 쓰는 대신 가장 센 한 방. 아껴 두었다가 끝낼 때 쓴다.'],def:['막기','이번에 받는 피해를 줄인다. 상대가 기운을 모을 때 쓰면 필살기를 받아 낸다.'],
+ step:['보법','이번에 상대 공격을 피할 수도 있다. 기운을 모은 상대의 필살기를 피할 때 좋다.'],heal:['회복','몸(기혈)을 되찾는다. 몸이 30% 아래로 떨어졌을 때 쓴다.'],mind:['심법','대결에서 쓰는 초식이 아니다. 지니고만 있어도 몸이 달라진다.']};
+const MIND_EF={qy_mind:'청운문 모든 무공의 바탕. 이것이 있어 다른 무공을 익힐 수 있다.',cv_breath:'내공이 쌓이는 속도 +25% (수련·운기조식·폭포·폐관·대결 모두)',cv_dragon:'내공이 쌓이는 속도 +15% (다른 심법과 겹친다)',mt_sutra:'대결에서 몸(기혈) +20%',dn_wake:'모든 초식의 연마 속도 +20%'};
 function efWords(a){const e=a.ef||{},L=[],pc=v=>Math.round(v*100)+'%';
   if(e.stun)L.push(`<b>휘청</b> — ${pc(e.stun)} 확률로 상대가 한 번 쉬어 간다. 상대가 힘을 모으던 중이면 그것도 흩어진다`);
   if(e.bleed)L.push(`<b>출혈</b> — 세 번 주고받는 동안 매번 ${e.bleed}씩 더 다친다`);
@@ -2329,7 +2329,7 @@ const EPS={
 };
 const TODAY_EP={caravan:'t_caravan',master:'t_master',herb:'t_herb',merchant:'t_merchant',beggar:'t_beggar',office:'t_office',ship:'t_ship',smith:'t_smith',lesson:'t_lesson',lantern:'t_lantern',bimu:'t_bimu'};
 const STN2={str:['力','근력'],agi:['敏','민첩'],wis:['悟','오성'],yin:['陰','음기'],yang:['陽','양기']};
-function epChance(need){const r=run;if(!need)return 1;if(need.lover)return Object.keys(r.lfound).length?1:0;let p=1;for(const s in need){p=Math.min(p,clamp(.5+((r.stat[s]||3)-need[s])*.13,.1,.95))}return p}
+function epChance(need){const r=run;if(!need)return 1;if(need.lover)return Object.keys(r.lfound).length?1:0;let p=1;for(const s in need){{const df=(r.stat[s]||3)-need[s];p=Math.min(p,clamp(.5+df*(df<0?.09:.13),.25,.95))}}return p}
 function epLv(x){const r=run;if(typeof x==='number')return x;const m={gy:r.gy,'gy+1':r.gy+1,'gy-1':r.gy-1,'gy+2':r.gy+2,stage:Math.min(5,r.stage),'stage+1':Math.min(5,r.stage+1),bounty:1+Math.floor(rnd()*3)};return clamp(m[x]==null?r.gy:m[x],0,5)}
 function startEp(k,id){const r=run,E=EPS[k];r.ep={k,id,bi:0,li:0,lines:[],gain:[],b:snap(),stat0:Object.assign({},r.stat),sp0:r.sp||0,ended:0,flags:{}};r.view='ep';sfx.card();epEnter();save();render()}
 function epEnter(){const r=run,ep=r.ep,E=EPS[ep.k],bt=E.beats[ep.bi];if(!bt){epFinish();return}
