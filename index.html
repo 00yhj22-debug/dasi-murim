@@ -251,7 +251,7 @@ button.go:not(:disabled){box-shadow:0 0 0 0 rgba(204,68,49,.5);animation:glowpul
 @keyframes firefly{0%{transform:translate(0,40vh);opacity:0}20%{opacity:.9}50%{transform:translate(40px,30vh);opacity:.2}80%{opacity:.9}100%{transform:translate(-20px,20vh);opacity:0}}
 @media (prefers-reduced-motion:reduce){#amb{display:none}.stage>*,.foot>*{animation:none!important}.dayfx,.arrive,.cast{display:none!important}}
 .menu{position:fixed;inset:0;z-index:60;background:rgba(5,4,3,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:60px 16px;overflow-y:auto;animation:fade .25s both}
-.menu.still,.menu.still .menu-in{animation:none!important}.twob{display:flex;gap:6px;flex:0 0 auto}.twob button{min-width:0!important;width:auto!important;padding-inline:12px}small .cost{color:var(--faint);font-size:.92em}img{transition:opacity .35s}.art img:not(.ok),.vimg img:not(.ok),.lthumb:not(.ok),.aimg img:not(.ok){opacity:0}
+.menu.still,.menu.still .menu-in{animation:none!important}.sense p{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hb{position:relative;display:inline-block;width:72px;height:7px;border-radius:4px;background:rgba(255,255,255,.1);flex:0 0 auto;font-style:normal}.hb b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#6fcf97;transition:width .5s ease}.hb.foe b{background:#e0482a}.hb.qi b{background:#e8b456}.hb.hit{animation:hbhit .4s}@keyframes hbhit{0%,40%{filter:brightness(3)}100%{filter:none}}.dpop{position:absolute;right:-6px;top:-22px;font-style:normal;font-weight:900;font-size:17px;color:#ffd76a;text-shadow:0 1px 4px #000;animation:dpop 1.3s ease-out both;pointer-events:none}.dpop.bad{color:#ff6b5a}@keyframes dpop{0%{transform:translateY(6px) scale(1.4);opacity:0}15%{opacity:1}100%{transform:translateY(-14px) scale(1);opacity:0}}.twob{display:flex;gap:6px;flex:0 0 auto}.twob button{min-width:0!important;width:auto!important;padding-inline:12px}small .cost{color:var(--faint);font-size:.92em}img{transition:opacity .35s}.art img:not(.ok),.vimg img:not(.ok),.lthumb:not(.ok),.aimg img:not(.ok){opacity:0}
 .menu-in{width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px;animation:enter .3s both}.menu-h{display:flex;align-items:center;justify-content:space-between}.menu-h b{font-family:var(--title);font-weight:var(--tw);font-size:calc(30px * var(--ts));color:var(--gold)}.menu-h .tiny{width:auto}
 .title{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px 0}.tlogo{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
 .tlogo b{font-family:var(--title);font-weight:var(--tw);font-size:calc(40px * var(--ts));color:#e9e1d3;animation:fade 1s both}.tlogo b.big{font-size:calc(96px * var(--ts));line-height:1;color:#fff;text-shadow:0 0 24px rgba(204,68,49,.7),0 0 60px rgba(204,68,49,.4);animation:pop .9s .3s both}
@@ -366,9 +366,9 @@ const WHO={
  gy:{n:'검신',h:'劍',prev:'천하제일 검객',now:'망해 가는 청운문의 막내',line:'손은 검을 기억한다.',trait:'대결 공격력 +35% · 수련 두 배',money:2,gy:2,mem:['traitor'],mod:{fight:true,train:2,shop:0.7,inv:0.7},sp:['gy_duel','gy_sword']},
  us:{n:'의선',h:'醫',prev:'강호가 아는 의원',now:'산골 약초꾼',line:'그해 역병의 얼굴들을 기억한다.',trait:'약초 두 배 · 명성 +50%',money:4,gy:0,mem:['plague','drunk'],mod:{herb:2,yak:1.6,fame:1.5},sp:['us_patient','us_clinic']},
  dw:{n:'독왕',h:'毒',prev:'사파의 독 전문가',now:'약방 심부름꾼',line:'독과 약은 한 끗 차이다.',trait:'약방 +80% · 독 면역 · 의심 1.5배',money:6,gy:1,mem:['plague','poisoned'],mod:{herb:1.5,yak:1.8,sus:1.5,immune:true},sp:['dw_order','dw_antidote'],lock:'의심 80을 넘기고도 대침공까지 살아남기'},
- gb:{n:'개방 방주',h:'丐',prev:'천하 거지들의 우두머리',now:'다리 밑 거지',line:'소문은 다리 밑을 지나간다.',trait:'다섯 달마다 앞일 둘이 보임',money:0,gy:1,mem:['gaebang','bimu'],mod:{peek:5},sp:['gb_old','gb_net'],lock:'기억 30개 모으기'},
+ gb:{n:'개방 방주',h:'丐',prev:'천하 거지들의 우두머리',now:'다리 밑 거지',line:'소문은 다리 밑을 지나간다.',trait:'75일(보름 다섯 번)마다 앞일 둘이 보임',money:0,gy:1,mem:['gaebang','bimu'],mod:{peek:5},sp:['gb_old','gb_net'],lock:'기억 30개 모으기'},
  mg:{n:'마교 장로',h:'魔',prev:'마교의 장로',now:'청운문 막내 제자',line:'이 문파를 불태운 건 나였다.',trait:'경지 높음 · 침공 전술을 앎',money:3,gy:3,sus:30,mem:['spy','war'],mod:{sus:1.3,train:2,climax:20},sp:['mg_contact','mg_old'],lock:'대침공에서 청운문 지켜내기'},
- sj:{n:'몰락세가 서자',h:'庶',prev:'쫓겨나 객사한 서자',now:'세가의 찬밥 서자',line:'형들은 아직 나를 모른다.',trait:'매달 용돈 4냥 · 명성 10',money:10,gy:1,fame:10,mem:['marriage','newoff'],mod:{allow:4},sp:['sj_family','sj_mother'],lock:'청운문 재건까지 가기'},
+ sj:{n:'몰락세가 서자',h:'庶',prev:'쫓겨나 객사한 서자',now:'세가의 찬밥 서자',line:'형들은 아직 나를 모른다.',trait:'보름마다 용돈 4냥 · 명성 10',money:10,gy:1,fame:10,mem:['marriage','newoff'],mod:{allow:4},sp:['sj_family','sj_mother'],lock:'청운문 재건까지 가기'},
  sl:{n:'살수',h:'殺',prev:'이름 없는 청부 살수',now:'뒷골목 고아',line:'날 죽이라고 돈 낸 얼굴을 안다.',trait:'의심 덜 쌓임 · 복수 보상 두 배',money:5,gy:2,mem:['traitor','nokrim'],mod:{sus:0.6,revenge:2},sp:['sl_client','sl_list'],lock:'배신하는 사형을 먼저 응징하기'}
 };
 const ORDER=['gs','gy','us','dw','gb','mg','sj','sl'];
@@ -1709,7 +1709,7 @@ function foeTurnSetup(d,L){const f=d.f,fn=jo(f.n,'이','가');
   if(f.stun){f.stun=0;L.push(`${fn} 비틀거린다. <b style="color:#9ad0ff">한 번 더 칠 틈이 생겼다.</b>`);d.phase='atk';return}
   const it=pickIntent(d),I=INTENT[it];d.intent=it;d.phase='def';
   L.push(`<b class="intent">${f.n}의 차례</b> ${fn} ${I.tell}${it==='feint'&&!canRead(d)?'':` — <b style="color:#ff9a7a">${I.n}</b>`}`)}
-function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.phase||'atk';const me=d.me,f=d.f,p=pStats(),L=[],fn=jo(f.n,'이','가'),kind=foeKind(d);d.cast=null;
+function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.phase||'atk';if(d.me&&d.f&&!quiet)d.h0=[d.f.hp,d.me.hp];const me=d.me,f=d.f,p=pStats(),L=[],fn=jo(f.n,'이','가'),kind=foeKind(d);d.cast=null;
   const finish=(res,line)=>{if(line)L.push(line);d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});d.over=res;BGM.battle=0;if(res==='win')gong(0,.16,131);else if(res==='lose')sfx.loss();if(!quiet){save();render()}};
   const push=()=>{d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});if(!quiet){save();render()}};
   if(f.beg){if(!['spare','beat','hand'].includes(k))return;r.dbeg=k;endDuel('win');return}
@@ -1807,20 +1807,24 @@ function duelChoices(){const r=run,d=r.duel,me=d.me,f=d.f,T=k=>ARTS[k].t,all=Obj
   const top=[...atk.slice(0,3),...(hl&&me.hp<me.mh*.6?[hl]:[])];return {top,rest:atk.filter(k=>!top.includes(k))}}
 function artVerb(k){const a=ARTS[k],e=a.ef||{};if(a.t==='ult')return `${qro(a.n)} 승부를 건다`;if(a.t==='def')return `${qro(a.n)} 막는다`;if(a.t==='step')return `${qro(a.n)} 피한다`;if(a.t==='heal')return `${qro(a.n)} 숨을 돌린다`;
   return `${qro(a.n)} ${e.pierce?'꿰뚫는다':e.stun?'내리친다':e.poison?'독을 먹인다':e.bleed?'벤다':e.dodge?'베고 빠진다':'친다'}`}
-function skBtn(k,hint,good){const r=run,d=r.duel,a=ARTS[k],c=artCost(k),lack=d.me.mp<c;return `<button data-a="dk" data-v="${k}" class="sk ${a.t} ${good?'good':''}" style="--c:${a.c}" ${lack?'disabled':''}><b><i>${a.hz}</i>${artVerb(k)}</b><small>${lack?'기운이 모자라다':hint||`익숙한 정도 ${MSTEP(r.arts[k])}${a.t==='ult'?' · 기운을 많이 쓴다':''}`}</small></button>`}
+const EFN={stun:'휘청',bleed:'출혈',poison:'중독',pierce:'방어 무시',drain:'흡수',heal:'회복'};
+function skInfo(k){const a=ARTS[k],e=a.ef||{},c=artCost(k);if(a.t==='def')return `막기 ${Math.round((e.guard||.5)*100)}% · 기운 ${c}`;if(a.t==='step')return `피하기 ${Math.round((e.dodge||.4)*100)}% · 기운 ${c}`;const x=Object.keys(EFN).filter(q=>e[q]).map(q=>EFN[q]).slice(0,2);return `위력 ${a.pw||85} · 기운 ${c}${x.length?' · '+x.join('·'):''}`}
+function skBtn(k,hint,good){const r=run,d=r.duel,a=ARTS[k],c=artCost(k),lack=d.me.mp<c;return `<button data-a="dk" data-v="${k}" class="sk ${a.t} ${good?'good':''}" style="--c:${a.c}" ${lack?'disabled':''}><b><i>${a.hz}</i>${artVerb(k)}</b><small>${lack?`기운이 모자라다 (기운 ${c} 필요)`:hint||`${skInfo(k)} · ${MSTEP(r.arts[k])}`}</small></button>`}
 function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
   const blocks=d.story.slice(-6),old=d.story.length>6;
   let main=artBox(d.boss?'demon':fightArt(d.key),d.over?'승부':`${NUM[d.turn-1]||d.turn+'번째'} 합`,d.t,f.hz,'mini danger')+`<div class="story ${d.hitMe?'shake':''}">${old?'<p class="old">……</p>':''}${blocks.map((b,i)=>`<div class="blk ${i<blocks.length-2?'old':''}">${b.h?`<div class="th">${b.h} 합</div>`:''}${b.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('')}</div>`;
-  if(!d.over)main+=`<div class="sense"><div class="lbl">지금 형세</div><p><span>내 몸</span>${meSt(me.hp/me.mh)}</p><p><span>상대</span>${foeSt(f.hp/f.mh).replace(/\. 한 수면 끝난다/,'')}</p><p><span>남은 기운</span>${qiSt(me.mp,me.mm)}<em> (초식을 쓰면 줄고, 숨을 고르면 찬다)</em></p>${d.bonus?'<p><span>반격 기회</span><b class="crit">다음 공격이 강해진다</b></p>':''}</div>`;
+  const pc=(a,b)=>Math.max(0,Math.min(100,Math.round(a/b*100))),dl=d.h0?[d.h0[0]-f.hp,d.h0[1]-me.hp]:[0,0];d.h0=null;const cd=d.cast?`style="animation-delay:1.7s"`:'';if(!d.over)main+=`<div class="sense"><div class="lbl">지금 형세</div><p><span>내 몸</span><i class="hb me"><b style="width:${pc(me.hp,me.mh)}%"></b>${dl[1]>0?`<em class="dpop bad" ${cd}>-${dl[1]}</em>`:''}</i>${meSt(me.hp/me.mh)}</p><p><span>상대</span><i class="hb foe ${dl[0]>0?'hit':''}"><b style="width:${pc(f.hp,f.mh)}%"></b>${dl[0]>0?`<em class="dpop" ${cd}>-${dl[0]}</em>`:''}</i>${foeSt(f.hp/f.mh).replace(/\. 한 수면 끝난다/,'')}</p><p><span>남은 기운</span><i class="hb qi"><b style="width:${pc(me.mp,me.mm)}%"></b></i>${qiSt(me.mp,me.mm)}<em> (초식을 쓰면 줄고, 숨을 고르면 찬다)</em></p>${d.bonus?'<p><span>반격 기회</span><b class="crit">다음 공격이 강해진다</b></p>':''}</div>`;
   main+=d.cast?castFx(d.cast):'';d.hitMe=0;d.cast=null;
   setTimeout(()=>{try{const e=document.querySelector('.story .blk:last-child');if(e)e.scrollIntoView({block:'center'})}catch(_){}},60);
   if(d.over)return [main,B('dk','end',d.over==='win'?'쓰러진 상대에게 다가간다':'계속','','go')];
   if(f.beg)return [main,`<div class="lbl">목숨을 구걸한다</div>`+B('dk','spare','살려 보낸다','착하다는 소문이 나서 명성 +3','go')+B('dk','beat','흠씬 두들겨 팬다','돈주머니를 뺏는다. 명성 -1','')+B('dk','hand','묶어서 관아에 넘긴다','사례금을 받고, 의심 -3','')];
   const {top,rest}=duelChoices();let foot='';
   if(d.phase==='def'){const I=INTENT[d.intent],read=canRead(d)&&!(d.intent==='feint'&&!canRead(d));
-    foot+=`<div class="intentbox"><i>${I.ic}</i><div><b>${f.n}의 차례 — ${d.intent==='feint'&&!canRead(d)?'무엇을 노리는지 알 수 없다':I.n}</b><small>${read?`수를 읽었다: ${I.hint}`:'아직 놈의 수를 읽지 못한다'}</small></div></div>`;
+    const hasT=t=>top.some(q=>ARTS[q].t===t),miss=read&&I.best==='step'&&!hasT('step')?' (피할 무공이 없다. 막거나 버텨라)':read&&I.best==='def'&&!hasT('def')?' (막을 무공이 없다. 피하거나 버텨라)':'';
+    const cb=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
+    foot+=`<div class="intentbox"><i>${I.ic}</i><div><b>${f.n}의 차례 — ${d.intent==='feint'&&!canRead(d)?'무엇을 노리는지 알 수 없다':I.n}</b><small>${read?`수를 읽었다: ${I.hint}${miss}`:'아직 놈의 수를 읽지 못한다'}</small></div></div>`;
     foot+=top.map(k=>skBtn(k,'',read&&((I.best==='def'&&ARTS[k].t==='def')||(I.best==='step'&&ARTS[k].t==='step')))).join('');
-    foot+='<div class="seg3 dcol" style="grid-template-columns:1fr 1fr">'+B('dk','counter','맞받아친다',d.intent==='open'||d.intent==='feint'?(read?'지금이 기회':'모험'):'한 대 맞더라도 같이 친다',read&&I.best==='counter'?'go':'')+B('dk','endure','버틴다','기운이 조금 돌아온다','')+'</div>'+B('dauto','','흐름에 맡긴다','끝날 때까지 알아서 싸운다','ghost');
+    foot+='<div class="seg3 dcol" style="grid-template-columns:1fr 1fr">'+B('dk','counter','맞받아친다',(cb?`「${ARTS[cb].n}」로 · `:'맨손으로 · ')+(d.intent==='open'||d.intent==='feint'?(read?'지금이 기회':'모험'):'한 대 맞더라도 같이 친다'),read&&I.best==='counter'?'go':'')+B('dk','endure','버틴다','기운이 조금 돌아온다','')+'</div>'+B('dauto','','흐름에 맡긴다','끝날 때까지 알아서 싸운다','ghost');
     return [main,foot]}
   foot=`<div class="intentbox me"><i>我</i><div><b>나의 차례 — 공격</b><small>${d.bonus?'반격 기회다. 이번 공격이 더 세다':'어떤 초식으로 칠까'}</small></div></div>`+(f.run?B('dk','catch','쫓아가 붙잡는다','놓치면 그대로 도망친다','known'):'');
   foot+=top.map(k=>skBtn(k)).join('');
@@ -2366,7 +2370,7 @@ function epView(){const r=run,ep=r.ep,E=EPS[ep.k],bt=E.beats[ep.bi]||{},cur=ep.l
   setTimeout(()=>{try{const e=document.querySelector('.eplines>*:last-child');if(e)e.scrollIntoView({block:'center'})}catch(_){}},60);
   const atEnd=ep.li>=ep.lines.length-1;
   if(atEnd&&bt.c&&!ep.chosen&&!ep.fail){main+=`<div class="epq">${pf(bt.c)}</div>`;
-    return [main,'<div class="cbgrid">'+bt.o.map((o,i)=>{if(o.if&&!o.if(r,ep))return '';const p=epChance(o.need),ch=o.duel?Ls('대결'):o.need?(o.need.lover?(p?Gn('인연 있음'):Ls('인연 없음')):Object.entries(o.need).map(([s,v])=>`${(r.stat[s]>=v?Gn:Ls)(`${STN2[s][1]} ${v} 필요 (지금 ${r.stat[s]})`)}`).join('')+Nt(`성공할 확률 ${Math.round(p*100)}%`)):Nt('확실');
+    return [main,'<div class="cbgrid">'+bt.o.map((o,i)=>{if(o.if&&!o.if(r,ep))return '';const p=epChance(o.need),ch=o.duel?Ls('대결'):o.need?(o.need.lover?(p?Gn('인연 있음'):Ls('인연 없음')):Object.entries(o.need).map(([s,v])=>`${(r.stat[s]>=v?Gn:Ls)(`${STN2[s][1]} ${v}${[0,1,3,6,7,8].includes(v%10)?'이면':'면'} 반반 (지금 ${r.stat[s]})`)}`).join('')+Nt(`성공할 확률 ${Math.round(p*100)}%`)):Nt('확실');
       return CB('epc',i,o.ic||'行',pf(o.l),o.cost?`${o.cost}냥 든다`:'',ch+(o.cost?Ls(`-${o.cost}냥`):''),'',o.cost&&r.money<o.cost)}).join('')+'</div>']}
   return [main,B('epn','',atEnd?'다음 장면 ▸':'계속 ▸','',atEnd?'go':'')]}
 
@@ -2942,7 +2946,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
    ${artBox(IMG[lk]?lk:(IMG['who_'+meta.draft]?'who_'+meta.draft:'fate'),'이번 생',w.n,w.h,'person')}<p class="line">${w.line}</p>
    <div class="seg3" style="grid-template-columns:1fr 1fr">${B('gender','m','남자','',g==='m'?'sel':'')}${B('gender','f','여자','',g==='f'?'sel':'')}</div>
    <dl class="kv"><dt>얼굴</dt><dd>${LOOKS[g][meta.look]}</dd><dt>지난 생</dt><dd>${w.prev}</dd><dt>이번 생</dt><dd>${w.now}</dd><dt>특징</dt><dd>${w.trait}</dd><dt>타고난 무공</dt><dd>${meta.sarts.map((k,i)=>`<span class="sart ${i===1&&START_RARE.includes(k)?'rare':''}" style="--c:${ARTS[k].c||'#e8b456'}"><i>${ARTS[k].hz}</i>${ARTS[k].n}${i===1&&START_RARE.includes(k)?' <em>희귀</em>':''}</span>`).join('')}</dd>${buff?`<dt>계승</dt><dd style="color:var(--gold)">${buff}</dd>`:''}</dl>
-   ${B('wake','',`${ro(w.n)} 깨어난다`,'','go')}${B('reroll','','다시 뽑기',meta.rerolled?'다 썼다':'광고 자리 · 지금은 무료 1회','ghost',meta.rerolled)}
+   ${B('wake','',`${ro(w.n)} 깨어난다`,'','go')}${B('reroll','','다시 뽑기',meta.rerolled?'다 썼다':'한 판에 한 번 쓸 수 있다','ghost',meta.rerolled)}
    <div class="lbl">회귀자 ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k];return on?`<div class="rc"><i class="seal">${x.h}</i><b>${x.n}</b></div>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
    ${un<8?'<p class="sub">아직 만나지 못한 회귀자가 있다. 어떻게 여는지는 직접 찾아야 한다.</p>':''}
    ${codexEndBox()}
