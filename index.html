@@ -1965,10 +1965,10 @@ function mgTap(v){const r=run,g=r.mg;if(!g)return;
   else if(g.ty==='find'){if(+v===g.ans){if(!g.wrong)g.hits++;pluck(PENT[5+g.round],0,.12)}else{g.wrong=1;g.miss++;pluck(PENT[0],0,.1,.6);save();render();return}g.round++;g.wrong=0;if(g.round>=3)return mgEnd(g.hits);newGrid(g)}
   save();render()}
 const MGMUL=[.7,.95,1.25,1.6],MGWORD=['엉망이었다','그럭저럭','잘했다','대성공!'];
-function mgEnd(score){const r=run,g=r.mg;r.mg=null;r.mgScore=score;r.mgMul=MGFIXED[g.id]?null:MGMUL[score];r.mgWord=`${MGT[g.ty].t} · ${MGWORD[score]}${score!==1&&!MGFIXED[g.id]?` (×${MGMUL[score]})`:''}`;doAct(g.id,1)}
-function mgSkip(){const r=run,g=r.mg;r.mg=null;r.mgScore=1;r.mgMul=MGFIXED[g.id]?null:.9;r.mgWord='대충 했다 (×0.9)';doAct(g.id,1)}
+function mgEnd(score){const r=run,g=r.mg;r.mg=null;r.mgScore=score;r.mgMul=MGFIXED[g.id]?null:MGMUL[score];r.mgWord=`${MGT[g.ty].t} · ${MGWORD[score]}${score!==1&&!MGFIXED[g.id]?` (×${MGMUL[score]})`:''}${g.n>1?' · 닷새 내내':''}`;doAct(g.id,g.n||1)}
+function mgSkip(){const r=run,g=r.mg;r.mg=null;r.mgScore=1;r.mgMul=MGFIXED[g.id]?null:.9;r.mgWord='대충 했다 (×0.9)';doAct(g.id,g.n||1)}
 function mgView(){const r=run,g=r.mg,M=MGT[g.ty],act=ACTNAME[g.id]||(placeActs(r.place||'home').find(a=>a.id===g.id)||{}).n||'';
-  let main=`<div class="mghead"><small>${act}</small><b>${M.t}</b><p>${M.how}</p></div>`,foot='';
+  let main=`<div class="mghead"><small>${act}${g.n>1?' · 닷새 몰아 하기 (이 한 판 점수가 닷새 내내 적용된다)':''}</small><b>${M.t}</b><p>${M.how}</p></div>`,foot='';
   if(g.ty==='fish'){main+=fishView(g);foot=`<button data-a="mgtap" class="go mgtapbtn"><span>낚아챈다</span></button>`}
   else if(g.ty==='cards'){main+=cardsView(g);foot=`<div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="mgtap" data-v="hi" class="go mgtapbtn"><span>높다 ▲</span></button><button data-a="mgtap" data-v="lo" class="go mgtapbtn"><span>낮다 ▼</span></button></div>`}
   else if(['breath','hold','beat','fire','shoot'].includes(g.ty)){mgT0=(typeof performance!=='undefined'?performance.now():Date.now());
@@ -3243,7 +3243,7 @@ const appClick=e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)
   else if(a==='hudback'){if(artSel)artSel=null;else if(treeCat)treeCat=null;else{tab=null;if(run.pendingMonth){monthEnd();return}run.view='home';run.place=null;run.cur=null;run.enc=null;maybeVisit()}save();render()}
   else if(a==='mgtap')mgTap(v);
   else if(a==='mgskip')mgSkip();
-  else if(a==='act5')doAct(v,5);
+  else if(a==='act5'){if(MG[v]&&!MGFIXED[v]&&run.mgMul==null){startMg(v);if(run.mg){run.mg.n=5;save();render()}}else doAct(v,5)}
   else if(a==='lv'){const [t,k]=v.split(':');if(t==='talk')startTalk(k);else if(t==='gift'){run.lv=k;run.view='gift';save();render()}else if(t==='date'){run.lv=k;run.view='datepick';save();render()}else if(t==='conf')confess(k)}
   else if(a==='reply')reply(v);
   else if(a==='topic')talkTopic(v);
