@@ -357,6 +357,63 @@ button.vowc:disabled{opacity:.55}button.vowc:disabled .vimg img{filter:grayscale
 .pcard .pnext small{font-size:12px;color:var(--c)}.pcard .pnext b{font-size:16px}.pcard .pnext span{font-size:13px;color:var(--dim)}.pcard .pnext .plack{color:#ffb38a}
 .pcard .pfoot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--faint)}.pcard .pfoot b{color:var(--fg)}.pcard .pfoot .tiny{color:var(--faint)}
 .actsec.pathsec{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}.actsec.pathsec .ash{color:var(--c)}
+/* ── 12/4 분위기 다듬기: 먹빛 밤 · 등불 · 먼 산 ── */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(120% 55% at 50% -8%,rgba(204,68,49,.16),rgba(232,180,86,.05) 45%,transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V78c30-10 52-30 78-28s38 22 62 18 40-38 70-40 44 30 70 32 46-18 70-16 34 14 50 18v58z' fill='%23181410'/%3E%3Cpath d='M0 120V96c40-6 70-22 104-18s52 18 86 14 56-22 92-20 72 20 118 16v32z' fill='%23130f0c'/%3E%3C/svg%3E") bottom/100% 26vh no-repeat,
+    radial-gradient(140% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+html{background:var(--ink)}
+body{background:transparent}
+#app::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hud{background:transparent}
+body::before{background:rgba(15,13,11,.92)}
+
+/* 브라우저가 그리는 것도 우리 색으로 */
+::selection{background:rgba(204,68,49,.55);color:#fff8ee}
+html{scrollbar-color:#4a3d30 transparent;scrollbar-width:thin;caret-color:var(--gold);-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#4a3d30;border-radius:3px}::-webkit-scrollbar-track{background:transparent}
+
+/* 단추: 나무판 같은 손맛 */
+button{background:linear-gradient(180deg,#2d261f,#211b16);border-color:#43382d;
+  box-shadow:inset 0 1px 0 rgba(255,236,210,.07),0 3px 8px -3px rgba(0,0,0,.55);
+  transition:border-color .18s,transform .08s,box-shadow .18s,background-color .18s}
+button:hover:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,236,210,.1),0 4px 14px -4px rgba(232,180,86,.28)}
+button:active:not(:disabled){box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
+button.ghost,button.tiny{background:transparent;box-shadow:none}
+button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180,86,.07))}
+.tabs button{background:linear-gradient(180deg,#29221c,#1c1713)}
+
+/* 카드: 한 겹 그림자와 위쪽 빛 */
+.box,.danbox,.pcard,.memo,.ladder,.facts div{box-shadow:inset 0 1px 0 rgba(255,236,210,.045),0 10px 24px -16px rgba(0,0,0,.85)}
+.box,.danbox{background:linear-gradient(175deg,#1f1a15,#17130f 80%)}
+.art{box-shadow:0 18px 34px -18px rgba(0,0,0,.9),0 0 0 1px rgba(232,180,86,.1)}
+.art .cap{background:linear-gradient(180deg,transparent,rgba(10,8,6,.55) 35%,rgba(10,8,6,.94))}
+.art .title{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.tile{box-shadow:0 8px 18px -12px rgba(0,0,0,.9)}
+.tile img{transition:opacity .25s,transform .4s}
+.tile:hover img{opacity:1;transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:45% 0 0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(8,6,4,.82))}
+.tile .tn,.tile .mk,.tile .npcs{z-index:1}
+.tile .npcs{top:6px;bottom:auto;right:6px;flex-direction:column}
+.tile .npcs .seal{box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.tile .tn{right:30px;bottom:7px}
+
+/* 굵은 왼쪽 줄 대신 은은한 바탕 */
+.pcard .pnext{border-left:0;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 32%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,rgba(0,0,0,.3)),rgba(0,0,0,.25))}
+.story .blk.now,.blk.now{border-left:0;padding:10px 12px;border-radius:12px;background:linear-gradient(160deg,rgba(232,180,86,.1),rgba(232,180,86,.02));box-shadow:0 0 0 1px rgba(232,180,86,.22)}
+
+/* 수련점 줄이 쪼개지던 것 */
+.row .grow small b{display:inline;font-size:inherit}
+.row .grow small .spbar{flex:none;width:64px}
+.row{padding-block:2px}
+
+/* 소제목 아래 붓 한 획 */
+.box>.lbl:first-child,.cathead{position:relative}
+.hrow .nm{font-family:var(--title);font-weight:var(--tw);font-size:26px;line-height:1.1;letter-spacing:.01em;color:#fbf3e4;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hmenu{font-size:0!important;width:40px!important;height:40px;min-height:0!important;padding:0!important;display:grid!important;place-items:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8b456' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 7h14M5 12h10M5 17h14'/%3E%3C/svg%3E") center/22px no-repeat,linear-gradient(180deg,#29221c,#1c1713)!important;border:1px solid #43382d!important;border-radius:12px!important}
+.pill{background:linear-gradient(180deg,#221c17,#1a1511);box-shadow:inset 0 1px 0 rgba(255,236,210,.05)}
 </style>
 
 <div id="app"></div>
