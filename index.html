@@ -1814,7 +1814,7 @@ function duelChoices(){const r=run,d=r.duel,me=d.me,f=d.f,T=k=>ARTS[k].t,all=Obj
   const atk=all.filter(k=>T(k)==='atk'||T(k)==='ult').sort((a,b)=>sc(b)-sc(a)),hl=all.find(k=>T(k)==='heal');
   const top=[...atk.slice(0,3),...(hl&&me.hp<me.mh*.6?[hl]:[])];return {top,rest:atk.filter(k=>!top.includes(k))}}
 function artVerb(k){const a=ARTS[k],e=a.ef||{};if(a.t==='ult')return `${qro(a.n)} 승부를 건다`;if(a.t==='def')return `${qro(a.n)} 막는다`;if(a.t==='step')return `${qro(a.n)} 피한다`;if(a.t==='heal')return `${qro(a.n)} 숨을 돌린다`;
-  return `${qro(a.n)} ${e.pierce?'꿰뚫는다':e.stun?'내리친다':e.poison?'독을 먹인다':e.bleed?(['fist','fire'].includes(catOf(k))?'후려친다':'벤다'):e.dodge?'베고 빠진다':'친다'}`}
+  return `${qro(a.n)} ${e.pierce?'꿰뚫는다':e.stun?'내리친다':e.poison?'독을 먹인다':e.bleed?(['fist','fire'].includes(catOf(k))?'후려친다':'벤다'):e.dodge?(['fist','fire','ice','poison'].includes(catOf(k))?'치고 빠진다':'베고 빠진다'):'친다'}`}
 const EFN={stun:'휘청',bleed:'출혈',poison:'중독',pierce:'방어 무시',drain:'흡수',heal:'회복'};
 function skInfo(k){const a=ARTS[k],e=a.ef||{},c=artCost(k);if(a.t==='def')return `막기 ${Math.round((e.guard||.5)*100)}% · 기운 ${c}`;if(a.t==='step')return `피하기 ${Math.round((e.dodge||.4)*100)}% · 기운 ${c}`;const x=Object.keys(EFN).filter(q=>e[q]).map(q=>EFN[q]).slice(0,2);return `위력 ${a.pw||85} · 기운 ${c}${x.length?' · '+x.join('·'):''}${k==='gs_coin'?' · 돈이 많을수록 세다':''}`}
 function skBtn(k,hint,good){const r=run,d=r.duel,a=ARTS[k],c=artCost(k),lack=d.me.mp<c;return `<button data-a="dk" data-v="${k}" class="sk ${a.t} ${good?'good':''}" style="--c:${a.c}" ${lack?'disabled':''}><b><i>${a.hz}</i>${artVerb(k)}</b><small>${lack?`기운이 모자라다 (기운 ${c} 필요)`:hint||`${skInfo(k)} · ${MSTEP(r.arts[k])}`}</small></button>`}
@@ -1836,7 +1836,7 @@ function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
     return [main,foot]}
   foot=`<div class="intentbox me"><i>我</i><div><b>나의 차례 — 공격</b><small>${d.bonus?'반격 기회다. 이번 공격이 더 세다':'어떤 초식으로 칠까'}</small></div></div>`+(f.run?B('dk','catch','쫓아가 붙잡는다','놓치면 그대로 도망친다','known'):'');
   {const ALL=[...top,...rest],G={};ALL.forEach(k=>{const c=ARTS[k].t==='heal'?'heal':catOf(k);(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
-   if(!d.cat||!G[d.cat])d.cat=G[r.lastDcat]?r.lastDcat:cs.length?(ALL.length?(ARTS[ALL[0]].t==='heal'?'heal':catOf(ALL[0])):cs[0]):null;
+   if(!d.cat||!G[d.cat])d.cat=cs.length?(ALL.length?(ARTS[ALL[0]].t==='heal'?'heal':catOf(ALL[0])):cs[0]):null;
    if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=c==='heal'?{h:'回',n:'회복'}:(CATM[c]||{h:'?',n:c}),ok=G[c].some(k=>me.mp>=artCost(k));return `<button data-a="dcat" data-v="${c}" class="${d.cat===c?'sel':''} ${ok?'':'dim'}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
    if(d.cat&&G[d.cat])foot+=G[d.cat].map(k=>skBtn(k)).join('');}
   if(!top.length||[...top,...rest].every(k=>me.mp<artCost(k)))foot+=B('dk','basic','맨손으로 친다','기운이 안 든다 · 약하다','go');
