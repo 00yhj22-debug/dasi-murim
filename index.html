@@ -1222,7 +1222,7 @@ function art(key,hz,small){
 const SND={c:null,amb:null};
 function ac(){if(!meta||!meta.snd)return null;try{if(!SND.c){const A=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);if(!A)return null;SND.c=new A()}if(SND.hid)return null;if(SND.c.state==='suspended')SND.c.resume();return SND.c}catch(e){return null}}
 /* 12/4 · 게임 화면을 벗어나면 소리를 멈추고, 돌아오면 다시 켠다 */
-try{const sndHide=h=>{try{if(h){SND.hid=1;if(BGM.t){clearInterval(BGM.t);BGM.t=null;BGM.was=1}if(SND.c&&SND.c.state==='running')SND.c.suspend()}else{SND.hid=0;if(SND.c&&SND.c.state==='suspended')SND.c.resume();if(BGM.was&&meta&&meta.snd&&meta.bgm){BGM.was=0;bgmStart()}}}catch(_){}};document.addEventListener('visibilitychange',()=>sndHide(document.hidden));window.addEventListener('pagehide',()=>sndHide(true));window.addEventListener('blur',()=>{if(document.hidden)sndHide(true)})}catch(_){}
+try{const sndHide=h=>{try{if(h){SND.hid=1;if(BGM.t){clearInterval(BGM.t);BGM.t=null;BGM.was=1}try{if(SND.amb){SND.amb.n.stop();SND.amb=null;SND.ambWas=1}}catch(_){}if(SND.c&&SND.c.state!=='closed')SND.c.suspend()}else{SND.hid=0;if(SND.c&&SND.c.state==='suspended')SND.c.resume();if(BGM.was&&meta&&meta.snd&&meta.bgm){BGM.was=0;bgmStart()}if(SND.ambWas&&run&&!run.over&&meta&&meta.snd){SND.ambWas=0;try{wind(true)}catch(_){}}}}catch(_){}};document.addEventListener('visibilitychange',()=>sndHide(document.hidden));document.addEventListener('freeze',()=>sndHide(true));window.addEventListener('pageshow',()=>{if(!document.hidden)sndHide(false)});setInterval(()=>{try{if(document.hidden&&!SND.hid)sndHide(true)}catch(_){}},1500);window.addEventListener('pagehide',()=>sndHide(true));window.addEventListener('blur',()=>{if(document.hidden)sndHide(true)})}catch(_){}
 const PENT=[196,220,262,294,330,392,440,523,587,659];
 function pluck(f,at=0,vol=.16,dur=1.4){const c=ac();if(!c)return;const t=c.currentTime+at;const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
   o.type='triangle';o2.type='sine';o.frequency.setValueAtTime(f,t);o2.frequency.setValueAtTime(f*2.005,t);o.frequency.setValueAtTime(f,t+.18);o.frequency.linearRampToValueAtTime(f*1.035,t+.38);o.frequency.linearRampToValueAtTime(f,t+.6);
@@ -3048,19 +3048,25 @@ CATS.push({k:'my',n:'나의 무공',h:'我',c:'#ffd76a',st:'wis',d:'익힌 무�
 let fuseSel=[];const FUSE_SP=5;
 function myReg(){const r=run;if(!r||!r.myDefs)return;for(const k in r.myDefs)if(!ARTS[k]){ARTS[k]=r.myDefs[k];ART_CAT[k]='my'}}
 const shortN=n=>n.replace(/^청운검법 (비전 )?제\d식 · /,'').replace(/[「」\s·]/g,'').slice(0,2);
-function fusePlan(a,b){const A=ARTS[a],Bx=ARTS[b];if(!A||!Bx)return null;const id='my_'+[a,b].sort().join('_');
+function fusePlan(a,b){const A=ARTS[a],Bx=ARTS[b];if(!A||!Bx||a===b)return null;const id='my_'+[a,b].sort().join('_');
   const ef={};[A.ef||{},Bx.ef||{}].forEach(e=>{for(const q in e)ef[q]=Math.max(ef[q]||0,e[q])});
-  const t=A.t==='ult'||Bx.t==='ult'?'ult':'atk',hi=Math.max(A.pw||85,Bx.pw||85),lo=Math.min(A.pw||85,Bx.pw||85);
-  const suf=t==='ult'?'멸':pick(['결','섬','파','류']);
-  return {id,def:{n:shortN(A.n)+shortN(Bx.n)+suf,hz:(A.hz||'?')[0]+(Bx.hz||'?')[0],sch:'나의 무공',t,rq:Math.max(A.rq||0,Bx.rq||0),mp:Math.max(2,Math.round(((A.mp||3)+(Bx.mp||3))*.6)),pw:Math.round(hi*1.1+lo*.15),ef,c:A.c||'#ffd76a',
-   d:`「${A.n}」과 「${Bx.n}」을 섞어 내가 처음 만든 초식. 두 무공의 좋은 점을 함께 쓴다.`,how:'무공 합성'}}}
-function fuseCand(){const r=run;return Object.keys(r.arts||{}).filter(k=>ARTS[k]&&['atk','ult'].includes(ARTS[k].t)&&artLv(k)>=2)}
+  const T=[A.t,Bx.t],has=x=>T.includes(x),pw=x=>x.pw||85;let t,pwv,mp=Math.max(2,Math.round(((A.mp||3)+(Bx.mp||3))*.6)),note='';
+  if(has('ult')||has('atk')){t=has('ult')?'ult':'atk';const at=[A,Bx].filter(x=>x.t==='atk'||x.t==='ult'),hi=Math.max(...at.map(pw)),lo=at.length>1?Math.min(...at.map(pw)):0;pwv=Math.round(hi*1.1+lo*.15);
+    const other=[A,Bx].find(x=>x.t!=='atk'&&x.t!=='ult');if(other){if(other.t==='def'){pwv+=12;note='단단한 몸을 실어 더 무겁다'}else if(other.t==='step'){mp=Math.max(2,mp-2);note='발놀림을 섞어 기운이 덜 든다'}else{ef.drain=Math.max(ef.drain||0,.15);note='기운을 다스려 때린 만큼 몸이 낫는다'}}}
+  else if(has('def')){t='def';ef.guard=Math.min(.9,Math.max((A.ef||{}).guard||.5,(Bx.ef||{}).guard||.5)+.1);if(has('step'))ef.dodge=Math.max(ef.dodge||0,.2);note='더 단단히 막아 낸다'}
+  else if(has('step')){t='step';ef.dodge=Math.min(.9,Math.max((A.ef||{}).dodge||.4,(Bx.ef||{}).dodge||.4)+.1);note='더 잘 피한다'}
+  else{t='heal';ef.heal=Math.max(ef.heal||0,.25);note='기운을 돌려 몸을 크게 고친다'}
+  const suf=t==='ult'?'멸':t==='def'?'벽':t==='step'?'영':t==='heal'?'생':pick(['결','섬','파','류']);
+  let s1=shortN(A.n),s2=shortN(Bx.n);if(s1===s2)s2=Bx.n.replace(/[「」\s·]/g,'').slice(-2);if(s1===s2)s2='';
+  return {id,def:{n:s1+s2+suf,hz:(A.hz||'?')[0]+(Bx.hz||'?')[0],sch:'나의 무공',t,rq:Math.max(A.rq||0,Bx.rq||0),mp,pw:pwv||0,ef,c:A.c||'#ffd76a',
+   d:`「${A.n}」과 「${Bx.n}」을 섞어 내가 처음 만든 초식. ${note||'두 무공의 좋은 점을 함께 쓴다'}.`,how:'무공 합성'}}}
+function fuseCand(){const r=run;return Object.keys(r.arts||{}).filter(k=>ARTS[k])}
 function fuseBox(){const r=run,C=fuseCand();fuseSel=fuseSel.filter(k=>C.includes(k));
-  let h=`<div class="box fuse"><div class="lbl">무공 합성 · 수련점 ${FUSE_SP}점</div><p class="sub">2단계(소성) 이상 익힌 공격 무공 두 개를 고르면, 둘을 섞은 나만의 초식이 생긴다. 두 무공의 위력을 살리고 특수 효과를 모두 가진다.</p>`;
-  if(C.length<2)return h+`<p class="sub" style="color:var(--gold)">아직 고를 무공이 모자라다. 공격 무공 두 개를 2단계까지 올리면 열린다. (지금 ${C.length}개)</p></div>`;
+  let h=`<div class="box fuse"><div class="lbl">무공 합성 · 수련점 ${FUSE_SP}점</div><p class="sub">익힌 무공 두 개를 고르면, 무엇이든 둘을 섞은 나만의 초식이 생긴다. 공격끼리는 더 센 공격, 막기끼리는 더 단단한 막기, 심법끼리는 회복 기술이 된다. 특수 효과는 모두 가진다.</p>`;
+  if(C.length<2)return h+`<p class="sub" style="color:var(--gold)">무공을 두 개 이상 익히면 열린다. (지금 ${C.length}개)</p></div>`;
   h+=`<div class="fchips">${C.map(k=>`<button data-a="fsel" data-v="${k}" class="${fuseSel.includes(k)?'sel':''}"><i style="color:${ARTS[k].c||'#fff'}">${ARTS[k].hz}</i><span>${ARTS[k].n.replace(/^청운검법 /,'')}</span></button>`).join('')}</div>`;
   if(fuseSel.length===2){const P=fusePlan(fuseSel[0],fuseSel[1]);const had=knowArt(P.id)||(r.myDefs||{})[P.id];
-    h+=`<div class="memo" style="margin-top:8px"><i style="color:${P.def.c}">${P.def.hz}</i><div><p><b>${had?(ARTS[P.id]||P.def).n:P.def.n}</b> · ${P.def.t==='ult'?'승부수':'공격'}</p><small>${had?'이미 만든 초식이다':`위력 ${P.def.pw} · 기운 ${P.def.mp}${Object.keys(P.def.ef).length?' · '+Object.keys(P.def.ef).map(q=>EFN[q]).filter(Boolean).join('·'):''}`}</small></div></div>`;
+    h+=`<div class="memo" style="margin-top:8px"><i style="color:${P.def.c}">${P.def.hz}</i><div><p><b>${had?(ARTS[P.id]||P.def).n:P.def.n}</b> · ${({ult:'승부수',atk:'공격',def:'막기',step:'피하기',heal:'회복'})[P.def.t]}</p><small>${had?'이미 만든 초식이다':(P.def.t==='def'?`막기 ${Math.round(P.def.ef.guard*100)}%`:P.def.t==='step'?`피하기 ${Math.round(P.def.ef.dodge*100)}%`:P.def.t==='heal'?`몸 ${Math.round(P.def.ef.heal*100)}% 회복`:`위력 ${P.def.pw}`)+` · 기운 ${P.def.mp}${Object.keys(P.def.ef).filter(q=>EFN[q]).length?' · '+Object.keys(P.def.ef).map(q=>EFN[q]).filter(Boolean).join('·'):''}<br>${P.def.d.split('. ').slice(1).join('. ')}`}</small></div></div>`;
     h+=B('fuse','',had?'이미 만든 초식':`합성한다 (수련점 ${FUSE_SP}점)`,had?'':'하루를 쓴다','go',had||r.sp<FUSE_SP)}
   else h+=`<p class="sub">섞을 무공 ${2-fuseSel.length}개를 더 고른다.</p>`;
   return h+'</div>'}
