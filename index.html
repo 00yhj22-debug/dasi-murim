@@ -414,6 +414,8 @@ button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180
 .hrow .nm{font-family:var(--title);font-weight:var(--tw);font-size:26px;line-height:1.1;letter-spacing:.01em;color:#fbf3e4;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .hmenu{font-size:0!important;width:40px!important;height:40px;min-height:0!important;padding:0!important;display:grid!important;place-items:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8b456' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M5 7h14M5 12h10M5 17h14'/%3E%3C/svg%3E") center/22px no-repeat,linear-gradient(180deg,#29221c,#1c1713)!important;border:1px solid #43382d!important;border-radius:12px!important}
 .pill{background:linear-gradient(180deg,#221c17,#1a1511);box-shadow:inset 0 1px 0 rgba(255,236,210,.05)}
+.sk.cool{opacity:.55;filter:saturate(.4)}
+.sk .cdt{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#cfe3ff;background:rgba(120,160,220,.18);border:1px solid rgba(150,185,235,.4);vertical-align:2px}
 </style>
 
 <div id="app"></div>
@@ -1719,7 +1721,7 @@ function pStats(){const r=run,q=Math.min(r.qi,150),wp=bestWeapon();
   return {hp:Math.round((80+r.gy*45+q*.5+(has('armor')?40:0)+((r.stat||{}).str||3)*4)*(knowArt('mt_sutra')?1.2:1)),mp:Math.round(20+r.gy*10+q*.8),atk:Math.round((12+r.gy*9+(wp?ITEMS[wp].fb*6:0)+(r.flags.master?3:0))*(mod('fight')?1.35:1))}}
 function foe(lv,n,hz){lv=clamp(lv,0,5);const hp=100+lv*95;return {lv,n,hz:hz||'敵',hp,mh:hp,atk:10+lv*10,def:lv*4,charge:0,stun:0,bleed:0,bt:0,poison:0,pt:0}}
 const artCost=k=>Math.max(1,Math.round((ARTS[k].mp||0)*(1-(run.arts[k]||0)/250)));
-const usable=()=>Object.keys(run.arts).filter(k=>ARTS[k].t!=='mind'&&run.gy>=ARTS[k].rq&&run.duel&&run.duel.me.mp>=artCost(k));
+const usable=()=>Object.keys(run.arts).filter(k=>ARTS[k].t!=='mind'&&run.gy>=ARTS[k].rq&&run.duel&&run.duel.me.mp>=artCost(k)&&cdReady(k));
 function startDuel(o){const r=run,p=pStats(),f=foe(o.lv,o.n,o.hz);if(o.hpMul)f.hp=f.mh=Math.round(f.mh*o.hpMul);if(o.atkMul)f.atk=Math.round(f.atk*o.atkMul);
   if(!o.boss&&fearOf(f.lv)>=2){f.fear=1;f.atk=Math.round(f.atk*.75);if(o.chase)f.run=1}
   r.dsnap=r.dsnap||snap();r.duel={story:[{h:'',lines:duelOpen(o,f)}],over:null,more:false,f,key:o.key||o.n,s:o.s||'road',t:o.t||o.n,me:{hp:p.hp,mh:p.hp,mp:p.mp,mm:p.mp,guard:0,dodge:0,refl:0},log:[o.chase?`${jo(f.n,'이','가')} 등을 보이고 달아난다. 쫓아가 붙잡아야 한다!`:(o.b||`${jo(f.n,'이','가')} 앞을 막았다.`)].concat(f.fear&&!o.chase?[`<b style="color:#9ad0ff">${f.n}의 칼끝이 떨린다. 겁을 먹었다.</b>`]:[]),turn:1,ctx:o.ctx||{},used:{},cast:null,boss:!!o.boss,auto:false};
@@ -1784,11 +1786,11 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
     const out=[hitW(dmg/f.mh,crit)];const yb=k2&&['ice','poison'].includes(catOf(k2))?(r.stat.yin-3)*.01:0;
     const LM=k2?lvMul(k2):1;if(ef.stun&&rnd()<ef.stun*LM+yb){f.stun=1;out.push(`${fn} 휘청이며 중심을 잃었다.`)}if(ef.bleed){f.bleed=Math.max(f.bleed,Math.round(ef.bleed*LM));f.bt=3}if(ef.poison){f.poison=Math.max(f.poison,Math.round(ef.poison*LM));f.pt=4;out.push('독이 몸속으로 스몄다.')}
     if(ef.drain){me.hp=Math.min(me.mh,me.hp+Math.round(dmg*ef.drain));out.push('놈의 기운이 손끝으로 빨려 든다.')}return out.join(' ')};
-  const useArt=k2=>{const a=ARTS[k2],cost=artCost(k2);if(me.mp<cost||r.gy<a.rq)return null;me.mp-=cost;d.cast={k:k2,hz:a.hz,n:a.n,c:a.c||'#fff',ult:a.t==='ult',st:mName(r.arts[k2])};d.used[k2]=(d.used[k2]||0)+1;(r.artUse=r.artUse||{})[k2]=(r.artUse[k2]||0)+1;practice(k2,.45);try{sfx.skill(k2,a.t==='ult')}catch(_){sfx.slash(a.t==='ult')}return a};
+  const useArt=k2=>{const a=ARTS[k2],cost=artCost(k2);if(me.mp<cost||r.gy<a.rq||!cdReady(k2))return null;me.mp-=cost;(d.cd=d.cd||{})[k2]=(d.turn||1)+1+cdOf(k2);d.cast={k:k2,hz:a.hz,n:a.n,c:a.c||'#fff',ult:a.t==='ult',st:mName(r.arts[k2])};d.used[k2]=(d.used[k2]||0)+1;(r.artUse=r.artUse||{})[k2]=(r.artUse[k2]||0)+1;practice(k2,.45);try{sfx.skill(k2,a.t==='ult')}catch(_){sfx.slash(a.t==='ult')}return a};
   const nmOf=a=>`<b style="color:${a.c}">${qn(a.n)}</b>`;
   /* ── 적의 차례: 대응 ── */
   if(d.phase==='def'){const I=INTENT[d.intent],it=d.intent;let dmgMul=I.mul,head='',perfect=false;
-    if(k==='counter'){const best=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
+    if(k==='counter'){const best=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)&&cdReady(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
       const cm=it==='open'?1.3:it==='feint'?1:.45;let line;if(best){const a=useArt(best);line=`${nmOf(a)}으로 맞받아쳤다! ${strike(a,best,cm)}`}else{sfx.slash(false,1);line=`맨손으로 맞받아쳤다. ${strike({pw:85},null,cm)}`}
       L.push(line);perfect=it==='open'||it==='feint';if(it==='open')dmgMul=0;else if(it==='feint')dmgMul=.3;else{dmgMul*=1.25;L.push('<b style="color:#ff9a7a">무리한 맞받아치기였다. 놈의 칼이 그대로 들어온다.</b>')}}
     else if(k==='endure'){me.mp=Math.min(me.mm,me.mp+Math.round(me.mm*.08));L.push('이를 악물고 버틴다.');me.guard=.15}
@@ -1878,11 +1880,15 @@ function artVerb(k){const a=ARTS[k],e=a.ef||{};if(a.t==='ult')return `${qro(a.n)
 const lvMul=k=>1+.12*mStage((run.arts||{})[k]||0);
 const MFLAV=['','',' 손에 익은 동작이다.',' 기술이 몸과 하나가 됐다.',' 생각보다 몸이 먼저 움직였다.'];
 const EFN={stun:'휘청',bleed:'출혈',poison:'중독',pierce:'방어 무시',drain:'흡수',heal:'회복'};
+/* 초식 재사용 대기: 쓰면 1~2턴(합) 쉰다 (승부수·회복·센 초식 2턴, 나머지 1턴). 턴 = 공격과 막기 한 번씩 */
+function cdOf(k){const a=ARTS[k];if(!a)return 0;const e=a.ef||{};if(a.t==='ult'||a.t==='heal')return 2;if(a.t==='atk'&&((a.pw||85)>=150||(e.stun||0)>=.3))return 2;return 1}
+function cdLeft(k){const d=run&&run.duel;if(!d||!d.cd||!d.cd[k])return 0;return Math.max(0,d.cd[k]-(d.turn||1))}
+function cdReady(k){return cdLeft(k)<=0}
 function skInfo(k){const a=ARTS[k],e=a.ef||{},c=artCost(k),st=mStage((run.arts||{})[k]||0),LM=1+.12*st,GM=1+.06*st;
   if(a.t==='def')return `막기 ${Math.min(95,Math.round((e.guard||.5)*GM*100))}% · 기운 ${c}`;if(a.t==='step')return `피하기 ${Math.min(95,Math.round((e.dodge||.4)*GM*100))}% · 기운 ${c}`;
   const pw=Math.round((a.pw||85)*(1+((run.arts||{})[k]||0)*.005)),x=[];if(e.stun)x.push(`휘청 ${Math.round(e.stun*LM*100)}%`);if(e.bleed)x.push(`출혈 ${Math.round(e.bleed*LM)}`);if(e.poison)x.push(`중독 ${Math.round(e.poison*LM)}`);if(e.pierce)x.push('방어 무시');if(e.drain)x.push('흡수');
   return `위력 ${pw}${pw>(a.pw||85)?`(+${pw-(a.pw||85)})`:''} · 기운 ${c}${x.length?' · '+x.slice(0,2).join(' · '):''}${k==='gs_coin'?' · 돈이 많을수록 세다':''}`}
-function skBtn(k,hint,good){const r=run,d=r.duel,a=ARTS[k],c=artCost(k),lack=d.me.mp<c;return `<button data-a="dk" data-v="${k}" class="sk ${a.t} ${good?'good':''}" style="--c:${a.c}" ${lack?'disabled':''}><b><i>${a.hz}</i>${artVerb(k)}</b><small>${lack?`기운이 모자라다 (기운 ${c} 필요)`:hint||`${skInfo(k)} · ${MSTEP(r.arts[k])}`}</small></button>`}
+function skBtn(k,hint,good){const r=run,d=r.duel,a=ARTS[k],c=artCost(k),lack=d.me.mp<c,cl=cdLeft(k);return `<button data-a="dk" data-v="${k}" class="sk ${a.t} ${good&&!cl?'good':''} ${cl?'cool':''}" style="--c:${a.c}" ${lack||cl?'disabled':''}><b><i>${a.hz}</i>${artVerb(k)}${cl?`<em class="cdt">${cl}턴 쉼</em>`:''}</b><small>${cl?`초식을 거두는 중 · ${cl}턴 뒤에 다시 쓸 수 있다`:lack?`기운이 모자라다 (기운 ${c} 필요)`:hint||`${skInfo(k)} · 쓰면 ${cdOf(k)}턴 쉼 · ${MSTEP(r.arts[k])}`}</small></button>`}
 function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
   const blocks=d.story.slice(-3),old=d.story.length>3;
   let main=artBox(d.boss?'demon':fightArt(d.key),d.over?'승부':`${NUM[d.turn-1]||d.turn+'번째'} 합`,d.t,f.hz,'mini danger')+`<div class="story ${d.hitMe?'shake':''}">${old?'<p class="old">……</p>':''}${blocks.map((b,i)=>`<div class="blk ${i<blocks.length-1?'old':'now'}">${b.h?`<div class="th">${b.h} 합</div>`:''}${b.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('')}</div>`;
@@ -1894,7 +1900,7 @@ function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
   const {top,rest}=duelChoices();let foot='';
   if(d.phase==='def'){const I=INTENT[d.intent],read=canRead(d)&&!(d.intent==='feint'&&!canRead(d));
     const hasT=t=>top.some(q=>ARTS[q].t===t),miss=read&&I.best==='step'&&!hasT('step')?' (피할 무공이 없다. 막거나 버텨라)':read&&I.best==='def'&&!hasT('def')?' (막을 무공이 없다. 피하거나 버텨라)':'';
-    const cb=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
+    const cb=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)&&cdReady(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
     foot+=`<div class="intentbox"><i>${I.ic}</i><div><b>${f.n}의 차례 — ${d.intent==='feint'&&!canRead(d)?'무엇을 노리는지 알 수 없다':I.n}</b><small>${read?`수를 읽었다: ${I.hint}${miss}`:'아직 놈의 수를 읽지 못한다'}</small></div></div>`;
     {const DA=Object.keys(r.arts).filter(k=>ARTS[k]&&['def','step'].includes(ARTS[k].t)&&r.gy>=(ARTS[k].rq||0)),G={};DA.forEach(k=>{const c=catOf(k);(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
      const want=read?(I.best==='step'?'step':I.best==='def'?'guard':null):null;if(!d.dcat||!G[d.dcat])d.dcat=want&&G[want]?want:cs[0];
@@ -1906,9 +1912,9 @@ function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
   foot=`<div class="intentbox me"><i>我</i><div><b>나의 차례 — 공격</b><small>${d.bonus?'반격 기회다. 이번 공격이 더 세다':'어떤 초식으로 칠까'}</small></div></div>`+(f.run?B('dk','catch','쫓아가 붙잡는다','놓치면 그대로 도망친다','known'):'');
   {const ALL=[...top,...rest],G={};ALL.forEach(k=>{const c=ARTS[k].t==='heal'?'heal':catOf(k);(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
    if(!d.cat||!G[d.cat])d.cat=cs.length?(ALL.length?(ARTS[ALL[0]].t==='heal'?'heal':catOf(ALL[0])):cs[0]):null;
-   if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=c==='heal'?{h:'回',n:'회복'}:(CATM[c]||{h:'?',n:c}),ok=G[c].some(k=>me.mp>=artCost(k));return `<button data-a="dcat" data-v="${c}" class="${d.cat===c?'sel':''} ${ok?'':'dim'}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
+   if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=c==='heal'?{h:'回',n:'회복'}:(CATM[c]||{h:'?',n:c}),ok=G[c].some(k=>me.mp>=artCost(k)&&cdReady(k));return `<button data-a="dcat" data-v="${c}" class="${d.cat===c?'sel':''} ${ok?'':'dim'}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
    if(d.cat&&G[d.cat]){const mx=Math.max(...cs.map(c=>G[c].length));foot+=`<div class="dsk" style="min-height:${cs.length>1?mx*82:0}px">${G[d.cat].map(k=>skBtn(k)).join('')}</div>`}}
-  if(!top.length||[...top,...rest].every(k=>me.mp<artCost(k)))foot+=B('dk','basic','맨손으로 친다','기운이 안 든다 · 약하다','go');
+  if(!top.length||[...top,...rest].every(k=>me.mp<artCost(k)||!cdReady(k)))foot+=B('dk','basic','맨손으로 친다','기운이 안 든다 · 약하다 · 쉬는 턴 없음','go');
   foot+=`<div class="seg3 dcol" style="grid-template-columns:repeat(${d.boss?2:3},1fr)">${B('dk','rest','숨을 고른다','기운을 채운다')}${d.boss?'':B('dk','flee','물러난다','')}${B('dauto','','흐름에 맡긴다','알아서 끝까지 싸운다')}</div>`;
   return [main,foot]}
 const vText=v=>typeof v.b==='function'?v.b(run):v.b;
@@ -3114,7 +3120,7 @@ quizGen=(orig=>function(g){const lv=Math.min(2,Math.floor((meta.runs||0)/3));
 
 /* ── 8. 무공 합성: 익힌 공격 무공 둘을 섞어 '나의 무공'을 만든다 ── */
 CATS.push({k:'my',n:'나의 무공',h:'我',c:'#ffd76a',st:'wis',d:'익힌 무공 둘을 섞어 내가 만든 초식. 무공 합성으로 생긴다.'});CATM.my=CATS[CATS.length-1];
-let fuseSel=[];const FUSE_SP=5;
+let fuseSel=[];const FUSE_SP=5;const joP=(n,a,b)=>jo(n,a,b).slice(n.length);
 function myReg(){const r=run;if(!r||!r.myDefs)return;for(const k in r.myDefs)if(!ARTS[k]){ARTS[k]=r.myDefs[k];ART_CAT[k]='my'}}
 const shortN=n=>n.replace(/^청운검법 (비전 )?제\d식 · /,'').replace(/[「」\s·]/g,'').slice(0,2);
 function fusePlan(a,b){const A=ARTS[a],Bx=ARTS[b];if(!A||!Bx||a===b)return null;const id='my_'+[a,b].sort().join('_');
@@ -3128,23 +3134,23 @@ function fusePlan(a,b){const A=ARTS[a],Bx=ARTS[b];if(!A||!Bx||a===b)return null;
   const suf=t==='ult'?'멸':t==='def'?'벽':t==='step'?'영':t==='heal'?'생':pick(['결','섬','파','류']);
   let s1=shortN(A.n),s2=shortN(Bx.n);if(s1===s2)s2=Bx.n.replace(/[「」\s·]/g,'').slice(-2);if(s1===s2)s2='';
   return {id,def:{n:s1+s2+suf,hz:(A.hz||'?')[0]+(Bx.hz||'?')[0],sch:'나의 무공',t,rq:Math.max(A.rq||0,Bx.rq||0),mp,pw:pwv||0,ef,c:A.c||'#ffd76a',
-   d:`「${A.n}」과 「${Bx.n}」을 섞어 내가 처음 만든 초식. ${note||'두 무공의 좋은 점을 함께 쓴다'}.`,how:'무공 합성'}}}
+   d:`「${A.n}」${joP(A.n,'과','와')} 「${Bx.n}」${joP(Bx.n,'을','를')} 섞어 내가 처음 만든 초식. ${note||'두 무공의 좋은 점을 함께 쓴다'}.`,how:'무공 합성'}}}
 function fuseCand(){const r=run;return Object.keys(r.arts||{}).filter(k=>ARTS[k]&&(ARTS[k].t==='mind'||artLv(k)>=2))}
 const fuseMax=()=>Math.max(0,(run.gy||0)-1),fuseUsed=()=>Object.keys(run.myDefs||{}).length;
 function fuseBox(){const r=run,C=fuseCand();fuseSel=fuseSel.filter(k=>C.includes(k));
-  let h=`<div class="box fuse"><div class="lbl">무공 합성 · 수련점 ${FUSE_SP}점</div><p class="sub">익힌 무공 두 개를 고르면, 둘을 섞은 나만의 초식이 생긴다. 공격끼리는 더 센 공격, 막기끼리는 더 단단한 막기, 심법끼리는 회복 기술이 된다. 특수 효과는 모두 가진다.</p>`;
+  let h=`<div class="box fuse"><div class="lbl">무공 합성 · 수련점 ${FUSE_SP}점</div><p class="sub">익힌 무공 두 개를 고르면, 둘을 섞은 나만의 초식이 생긴다. 공격끼리는 더 센 공격, 막기끼리는 더 단단한 막기, 심법끼리는 회복 기술이 된다. 특수 효과는 모두 가진다. <b style="color:#ff9a7a">섞은 두 무공은 새 초식에 녹아 사라진다.</b></p>`;
   h+=`<p class="sub">조건: 섞을 무공이 2단계(소성) 이상 · 만들 수 있는 수는 경지마다 하나(일류 1개, 절정 2개, 초절정 3개, 화경 4개) · 심법은 단계 상관없음</p><p class="sub" style="color:var(--gold)">지금 만든 초식 ${fuseUsed()}/${fuseMax()}개</p>`;
   if(fuseUsed()>=fuseMax())return h+`<p class="sub" style="color:var(--gold)">${fuseMax()?'이번 경지에서 만들 수 있는 만큼 다 만들었다. 다음 경지에 오르면 하나 더 만들 수 있다.':'일류에 오르면 첫 합성을 할 수 있다.'}</p></div>`;
   if(C.length<2)return h+`<p class="sub" style="color:var(--gold)">2단계 이상 익힌 무공이 두 개 있어야 한다. (지금 ${C.length}개)</p></div>`;
   h+=`<div class="fchips">${C.map(k=>`<button data-a="fsel" data-v="${k}" class="${fuseSel.includes(k)?'sel':''}"><i style="color:${ARTS[k].c||'#fff'}">${ARTS[k].hz}</i><span>${ARTS[k].n.replace(/^청운검법 /,'')}</span></button>`).join('')}</div>`;
   if(fuseSel.length===2){const P=fusePlan(fuseSel[0],fuseSel[1]);const had=knowArt(P.id)||(r.myDefs||{})[P.id];
     h+=`<div class="memo" style="margin-top:8px"><i style="color:${P.def.c}">${P.def.hz}</i><div><p><b>${had?(ARTS[P.id]||P.def).n:P.def.n}</b> · ${({ult:'승부수',atk:'공격',def:'막기',step:'피하기',heal:'회복'})[P.def.t]}</p><small>${had?'이미 만든 초식이다':(P.def.t==='def'?`막기 ${Math.round(P.def.ef.guard*100)}%`:P.def.t==='step'?`피하기 ${Math.round(P.def.ef.dodge*100)}%`:P.def.t==='heal'?`몸 ${Math.round(P.def.ef.heal*100)}% 회복`:`위력 ${P.def.pw}`)+` · 기운 ${P.def.mp}${Object.keys(P.def.ef).filter(q=>EFN[q]).length?' · '+Object.keys(P.def.ef).map(q=>EFN[q]).filter(Boolean).join('·'):''}<br>${P.def.d.split('. ').slice(1).join('. ')}`}</small></div></div>`;
-    h+=B('fuse','',had?'이미 만든 초식':`합성한다 (수련점 ${FUSE_SP}점)`,had?'':'하루를 쓴다','go',had||r.sp<FUSE_SP)}
+    h+=B('fuse','',had?'이미 만든 초식':`합성한다 (수련점 ${FUSE_SP}점)`,had?'':'하루를 쓴다 · 섞은 두 무공은 사라진다','go',had||r.sp<FUSE_SP)}
   else h+=`<p class="sub">섞을 무공 ${2-fuseSel.length}개를 더 고른다.</p>`;
   return h+'</div>'}
 function fuseDo(){const r=run;if(fuseSel.length!==2||r.sp<FUSE_SP||fuseUsed()>=fuseMax())return;const P=fusePlan(fuseSel[0],fuseSel[1]);if(!P||knowArt(P.id))return;
-  r.myDefs=r.myDefs||{};r.myDefs[P.id]=P.def;myReg();r.sp-=FUSE_SP;learnArt(P.id,'무공 합성으로 내가 만들었다');if(meta.codex&&meta.codex.art)delete meta.codex.art[P.id];
-  fuseSel=[];r.lastCast={hz:P.def.hz,n:P.def.n,c:P.def.c,st:'새 무공',ult:P.def.t==='ult'};r.toast=`새 무공 「${P.def.n}」을 만들었다!`;try{sfx.level()}catch(_){}
+  const used=fuseSel.slice(),gone=used.map(k=>ARTS[k].n);r.myDefs=r.myDefs||{};r.myDefs[P.id]=P.def;myReg();r.sp-=FUSE_SP;learnArt(P.id,'무공 합성으로 내가 만들었다');used.forEach(k=>{delete r.arts[k];if(r.artUse)delete r.artUse[k]});if(meta.codex&&meta.codex.art)delete meta.codex.art[P.id];
+  fuseSel=[];r.lastCast={hz:P.def.hz,n:P.def.n,c:P.def.c,st:'새 무공',ult:P.def.t==='ult'};r.toast=`새 무공 「${P.def.n}」${joP(P.def.n,'을','를')} 만들었다! 「${gone[0]}」${joP(gone[0],'과','와')} 「${gone[1]}」${joP(gone[1],'은','는')} 여기에 녹아 사라졌다.`;try{sfx.level()}catch(_){}
   addDays(1);save();render()}
 render=(orig=>function(){try{myReg()}catch(_){}return orig()})(render);
 treeView=(orig=>function(){return treeCat==='my'?fuseBox()+orig():orig()})(treeView);
