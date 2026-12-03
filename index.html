@@ -2427,29 +2427,29 @@ const PATHS={
   stat:r=>['목표',`${won(r.money)}/1,500냥`],
   vl:[['','지난 생의 마지막 장면이 떠올랐다. 금, 은, 그리고 아무도 없는 방.'],['나','돈이 나를 부리게 두지 않는다. 이번엔 내가 돈을 부린다.'],['','장사의 시작은 시세다. 장터로 가자.','market']],
   ch:[{t:'첫 가게',img:'market',goal:'장사 밑천을 모아 내 가게를 연다',in:[['','빈손이다. 그래도 머리에는 지난 생의 장부가 통째로 들어 있다.']],
-     st:[{p:'market',a:'장터 시세를 익힌다',ep:'bu1a'},{p:'market',a:'장터에서 가게를 연다',cond:r=>!!r.shop,hint:`${NEED[2]}냥을 모아 장터에서 '가게를 연다'를 누른다`}]},
+     st:[{p:'market',a:'장터 시세를 익힌다',ep:'bu1a'},{p:'market',a:'장터에서 가게를 연다',cond:r=>!!r.shop,hint:`${NEED[2]}냥을 모아 장터에서 '가게를 연다'를 누른다`,prog:r=>`${won(r.money)}/${NEED[2]}냥`}]},
    {t:'큰 장사판',img:'river',goal:'큰 상인들 판에 끼고, 첫 큰돈을 굴린다',in:[['','가게 하나로는 모자라다. 큰돈은 큰 상인들 사이에서 돈다.'],['','그 판의 맨 위에 황보 대인이 있다.']],
-     st:[{p:'ferry',a:'나루에서 큰 상인들의 연회에 간다',cond:r=>r.stage>=3,hint:`${NEED[3]}냥을 모아 나루에서 '큰 상인들의 연회'를 누른다`},{p:'inn',a:'황보 대인과 담판을 짓는다',ep:'bu2a'},{p:'ferry',a:'남쪽 뱃길에 돈을 건다',ep:'bu2b',need:{money:100}}]},
+     st:[{p:'ferry',a:'나루에서 큰 상인들의 연회에 간다',cond:r=>r.stage>=3,hint:`${NEED[3]}냥을 모아 나루에서 '큰 상인들의 연회'를 누른다`,prog:r=>`${won(r.money)}/${won(NEED[3])}냥`},{p:'inn',a:'황보 대인과 담판을 짓는다',ep:'bu2a'},{p:'ferry',a:'남쪽 뱃길에 돈을 건다',ep:'bu2b',need:{money:100}}]},
    {t:'천하 상단',img:'bank',goal:'천오백 냥을 모아 천하 상단의 깃발을 올린다',in:[['','이제 고을 장사꾼들이 내 눈치를 본다.'],['','마지막 판이다. 천오백 냥. 지난 생엔 이십 년이 걸렸던 돈.']],
      st:[{p:'market',a:'장터 광장에 상단 깃발을 올린다',ep:'buF',need:{money:1500}}]}]},
  pung:{h:'風',n:'풍류',vow:'놀고, 사랑하고, 즐기며 산다',d:'사람을 만나고, 마음을 주고, 함께 강호를 떠돈다. 칼보다 술잔이 먼저인 삶.',img:'festival',c:'#ff8f9f',fail:'pung_fail',
   stat:r=>['만난 인연',Object.keys(r.lfound).length],
   vl:[['','창밖에 꽃이 피어 있었다. 지난 생엔 한 번도 제대로 보지 못한 꽃.'],['나','이번 생은 웃으며 산다. 마시고, 놀고, 사랑한다.'],['','후회는 지난 생에 다 했다. 마침 객잔에서 시회가 열린다.','inn']],
   ch:[{t:'봄바람',img:'inn',goal:'고을을 돌며 마음 가는 사람 셋을 만난다',in:[['','바람이 분다. 사람 냄새가 난다.']],
-     st:[{p:'inn',a:'객잔 시회에 끼어든다',ep:'pg1a'},{a:'고을을 돌며 인연 셋을 만난다',cond:r=>Object.keys(r.lfound).length>=3,hint:'장소를 다니다 보면 사람을 만난다. 만난 인연은 인물 칸에서 본다.'},{p:'ferry',a:'꽃놀이 배를 띄운다',ep:'pg1c'}]},
+     st:[{p:'inn',a:'객잔 시회에 끼어든다',ep:'pg1a'},{a:'고을을 돌며 인연 셋을 만난다',cond:r=>Object.keys(r.lfound).length>=3,hint:'장소를 다니다 보면 사람을 만난다. 만난 인연은 인물 칸에서 본다.',prog:r=>`만난 인연 ${Object.keys(r.lfound).length}/3명`},{p:'ferry',a:'꽃놀이 배를 띄운다',ep:'pg1c'}]},
    {t:'두 사람의 강호',img:'road',goal:'마음을 고백하고, 연인과 함께 강호를 다닌다',in:[['','셋 중 한 사람이 자꾸 떠오른다.'],['','마음을 전할 때다.']],
-     st:[{a:'마음 가는 사람에게 고백한다',cond:r=>pHas(1),hint:'자주 만나고 선물하면 정이 깊어진다. ♥4가 되면 고백할 수 있다.'},{p:'road',a:'연인과 함께 유람을 떠난다',ep:'pg2a'},{p:'market',a:'연인과 등불 축제에 간다',ep:'pg2b'}]},
+     st:[{a:'마음 가는 사람에게 고백한다',cond:r=>pHas(1),hint:'자주 만나고 선물하면 정이 깊어진다. 하트 4개(정 80)가 되면 그 사람이 있는 곳에서 고백할 수 있다.',prog:r=>{const L=Object.keys(r.lfound).sort((a,b)=>(r.love[b]||0)-(r.love[a]||0));return L.length?`가장 가까운 사람 ${LOVERS[L[0]].n} · 정 ${r.love[L[0]]||0}/80 · ${PL[LOVERS[L[0]].p].n}에 있다`:'아직 만난 인연이 없다'}},{p:'road',a:'연인과 함께 유람을 떠난다',ep:'pg2a'},{p:'market',a:'연인과 등불 축제에 간다',ep:'pg2b'}]},
    {t:'평생의 약속',img:'festival',goal:'한 사람과 평생을 약속한다',in:[['','함께한 날이 쌓였다.'],['','이제 남은 질문은 하나. 평생을 함께할 것인가.']],
      st:[{p:'hill',a:'달밤, 뒷산 정자에서 약속한다',ep:'pgF',need:{love:85}}]}]},
  su:{h:'守',n:'수호',vow:'무너질 곳을 지킨다',d:'한 해 뒤 마교가 청운문을 불태운다. 문파를 다시 세우고, 그 밤을 바꾼다.',img:'gate',c:'#8fb4ff',
   stat:r=>['청운문 방어',Math.round(r.prep)],
   vl:[['','지난 생, 그 밤. 마교가 청운문을 불태웠다. 강호 사람이면 다 아는 이야기다.','fire'],['','한 해 뒤 마교가 온다. 그걸 아는 사람은 나 하나다.']],
   ch:[{t:'무너질 곳',img:'gate',goal:'청운문을 찾아가 장문인의 믿음을 얻는다',in:[],
-     st:[{p:'sect',a:'장문인을 찾아간다',ep:'su1a'},{p:'sect',a:'이류에 오른다',cond:r=>r.gy>=1,hint:'수련과 운기조식으로 내공을 채우고, 벽 앞에서 넘는다.'}]},
+     st:[{p:'sect',a:'장문인을 찾아간다',ep:'su1a'},{p:'sect',a:'이류에 오른다',cond:r=>r.gy>=1,hint:'수련과 운기조식으로 내공을 채우고, 벽 앞에서 넘는다.',prog:r=>`내공 ${fmtQi(r.qi)}/10년`}]},
    {t:'다시 세우는 문파',img:'hall',goal:'돈을 모아 청운문을 다시 세운다',in:[['','문파를 세우는 건 검이 아니라 돈이다.'],['','가게를 열고, 큰 장사판에 끼고, 장문인께 재건을 청한다.']],
-     st:[{p:'market',a:'장터에서 가게를 연다',cond:r=>!!r.shop,hint:`${NEED[2]}냥을 모아 장터에서 '가게를 연다'를 누른다`},{p:'ferry',a:'큰 상인들의 연회에 간다',cond:r=>r.stage>=3,hint:`${NEED[3]}냥을 모아 나루에서 '큰 상인들의 연회'를 누른다`},{p:'sect',a:'장문인께 재건을 청한다',cond:r=>r.stage>=4,hint:`${NEED[4]}냥을 모아 청운문에서 '장문인을 뵙는다'를 누른다`}]},
+     st:[{p:'market',a:'장터에서 가게를 연다',cond:r=>!!r.shop,hint:`${NEED[2]}냥을 모아 장터에서 '가게를 연다'를 누른다`,prog:r=>`${won(r.money)}/${NEED[2]}냥`},{p:'ferry',a:'큰 상인들의 연회에 간다',cond:r=>r.stage>=3,hint:`${NEED[3]}냥을 모아 나루에서 '큰 상인들의 연회'를 누른다`,prog:r=>`${won(r.money)}/${won(NEED[3])}냥`},{p:'sect',a:'장문인께 재건을 청한다',cond:r=>r.stage>=4,hint:`${NEED[4]}냥을 모아 청운문에서 '장문인을 뵙는다'를 누른다`,prog:r=>`${won(r.money)}/${won(NEED[4])}냥`}]},
    {t:'청운의 밤',img:'demon',goal:'마교가 오는 밤까지 청운문의 방어를 쌓는다',in:[['','청운문이 다시 섰다. 이제 그 밤을 준비한다.']],
-     st:[{p:'sect',a:'방어 준비 40을 쌓는다',cond:r=>r.prep>=40,hint:'청운문에서 제자를 모으고, 산문을 고치고, 무기를 나눠 주고, 제자들을 훈련시킨다.'},{a:'대침공의 밤까지 버틴다',cond:()=>false,hint:'남은 날 동안 경지를 올리고 동료를 모은다. 그 밤, 마교 장로와 결판이 난다.'}]}]},
+     st:[{p:'sect',a:'방어 준비 40을 쌓는다',cond:r=>r.prep>=40,hint:'청운문에서 제자를 모으고, 산문을 고치고, 무기를 나눠 주고, 제자들을 훈련시킨다.',prog:r=>`방어 준비 ${Math.round(r.prep)}/40`},{a:'대침공의 밤까지 버틴다',cond:()=>false,hint:'남은 날 동안 경지를 올리고 동료를 모은다. 그 밤, 마교 장로와 결판이 난다.'}]}]},
  heal:{hid:'us',h:'救',n:'구세',vow:'이번엔 한 사람도 잃지 않는다',d:'역병이 오기 전에 뿌리를 찾고, 해독약을 빚고, 우물에 독을 푸는 자를 막는다.',img:'herbs',c:'#9be0c0',fail:'heal_fail',
   stat:r=>['살린 사람',r.pf.saved||0],
   vl:[['','그해 여름, 역병이 온다. 누군가 우물에 독을 푼다.'],['나','이번엔 한 사람도 잃지 않는다.'],['','먼저 뒷산 너머 마을. 그 열병이 시작이었다.','herbs']],
@@ -2505,7 +2505,8 @@ const isSu=()=>!run.path||run.path==='su';
 const curCh=()=>{const P=PATHS[run.path];return P?P.ch[Math.min(3,run.pch||1)-1]:null};
 const curStep=()=>{const c=curCh();return c?c.st[run.pst||0]:null};
 const stg=()=>{const r=run;return isSu()?r.stage:Math.max(r.stage,Math.min(4,1+Math.floor((r.month-1)/6)))};
-function stepLack(st){const r=run,n=st&&st.need;if(!n)return '';const L=[];
+const PGATE=[0,0,91,181];
+function stepLack(st){const r=run,n=st&&st.need,od=PGATE[r.pch]||0;if(st&&st.ep&&r.path!=='su'&&r.day<od)return `${dayName(od)}부터 열린다 · ${od-r.day}일 남음`;if(!n)return '';const L=[];
   if(n.gy!=null&&r.gy<n.gy)L.push(`${RANK[n.gy]} 이상 (지금 ${RANK[r.gy]})`);
   if(n.money!=null&&r.money<n.money)L.push(`${won(n.money)}냥 (지금 ${won(r.money)}냥)`);
   if(n.fame!=null&&r.fame<n.fame)L.push(`명성 ${n.fame} (지금 ${r.fame})`);
@@ -2516,9 +2517,9 @@ function pathAdvance(){const r=run,c=curCh();if(!c)return;r.pst=(r.pst||0)+1;
     r.pscene={t:`제${r.pch}장 · ${n.t}`,s:n.img||PATHS[r.path].img,hz:PATHS[r.path].h,big:`제${r.pch}장`,lines:(n.in&&n.in.length?n.in:[]).concat([['',`이번 장에 할 일 · ${n.goal}`]])};try{sfx.stage()}catch(_){}}}
 function pathCheck(){const r=run;if(!r||!r.path||r.over)return;for(let g=0;g<8;g++){const st=curStep();if(!st||!st.cond||!st.cond(r))break;pathAdvance()}}
 function pathStart(){const r=run,st=curStep();if(!st||!st.ep)return;const lk=stepLack(st);if(lk){r.toast='아직 이르다 · '+lk;save();render();return}
-  if(r.sta<3){r.toast='기력이 모자라다. 하루를 마치고 다시 오자.';save();render();return}startEp(st.ep,'path')}
+  if(r.sta<1){r.toast='기력이 모자라다. 하루를 마치고 다시 오자.';save();render();return}startEp(st.ep,'path')}
 function pathActs(p){const r=run;if(!r.path)return [];const st=curStep();if(!st||!st.ep||st.p!==p)return [];const lk=stepLack(st),E=EPS[st.ep];
-  return [{id:'path',n:pf(st.a),m:lk?'아직 모자라다: '+lk:`${(E.days||1)>1?E.days+'일 걸린다. ':''}누르면 이야기가 이어진다`,dis:!!lk}]}
+  return [{id:'path',n:pf(st.a),m:lk?(/열린다/.test(lk)?'아직 때가 아니다: ':'아직 모자라다: ')+lk:`${(E.days||1)>1?E.days+'일 걸린다. ':''}누르면 이야기가 이어진다`,dis:!!lk}]}
 function pathEnding(){const r=run;let k=r.pendKey;
   if(k==='rev')k=((r.pf.rage||0)>=4||r.sus>=60)?'rev_dark':Object.keys(r.lovers).length?'rev_done':'rev_empty';
   r.pendKey=k;endRun('path',1,[],0)}
@@ -2541,7 +2542,7 @@ function vowView(){const r=run,w=W(),K=KILLER[r.who]||KILLER.gs,chg=!!r.vowChg;
 function pathCard(){const r=run;if(!r.path)return '';const P=PATHS[r.path],c=curCh(),st=curStep();if(!c)return '';
   const dots=P.ch.map((ch,i)=>`<i class="${i+1<r.pch?'on':i+1===r.pch?'now':''}"></i>`).join(''),sd=c.st.map((s,i)=>`<i class="${i<(r.pst||0)?'on':i===(r.pst||0)?'now':''}"></i>`).join(''),sv=P.stat(r);
   let next='',btn='';
-  if(st){const lk=stepLack(st);next=`<div class="pnext"><small>다음 할 일</small><b>${pf(st.a)}</b>${st.hint?`<span>${st.hint}</span>`:''}${lk?`<span class="plack">아직 모자라다: ${lk}</span>`:''}</div>`;
+  if(st){const lk=stepLack(st);next=`<div class="pnext"><small>다음 할 일</small><b>${pf(st.a)}</b>${st.hint?`<span>${st.hint}</span>`:''}${st.prog&&!(st.cond&&st.cond(r))?`<span class="plack" style="color:var(--gold)">지금 · ${st.prog(r)}</span>`:''}${lk?`<span class="plack">${/열린다/.test(lk)?'아직 때가 아니다':'아직 모자라다'}: ${lk}</span>`:''}</div>`;
     if(st.p&&PL[st.p]&&!(st.cond&&st.cond(r)))btn=B('pgo',st.p,`${jo(PL[st.p].n,'으로','로')} 간다`,st.ep?(lk?'가서 힘을 기른다':'★ 표시된 일을 고른다'):'',lk?'':'go',r.sta<1)}
   return `<div class="pcard" style="--c:${P.c}"><div class="phd"><i>${P.h}</i><div><small>이번 생의 뜻 — ${P.n}</small><b>${P.vow}</b></div></div>
    <div class="pch"><span>제${r.pch}장 · ${c.t}</span><span class="pdots">${dots}</span></div><p class="pgoal">${pf(c.goal)} <span class="sdots">${sd}</span></p>${next}${btn}
@@ -2664,13 +2665,13 @@ Object.assign(EPS,{
   {e:{}}]},
  muF:{t:'천하제일 비무대회',img:'arena',days:3,beats:[
   {n:[['','천하의 고수들이 모였다. 깃발이 하늘을 덮었다.'],['','지난 생에도 이 자리를 본 적이 있다. 관중석에서.'],['심판','준결승! 백리강, 그리고…!']]},
-  {d:{lv:'gy',n:'백리강',hz:'百',hp:1.5,atk:1.1},win:{n:[['백리강','…또 졌군. 진심으로 축하한다. 저 위에 있는 사람을 꼭 이겨라.']],e:{f:5}},lose:{n:[['','백리강이 결승에 올랐다. 나는 관중석으로 내려왔다.']],e:{pend:'mu_second'},end:1}},
+  {d:{lv:'gy',n:'백리강',hz:'百',hp:1.3,atk:1.05},win:{n:[['백리강','…또 졌군. 진심으로 축하한다. 저 위에 있는 사람을 꼭 이겨라.']],e:{f:5}},lose:{n:[['','백리강이 결승에 올랐다. 나는 관중석으로 내려왔다.']],e:{pend:'mu_second'},end:1}},
   {n:[['','결승. 맞은편에 검왕 독고현이 섰다. 이십 년 동안 진 적 없는 사람.'],['검왕','눈이 좋구나. 오래 산 사람의 눈이다.']]},
   {c:'검왕 앞에서 무엇을 믿을까?',o:[
    {l:'수없이 휘두른 몸을 믿는다',ic:'力',need:{str:7},ok:{n:[['','생각보다 몸이 먼저 움직였다. 천 번, 만 번 휘두른 길이었다.']],e:{qi:1}},ng:{n:[['','몸이 굳었다. 검왕의 기세에 눌렸다.']],e:{}}},
    {l:'지난 생의 기억을 믿는다',ic:'憶',need:{wis:7},ok:{n:[['','검왕의 첫 초식. 지난 생 관중석에서 본 그대로다.'],['','이번엔 알고 있다.']],e:{qi:1}},ng:{n:[['','기억과 달랐다. 이번 생의 검왕은 다른 수를 썼다.']],e:{}}},
    {l:'아무것도 믿지 않고 마음을 비운다',ic:'空',need:{yin:7},ok:{n:[['','소리가 사라졌다. 검왕의 검만 천천히 보였다.']],e:{qi:1}},ng:{n:[['','비우려 할수록 마음이 시끄러웠다.']],e:{}}}]},
-  {d:{lv:'gy+1',n:'검왕 독고현',hz:'王',hp:1.8,atk:1.3},win:{n:[['','검왕의 검이 땅에 떨어졌다. 정적. 그리고 하늘을 흔드는 함성.'],['검왕','…천하제일. 이제 네 것이다.']],e:{f:30}},lose:{n:[['','검왕의 검끝이 내 목 앞에서 멈췄다.'],['검왕','훌륭했다. 그러나 오늘은 아니다.']],e:{pend:'mu_second'},end:1}},
+  {d:{lv:'gy+1',n:'검왕 독고현',hz:'王',hp:1.35,atk:1.1},win:{n:[['','검왕의 검이 땅에 떨어졌다. 정적. 그리고 하늘을 흔드는 함성.'],['검왕','…천하제일. 이제 네 것이다.']],e:{f:30}},lose:{n:[['','검왕의 검끝이 내 목 앞에서 멈췄다.'],['검왕','훌륭했다. 그러나 오늘은 아니다.']],e:{pend:'mu_second'},end:1}},
   {c:'천하제일이 된 밤. 무엇을 할까?',o:[
    {l:'깃발 아래서 잔을 든다',ic:'酒',ok:{n:[['','모두가 내게 잔을 들었다. 지난 생엔 혼자 마시던 술이었다.']],e:{pend:'mu_top'}}},
    {l:'연인의 손을 잡고 광장을 내려온다',ic:'緣',if:r=>pHas(1),ok:{n:[['{L}','멋있었어요. …정말로.']],e:{pend:'mu_top'}}},
@@ -2797,7 +2798,7 @@ Object.assign(EPS,{
   {e:{sp:2}}]},
  mdF:{t:'옥좌',img:'demon',days:2,beats:[
   {n:[['','교의 깊은 곳. 검은 불꽃 사이로 교주가 앉아 있었다.'],['교주','네가 내 장로를 꺾고 다닌다는 자냐. 이상하군. 너를 본 적이 있는 것 같다.'],['나','지난 생에 네가 버린 칼이다.']]},
-  {d:{lv:'gy+1',n:'마교 교주',hz:'魔',hp:2,atk:1.4},win:{n:[['','교주가 옥좌에서 굴러떨어졌다. 교도들이 숨을 죽였다.']],e:{}},lose:{n:[['','교주의 장력에 벽까지 날아갔다. 철귀가 나를 끌고 빠져나왔다.']],e:{noadv:1},end:1}},
+  {d:{lv:'gy+1',n:'마교 교주',hz:'魔',hp:1.7,atk:1.25},win:{n:[['','교주가 옥좌에서 굴러떨어졌다. 교도들이 숨을 죽였다.']],e:{}},lose:{n:[['','교주의 장력에 벽까지 날아갔다. 철귀가 나를 끌고 빠져나왔다.']],e:{noadv:1},end:1}},
   {c:'옥좌가 비었다. 어떻게 할까?',o:[
    {l:'옥좌에 앉는다',ic:'座',ok:{n:[['','검은 옥좌는 차가웠다. 교도 만 명이 무릎을 꿇었다.']],e:{pend:'mado_lord'}}},
    {l:'교를 풀어 교도들을 집으로 돌려보낸다',ic:'散',ok:{n:[['','교의 문을 열었다. 교도들이 하나둘 산을 내려갔다.']],e:{pend:'mado_free'}}}]},
@@ -2818,7 +2819,7 @@ Object.assign(EPS,{
   {e:{sp:2}}]},
  dkF:{t:'만독노조',img:'cave',days:2,beats:[
   {n:[['','폭포 뒤 축축한 동굴. 백 년을 독과 함께 살았다는 만독노조가 앉아 있다.'],['만독노조','독을 먹고도 웃는 놈이 왔구나. 내 독을 견디면 내 모든 것을 주마.']]},
-  {d:{lv:'gy+1',n:'만독노조',hz:'毒',hp:1.8,atk:1.2},win:{n:[['만독노조','…허허. 백 년 만에 졌다.'],['','노조가 독경 한 권을 내밀었다.']],e:{}},lose:{n:[['','독안개 속에서 정신을 잃었다. 깨어 보니 동굴 밖이었다.'],['만독노조','다시 와라. 살아 있다면.']],e:{noadv:1},end:1}},
+  {d:{lv:'gy+1',n:'만독노조',hz:'毒',hp:1.5,atk:1.15},win:{n:[['만독노조','…허허. 백 년 만에 졌다.'],['','노조가 독경 한 권을 내밀었다.']],e:{}},lose:{n:[['','독안개 속에서 정신을 잃었다. 깨어 보니 동굴 밖이었다.'],['만독노조','다시 와라. 살아 있다면.']],e:{noadv:1},end:1}},
   {c:'천하의 독이 손에 들어왔다. 어떻게 쓸까?',o:[
    {l:'독으로 강호를 다스린다',ic:'毒',ok:{n:[['','독경을 펼쳤다. 천 가지 독이 내 이름을 기억했다.']],e:{pend:'dok_king'}}},
    {l:'모든 독의 해독약을 만들어 세상에 푼다',ic:'藥',ok:{n:[['','독경을 거꾸로 읽었다. 독의 끝에는 늘 약이 있었다.']],e:{pend:'dok_saint'}}}]},
@@ -3020,7 +3021,7 @@ function homeView(){const r=run,w=W(),pk=portraitKey(),top=r.gy<5?QI[r.gy+1]:QI[
    <div class="row"><div class="grow"><b>운기조식</b><small>거처에서 내공을 쌓는다</small></div><span class="twob">${B('act','meditate','한다','','',staLack('meditate'))}${B('act5','meditate','닷새','','ghost',run.sta<1)}</span></div>
    <div class="row"><div class="grow"><b>무공 수련</b><small>수련점 <b style="color:var(--gold)">${r.sp}</b>점 · 다음 수련점까지 <span class="spbar"><i style="width:${Math.round((r.spx||0)/4*100)}%"></i></span></small></div>${B('act','form','한다','','',staLack('form'))}</div>
    ${(r.bag.herb||0)>=1?`<div class="row"><div class="grow"><b>단약을 빚는다</b><small>약초 다발 ${r.bag.herb||0}/3 · 불 조절이 관건</small></div>${B('act','alch','빚는다','','',(r.bag.herb||0)<3||staLack('alch'))}</div>`:''}
-   ${r.sta<2?B('sleep','','☾ 하루를 마친다','기력이 다했다 · 잠자리에 든다','go'):''}`}
+   ${r.sta<1?B('sleep','','☾ 하루를 마친다','기력이 다했다 · 잠자리에 든다','go'):''}`}
 function tabView(){const r=run;if(tab==='arts')return artSel?artInfo(artSel):treeView();
   if(tab==='note'){const L=r.sched.filter(x=>!x.done&&x.m+1>=r.month&&known(x.id)).sort((a,b)=>a.m-b.m);
     return `<div class="box"><div class="lbl">회귀자의 수첩 · 앞으로 올 일</div>${L.length?L.map(x=>`<div class="row"><div class="grow"><b>${monthName(x.m)}부터 · ${PL[x.p].n}</b><small>${ALL[x.id].t} — ${ALL[x.id].hint||ALL[x.id].b}</small></div></div>`).join(''):'<p class="sub">아직 아는 앞일이 없다. 겪거나 소문을 들으면 적힌다.</p>'}
@@ -3053,7 +3054,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
 function renderEnd(){const r=run,e=r.end,w=W();
   app.innerHTML=`<div class="page"><div class="lbl">제 ${meta.runs} 회차 · ${w.n} · 회귀 ${Math.min(r.day,LASTDAY)}일</div>
    <div class="big">${e.endTitle}</div>${e.isNew?'<p class="sub" style="color:var(--gold)">처음 본 엔딩이다.</p>':''}
-   ${e.reason==='path'&&PATHS[r.path]?`<div class="box"><div class="lbl">이번 생의 뜻</div><p><b>${PATHS[r.path].h} ${PATHS[r.path].n}</b> · ${PATHS[r.path].vow}</p><p class="sub">제${r.pch}장 ${(curCh()||{}).t||''}까지 걸었다</p>${(()=>{const st=curStep(),lk=st?stepLack(st):'';return e.isNew&&/fail/.test(e.ending||'')||lk||st?`<p class="sub" style="color:var(--gold)">${lk?`다음 생엔 이것부터: ${lk}`:st?`다음 걸음이었던 일: ${pf(st.a)}`:''}</p>`:''})()}</div>`:''}${e.lines.length?`<div class="box"><div class="lbl">대침공</div><div class="score">${e.lines.map(([t,v])=>`<div><span>${t}</span><b>${v>0?'+':''}${v}</b></div>`).join('')}<div class="tot"><span>합계</span><b>${e.score}</b></div></div></div>`:''}
+   ${e.reason==='path'&&PATHS[r.path]?`<div class="box"><div class="lbl">이번 생의 뜻</div><p><b>${PATHS[r.path].h} ${PATHS[r.path].n}</b> · ${PATHS[r.path].vow}</p><p class="sub">제${r.pch}장 ${(curCh()||{}).t||''}까지 걸었다</p>${(()=>{const st=curStep(),lk=st?stepLack(st):'';return /_fail$/.test(e.ending||'')&&(lk||st)?`<p class="sub" style="color:var(--gold)">${lk?`다음 생엔 이것부터: ${lk}`:st?`다음 걸음이었던 일: ${pf(st.a)}`:''}</p>`:''})()}</div>`:''}${e.lines.length?`<div class="box"><div class="lbl">대침공</div><div class="score">${e.lines.map(([t,v])=>`<div><span>${t}</span><b>${v>0?'+':''}${v}</b></div>`).join('')}<div class="tot"><span>합계</span><b>${e.score}</b></div></div></div>`:''}
    ${e.unl.length?`<div class="box"><div class="lbl">새 회귀자가 깨어났다</div>${e.unl.map(k=>`<p><b>${WHO[k].n}</b> <span class="sub">${WHO[k].trait}</span></p>`).join('')}</div>`:''}
    <div class="box"><div class="lbl">이번 생에 새로 안 것 ${r.learned.length}</div><p class="sub">다음 생엔 수첩에 언제, 어디서인지 적힌다. 기억 ${memCount()}/${TOTAL}</p></div>
    ${codexEndBox()}
