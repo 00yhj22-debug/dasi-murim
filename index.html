@@ -1390,7 +1390,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 12:52';
+const BUILD='12/04 12:53';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3609,6 +3609,9 @@ renderTitle=function(){const L=slotsGet(),live=run&&!run.over;app.innerHTML=titl
 menuBox=(o=>function(){const h=o.apply(this,arguments);if(!run||run.over)return h;return h.replace('<div class="lbl">진행</div>','<div class="lbl">진행</div>'+B('slot','open:save','저장하기',run.slotId?'지금 칸에 덮거나 새 칸에 따로 넣는다':'저장 칸에 넣어 두면 나중에 불러올 수 있다','go'))})(menuBox);
 /* 보름마다 자기 칸이 있으면 그 칸도 함께 갱신(자동 저장) */
 monthEnd=(o=>function(){const x=o.apply(this,arguments);try{if(run&&run.slotId&&slotsGet().some(s=>s.id===run.slotId))slotWrite(run,false)}catch(_){}return x})(monthEnd);
+/* 앱을 3분 넘게 내려 두었다가 다시 열면 첫 화면(이어 하기·새로 시작)부터 — 싸우는 중·이야기 중엔 끊지 않는다 */
+try{let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}
+  if(hidAt&&Date.now()-hidAt>180000&&!bootL&&!slotView){const r=run;if(!r||!(r.view==='duel'||r.view==='ep'||r.view==='scene'||r.duel)){showTitle=true;menuOpen=false;try{render()}catch(_){}}}hidAt=0})}catch(_){}
 
 /* ═════════ 다듬기(12/4): 이야기 연출 · 도착 연출은 처음만 · 첫날 알림 정리 ═════════ */
 /* A. 이야기 줄마다 분위기 연출: 찔림·피 → 붉은 번쩍+흔들림 / …… → 암전 / 눈을 뜨다 → 하얗게 / 폭발·불 → 주황 번쩍 / 두근 → 분홍 */
