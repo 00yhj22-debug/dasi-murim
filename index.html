@@ -1391,7 +1391,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 20:16';
+const BUILD='12/04 20:24';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1601,7 +1601,7 @@ function actOnce(id){const r=run,pk=s=>pick(s.split('|'));let x='',warn='',sub='
    case 'listen':x='옆자리 장사꾼들 이야기를 들었다.';sub=peekAhead(1);break;
    case 'invest':{r.money-=100;const bk=Math.round(100*(.5+rnd()*1.35)*(mod('inv')||1)*(r.flags.escort?1.2:1)*(has('seal')?1.2:1));r.money+=bk;x=bk>=100?`닷새 뒤 상인 무리가 돌아왔다. 100냥이 ${bk}냥이 됐다.`:`상인 무리가 도둑을 맞았다. ${bk}냥만 남았다.`;break}
    case 'work':r.money+=Math.max(1,Math.round(income()*.3));x='직접 손님을 받았다.';break;
-   case 'grow':r.money-=30*(r.shopLv+1);r.shopLv++;x=`${SHOPS[r.shop].n}을 넓혔다. 이제 보름마다 ${income()}냥이 들어온다.`;break;
+   case 'grow':r.money-=30*(r.shopLv+1);r.shopLv++;x=`${jo(SHOPS[r.shop].n,'을','를')} 넓혔다. 이제 보름마다 ${income()}냥이 들어온다.`;break;
    case 'recruit':r.money-=80;r.prep+=7;x='고을에서 제자를 모았다.';break;
    case 'gate':r.money-=150;r.prep+=12;x='무너진 문파 대문을 다시 쌓았다.';break;
    case 'arms':r.money-=120;r.prep+=r.flags.smith?14:9;x=r.flags.smith?'대장장이가 만든 검을 나눠 줬다.':'제자들에게 검을 나눠 줬다.';break;
@@ -1663,7 +1663,7 @@ function monthEnd(){const r=run,log=[];
   r.sched.forEach(x=>{if(x.done||x.m+1!==r.month)return;const ev=ALL[x.id];
     if(stg()<(ev.st||1)){x.m=Math.min(LAST-1,r.month+2);return}
     x.done=1;let t=ev.n&&ev.n.x?ev.n.x:ev.n&&ev.n.ok?(ev.tr?ev.n.ok.x:ev.n.ng.x):'그 일은 그렇게 지나갔다.';
-    log.push(`<b>${PL[x.p].n} · ${ev.t}</b> — ${t}`);if(!meta.mem[ev.id]){meta.mem[ev.id]=1;r.learned.push(ev.t)}});
+    log.push(`<b>${String(ev.t).startsWith(PL[x.p].n)?ev.t:PL[x.p].n+' · '+ev.t}</b> — ${t}`);if(!meta.mem[ev.id]){meta.mem[ev.id]=1;r.learned.push(ev.t)}});
   const inc=income();if(inc>0){r.money+=inc;log.unshift(`가게 수입 <b class="g">+${inc}냥</b>`)}
   if(r.shop){const f=PRICE[r.price].f;if(f)r.fame=Math.max(0,r.fame+f)}
   if(r.allow>0){r.money+=r.allow;log.unshift(`가문 용돈 +${r.allow}냥`)}
@@ -1749,9 +1749,9 @@ function artCheck(){const r=run;if(!r.arts)return;const a=r.arts,n=k=>r.npc[k]||
    ['aw_qigong',r.gy>=1,'이류의 벽을 넘자 기가 몸을 감쌌다'],['aw_sword',r.gy>=2,'칼날에 빛이 맺혔다'],['aw_shift',r.gy>=3,'몸이 기운을 따라 움직였다'],['aw_gang',r.gy>=4,'기운이 굳어 칼날이 되었다'],['aw_mind',r.gy>=5,'검이 손을 떠나 떠올랐다']];
   R.forEach(([k,c,w])=>{if(c)learnArt(k,w)});
   Object.entries(NPC_ART).forEach(([p,[a2,a3]])=>{if(a2&&n(p)>=2)learnArt(a2,`${NPC[p].n}에게서 배웠다`);if(a3&&n(p)>=3&&(a3!=='el_flash'||r.gy>=2))learnArt(a3,`${NPC[p].n}에게서 배웠다`)});
-  Object.entries(LOVE_ART).forEach(([p,[a1,a2]])=>{if(!r.lfound[p])return;const v=r.love[p]||0;if(a1&&v>=60)learnArt(a1,`${LOVERS[p].n}이 가르쳐 주었다`);if(a2&&r.lovers[p])learnArt(a2,`${LOVERS[p].n}과 함께 익혔다`)});
+  Object.entries(LOVE_ART).forEach(([p,[a1,a2]])=>{if(!r.lfound[p])return;const v=r.love[p]||0;if(a1&&v>=60)learnArt(a1,`${jo(LOVERS[p].n,'이','가')} 가르쳐 주었다`);if(a2&&r.lovers[p])learnArt(a2,`${jo(LOVERS[p].n,'과','와')} 함께 익혔다`)});
   Object.entries(NPC_ART2).forEach(([p,[lv,ak]])=>{if(n(p)>=lv)learnArt(ak,`${NPC[p].n}에게서 배웠다`)});if(r.flags.avenged)learnArt('sr_dark','배신자의 품에서 나온 비급 한 장');
-  Object.entries(LOVE_ART2).forEach(([p,[need,ak,gy]])=>{if(!r.lfound[p]||r.gy<(gy||0))return;if(need==='lover'?r.lovers[p]:(r.love[p]||0)>=need)learnArt(ak,need==='lover'?`${LOVERS[p].n}과 함께 익혔다`:`${LOVERS[p].n}이 가르쳐 주었다`)});
+  Object.entries(LOVE_ART2).forEach(([p,[need,ak,gy]])=>{if(!r.lfound[p]||r.gy<(gy||0))return;if(need==='lover'?r.lovers[p]:(r.love[p]||0)>=need)learnArt(ak,need==='lover'?`${jo(LOVERS[p].n,'과','와')} 함께 익혔다`:`${jo(LOVERS[p].n,'이','가')} 가르쳐 주었다`)});
   const c=r.cnt||{},kn=ks=>ks.filter(knowArt).length;
   if((c.falls||0)>=30)learnArt('mt_falls','서른 번째 폭포 아래서, 물줄기를 베었다');if((c.moon||0)>=3)learnArt('mt_moon','세 번째 달구경 날, 둘이 나란히 검을 그렸다');if((c.closed||0)>=2)learnArt('cv_star','두 번째 폐관, 동굴 천장의 별자리가 보였다');
   if(kn(['sl_arhat','sl_bell','sl_lion'])>=3)learnArt('sl_secret','소림의 세 무공이 하나로 합쳐졌다');if(kn(['wd_taiji','wd_twin','wd_cloud'])>=3)learnArt('wd_secret','무당의 세 무공이 원을 그렸다');
@@ -1759,9 +1759,9 @@ function artCheck(){const r=run;if(!r.arts)return;const a=r.arts,n=k=>r.npc[k]||
   if(kn(['tg_stone','tg_needle','tg_hand','fx_target'])>=3)learnArt('tg_secret','암기 셋이 하나의 그물이 됐다');
   if(['qy1','qy2','qy3','qy4','qy5','qy6','qy7'].every(q=>(a[q]||0)>=45))learnArt('qy_secret','일곱 초식이 하나로 돌아갔다. 청운의 끝이자 처음');
   if(!knowArt('my_own')&&r.gy>=2){const top=Object.keys(a).filter(q=>(ARTS[q].t==='atk'||ARTS[q].t==='ult')&&q!=='my_own'&&a[q]>=45).sort((x,y)=>a[y]-a[x]);
-    if(top.length>=3){const h=ARTS[top[0]].hz[0]+ARTS[top[1]].hz[0]+ARTS[top[2]].hz[0];r.myArt={hz:h,n:`나만의 초식 · ${h}`,from:top.slice(0,3).map(q=>ARTS[q].n)};applyMyArt();learnArt('my_own',`${r.myArt.from.join(', ')}을 녹여 처음으로 내 초식을 만들었다`)}}
+    if(top.length>=3){const h=ARTS[top[0]].hz[0]+ARTS[top[1]].hz[0]+ARTS[top[2]].hz[0];r.myArt={hz:h,n:`나만의 초식 · ${top.slice(0,3).map(q=>ARTS[q].n.split('·').pop().replace(/\s/g,'')[0]).join('')}`,from:top.slice(0,3).map(q=>ARTS[q].n)};applyMyArt();learnArt('my_own',`${r.myArt.from.slice(0,-1).join(', ')}, ${jo(r.myArt.from[r.myArt.from.length-1],'을','를')} 녹여 처음으로 내 초식을 만들었다`)}}
   const wa=WHO_ART[r.who];if(wa&&r.gy>=wa[1])learnArt(wa[0],`지난 생(${W().n})의 몸이 기억해 냈다`);if(r.who==='mg'&&r.gy>=1)learnArt('mg_palm','지난 생의 손버릇이 돌아왔다')}
-function applyMyArt(){const m=run&&run.myArt;ARTS.my_own.n=m?m.n:'나만의 초식';ARTS.my_own.hz=m?m.hz:'我'}
+function applyMyArt(){const m=run&&run.myArt;if(m&&/[一-鿿]/.test(m.n||'')&&m.from)m.n='나만의 초식 · '+m.from.map(x=>String(x).split('·').pop().replace(/\s/g,'')[0]).join('');ARTS.my_own.n=m?m.n:'나만의 초식';ARTS.my_own.hz=m?m.hz:'我'}
 const NPC_ART2={cook:[3,'ck_knife'],gambler:[3,'gm_dice'],teahost:[3,'th_tea'],merchant:[3,'mc_scale'],kid:[3,'kd_copy'],clerk:[3,'cl_brush'],armorer:[3,'ar_body'],heir:[3,'hr_dance'],hermit:[2,'ht_wind'],herbwoman:[3,'hw_herb'],defector:[2,'df_flee']};
 const LOVE_ART2={hongmae:['lover','hm_whip'],yeonhwa:['lover','yh_tray'],seohyeon:['lover','nk_storm',3],jegal:['lover','jg_mist'],kangho:['lover','kh_bear'],danmok:['lover','dm_hammer'],yayul:['lover','yy_step'],yubaek:[60,'yb_wave'],jinun:[60,'jn_fall']};
 function practice(k,mult){const r=run;if(!r.stat)return '';const g=GYS[r.gy]*(mult||1)*Math.sqrt(mod('train')||1)*(1+(r.stat.wis-3)*.08)*(r.flags.master?1.15:1)*(knowArt('dn_wake')?1.2:1);
@@ -2164,7 +2164,7 @@ function todayBox(){const r=run,T=todayOf();if(!T)return `<div class="memo" styl
   return `<div class="memo today"><i>今</i><div><p><b>${T.t}</b></p><small>${PL[T.p].n}에서. ${T.d}. ${r.today.until>r.day?'내일까지만':'오늘만'} 열린다</small></div>${B('go',T.p,'가 본다','','go')}</div>`}
 function todayAct(){const r=run,T=todayOf();if(!T)return {x:'이미 지나간 일이다.'};let x='',warn='',sub='';r.today.done=1;
   switch(T.k){
-   case 'merchant':{const it=pick(['dae','sword2','ginseng','oldbook','talisman','armor']),pr=Math.round((ITEMS[it].price||220)*.55);if(r.money<pr){r.today.done=0;return {x:`${ITEMS[it].n}을 ${pr}냥에 판다는데, 돈이 모자라다.`,warn:'돈 부족 · 소문은 오늘까지 남아 있다'}}r.money-=pr;getItem(it);x=`서역 상인이 낙타 짐에서 ${ul(ITEMS[it].n)} 꺼냈다. ${pr}냥에 샀다.`;break}
+   case 'merchant':{const it=pick(['dae','sword2','ginseng','oldbook','talisman','armor']),pr=Math.round((ITEMS[it].price||220)*.55);if(r.money<pr){r.today.done=0;return {x:`${jo(ITEMS[it].n,'을','를')} ${pr}냥에 판다는데, 돈이 모자라다.`,warn:'돈 부족 · 소문은 오늘까지 남아 있다'}}r.money-=pr;getItem(it);x=`서역 상인이 낙타 짐에서 ${ul(ITEMS[it].n)} 꺼냈다. ${pr}냥에 샀다.`;break}
    case 'herb':{const q=(1+rnd()*1.5)*qiMul();r.qi+=q;x=`안개 낀 비탈에서 붉은 영초를 찾았다. 씹자 단전이 뜨거워졌다.`;break}
    case 'master':if(r.duelRes==='win'){const g=FOE_GEN[Math.min(5,r.gy+1)];if(!knowArt(g)&&learnArt(g,'객잔에 묵던 고수가 한 수 가르쳐 주었다'))x='"제법이군." 고수가 웃으며 초식 하나를 보여 주었다.';else{practice(r.focus,4);x='"제법이군." 고수가 내 검의 흠을 짚어 주었다.'}r.fame+=4}else{practice(r.focus,2.5);x='졌다. 그래도 고수의 검을 가까이서 봤다. 배운 게 많다.'}break;
    case 'beggar':x='거지 대장이 막걸리 한 사발에 입을 열었다.';sub=peekAhead(2);break;
@@ -4041,6 +4041,18 @@ const HK_NPC={
  clerk:['장부만 넘긴다.','관아 소식을 슬쩍 흘린다. 돈을 받고.','"서류는 내가 빨리 처리해 주지. 뒷돈만 주면."','허가가 술술 나온다. 장부 구멍도 내 것이 됐다.'],
  cook:['칼질만 한다.','"음식이 좀 짜군." 소금값을 올려 받았다.','요리 비법 하나를 털어놓는다.','"두목 가게 부엌은 내가 맡지."']};
 
+const HK_HOW={qy_palm:'청운문 제자들을 열 번 두들기면',qy_step:'청운문 담장 너머에서 장문인의 가르침을 훔쳐 배우면',mt_falls:'폭포 아래 마공 수련 서른 번',cv_dragon:'옛 무덤을 파헤치다',fx_target:'맹의 밀정에게서'};
+const HK_DAILY={
+ '장터 아이들이 내 걸음을 흉내 냈다.':'장터 아이들이 나를 보더니 골목으로 숨었다. 걸음 소리만으로 겁을 먹는다.',
+ '노인이 옛 무림 이야기를 들려줬다. 머리가 맑아지는 것 같았다.':'노인을 붙잡고 옛 무림 이야기를 털어놓게 했다. 쓸 만한 이야기가 몇 개 있었다.',
+ '떡장수 할머니가 덤으로 떡 하나를 쥐여 줬다.':'떡장수 할머니가 떨리는 손으로 떡을 공짜로 내밀었다.',
+ '처마 밑에서 비를 피하다 낯선 무사와 눈인사를 나눴다.':'처마 밑에서 비를 피하다 낯선 무사와 눈이 마주쳤다. 그가 먼저 눈을 피했다.',
+ '누군가 내 이름을 부르며 인사했다. 고을에 이름이 조금 알려졌다.':'누군가 내 이름을 속삭이며 길을 비켰다. 고을에 악명이 조금 퍼졌다.',
+ '아이 하나가 연을 놓쳤다. 잡아 줬다.':'아이 하나가 연을 놓쳤다. 잡아서 실을 끊어 버렸다. 아이가 울며 달아났다.',
+ '짐수레 바퀴가 빠진 걸 밀어 줬다.':'짐수레 바퀴가 빠졌다. 밀어 주는 값으로 짐 한 꾸러미를 챙겼다.',
+ '포졸들이 현상금 붙은 범인을 쫓아 뛰어갔다. 고을이 잠시 시끄러웠다.':'포졸들이 현상범을 쫓아 뛰어갔다. 내 얼굴을 보더니 못 본 척 지나갔다.',
+ '시장 국밥집 주인이 "늘 먹던 걸로?" 하고 물었다. 단골이 됐다.':'국밥집 주인이 "늘 드시던 걸로… 값은 안 받겠습니다" 하며 고개를 숙였다.',
+ '오래된 비석 앞에서 잠시 고개를 숙였다. 이름 모를 의로운 무사의 무덤이었다.':'오래된 비석 앞을 지났다. 이름 모를 의로운 무사의 무덤이었다. 의롭게 살아 봐야 이렇게 잊힌다.'};
 function hkApply(on){on=!!on;if(on===HKSW.on)return;HKSW.on=on;
   if(!on){for(let i=HKSW.sv.length-1;i>=0;i--){const [o,k,v]=HKSW.sv[i];o[k]=v}HKSW.sv=[];return}
   for(const p in HK_GREET)if(GREET[p])hkSet(GREET,p,HK_GREET[p]);
@@ -4051,7 +4063,7 @@ function hkApply(on){on=!!on;if(on===HKSW.on)return;HKSW.on=on;
   VISITORS.forEach(v=>{const h=HK_VIS[v.id];if(h)hkDeep(v,h)});
   for(const k in HK_NPC)if(NPC[k])hkSet(NPC[k],'lines',HK_NPC[k]);
   for(const k in HK_ACTNAME)hkSet(ACTNAME,k,HK_ACTNAME[k]);
-  for(const k in HK_DUELACT)hkSet(DUELACT,k,HK_DUELACT[k])}
+  for(const k in HK_DUELACT)hkSet(DUELACT,k,HK_DUELACT[k]);for(const k in HK_HOW)if(ARTS[k])hkSet(ARTS[k],'how',HK_HOW[k]);DAILY.forEach(d=>{const v=HK_DAILY[d.x];if(v)hkSet(d,'x',v)})}
 const hkSync=()=>{try{hkApply(typeof run!=='undefined'&&!!run&&run.mode==='heuk')}catch(_){}};
 render=(o=>function(){hkSync();return o.apply(this,arguments)})(render);
 placeActs=(o=>function(p){hkSync();const L=o.apply(this,arguments);if(!isHeuk())return L;const r=run;
@@ -4151,7 +4163,7 @@ function renderGame(){const r=run;let main='',foot='';pathCheck();
   else if(r.view==='gift'){const k=r.lv,L=LOVERS[k],ks=Object.keys(r.bag).filter(i=>r.bag[i]>0);
     main=artBox(lovArt(k),'선물',`${L.n}에게`,L.h,'short')+`<div class="box">${ks.map(i=>`<div class="row"><div class="grow"><b>${ITEMS[i].n} ×${r.bag[i]}${r.likeKnown[k+'_'+i]?' <span class="hearts">좋아함</span>':''}</b><small>${ITEMS[i].d}</small></div>${B('give',i,'준다')}</div>`).join('')}<p class="sub">좋아하는 물건은 직접 줘 봐야 안다.</p></div>`;
     foot=B('stay','','그만둔다','','ghost')}
-  else if(r.view==='datepick'){const L=LOVERS[r.lv];main=artBox(lovArt(r.lv,'date'),'데이트',`${L.n}과 어디로`,L.h,'short');
+  else if(r.view==='datepick'){const L=LOVERS[r.lv];main=artBox(lovArt(r.lv,'date'),'데이트',`${jo(L.n,'과','와')} 어디로`,L.h,'short');
     foot=DATES.map(([s,n,c],i)=>B('date',String(i),n,c?`-${c}냥`:'무료','',r.money<c)).join('')+B('stay','','그만둔다','','ghost')}
   else if(r.view==='home'&&!tab){main=homeView();foot=`<div class="tabs" style="grid-template-columns:repeat(4,1fr)">${B('tab','arts',r.sp>=3?`무공 <b style="color:var(--gold)">●${r.sp}</b>`:'무공')}${B('tab','note',qCount()?`수첩 <b style="color:var(--gold)">●${qCount()}</b>`:'수첩')}${B('tab','bag',gearDot()?'가방 <b style="color:var(--gold)">●</b>':'가방')}${B('tab','people','인물')}</div>`}
   else if(r.view==='res'){const q=r.res,fx=q.heart?'♥':'✦',cnt=q.heart?8:(q.qi>.04?Math.min(12,3+Math.round(q.qi*4)):0);
@@ -4243,7 +4255,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
 function renderEnd(){const r=run,e=r.end,w=W();
   app.innerHTML=`<div class="page"><div class="lbl">제 ${meta.runs} 회차 · ${w.n} · 회귀 ${Math.min(r.day,LASTDAY)}일</div>
    <div class="big">${e.endTitle}</div>${e.isNew?'<p class="sub" style="color:var(--gold)">처음 본 엔딩이다.</p>':''}
-   ${e.reason==='path'&&PATHS[r.path]?`<div class="box"><div class="lbl">이번 생의 뜻</div><p><b>${PATHS[r.path].h} ${PATHS[r.path].n}</b> · ${PATHS[r.path].vow}</p><p class="sub">제${r.pch}장 ${(curCh()||{}).t||''}까지 걸었다</p>${(()=>{const st=curStep(),lk=st?stepLack(st):'';return /_fail$/.test(e.ending||'')&&(lk||st)?`<p class="sub" style="color:var(--gold)">${lk?`다음 생엔 이것부터: ${lk}`:st?`다음 걸음이었던 일: ${pf(st.a)}`:''}</p>`:''})()}</div>`:''}${e.lines.length?`<div class="box"><div class="lbl">대침공</div><div class="score">${e.lines.map(([t,v])=>`<div><span>${t}</span><b>${v>0?'+':''}${v}</b></div>`).join('')}<div class="tot"><span>합계</span><b>${e.score}</b></div></div></div>`:''}
+   ${e.reason==='path'&&PATHS[r.path]?`<div class="box"><div class="lbl">이번 생의 뜻</div><p><b>${PATHS[r.path].n}</b> · ${PATHS[r.path].vow}</p><p class="sub">제${r.pch}장 ${(curCh()||{}).t||''}까지 걸었다</p>${(()=>{const st=curStep(),lk=st?stepLack(st):'';return /_fail$/.test(e.ending||'')&&(lk||st)?`<p class="sub" style="color:var(--gold)">${lk?`다음 생엔 이것부터: ${lk}`:st?`다음 걸음이었던 일: ${pf(st.a)}`:''}</p>`:''})()}</div>`:''}${e.lines.length?`<div class="box"><div class="lbl">대침공</div><div class="score">${e.lines.map(([t,v])=>`<div><span>${t}</span><b>${v>0?'+':''}${v}</b></div>`).join('')}<div class="tot"><span>합계</span><b>${e.score}</b></div></div></div>`:''}
    ${e.unl.length?`<div class="box"><div class="lbl">새 회귀자가 깨어났다</div>${e.unl.map(k=>`<p><b>${WHO[k].n}</b> <span class="sub">${WHO[k].trait}</span></p>`).join('')}</div>`:''}
    <div class="box"><div class="lbl">이번 생에 새로 안 것 ${r.learned.length}</div><p class="sub">다음 생엔 수첩에 언제, 어디서인지 적힌다. 기억 ${memCount()}/${TOTAL}</p></div>
    ${codexEndBox()}
