@@ -1412,7 +1412,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 23:21';
+const BUILD='12/04 23:23';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4275,7 +4275,7 @@ askGate=(o=>function(a,v){if(a==='shin'){shelfIn(v);save();holdY=1;render();retu
   if(a==='shout'){if(run.swapIn)shelfIn(run.swapIn,v);save();holdY=1;render();return true}
   if(a==='shno'){run.swapIn=null;save();holdY=1;render();return true}return o.apply(this,arguments)})(askGate);
 function grainBox(){const r=run,n=grainN(),cap=grainCap(),sh=Object.keys(r.shelf||{}).filter(k=>ARTS[k]&&!knowArt(k)),over=n>cap;
-  const row=(k,btn)=>{const a=ARTS[k],T=TYPE_INFO[a.t]||['',''];return `<div class="grow-r" style="--c:${a.c||'#c9a35a'}"><i>${a.hz}</i><div><b>${a.n}</b><small>${T[0]}${a.pw?` · 위력 ${a.pw}`:''}</small></div>${btn}</div>`};
+  const row=(k,btn)=>{const a=ARTS[k],T=TYPE_INFO[a.t]||['',''];return `<div class="grow-r" style="--c:${a.c||'#c9a35a'}"><div><b>${a.n}</b><small>${T[0]}${a.pw?` · 위력 ${a.pw}`:''}</small></div>${btn}</div>`};
   let h=`<div class="box grainbox"><div class="gr-h"><b>무공 그릇</b><span class="gr-n ${n>=cap?'full':''}">${n} / ${cap}</span></div>
    <div class="gr-bar">${Array.from({length:Math.max(cap,n)},(_,i)=>`<i class="${i<n?(i<cap?'on':'over'):''}"></i>`).join('')}</div>
    <small class="gr-d">몸에 담아 싸울 때 쓰는 무공 수. 경지가 오를 때마다 두 칸 늘어난다. 심법은 따로 센다.${over?' · 예전 판이라 넘쳐 있다 — 새로 담으려면 비워야 한다.':''}</small>`;
