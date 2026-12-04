@@ -472,6 +472,9 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .cast.img{background:radial-gradient(circle,rgba(0,0,0,.45) 0%,rgba(0,0,0,.25) 60%,transparent 100%)}
 .cast .castimg{inset:auto;left:50%;top:50%;width:min(56vw,260px);height:auto;aspect-ratio:4/5;translate:-50% -50%;border-radius:18px;opacity:.82;filter:brightness(.82) saturate(.9);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
 @keyframes castimg{0%{transform:scale(1.06);opacity:0}14%{opacity:.82}72%{opacity:.82}100%{transform:scale(1);opacity:0}}
+.roster .rcimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;filter:saturate(.95)}
+.roster button.rc:has(.rcimg){padding:5px 5px 8px}
+.roster .rc.sel .rcimg{box-shadow:0 0 0 2px var(--gold)}
 </style>
 
 <div id="app"></div>
@@ -1395,7 +1398,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 22:15';
+const BUILD='12/04 22:23';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2510,7 +2513,7 @@ function epEnter(){const r=run,ep=r.ep,E=EPS[ep.k],bt=E.beats[ep.bi];if(!bt){epF
   if(bt.fx&&!ep['fx'+ep.bi]){ep['fx'+ep.bi]=1;epEff(bt.fx)}
   if(bt.gate){if(bt.gate.gy!=null&&r.gy<bt.gate.gy){ep.lines=bt.fail.slice();ep.li=0;ep.fail=1;return}ep.bi++;return epEnter()}
   if(bt.n){ep.lines=bt.n.slice();ep.li=0;return}
-  if(bt.d){ep.lines=[];const dn=pf(bt.d.n);return startDuel({lv:epLv(bt.d.lv),n:dn,hz:bt.d.hz,s:fightArt(dn),b:`${jo(dn,'이','가')} 칼을 뽑았다.`,hpMul:bt.d.hp,atkMul:bt.d.atk,ctx:{type:'ep'}})}
+  if(bt.d){ep.lines=[];const dn=pf(bt.d.n);return startDuel({lv:epLv(bt.d.lv),n:dn,hz:bt.d.hz,s:fightArt(dn),b:`${jo(dn,'이','가')} ${typeof foeDraw==='function'?foeDraw(dn):'칼을 뽑았다.'}`,hpMul:bt.d.hp,atkMul:bt.d.atk,ctx:{type:'ep'}})}
   if(bt.e){return epFinish(bt.e)}
   ep.lines=[];}
 function epEff(e){const r=run,ep=r.ep,G=ep.gain;if(!e)return;
@@ -4137,6 +4140,20 @@ vsBar=(o=>function(d){let h=o.apply(this,arguments);try{if(!d.boss){const f=spkI
   const fix=n=>{if(!(typeof run!=='undefined'&&run&&run.gender==='f'))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;
     while((t=w.nextNode())){const v=t.nodeValue;if(v&&(v.includes('형님')||v.includes('형, 그 무서운'))){t.nodeValue=v.replace(/형님/g,'누님').replace('형, 그 무서운','언니, 그 무서운')}}};
   new MutationObserver(M=>{for(const m of M){if(m.type==='characterData')fix(m.target.parentNode||el);else m.addedNodes.forEach(a=>{if(a.nodeType===1)fix(a);else if(a.nodeType===3&&a.parentNode)fix(a.parentNode)})}}).observe(el,{childList:true,subtree:true,characterData:true})})();
+/* 5) 상대 그림 전수 점검(12/4): 주먹 쓰는 상대는 칼싸움 그림 대신 맨손 난투, 정파·관군은 검 대결, 원수 우두머리별 장면 */
+Object.assign(FIGHT_ART,{'철권 왕가':'fight_inn','씨름판 장사':'fight_inn','푸줏간 장사':'fight_inn','소림 무승':'fight_inn',
+ '화산파 제자':'fight_duel','무림맹 검수':'fight_duel','무림맹 집법대':'fight_duel','정파 순찰 무사':'fight_duel','표국 표두':'fight_street','표국 표사':'fight_street',
+ '왕 대인':'fight_street','전 대인':'fight_street','조 부장':'fight_street','진 사형':'fight_duel','큰형':'fight_duel','혈수 마광':'fight_bandit','혈영':'fight_shadow','귀수 의원':'fight_shadow',
+ '연적':'fight_duel','도전자':'fight_duel','지난 생의 원수':'fight_shadow','세가 공자':'fight_duel'});
+FIGHT_ART['골짜기 독사']='fight_snake';
+/* 상대 칸 얼굴: 이름 있는 인물은 얼굴, 나머지는 부류별 얼굴(그림이 있을 때만) */
+const FOE_FACE=[[/뱀|골짜기 독사/,'fight_snake'],[/멧돼지/,'fight_beast'],[/무승|소림/,'foe_monk'],[/철권|장사|씨름/,'foe_fist'],[/해적|수적|수로채/,'foe_pirate'],
+ [/산적|강도|녹림/,'foe_bandit'],[/무림맹|화산파|정파|집법/,'foe_jeongpa'],[/심복|자객|흑의|밀정|도둑|정찰|미행|원수|독수/,'foe_shadow'],
+ [/칼잡이|호위|도객|외눈|표사|표두/,'foe_blade'],[/고수|검객|무사|낭인|도전자|대련|상대|연적|남궁|공자/,'foe_sword'],[/.*/,'foe_thug']];
+const foeFace=n=>{for(const [re,k] of FOE_FACE)if(re.test(n))return IMG[k]?k:null;return null};
+vsBar=(o=>function(d){let h=o.apply(this,arguments);try{if(!d.boss&&!(spkImg(d.f.n)||spkImg(foeShort(d.f.n)))){const f=foeFace(d.f.n);if(f)h=h.replace(/(<div class="vs foe">[\s\S]*<img alt="" src=")[^"]*(")/,'$1'+IMG[f]+'$2')}}catch(_){}return h})(vsBar);
+/* 맨손·짐승 상대는 '칼을 뽑았다' 대신 */
+const foeDraw=n=>/철권|장사|씨름|무승/.test(n)?'주먹을 말아 쥐었다.':/멧돼지|독사$|뱀|짐승/.test(n)&&!/외눈/.test(n)?'달려들었다.':'칼을 뽑았다.';
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
@@ -4280,7 +4297,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
   const w=WHO[meta.draft],un=ORDER.filter(k=>meta.unlocked[k]).length,buff={money:'시작 은자 +25냥',gy:'경지 한 단계',calm:'의심 절반'}[meta.buff],g=meta.gender,lk=`pc_${g}_${meta.look}`;
   app.innerHTML=`<div class="page"><div class="hrow"><button class="tiny" data-a="backtitle">← 처음 화면</button><span class="lbl" style="flex:1">제 ${meta.runs+1} 회차 · 기억 ${memCount()}/${TOTAL}</span><button class="tiny on" data-a="font" data-v="">글씨 ${FONTS[meta.font].n}</button>${sndBtn()}</div>
    ${artBox(IMG[lk]?lk:(IMG['who_'+meta.draft]?'who_'+meta.draft:'fate'),'이번 생',w.n,w.h,'person')}<p class="line">${w.line}</p>
-   <div class="lbl">회귀자 고르기 · ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k],hd=['dw','mg','sl'].includes(k);return on?`<button class="rc rcb ${hd?'hid':''} ${meta.draft===k?'sel':''}" data-a="pickwho" data-v="${k}"><i class="seal">${x.n[0]}</i><b>${x.n}</b>${hd?'<em>숨김</em>':''}</button>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
+   <div class="lbl">회귀자 고르기 · ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k],hd=['dw','mg','sl'].includes(k);return on?`<button class="rc rcb ${hd?'hid':''} ${meta.draft===k?'sel':''}" data-a="pickwho" data-v="${k}">${IMG['rc_'+k]?`<img class="rcimg" alt="" src="${IMG['rc_'+k]}">`:`<i class="seal">${x.n[0]}</i>`}<b>${x.n}</b>${hd?'<em>숨김</em>':''}</button>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
    <div class="seg3" style="grid-template-columns:1fr 1fr">${B('gender','m','남자','',g==='m'?'sel':'')}${B('gender','f','여자','',g==='f'?'sel':'')}</div>
    <div class="lbl">얼굴 고르기</div><div class="lookpick">${[0,1,2,3,4,5,6,7].filter(i=>IMG[`pc_${g}_${i}`]).map(i=>`<button class="lk ${meta.look===i?'sel':''}" data-a="picklook" data-v="${i}" aria-label="${LOOKS[g][i]}"><img alt="" src="${IMG[`pc_${g}_${i}`]}"></button>`).join('')}</div>
 
