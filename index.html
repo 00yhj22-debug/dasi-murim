@@ -467,6 +467,7 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .hkban{text-align:center;font-family:var(--title);color:#ff6a5a;letter-spacing:.2em;padding:8px;margin-bottom:8px;border:1px solid rgba(229,83,63,.5);border-radius:12px;background:rgba(80,15,10,.35)}
 .hkbox{border-color:rgba(229,83,63,.55)!important}.hkmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.hkc{display:flex;flex-direction:column;align-items:center;padding:7px 4px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line)}.hkc b{font-size:12.5px;color:#d9cdb4}.hkc i{font-style:normal;font-size:11px;letter-spacing:2px;color:#7a5a50}.hkc.t1 i,.hkc.t2 i{color:#ff9a7a}.hkc.t3{background:rgba(160,30,20,.35);border-color:#e5533f}.hkc.t3 b{color:#fff}.hkc.t3 i{color:#ff6a5a}
 .lookpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.lookpick .lk{padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--paper);cursor:pointer}.lookpick .lk img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}.lookpick .lk.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,180,86,.35)}
+.mindon{margin:8px 2px 0;padding:6px 10px;border-left:2px solid #e8c0ff;color:#e8c0ff;font-size:.82rem;line-height:1.45}
 </style>
 
 <div id="app"></div>
@@ -1390,7 +1391,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 20:01';
+const BUILD='12/04 20:08';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4056,6 +4057,13 @@ render=(o=>function(){hkSync();return o.apply(this,arguments)})(render);
 placeActs=(o=>function(p){hkSync();const L=o.apply(this,arguments);if(!isHeuk())return L;const r=run;
   L.forEach(a=>{const h=HK_ACT[a.id];if(!h)return;if(h.n)a.n=h.n;if(h.m)a.m=typeof h.m==='function'?h.m(r):h.m});return L})(placeActs);
 actOnce=(o=>function(id){hkSync();if(isHeuk()&&HK_DO[id]){const R=HK_DO[id](run);return {x:R.x||'',warn:R.warn||'',sub:R.sub||'',stop:!!R.stop}}return o.apply(this,arguments)})(actOnce);
+
+/* ── 심법: 늘 켜진 무공 — 싸울 때 누르지 않아도 효과가 들어간다 ── */
+Object.assign(MIND_EF,{qy_mind:'대결에서 내공(기운) +15%. 청운문 무공의 바탕이다.',ic_mind:'음기 +2 · 대결에서 내공(기운) +10%',fr_mind:'양기 +2 · 대결에서 몸(기혈) +10%',mn1:'내공이 쌓이는 속도 +8%'});
+pStats=(o=>function(){const s=o.apply(this,arguments);try{if(knowArt('qy_mind'))s.mp=Math.round(s.mp*1.15);if(knowArt('ic_mind'))s.mp=Math.round(s.mp*1.1);if(knowArt('fr_mind'))s.hp=Math.round(s.hp*1.1)}catch(_){}return s})(pStats);
+const mindOn=()=>Object.keys((run&&run.arts)||{}).filter(k=>ARTS[k]&&ARTS[k].t==='mind');
+duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel,M=mindOn();if(R&&d&&!d.over&&M.length)R[0]+=`<p class="sub mindon">늘 켜진 심법 · ${M.map(k=>ARTS[k].n).join(' · ')} — 따로 누르지 않아도 효과가 들어가 있다</p>`}catch(_){}return R})(duelView);
+artCard=(o=>function(k){let h=o.apply(this,arguments);try{const a=ARTS[k];if(a&&a.t==='mind'&&!/acard hidden/.test(h)){h=h.replace(' · 익힘</div>',' · 익힘 · 늘 켜짐</div>').replace(/(<p class="ad">[\s\S]*?<\/p>)/,`$1<div class="efs"><p><b>늘 켜진 무공</b> — 싸울 때 누르는 초식이 아니다. 익히기만 하면 효과가 계속 들어간다: ${MIND_EF[k]||'수련에 보탬이 된다.'}</p></div>`)}}catch(_){}return h})(artCard);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
