@@ -1338,7 +1338,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 11:11';
+const BUILD='12/04 11:15';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3179,13 +3179,13 @@ treeView=(orig=>function(){return treeCat==='my'?fuseBox()+orig():orig()})(treeV
 function wn(c,sec){const b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*sec)),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
 function sNoise(o){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=wn(c,o.dur||.3);f.type=o.type||'bandpass';f.Q.value=o.q||1;
   f.frequency.setValueAtTime(o.f0||1000,t);f.frequency.exponentialRampToValueAtTime(Math.max(40,o.f1||o.f0||1000),t+(o.dur||.3));g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.3,t+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t+(o.dur||.3));
-  n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);n.stop(t+(o.dur||.3)+.05)}
+  n.connect(f);f.connect(g);g.connect(sxDest(c));n.start(t);n.stop(t+(o.dur||.3)+.05)}
 function sTone(o){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.w||'sine';os.frequency.setValueAtTime(o.f0,t);if(o.f1)os.frequency.exponentialRampToValueAtTime(o.f1,t+(o.dur||.3));
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+(o.atk||.005));g.gain.exponentialRampToValueAtTime(.0001,t+(o.dur||.3));os.connect(g);g.connect(c.destination);os.start(t);os.stop(t+(o.dur||.3)+.05)}
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+(o.atk||.005));g.gain.exponentialRampToValueAtTime(.0001,t+(o.dur||.3));os.connect(g);g.connect(sxDest(c));os.start(t);os.stop(t+(o.dur||.3)+.05)}
 /* 초식마다 제 소리: 이름·갈래·효과로 소리 조각을 골라 쌓고, 초식 이름으로 음높이를 살짝 달리한다 */
 function sWob(o){const c=ac();if(!c)return;const t=c.currentTime+(o.at||0),os=c.createOscillator(),lf=c.createOscillator(),ld=c.createGain(),g=c.createGain();os.type=o.w||'sawtooth';os.frequency.setValueAtTime(o.f0,t);if(o.f1)os.frequency.exponentialRampToValueAtTime(o.f1,t+(o.dur||.4));
   lf.frequency.value=o.vib||7;ld.gain.value=o.vd||o.f0*.06;lf.connect(ld);ld.connect(os.frequency);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp||1800;
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+(o.atk||.03));g.gain.exponentialRampToValueAtTime(.0001,t+(o.dur||.4));os.connect(f);f.connect(g);g.connect(c.destination);os.start(t);lf.start(t);os.stop(t+(o.dur||.4)+.05);lf.stop(t+(o.dur||.4)+.05)}
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+(o.atk||.03));g.gain.exponentialRampToValueAtTime(.0001,t+(o.dur||.4));os.connect(f);f.connect(g);g.connect(sxDest(c));os.start(t);lf.start(t);os.stop(t+(o.dur||.4)+.05);lf.stop(t+(o.dur||.4)+.05)}
 const SX={
  slash:(P,U,at=0)=>{sNoise({at,f0:5200*P,f1:900,dur:.26*U,q:2,vol:.42});sTone({at:at+.04,f0:2600*P,f1:2350*P,dur:.45*U,vol:.05,w:'triangle'})},
  qi:(P,U,at=0)=>{sNoise({at,f0:7000*P,f1:2500,dur:.35*U,q:4,vol:.32});sTone({at,f0:880*P,f1:1760*P,dur:.4*U,vol:.09,w:'sawtooth'});sTone({at:at+.05,f0:3520*P,dur:.5*U,vol:.04,w:'sine'})},
@@ -3264,6 +3264,28 @@ sfx.skill=function(k,ult){const a=ARTS[k];if(!a)return;const cat=a.t==='heal'?'h
   if(e.stun)sTone({at:.22,f0:65*P,f1:40,dur:.25,vol:.35});if(e.drain)sTone({at:.25,f0:300*P,f1:900*P,dur:.35,vol:.06,w:'triangle'});
     if(ult){try{gong(.15,.18,98*P)}catch(_){}}};
 sfx.hit=function(big){sTone({f0:big?120:180,f1:50,dur:big?.3:.18,vol:big?.55:.4});sNoise({type:'lowpass',f0:2500,f1:300,dur:.12,vol:big?.4:.25})};
+/* ═ 스킬 소리 힘 싣기(12/4): 스킬 소리는 모아서 살짝 찌그러뜨리고(배음) 눌러 담아(압축) 크게 낸다 + 짧은 울림 ═ */
+let SXOUT=0;
+function sxBus(c){if(SND.sxb&&SND.sxb.c===c)return SND.sxb.i;
+  const i=c.createGain();i.gain.value=1.15;const ws=c.createWaveShaper(),N=2048,cv=new Float32Array(N),k=2.4;for(let j=0;j<N;j++){const x=j/(N-1)*2-1;cv[j]=Math.tanh(k*x)/Math.tanh(k)}ws.curve=cv;ws.oversample='2x';
+  const cp=c.createDynamicsCompressor();cp.threshold.value=-18;cp.knee.value=6;cp.ratio.value=8;cp.attack.value=.002;cp.release.value=.16;
+  const o=c.createGain();o.gain.value=1.2;const rv=c.createConvolver(),len=Math.floor(c.sampleRate*.55),ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,3.5)}rv.buffer=ir;const wet=c.createGain();wet.gain.value=.16;
+  i.connect(ws);ws.connect(cp);i.connect(rv);rv.connect(wet);wet.connect(cp);cp.connect(o);o.connect(c.destination);SND.sxb={c,i};return i}
+const sxDest=c=>SXOUT===2?sxSoft(c):SXOUT?sxBus(c):c.destination;
+/* 회복·심법은 눌러 담기만 하고 찌그러뜨리지 않는다(부드럽게) */
+function sxSoft(c){if(SND.sxs&&SND.sxs.c===c)return SND.sxs.i;const i=c.createGain();i.gain.value=1;const cp=c.createDynamicsCompressor();cp.threshold.value=-22;cp.ratio.value=4;cp.attack.value=.01;cp.release.value=.25;const o=c.createGain();o.gain.value=1.6;i.connect(cp);cp.connect(o);o.connect(c.destination);SND.sxs={c,i};return i}
+/* 맞는 순간: 낮은 쿵 + 짧은 딱 + 둔탁한 몸통 (큰 기술은 더 길고 깊게) */
+function sxImpact(P,U,at,big){sTone({at,f0:(big?90:120)*P,f1:36,dur:(big?.5:.26)*U,vol:big?.8:.8,atk:.002});sNoise({at,type:'highpass',f0:2400,f1:1900,dur:.03,vol:.5,atk:.001});
+  sNoise({at:at+.004,type:'lowpass',f0:1100,f1:110,dur:big?.4:.22,vol:big?.6:.45,atk:.002});if(big){sTone({at:at+.03,f0:58*P,f1:30,dur:.9*U,vol:.42,w:'triangle'});sNoise({at:at+.05,type:'lowpass',f0:500,f1:60,dur:1.1*U,vol:.35,atk:.04})}}
+sfx.skill=(o=>function(k,ult){const a=ARTS[k];SXOUT=a&&['heal','mind'].includes(a.t)?2:1;try{o.apply(this,arguments);if(a){const t=a.t,P=.9+(sxHash(k)%21)/100;
+    if(t==='atk'||t==='ult'||ult)sxImpact(P,ult?1.2:1,ult?.12:.07,ult||t==='ult'||(a.pw||0)>=150);
+    else if(t==='def'){sTone({at:.02,f0:95*P,f1:48,dur:.22,vol:.7,atk:.002});sNoise({at:.02,type:'bandpass',f0:1800,f1:900,dur:.12,q:1.5,vol:.4})}
+    else if(t==='step'){sNoise({at:0,type:'lowpass',f0:250,f1:1600*P,dur:.3,vol:.5,atk:.12});sNoise({at:.1,f0:2400*P,f1:900,dur:.22,q:1.2,vol:.3,atk:.05})}
+    else{sTone({at:0,f0:65*P,f1:98*P,dur:.7,vol:.2,atk:.15});sNoise({at:0,type:'lowpass',f0:200,f1:900,dur:.6,vol:.12,atk:.25})}}}
+  finally{SXOUT=0}})(sfx.skill);
+sfx.hit=(o=>function(big){SXOUT=1;try{o.apply(this,arguments);sTone({f0:big?75:95,f1:34,dur:big?.35:.2,vol:big?.8:.6,atk:.002});sNoise({type:'highpass',f0:2600,f1:2000,dur:.025,vol:big?.45:.3,atk:.001})}finally{SXOUT=0}})(sfx.hit);
+
 sfx.hurt=function(){sTone({f0:90,f1:40,dur:.3,vol:.5});sNoise({type:'bandpass',f0:800,f1:200,dur:.2,vol:.3})};
 sfx.coin=function(){[1568,2093].forEach((f,i)=>sTone({f0:f,dur:.25,vol:.12,at:i*.07,w:'triangle'}))};
 sfx.tap=function(){sTone({f0:900,f1:700,dur:.05,vol:.06,w:'triangle'})};
