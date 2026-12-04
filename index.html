@@ -1390,7 +1390,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 12:53';
+const BUILD='12/04 12:55';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2351,7 +2351,7 @@ const GLOSS=[['내공','몸 안에 쌓인 힘. 몇 년치가 쌓였는지로 센
 const TIPS={money:'돈 · 물건을 사고, 가게를 열고, 사람을 만나는 데 쓴다.',rank:'경지 · 무인의 등급. 삼류부터 화경까지 6단계. 내공이 차면 오른다.',hon:'위명 · 사람들이 나를 부르는 호칭. 강해지고 이름이 나면 대접이 달라진다.',
  sus:'의심 · 앞일을 너무 잘 맞히면 쌓인다. 100이 되면 암살당한다.',days:'마교가 쳐들어오기까지 남은 날. 이날 밤 청운문의 운명이 갈린다.',days2:'회귀한 첫 해의 남은 날. 이 한 해 동안 이번 생의 뜻을 이뤄야 한다. 다 지나면 이룬 만큼의 결말을 맞는다.',sta:'기력 · 하루에 할 수 있는 일의 수. 무슨 일이든 하나 할 때마다 1칸씩 준다. 다 쓰면 하루를 마친다.'};
 let tipKey=null;
-function guideGoal(){const r=run,P=r&&r.path&&PATHS[r.path];if(!P||r.path==='su')return GUIDE[0];
+function guideGoal(){const r=run,P=r&&r.path&&PATHS[r.path];if(!r||!P||(typeof showTitle!=='undefined'&&showTitle))return ['目','목표','회귀하면 맨 먼저 이번 생의 뜻(목표)을 고른다 — 복수·천하제일·거상·풍류·수호 등. 고른 뜻을 한 해(360일) 안에 이뤄 내면 그 뜻의 엔딩을 본다. 흑도로 회귀하면 악인의 길을 간다.'];if(r.path==='su')return GUIDE[0];
   return ['目','목표',`이번 생의 뜻은 ${P.n}. “${P.vow}.” ${P.d} 한 해(360일) 안에 세 장을 걸어 끝을 본다. 다음에 할 일은 위의 '이번 생의 뜻' 카드에 나온다.`]}
 function guideBox(){return `<div class="box guide"><div class="lbl">처음 하는 법</div>${[guideGoal(),...GUIDE.slice(1)].map(([h,t,d])=>`<div class="gl"><i>${h}</i><div><b>${t}</b><p>${d}</p></div></div>`).join('')}${B('guideok','','알겠다','','go')}</div>`}
 function glossBox(){const su=!run||!run.path||run.path==='su';return `<div class="box"><div class="lbl">용어 사전</div>${GLOSS.filter(([t])=>su||t!=='청운문 방어').map(([t,d])=>`<div class="gl"><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`}
