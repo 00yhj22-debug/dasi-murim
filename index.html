@@ -149,7 +149,7 @@ button.ghost{background:transparent;color:var(--dim);font-weight:500;justify-con
 .ladder{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line)}.ladder>i{font-style:normal;color:var(--faint);font-size:12px}
 .ladder div{display:flex;flex-direction:column;align-items:center;min-width:0}.ladder b{font-size:12.5px;color:var(--faint);white-space:nowrap}.ladder small{font-size:10px;color:var(--faint)}
 .ladder .done b{color:var(--gold)}.ladder .now b{color:#1a1206;background:var(--gold);padding:1px 6px;border-radius:6px;box-shadow:0 0 10px rgba(232,180,86,.7)}.ladder .now small{color:var(--gold)}
-.pill.hon{color:#d9cfbf}.pill.hon.h0{color:#9a8f80;border-style:dashed}.pill.hon.h2{color:var(--gold)}.pill.hon.h3,.pill.hon.h4{color:#1a1206;background:var(--gold);border-color:var(--gold);font-weight:900}
+.pill.hon{color:#d9cfbf}.pill.hon.h0{color:#a89c8a;background:rgba(255,255,255,.03)}.pill.hon.h2{color:var(--gold)}.pill.hon.h3,.pill.hon.h4{color:#1a1206;background:var(--gold);border-color:var(--gold);font-weight:900}
 .greet{display:flex;flex-direction:column;gap:4px;animation:up .4s both}.greet p{font-size:17px;line-height:1.55}.spk.low{background:#6b6158;color:#eee}
 .duel{display:flex;flex-direction:column;gap:10px}
 .duel .fn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.duel .fn b{font-size:18px}.duel .fn small{color:var(--dim);font-size:13px}
@@ -440,6 +440,20 @@ button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180
 .loading.lux .ldbar i{box-shadow:0 0 10px #ff9a5a}
 .ldtip{max-width:320px;text-align:center;color:#d9cdb4;font-size:13px;line-height:1.6;margin-top:6px}.ldtip b{display:block;color:var(--gold);font-size:11px;letter-spacing:.25em;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.ldbg,.ldmist,.ldember i,.ldlogo b{animation:none!important}}
+.cbgrid>*:last-child:nth-child(odd){grid-column:1/-1}
+.vsbar{display:flex;align-items:center;gap:8px;margin:-4px 0 2px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,rgba(111,200,160,.1),rgba(20,16,12,.6) 45%,rgba(20,16,12,.6) 55%,rgba(230,90,70,.12));border:1px solid var(--line)}
+.vsbar .vs{flex:1;display:flex;align-items:center;gap:8px;min-width:0}.vsbar .vs.foe{justify-content:flex-end;text-align:right}.vsbar .vs>div{min-width:0;flex:1}
+.vsbar img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--jade);flex:none}.vsbar .foe img{border-color:#e0604c}
+.vsbar b{display:block;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vsbar small{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.vsbar .vhp{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:3px 0}.vsbar .vhp u{display:block;height:100%;background:var(--jade);transition:width .5s}.vsbar .foe .vhp u{background:#e0604c;margin-left:auto}
+.vsbar em{font-style:normal;font-family:var(--title);color:var(--gold);font-size:18px;flex:none}
+.hitflash{position:fixed;inset:0;pointer-events:none;z-index:45;box-shadow:inset 0 0 120px 30px rgba(220,40,30,.55);animation:hitfl .55s ease-out both}@keyframes hitfl{from{opacity:1}to{opacity:0}}
+.dres{text-align:center;padding:14px 10px;border-radius:14px;animation:pop .6s both}.dres b{display:block;font-family:var(--title);font-size:44px;letter-spacing:.2em}.dres small{color:var(--dim);font-size:13px}
+.dres.win{background:radial-gradient(ellipse at center,rgba(232,180,86,.28),transparent 70%)}.dres.win b{color:var(--gold);text-shadow:0 0 24px rgba(232,180,86,.7)}.dres.lose b{color:#9a8f80}
+.sfxov{position:fixed;inset:0;pointer-events:none;z-index:46}.sfxov.stab{background:rgba(200,20,10,.45);animation:sfxa .7s ease-out both}.sfxov.black{background:#000;animation:sfxb 1.4s ease-in-out both}.sfxov.white{background:#fff8ea;animation:sfxa 1.2s ease-out both}.sfxov.boom{background:rgba(255,140,50,.35);animation:sfxa .6s ease-out both}.sfxov.heart{background:radial-gradient(ellipse at center,rgba(255,140,170,.35),transparent 70%);animation:sfxa 1.4s ease-out both}
+@keyframes sfxa{from{opacity:1}to{opacity:0}}@keyframes sfxb{0%{opacity:0}35%{opacity:.92}100%{opacity:0}}
+.shakeit{animation:shk .45s both}@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.sfxov,.hitflash,.shakeit{animation:none!important;display:none}}
 </style>
 
 <div id="app"></div>
@@ -1363,7 +1377,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 12:10';
+const BUILD='12/04 12:17';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1603,7 +1617,7 @@ function doAct(id,n){const r=run,p=r.place;if(id==='path'){pathStart();return}if
   const title=TK?TK.t:ACTNAME[id]||(id.startsWith('meet:')?NPC[id.slice(5)].n:(act?act.n:(PL[p]?PL[p].n:'')));
   const x=multi?`${days}일 동안 ${ACTNAME[id]||(act?act.n:'같은 일')}만 했다. ${last.x}`:cnt>1?`${cnt}일 동안 이어 갔다. ${last.x}`:last.x;
   r.inlId=(!multi&&cnt===1&&act&&act.rep&&p)?id:null;if(multi&&days>1&&rnd()<.35)r.inter=interPick();
-  done(title,id.startsWith('meet:')&&IMG['npc_'+id.slice(5)]?'npc_'+id.slice(5):p==='shop'?'shop':(id==='meditate'||id==='form'?'hall':(PL[p]?PL[p].s:'hall')),x,b,last.warn,[...new Set(subs)].slice(0,3).join(' · '),days)}
+  done(title,id.startsWith('meet:')&&IMG['npc_'+id.slice(5)]?'npc_'+id.slice(5):p==='shop'?'shop':(id==='meditate'?(IMG.home?'home':'hall'):id==='form'?'hall':(PL[p]?PL[p].s:'hall')),x,b,last.warn,[...new Set(subs)].slice(0,3).join(' · '),days)}
 function openShop(t){const r=run,b=snap();r.money-=NEED[2];r.shop=t;r.stage=2;sfx.stage();done(`${SHOPS[t].n} 개업`,'shop',`${SHOPS[t].n} 문을 열었다. 지도에 '내 가게'가 생겼다.`,b)}
 function buy(k){const it=ITEMS[k],pr=Math.round((it.price||200)*(run.place==='blackmkt'?1.3:1)*HMUL[honorLv()]);if(run.money<pr)return;run.money-=pr;getItem(k);
   const st=run.place==='market'?run.stock.market:run.place==='blackmkt'?run.stock.black:null;if(st){const i=st.indexOf(k);if(i>=0)st.splice(i,1)}sfx.buy();save();render()}
@@ -1784,12 +1798,17 @@ const foeSt=x=>x>.75?'아직 여유롭다':x>.5?'눈빛이 달라졌다':x>.25?'
 const meSt=x=>x>.75?'아직 버틸 만하다':x>.5?'숨이 가빠진다':x>.25?'시야가 흔들린다':'다리에 힘이 빠진다. 한 번 더 맞으면 끝이다';
 const qiSt=(v,m)=>v/m>.6?'넉넉하다':v/m>.3?'절반쯤 남았다':v/m>.12?'바닥이 보인다':'다 말랐다';
 const hitW=(x,crit)=>(crit?'<b class="crit">급소였다!</b> ':'')+pick(x<.1?['칼끝이 옷자락만 스쳤다.','살짝 빗나갔다.','소매가 찢겼을 뿐이다.']:x<.2?['어깨를 베었다.','허벅지를 스치고 지나갔다.','손등을 쳐 냈다.']:x<.32?['정통으로 들어갔다.','옆구리에 꽂혔다.','가슴팍을 제대로 쳤다.']:['상대가 나가떨어졌다.','놈이 세 걸음이나 밀려났다.','둔탁한 소리와 함께 놈이 고꾸라졌다.']);
-const foeLine=f=>{const x=f.hp/f.mh,fn=jo(f.n,'이','가');return x>.75?`${fn} 아직 여유롭다.`:x>.5?`${f.n}의 눈빛이 달라졌다.`:x>.25?`${fn} 숨을 몰아쉰다.`:`${f.n}의 다리가 풀렸다. 한 번만 더 치면 끝난다.`};
+/* 긴 이름은 처음에만 다 부르고 그다음은 끝말로(조 부장의 졸개 → 졸개) */
+const foeShort=n=>{n=String(n||'');const m=n.split(' ');return m.length>1?m[m.length-1]:n};
+/* 예고한 동작과 실제 공격을 상대 종류에 맞춘다 */
+const FOE_TELL={heavy:{beast:'앞발을 높이 쳐든다',street:'몽둥이를 높이 치켜든다',bandit:'도끼를 높이 치켜든다',inn:'의자를 번쩍 들어 올린다',river:'갈고리를 머리 위로 돌린다',demon:'붉은 손바닥을 높이 든다',gen:'팔을 크게 뒤로 젖힌다'},quick:{beast:'몸을 낮추고 이빨을 드러낸다',street:'소매 속 단검에 손이 간다',bandit:'칼끝을 낮게 겨눈다',inn:'깨진 술병을 거꾸로 쥔다',river:'몸을 낮추고 옆으로 돈다',gen:'몸을 낮추고 노려본다'},feint:{beast:'좌우로 어슬렁거린다',gen:'손끝을 이리저리 흔든다'}};
+const FOE_HIT={heavy:{street:'몽둥이를 힘껏 내리찍었다',bandit:'도끼를 내리찍었다',inn:'의자를 내리쳤다',river:'갈고리를 내리꽂았다',beast:'온몸으로 덮쳐 왔다',shadow:'칼을 위에서 내리꽂았다',duel:'검을 크게 내리그었다',demon:'붉은 손바닥을 내리쳤다',gen:'온 힘을 실어 내리쳤다'},quick:{street:'단검으로 재빨리 찔렀다',bandit:'칼끝을 쑥 내질렀다',inn:'깨진 술병으로 찔러 왔다',river:'단검으로 옆구리를 노렸다',beast:'번개처럼 물어뜯으려 했다',shadow:'그림자처럼 파고들어 찔렀다',duel:'정면으로 검을 찔러 왔다',demon:'핏빛 손톱이 목을 노렸다',gen:'재빨리 찔러 왔다'}};
+const foeLine=f=>{const x=f.hp/f.mh,fn=jo(foeShort(f.n),'이','가');return x>.75?`${fn} 아직 여유롭다.`:x>.5?`${foeShort(f.n)}의 눈빛이 달라졌다.`:x>.25?`${fn} 숨을 몰아쉰다.`:`${foeShort(f.n)}의 다리가 풀렸다. 한 번만 더 치면 끝난다.`};
 const firstS=t=>(t.match(/^[^.!?]*[.!?]/)||[t])[0];
 const hurtW=x=>x<.1?'살짝 스쳤다.':x<.2?'팔뚝이 찢겼다.':x<.32?'옆구리에 제대로 박혔다.':'가슴을 정통으로 맞았다. 숨이 멎는다.';
 const qn=n=>`「${n}」`, qro=n=>`「${n}」${ro(n).slice(n.length)}`, qul=n=>`「${n}」${ul(n).slice(n.length)}`;
 function duelOpen(o,f){const r=run,h=honorLv(),L=[o.chase?`${jo(f.n,'이','가')} 등을 보이고 달아난다. 쫓아가 붙잡아야 한다!`:(o.b||`${jo(f.n,'이','가')} 앞을 막았다.`)];
-  if(f.fear&&!o.chase)L.push(`<b style="color:#9ad0ff">${f.n}의 칼끝이 떨린다. 겁을 먹었다.</b>`);
+  if(f.fear&&!o.chase)L.push(`<b style="color:#9ad0ff">${foeShort(f.n)}의 칼끝이 떨린다. 겁을 먹었다.</b>`);
   else if(o.ctx&&o.ctx.type==='ep'){const s=namedSay(f.n);if(s)L.push(s)}
   else if(!o.boss&&!o.chase){const k=FOE_KIND_BEAST(o.key)?['콧김이 흙을 파헤친다. 눈이 붉다.','낮게 으르렁거린다. 침이 뚝뚝 떨어진다.']:h===0?['"애송이가 겁도 없이."','"지갑 두고 가면 살려는 주마."','"얼굴 반반한데, 상처 나면 아깝겠어."','"오늘 운이 없구나, 꼬맹아."','"칼은 쥘 줄 아냐?"','상대가 침을 퉤 뱉었다. "빨리 끝내자."','"울면서 집에 갈 준비나 해라."']:h===1?['"어디서 굴러먹던 놈이야?"','"좀 한다는 놈이군."','"네 이름, 어디서 들어 본 것 같은데."','상대가 말없이 자세를 낮췄다. 가볍게 볼 상대가 아니라는 눈빛이다.','"소문만큼인지 보자."']:[`"…${honTitle()}이라 들었소. 한번 겨뤄 봅시다."`,'"이름값을 하는지 보지."'];L.push(pick(k))}
   L.push(`<i class="inner"><u>속마음</u>${rnd()<.5&&INNER[r.who]?INNER[r.who]:pick(INNER_G)}</i>`);return L}
@@ -1798,17 +1817,17 @@ const FOE_KIND_BEAST=k=>!!(FOES[k]&&FOES[k].beast);
 const INTENT={heavy:{n:'내리찍으려 한다',tell:'칼을 높이 치켜든다',mul:1.8,best:'def',hint:'막는 게 좋겠다',ic:'劈'},
  quick:{n:'빠르게 찔러 온다',tell:'몸을 낮추고 칼끝을 겨눈다',mul:1.3,best:'step',hint:'피하는 게 좋겠다',ic:'刺'},
  charge:{n:'필살기를 노린다',tell:'숨을 깊이 들이쉰다. 어깨로 기운이 몰린다',mul:2.7,best:'any',hint:'무조건 막거나 피해야 한다',ic:'殺'},
- feint:{n:'속임수를 섞는다',tell:'칼끝이 이리저리 흔들린다',mul:.9,best:'counter',hint:'속임수다. 맞받아쳐라',ic:'幻'},
+ feint:{n:'속임수를 섞는다',tell:'칼끝을 이리저리 흔든다',mul:.9,best:'counter',hint:'속임수다. 맞받아쳐라',ic:'幻'},
  open:{n:'숨을 고른다 · 빈틈',tell:'한 발 물러나 숨을 몰아쉰다',mul:0,best:'counter',hint:'빈틈이다. 지금 쳐라',ic:'隙'}};
 function pickIntent(d){const f=d.f,w=[['heavy',30],['quick',30],['feint',f.lv>=1?14:6],['charge',f.lv>=1?(d.boss?18:12):0],['open',f.fear?20:7]];let t=w.reduce((a,x)=>a+x[1],0)*rnd();for(const [k,v] of w){if((t-=v)<0)return k}return 'heavy'}
 const canRead=d=>run.gy>=d.f.lv||honorLv()>=2;
-function foeTurnSetup(d,L){const f=d.f,fn=jo(f.n,'이','가');
+function foeTurnSetup(d,L){const f=d.f,sn=foeShort(f.n),fn=jo(sn,'이','가'),kd=foeKind(d);
   if(f.fear&&!f.beg&&f.hp<=f.mh*.3&&rnd()<.6){f.beg=1;f.run=0;L.push(`<b style="color:#ffcf70">${fn} 칼을 내던지고 무릎을 꿇었다.</b> "살려 주십시오, ${honorLv()>=2?honTitle():'나리'}! 몰라뵀습니다!"`);return}
   if(f.fear&&!f.run&&f.hp<f.mh*.55&&rnd()<.4){f.run=1;L.push(`<b style="color:#ffcf70">${fn} 등을 보이고 달아나려 한다!</b>`);return}
   if(f.stun){f.stun=0;L.push(`${fn} 비틀거린다. <b style="color:#9ad0ff">한 번 더 칠 틈이 생겼다.</b>`);d.phase='atk';return}
   const it=pickIntent(d),I=INTENT[it];d.intent=it;d.phase='def';d.dcat=null;
-  L.push(`<b class="intent">${f.n}의 차례</b> ${fn} ${I.tell}${it==='feint'&&!canRead(d)?'':` — <b style="color:#ff9a7a">${I.n}</b>`}`)}
-function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.phase||'atk';if(d.me&&d.f&&!quiet)d.h0=[d.f.hp,d.me.hp];const me=d.me,f=d.f,p=pStats(),L=[],fn=jo(f.n,'이','가'),kind=foeKind(d);d.cast=null;
+  L.push(`<b class="intent">${sn}의 차례</b> ${fn} ${((FOE_TELL[it]||{})[kd])||(['duel','shadow'].includes(kd)?I.tell:((FOE_TELL[it]||{}).gen||I.tell))}${it==='feint'&&!canRead(d)?'':` — <b style="color:#ff9a7a">${I.n}</b>`}`)}
+function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.phase||'atk';if(d.me&&d.f&&!quiet)d.h0=[d.f.hp,d.me.hp];const me=d.me,f=d.f,p=pStats(),L=[],fn=jo(foeShort(f.n),'이','가'),kind=foeKind(d);d.cast=null;
   const finish=(res,line)=>{if(line)L.push(line);d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});d.over=res;BGM.battle=0;if(res==='win')gong(0,.16,131);else if(res==='lose')sfx.loss();if(!quiet){save();render()}};
   const push=()=>{d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});if(!quiet){save();render()}};
   if(f.beg){if(!['spare','beat','hand'].includes(k))return;r.dbeg=k;endDuel('win');return}
@@ -1829,7 +1848,7 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
       else{let dg=(ef.dodge||.4)*(1+.06*mStage(r.arts[k]||0))*(I.best==='step'?1.4:it==='heavy'?.85:1)*(it==='feint'?.4:1);me.dodge=Math.min(.95,dg);perfect=I.best==='step';L.push(`${nmOf(a)} — ${firstS(a.d)}`)}
       if(it==='open'){L.push('…그런데 놈은 치지 않았다. 빈틈을 놓쳤다.');dmgMul=0;perfect=false}}
     if(f.hp<=0)return finish('win',`${fn} 그 자리에 무너졌다.`);
-    if(dmgMul>0){const nm=`${jo(f.n,'이','가')} ${it==='charge'?'<b>모은 기운을 터뜨렸다!</b>':(FOE_ATK[kind]?pick(FOE_ATK[kind]):`${ul(pick(FOE_SK[f.lv]))} 펼쳤다`)}`;
+    if(dmgMul>0){const nm=`${jo(foeShort(f.n),'이','가')} ${it==='charge'?'<b>모은 기운을 터뜨렸다!</b>':(FOE_HIT[it]?(FOE_HIT[it][kind]||FOE_HIT[it].gen):(FOE_ATK[kind]?pick(FOE_ATK[kind]):`${ul(pick(FOE_SK[f.lv]))} 펼쳤다`))}`;
       const dg=Math.max(me.dodge||0,((r.stat||{}).agi-3||0)*.012+gearSum().eva/100);
       if(dg>0&&rnd()<dg){L.push(`${nm} — <b style="color:#9ad0ff">몸을 틀어 피했다.</b>`);if(perfect){d.bonus=1.35;L.push('<b class="crit">반격 기회!</b> 다음 수가 강해진다.')}}
       else{let dmg=Math.round(f.atk*dmgMul*(.85+rnd()*.3)*(1-(me.guard||0))*(1-gearSum().def/100));me.hp-=dmg;d.hitMe=1;try{setTimeout(()=>sfx.hurt(),250)}catch(_){}
@@ -1919,9 +1938,11 @@ function skInfo(k){const a=ARTS[k],e=a.ef||{},c=artCost(k),st=mStage((run.arts||
   const pw=Math.round((a.pw||85)*(1+((run.arts||{})[k]||0)*.005)),x=[];if(e.stun)x.push(`휘청 ${Math.round(e.stun*LM*100)}%`);if(e.bleed)x.push(`출혈 ${Math.round(e.bleed*LM)}`);if(e.poison)x.push(`중독 ${Math.round(e.poison*LM)}`);if(e.pierce)x.push('방어 무시');if(e.drain)x.push('흡수');
   return `위력 ${pw}${pw>(a.pw||85)?`(+${pw-(a.pw||85)})`:''} · 기운 ${c}${x.length?' · '+x.slice(0,2).join(' · '):''}${k==='gs_coin'?' · 돈이 많을수록 세다':''}`}
 function skBtn(k,hint,good){const r=run,d=r.duel,a=ARTS[k],c=artCost(k),lack=d.me.mp<c,cl=cdLeft(k);return `<button data-a="dk" data-v="${k}" class="sk ${a.t} ${good&&!cl?'good':''} ${cl?'cool':''}" style="--c:${a.c}" ${lack||cl?'disabled':''}><b><i>${a.hz}</i>${artVerb(k)}${cl?`<em class="cdt">${cl}턴 쉼</em>`:''}</b><small>${cl?`초식을 거두는 중 · ${cl}턴 뒤에 다시 쓸 수 있다`:lack?`기운이 모자라다 (기운 ${c} 필요)`:hint||`${skInfo(k)} · 쓰면 ${cdOf(k)}턴 쉼 · ${MSTEP(r.arts[k])}`}</small></button>`}
+function vsBar(d){const r=run,f=d.f,me=d.me,pk=(()=>{try{return art(portraitKey(),W().h)}catch(_){return ''}})(),fk=art(d.boss?'demon':fightArt(d.key),f.hz),pc=(a,b)=>Math.max(0,Math.min(100,Math.round(a/b*100)));
+  return `<div class="vsbar"><div class="vs me"><img alt="" src="${pk}"><div><b>나</b><i class="vhp"><u style="width:${pc(me.hp,me.mh)}%"></u></i><small>${Math.max(0,me.hp)} / ${me.mh}</small></div></div><em>대</em><div class="vs foe"><div><b>${foeShort(f.n)}</b><i class="vhp"><u style="width:${pc(f.hp,f.mh)}%"></u></i><small>${Math.max(0,f.hp)} / ${f.mh}</small></div><img alt="" src="${fk}"></div></div>`}
 function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
   const blocks=d.story.slice(-3),old=d.story.length>3;
-  let main=artBox(d.boss?'demon':fightArt(d.key),d.over?'승부':`${NUM[d.turn-1]||d.turn+'번째'} 합`,d.t,f.hz,'mini danger')+`<div class="story ${d.hitMe?'shake':''}">${old?'<p class="old">……</p>':''}${blocks.map((b,i)=>`<div class="blk ${i<blocks.length-1?'old':'now'}">${b.h?`<div class="th">${b.h} 합</div>`:''}${b.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('')}</div>`;
+  let main=artBox(d.boss?'demon':fightArt(d.key),d.over?'승부':`${NUM[d.turn-1]||d.turn+'번째'} 합`,d.t,f.hz,'mini danger')+vsBar(d)+(d.hitMe?'<div class="hitflash"></div>':'')+(d.over?`<div class="dres ${d.over==='win'?'win':'lose'}"><b>${d.over==='win'?'승리':d.over==='lose'?'패배':'벗어났다'}</b><small>${d.over==='win'?`${d.turn}합 만에 ${jo(foeShort(f.n),'을','를')} 꺾었다`:d.over==='lose'?'무릎이 꺾였다':'간신히 빠져나왔다'}</small></div>`:'')+`<div class="story ${d.hitMe?'shake':''}">${old?'<p class="old">……</p>':''}${blocks.map((b,i)=>`<div class="blk ${i<blocks.length-1?'old':'now'}">${b.h?`<div class="th">${b.h} 합</div>`:''}${b.lines.map(l=>`<p>${l}</p>`).join('')}</div>`).join('')}</div>`;
   const pc=(a,b)=>Math.max(0,Math.min(100,Math.round(a/b*100))),dl=d.h0?[d.h0[0]-f.hp,d.h0[1]-me.hp]:[0,0];d.h0=null;const cd=d.cast?`style="animation-delay:1.7s"`:'';if(!d.over)main+=`<div class="sense"><div class="lbl">지금 형세</div><p><span>내 몸</span><i class="hb me"><b style="width:${pc(me.hp,me.mh)}%"></b>${dl[1]>0?`<em class="dpop bad" ${cd}>-${dl[1]}</em>`:''}</i>${meSt(me.hp/me.mh)}</p><p><span>상대</span><i class="hb foe ${dl[0]>0?'hit':''}"><b style="width:${pc(f.hp,f.mh)}%"></b>${dl[0]>0?`<em class="dpop" ${cd}>-${dl[0]}</em>`:''}</i>${foeSt(f.hp/f.mh).replace(/\. 한 수면 끝난다/,'')}${f.bt>0?`<em class="stt b">출혈 ${f.bt}</em>`:''}${f.pt>0?`<em class="stt p">중독 ${f.pt}</em>`:''}${f.stun?'<em class="stt s">휘청</em>':''}</p><p><span>남은 기운</span><i class="hb qi"><b style="width:${pc(me.mp,me.mm)}%"></b></i>${qiSt(me.mp,me.mm)}<em> (초식을 쓰면 줄고, 숨을 고르면 찬다)</em></p>${d.bonus?'<p><span>반격 기회</span><b class="crit">다음 공격이 강해진다</b></p>':''}</div>`;
   main+=d.cast?castFx(d.cast):'';d.hitMe=0;d.cast=null;
   if(d._sl!==d.story.length){d._sl=d.story.length;setTimeout(()=>{try{const e=document.querySelector('.story .blk:last-child');if(e)e.scrollIntoView({block:'center'})}catch(_){}},60)}
@@ -1931,7 +1952,7 @@ function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
   if(d.phase==='def'){const I=INTENT[d.intent],read=canRead(d)&&!(d.intent==='feint'&&!canRead(d));
     const hasT=t=>top.some(q=>ARTS[q].t===t),miss=read&&I.best==='step'&&!hasT('step')?' (피할 무공이 없다. 막거나 버텨라)':read&&I.best==='def'&&!hasT('def')?' (막을 무공이 없다. 피하거나 버텨라)':'';
     const cb=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)&&cdReady(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
-    foot+=`<div class="intentbox"><i>${I.ic}</i><div><b>${f.n}의 차례 — ${d.intent==='feint'&&!canRead(d)?'무엇을 노리는지 알 수 없다':I.n}</b><small>${read?`수를 읽었다: ${I.hint}${miss}`:'아직 놈의 수를 읽지 못한다'}</small></div></div>`;
+    foot+=`<div class="intentbox"><i>${I.ic}</i><div><b>${foeShort(f.n)}의 차례 — ${d.intent==='feint'&&!canRead(d)?'무엇을 노리는지 알 수 없다':I.n}</b><small>${read?`수를 읽었다: ${I.hint}${miss}`:'아직 놈의 수를 읽지 못한다'}</small></div></div>`;
     {const DA=Object.keys(r.arts).filter(k=>ARTS[k]&&['def','step'].includes(ARTS[k].t)&&r.gy>=(ARTS[k].rq||0)),G={};DA.forEach(k=>{const c=catOf(k)==='my'?'my':ARTS[k].t==='def'?'guard':'step';(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
      const want=read?(I.best==='step'?'step':I.best==='def'?'guard':null):null;if(!d.dcat||!G[d.dcat])d.dcat=want&&G[want]?want:cs[0];
      const good=k=>read&&((I.best==='def'&&ARTS[k].t==='def')||(I.best==='step'&&ARTS[k].t==='step'));
@@ -2512,7 +2533,7 @@ function epView(){const r=run,ep=r.ep,E=EPS[ep.k],bt=E.beats[ep.bi]||{},cur=ep.l
   {const sig=ep.bi+':'+ep.li+':'+(ep.lines||[]).length;if(ep._sl!==sig){ep._sl=sig;setTimeout(()=>{try{const e=document.querySelector('.eplines>*:last-child');if(e)e.scrollIntoView({block:'center'})}catch(_){}},60)}}
   const atEnd=ep.li>=ep.lines.length-1;
   if(atEnd&&bt.c&&!ep.chosen&&!ep.fail){main+=`<div class="epq">${pf(bt.c)}</div>`;
-    return [main,'<div class="cbgrid">'+bt.o.map((o,i)=>{if(o.if&&!o.if(r,ep))return '';const p=Math.min(.97,epChance(o.need)*(ep.flags.epEdge&&o.need?1.1:1)),ch=o.duel?Ls('대결'):o.need?(o.need.lover?(p?Gn('인연 있음'):Ls('인연 없음')):Object.entries(o.need).map(([s,v])=>`${(r.stat[s]>=v?Gn:Ls)(`${STN2[s][1]} ${v}${[0,1,3,6,7,8].includes(v%10)?'이면':'면'} 반반 (지금 ${r.stat[s]})`)}`).join('')+Nt(`성공할 확률 ${Math.round(p*100)}%`)):Nt('확실');
+    return [main,'<div class="cbgrid">'+bt.o.map((o,i)=>{if(o.if&&!o.if(r,ep))return '';const p=Math.min(.97,epChance(o.need)*(ep.flags.epEdge&&o.need?1.1:1)),ch=o.duel?Ls('대결'):o.need?(o.need.lover?(p?Gn('인연 있음'):Ls('인연 없음')):Object.entries(o.need).map(([s,v])=>`${(r.stat[s]>=v?Gn:Ls)(`${STN2[s][1]} ${r.stat[s]} / ${v}`)}`).join('')+Nt(`확률 ${Math.round(p*100)}%`)):Nt('확실');
       return CB('epc',i,o.ic||'行',pf(o.l),o.cost?`${o.cost}냥 든다`:'',ch+(o.cost?Ls(`-${o.cost}냥`):''),'',o.cost&&r.money<o.cost)}).join('')+'</div>']}
   return [main,B('epn','',atEnd?'다음 장면 ▸':'계속 ▸','',atEnd?'go':'')]}
 
@@ -3574,6 +3595,24 @@ renderTitle=function(){const L=slotsGet(),live=run&&!run.over;app.innerHTML=`<se
 menuBox=(o=>function(){const h=o.apply(this,arguments);if(!run||run.over)return h;return h.replace('<div class="lbl">진행</div>','<div class="lbl">진행</div>'+B('slot','open:save','저장하기',run.slotId?'지금 칸에 덮거나 새 칸에 따로 넣는다':'저장 칸에 넣어 두면 나중에 불러올 수 있다','go'))})(menuBox);
 /* 보름마다 자기 칸이 있으면 그 칸도 함께 갱신(자동 저장) */
 monthEnd=(o=>function(){const x=o.apply(this,arguments);try{if(run&&run.slotId&&slotsGet().some(s=>s.id===run.slotId))slotWrite(run,false)}catch(_){}return x})(monthEnd);
+
+/* ═════════ 다듬기(12/4): 이야기 연출 · 도착 연출은 처음만 · 첫날 알림 정리 ═════════ */
+/* A. 이야기 줄마다 분위기 연출: 찔림·피 → 붉은 번쩍+흔들림 / …… → 암전 / 눈을 뜨다 → 하얗게 / 폭발·불 → 주황 번쩍 / 두근 → 분홍 */
+const SFXRULE=[[/^…+\.?$|정신을 잃|눈앞이 (캄캄|하얘)|모든 게 끝나/,'black'],[/박혔|찔렸|베였|피가|피를 토|비명|쓰러졌|무너졌|목을 그|칼이 들어/,'stab'],[/눈을 떴다|깨어났|돌아왔다|다시 주었다|날이 밝/,'white'],[/터졌|폭발|불길|불이 붙|천둥|벼락|무너져 내/,'boom'],[/두근|심장이|입술|안겼|품에|손을 잡|얼굴이 붉/,'heart']];
+let sfxLast='';
+function storyFxNow(){const r=run;if(!r)return;let key='',tx='';
+  if(r.view==='scene'&&r.scene){const sc=r.scene,l=sc.lines[sc.i]||[];key='s'+sc.t+sc.i;tx=String(l[1]||'')}
+  else if(r.view==='ep'&&r.ep&&r.ep.lines){const ep=r.ep,l=ep.lines[ep.li]||[];key='e'+ep.k+ep.bi+':'+ep.li;tx=String(l[1]||'')}
+  if(!key||key===sfxLast)return;sfxLast=key;let fx=null;for(const [re,f] of SFXRULE)if(re.test(tx)){fx=f;break}if(!fx)return;
+  try{const o=document.createElement('div');o.className='sfxov '+fx;document.body.appendChild(o);setTimeout(()=>o.remove(),1500);
+    if(fx==='stab'||fx==='boom'){const a=document.querySelector('.stage .art');if(a){a.classList.remove('shakeit');void a.offsetWidth;a.classList.add('shakeit')}}
+    if(fx==='stab')sfx.hit&&sfx.hit(true);else if(fx==='boom')drum(0,.6);else if(fx==='white')pluck(PENT[8],0,.12,1.4);else if(fx==='heart')sfx.heart&&sfx.heart()}catch(_){}}
+render=(o=>function(){const x=o.apply(this,arguments);try{storyFxNow()}catch(_){}return x})(render);
+/* F. 장소 이름이 화면을 덮는 연출은 그 판에서 처음 갈 때만 */
+arriveFx=(o=>function(p){const r=run;if(!r)return o(p);r.arrSeen=r.arrSeen||{};if(r.arrSeen[p])return '';r.arrSeen[p]=1;return o(p)})(arriveFx);
+/* E. 첫날엔 타고난 무공 알림을 띄우지 않는다(고르는 화면에서 이미 봤다) */
+startRun=(o=>function(){const x=o.apply(this,arguments);try{if(run)run.celeb=[]}catch(_){}return x})(startRun);
+chooseVow=(o=>function(){const x=o.apply(this,arguments);try{if(run&&run.day<=1)run.celeb=(run.celeb||[]).filter(c=>c.kind!=='learn')}catch(_){}return x})(chooseVow);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
