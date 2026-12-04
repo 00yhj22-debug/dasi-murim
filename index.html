@@ -420,6 +420,7 @@ button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180
 .ainfo-img{height:230px;border-radius:18px;overflow:hidden;position:relative;margin:0 0 6px;border:1px solid var(--line)}.ainfo-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.ainfo-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,13,11,.85))}.aimg img.mix2{position:absolute;inset:0;clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}.castimg.mix2{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}.aimg .mixseam{position:absolute;inset:0;background:rgba(255,215,106,.9);clip-path:polygon(59.3% 0,60.7% 0,40.7% 100%,39.3% 100%);pointer-events:none;z-index:1;filter:drop-shadow(0 0 4px #ffd76a)}.cast .mixseam{display:none}
 .danbox{grid-template-columns:116px minmax(0,1fr)}.dside,.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dside>div,.facts>div{min-width:0}.dside b,.facts b{display:block;overflow-wrap:break-word;word-break:keep-all;line-height:1.25}.dside b.sm{font-size:14.5px;letter-spacing:-.2px}@media (max-width:370px){.danbox{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:12px}.danbox .dan,.danbox .dan svg{width:96px;height:96px}}
 .qrow{align-items:center}.qch{flex:none;min-width:66px;text-align:center;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);font-family:"Noto Sans KR",sans-serif}.qch.now{color:#1a1208;background:var(--gold);border-color:var(--gold)}.qch.soon{color:#ffb3c0}.qfin summary{cursor:pointer;list-style:none}.qfin summary::-webkit-details-marker{display:none}
+.memo.ikd{border-color:color-mix(in srgb,var(--k) 60%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--k) 14%,transparent),rgba(20,16,12,.4))}.ikind{flex:none;writing-mode:vertical-rl;font-size:12px;font-weight:800;letter-spacing:.12em;color:#16110c;background:var(--k);border-radius:8px;padding:8px 4px;font-family:"Noto Sans KR",sans-serif;max-height:9em}
 </style>
 
 <div id="app"></div>
@@ -1343,7 +1344,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 11:48';
+const BUILD='12/04 11:53';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3440,6 +3441,67 @@ function questBox(){const r=run,q=qLists(),go=(p,lb)=>B('qgo',p,lb||'가 본다'
   return h}
 tabView=(o=>function(){if(tab!=='note')return o.apply(this,arguments);const r=run;
   return questBox()+`<div class="box"><div class="lbl">지금</div><div class="facts"><div><small>명성</small><b>${r.fame}</b></div><div><small>문파 준비</small><b>${Math.round(r.prep)}</b></div><div><small>어긋남</small><b>${r.chg}</b></div><div><small>기억</small><b>${memCount()}/${TOTAL}</b></div></div></div>${settingsBox()}`})(tabView);
+
+/* ═════════ 사건 카드 다양하게(12/4): 12 → 36가지 · 종류별 색 · 최근 것 안 겹치게 · 확률 보이기 · 이어지는 이야기 ═════════ */
+const IK={위기:'#ff8a7a',기회:'#ffd76a',인연:'#ff9fb3',수수께끼:'#c9a6ff',소문:'#9fc4ff',일상:'#b8d8a0',계절:'#8fe3c8',기억:'#e8c0ff','이어지는 이야기':'#ffb070'};
+{const K={'지난 생의 꿈':'기억','밤손님':'인연','늑대 울음':'위기','문득 떠오른 물음':'수수께끼','다친 아이':'일상','연인의 편지':'인연','부엌의 도둑':'위기','떠돌이 장사꾼':'기회','사흘 비':'일상','스친 얼굴':'기억','고을의 소문':'소문','술 한 잔':'일상'};INTER.forEach(I=>{if(!I.k)I.k=K[I.t]||'일상'})}
+const iSt=s=>((run.stat||{})[s]||3),iCh=(s,b)=>clamp((b==null?.3:b)+(iSt(s)-3)*.06,.12,.92),iPct=(s,b)=>`${STATN[s][0]} ${Math.round(iCh(s,b)*100)}%`;
+const iSea=()=>Math.min(3,Math.floor(((run.day||1)-1)/90));
+const iAfter=(f,n)=>r=>r.flags[f]&&!r.flags[f+'D']&&r.day-r.flags[f]>=(n||8);
+const iLov=r=>{const L=Object.keys(r.lfound||{});return L.length?L[(r.day+L.length)%L.length]:null};
+INTER.push(
+ /* ── 이어지는 이야기: 앞 사건 → 열흘쯤 뒤 그 사람이 다시 온다 ── */
+ {t:'길 잃은 상인',k:'기회',b:'짐수레를 끄는 낯선 상인이 고을 길을 몰라 쩔쩔맨다.',o:[['장터까지 데려다준다',r=>{r.flags.qMer=r.day;r.fame+=1;return '상인이 몇 번이고 고개를 숙였다. "이 은혜는 꼭 갚겠소." 명성 +1'}],['바빠서 지나친다',r=>'뒤에서 한숨 소리가 들렸다.']]},
+ {t:'상인의 답례',k:'이어지는 이야기',c:iAfter('qMer'),b:'그때 길을 알려 준 상인이 수레 가득 물건을 싣고 찾아왔다. "고르시오."',o:[['비단 경장을 받는다',r=>{r.flags.qMerD=1;getItem('silk');return '가볍고 질긴 비단옷이다. 가방에 넣었다. (비단 경장)'}],['돈으로 받는다',r=>{r.flags.qMerD=1;r.money+=40;return '묵직한 돈주머니. +40냥'}]]},
+ {t:'굶주린 검객',k:'인연',b:'칼 한 자루만 찬 사내가 객잔 앞에 쓰러지듯 앉아 있다. 사흘은 굶은 얼굴이다.',o:[['국밥을 사 준다 (5냥)',r=>{if(r.money<5)return '주머니가 비어 있었다. 물 한 바가지만 건넸다.';r.money-=5;r.flags.qSw=r.day;return '그가 세 그릇을 비우고 말없이 고개를 숙였다.'}],['못 본 척한다',r=>'등 뒤에서 그의 눈길이 느껴졌다.']]},
+ {t:'검객의 보답',k:'이어지는 이야기',c:iAfter('qSw',10),b:'국밥을 얻어먹던 그 검객이 새벽에 찾아왔다. "빚은 칼로 갚는다."',o:[['한 수 배운다',r=>{r.flags.qSwD=1;r.sp+=3;return '그는 단 한 번 칼을 그었다. 그 한 번에 열 가지가 들어 있었다. 수련점 +3'}],['대련을 청한다',r=>{r.flags.qSwD=1;if(rnd()<iCh('agi',.25)){r.fame+=5;r.sp+=1;return '세 합 만에 그가 칼을 거뒀다. "제법이군." 명성 +5 · 수련점 +1'}r.sp+=2;return '눈 깜짝할 새 목에 칼끝이 닿았다. 그래도 많이 배웠다. 수련점 +2'}]]},
+ {t:'아기 고양이',k:'일상',b:'처마 밑에서 젖은 아기 고양이가 운다.',o:[['거둔다',r=>{r.flags.qCat=r.day;return '마른 천으로 닦아 주자 무릎 위에서 잠들었다.'}],['먹을 것만 두고 간다',r=>'고양이가 한참 뒤를 따라오다 돌아갔다.']]},
+ {t:'고양이가 물어 온 것',k:'이어지는 이야기',c:iAfter('qCat',6),b:'거둔 고양이가 뭔가를 물어다 문 앞에 내려놓고 자랑스럽게 운다.',o:[['뭔지 본다',r=>{r.flags.qCatD=1;const x=rnd();if(x<.35){getItem('jade');return '흙 묻은 옥패다! 어디서 가져왔지? (옛 옥패)'}if(x<.65){getItem('oldbook');return '찢어진 책 한 권. 무공 비급이다! (낡은 비급)'}r.money+=2;return '…쥐였다. 그래도 잘했다고 쓰다듬어 줬다. 이웃이 쥐 잡아 줘서 고맙다며 2냥'}],['칭찬만 해 준다',r=>{r.flags.qCatD=1;r.qi+=.1*qiMul();return '고양이가 골골거린다. 마음이 편해졌다.'}]]},
+ {t:'수상한 쪽지',k:'소문',b:'길바닥에 떨어진 쪽지. 「보름날 밤, 다리 밑 셋째 기둥」',o:[['간직한다',r=>{r.flags.qNote=r.day;return '쪽지를 품에 넣었다. 누군가 찾으러 올지도 모른다.'}],['태워 버린다',r=>'불길에 글자가 오그라들었다.']]},
+ {t:'쪽지의 주인',k:'이어지는 이야기',c:iAfter('qNote',10),b:'얼굴을 가린 사내가 찾아왔다. "쪽지를 주운 게 당신이오?"',o:[['그냥 돌려준다',r=>{r.flags.qNoteD=1;r.fame+=4;const p=peekAhead(1);return '사내가 고개를 숙이고 귓속말을 남겼다. 명성 +4'+(p?' · '+p:'')}],['값을 부른다',r=>{r.flags.qNoteD=1;r.money+=25;r.sus=clamp((r.sus||0)+5,0,100);return '사내가 이를 갈며 25냥을 던졌다. 누군가 나를 지켜보는 느낌이다. +25냥 · 의심 +5'}]]},
+ {t:'깨진 비석',k:'수수께끼',b:'뒷산 수풀 속에 이끼 낀 비석이 있다. 깨진 글자 사이로 무공 구결이 보인다.',o:[['탁본을 뜬다 (2냥)',r=>{r.money=Math.max(0,r.money-2);r.flags.qStone=r.day;return '종이에 먹을 먹여 글자를 떠 왔다. 뜻은 아직 모르겠다.'}],['절만 하고 간다',r=>{r.qi+=.1*qiMul();return '고개를 숙이자 바람이 멎었다.'}]]},
+ {t:'비석의 비밀',k:'이어지는 이야기',c:iAfter('qStone',8),b:'밤마다 들여다본 탁본의 글자가 오늘 문득 한 줄로 이어졌다.',o:[['구결을 따라 숨을 돌린다',r=>{r.flags.qStoneD=1;r.qi+=.8*qiMul();r.sp+=1;return '단전이 뜨겁게 끓어올랐다. 옛 고수의 숨이다. 내공이 크게 늘었다 · 수련점 +1'}]]},
+ {t:'눈 속의 나그네',k:'위기',c:r=>iSea()===3,b:'함박눈 속에 노인 하나가 쓰러져 있다.',o:[['업어 온다',r=>{r.flags.qSnow=r.day;r.fame+=2;return '따뜻한 아랫목에 눕히자 노인이 숨을 돌렸다. 명성 +2'}],['관아에 알린다',r=>{r.fame+=1;return '포졸들이 노인을 실어 갔다. 명성 +1'}]]},
+ {t:'나그네의 정체',k:'이어지는 이야기',c:iAfter('qSnow',8),b:'눈 속에서 구한 그 노인이 비단옷 차림으로 하인들과 찾아왔다. 은퇴한 표국주였다.',o:[['답례를 받는다',r=>{r.flags.qSnowD=1;r.money+=35;return '"목숨값이오." +35냥'}],['인맥을 청한다',r=>{r.flags.qSnowD=1;r.fame+=6;r.flags.escort=r.flags.escort||0;return '그가 고을 유지들에게 내 이름을 말해 두겠단다. 명성 +6'}]]},
+ /* ── 계절 ── */
+ {t:'꽃놀이 초대',k:'계절',c:r=>iSea()===0,b:'뒷산 진달래가 한창이다. 이웃들이 꽃놀이를 가자고 한다.',o:[['따라간다',r=>{const k=iLov(r);if(k){r.love[k]=clamp((r.love[k]||0)+6,0,100);return `꽃길에서 ${jo(LOVERS[k].n,'과','와')} 마주쳤다. 꽃잎이 머리에 내려앉았다. ${LOVERS[k].n} 정 +6`}r.fame+=2;return '막걸리 한 사발에 이웃들과 가까워졌다. 명성 +2'}],['꽃 아래서 수련한다',r=>{r.qi+=.2*qiMul();return '꽃잎이 질 때마다 숨을 하나씩 셌다.'}]]},
+ {t:'불어난 강물',k:'위기',c:r=>iSea()===1,b:'장맛비에 강물이 불었다. 나룻배가 뒤집혀 사람이 떠내려간다!',o:[[r=>`뛰어든다 · ${iPct('str',.3)}`,r=>{if(rnd()<iCh('str',.3)){r.fame+=6;return '물살을 헤치고 두 사람을 끌어냈다. 고을이 떠들썩하다. 명성 +6'}r.hurt=Math.max(r.hurt||0,2);r.fame+=1;return '물살에 휩쓸렸다가 겨우 기어 나왔다. 이틀은 몸이 무겁겠다. 명성 +1'}],['밧줄을 던진다',r=>{r.fame+=3;return '밧줄 끝을 잡은 사람을 사람들과 함께 끌어올렸다. 명성 +3'}]]},
+ {t:'추수 일손',k:'계절',c:r=>iSea()===2,b:'누런 들판. 일손이 모자란 농부가 하루만 도와 달란다.',o:[['낫을 든다',r=>{r.money+=8;r.fame+=1;return '허리는 쑤셔도 햅쌀밥이 달다. +8냥 · 명성 +1'}],['낫질로 수련한다',r=>{r.sp+=1;return '벼를 벨 때마다 손목을 꺾는 법을 익혔다. 수련점 +1'}]]},
+ {t:'첫눈',k:'계절',c:r=>iSea()===3,b:'밤새 첫눈이 소복이 쌓였다. 마당이 하얗다.',o:[['눈밭에서 보법을 밟는다',r=>{if(rnd()<iCh('agi',.35)){r.sp+=2;return '발자국이 거의 남지 않았다. 몸이 가벼워졌다. 수련점 +2'}return '푹푹 빠졌다. 아이들이 깔깔 웃는다.'}],['눈사람을 만든다',r=>{r.fame+=1;return '동네 아이들이 몰려와 눈사람에 이름을 붙였다. 명성 +1'}]]},
+ /* ── 운·능력치 ── */
+ {t:'절벽의 영초',k:'기회',b:'깎아지른 절벽 중턱에 영초 한 포기가 빛난다.',o:[[r=>`맨손으로 오른다 · ${iPct('agi',.3)}`,r=>{if(rnd()<iCh('agi',.3)){r.bag.herb=(r.bag.herb||0)+2;r.money+=15;return '손끝으로 영초를 땄다! 약초 다발 2 · 남은 건 팔아 +15냥'}r.hurt=Math.max(r.hurt||0,2);return '발을 헛디뎌 굴러떨어졌다. 이틀은 몸이 무겁겠다.'}],['밧줄을 빌린다 (5냥)',r=>{if(r.money<5)return '밧줄 빌릴 돈도 없었다.';r.money-=5;r.bag.herb=(r.bag.herb||0)+1;return '안전하게 내려가 영초를 캤다. 약초 다발 +1'}]]},
+ {t:'독이 든 차',k:'위기',c:r=>r.gy>=1,b:'처음 보는 찻집에서 내온 차 빛깔이 묘하다.',o:[[r=>`혀끝만 대 본다 · ${iPct('wis',.35)}`,r=>{if(rnd()<iCh('wis',.35)){getItem('anti');r.fame+=2;return '독이다! 주인을 붙잡자 해독제를 내놓고 빌었다. (해독제) · 명성 +2'}r.qi=Math.max(QI[r.gy],r.qi-.4);return '눈앞이 핑 돌았다. 운기로 독을 밀어냈지만 내공이 조금 깎였다.'}],['잔을 엎는다',r=>'찻물이 바닥에서 거품을 냈다. 서둘러 자리를 떴다.']]},
+ {t:'팔씨름 판',k:'일상',b:'장터 한복판에 팔씨름 판이 벌어졌다. 판돈 5냥.',o:[[r=>`나선다 · ${iPct('str',.35)}`,r=>{if(rnd()<iCh('str',.35)){r.money+=10;r.fame+=1;return '상대 팔이 탁자에 쾅! +10냥 · 명성 +1'}r.money=Math.max(0,r.money-5);return '손등이 탁자에 닿았다. 판돈 -5냥'}],['구경만 한다',r=>'목청 높여 응원만 했다.']]},
+ {t:'노름판 초대',k:'기회',b:'뒷골목 노름판. "한 판만 하고 가. 10냥."',o:[[r=>`10냥 건다 · ${has('dice')?'행운 주사위 70%':'반반'}`,r=>{if(r.money<10)return '돈이 모자라 쫓겨났다.';if(rnd()<(has('dice')?.7:.5)){r.money+=10;return '주사위가 내 편이었다. +10냥'}r.money-=10;return '눈 깜짝할 새 털렸다. -10냥'}],['돌아선다',r=>'뒤에서 겁쟁이라는 소리가 들렸다.']]},
+ {t:'서당 훈장의 부탁',k:'일상',b:'서당 훈장이 앓아누웠다. 하루만 아이들 글을 봐 달란다.',o:[[r=>`가르친다 · ${iPct('wis',.4)}`,r=>{if(rnd()<iCh('wis',.4)){r.fame+=3;r.sp+=1;return '아이들 질문에 답하다 내가 더 깨쳤다. 명성 +3 · 수련점 +1'}r.fame+=1;return '아이들이 내 글씨를 보고 웃었다. 그래도 고맙단다. 명성 +1'}],['핑계를 댄다',r=>'훈장이 쓸쓸하게 웃었다.']]},
+ {t:'현상금 벽보',k:'소문',b:'관아 앞에 새 벽보가 붙었다. 현상금 40냥, 얼굴에 칼자국 있는 사내.',o:[['얼굴을 외워 둔다',r=>{r.flags.qBnt=r.day;return '칼자국, 매부리코, 왼쪽 귀가 없다. 외웠다.'}],['소문을 캐 본다',r=>peekAhead(1)||'별 소식은 없었다.']]},
+ {t:'현상범과 마주침',k:'이어지는 이야기',c:r=>iAfter('qBnt',6)(r)&&r.gy>=1,b:'객잔 구석에 칼자국 사내가 앉아 있다. 벽보의 그 얼굴이다.',o:[[r=>`덮친다 · ${iPct('agi',.25+run.gy*.1)}`,r=>{r.flags.qBntD=1;if(rnd()<iCh('agi',.25+r.gy*.1)){r.money+=40;r.fame+=5;return '의자를 걷어차고 팔을 꺾었다. 관아에서 현상금을 받았다. +40냥 · 명성 +5'}r.hurt=Math.max(r.hurt||0,2);return '놈이 창문을 깨고 달아났다. 팔에 칼자국이 남았다.'}],['관아에 알린다',r=>{r.flags.qBntD=1;r.money+=10;return '포졸들이 들이닥쳤다. 제보 사례금 +10냥'}]]},
+ /* ── 이름·인연 ── */
+ {t:'꼬마 제자 지망생',k:'인연',c:r=>r.fame>=40,b:'코흘리개 아이가 문 앞에 무릎을 꿇었다. "제자로 받아 주세요!"',o:[['받아 준다',r=>{r.followers=(r.followers||0)+1;r.prep+=2;return '아이가 마당 쓸기부터 시작했다. 수하 +1 · 문파 준비 +2'}],['부모에게 돌려보낸다',r=>{r.fame+=1;return '아이 엄마가 떡을 싸 들고 고맙다고 왔다. 명성 +1'}]]},
+ {t:'시비 거는 낭인',k:'위기',c:r=>r.fame>=25,b:'"네가 요즘 이름 좀 났다는 그놈이냐?" 술 냄새 나는 낭인이 길을 막는다.',o:[[r=>`한 수 가르친다 · ${iPct('str',.35+run.gy*.08)}`,r=>{if(rnd()<iCh('str',.35+r.gy*.08)){r.fame+=3;return '칼집째 한 대. 낭인이 엉덩방아를 찧었다. 구경꾼들이 박수를 쳤다. 명성 +3'}r.fame=Math.max(0,r.fame-1);return '서로 한 대씩 주고받고 말렸다. 체면이 좀 깎였다. 명성 -1'}],['웃으며 술을 산다 (3냥)',r=>{r.money=Math.max(0,r.money-3);if(rnd()<.4){r.sp+=1;return '술이 들어가자 낭인이 떠돌며 본 무공 이야기를 풀었다. 수련점 +1'}return '낭인이 어깨를 툭 치고 갔다.'}]]},
+ {t:'처마 밑 소나기',k:'인연',c:r=>!!iLov(r),b:r=>`갑자기 소나기. 처마 밑으로 뛰어들자 ${jo(LOVERS[iLov(r)].n,'이','가')} 먼저 와 있었다.`,o:[['우산을 씌워 준다',r=>{const k=iLov(r);r.love[k]=clamp((r.love[k]||0)+6,0,100);return `한 우산 아래 어깨가 닿았다. ${LOVERS[k].n} 정 +6`}],['비 그칠 때까지 이야기한다',r=>{const k=iLov(r);r.love[k]=clamp((r.love[k]||0)+4,0,100);r.qi+=.05*qiMul();return `빗소리에 묻혀 서로 웃었다. ${LOVERS[k].n} 정 +4`}]]},
+ {t:'노점의 비녀',k:'인연',c:r=>Object.keys(r.lovers||{}).length>0,b:'노점에 은비녀 하나가 반짝인다. 그 사람 머리에 꽂으면 예쁘겠다.',o:[['산다 (8냥)',r=>{if(r.money<8)return '돈이 모자랐다. 다음에 꼭.';r.money-=8;Object.keys(r.lovers).forEach(k=>r.love[k]=clamp((r.love[k]||0)+8,0,100));r.fxHeart=1;return '건네자 얼굴이 새빨개졌다. 연인 정 +8'}],['다음에 산다',r=>'자꾸 뒤돌아보게 된다.']]},
+ /* ── 엉뚱하고 가벼운 ── */
+ {t:'도망친 닭',k:'일상',b:'"내 닭 잡아 줘!" 옆집 아주머니 닭이 담을 넘었다.',o:[[r=>`쫓아간다 · ${iPct('agi',.4)}`,r=>{if(rnd()<iCh('agi',.4)){r.money+=3;r.fame+=1;return '경공까지 써서 닭을 잡았다. 달걀 한 꾸러미를 받았다. +3냥 · 명성 +1'}r.fame+=1;return '진흙탕에 엎어졌다. 아이들이 배를 잡고 웃는다. 그래도 정은 든다. 명성 +1'}],['못 들은 척한다',r=>'닭이 내 앞을 유유히 지나갔다.']]},
+ {t:'수상한 도사',k:'수수께끼',b:'흰 수염 도사가 내 얼굴을 빤히 본다. "자네, 한 번 죽어 본 얼굴이군."',o:[['관상을 본다 (3냥)',r=>{r.money=Math.max(0,r.money-3);const p=peekAhead(1);return '"앞으로 이런 일이 있겠군…" '+(p||'도사가 웃기만 했다.')}],['서둘러 자리를 뜬다',r=>{r.sus=Math.max(0,(r.sus||0)-1);return '등골이 서늘했다.'}]]},
+ {t:'오래된 무덤',k:'위기',b:'산길 옆, 반쯤 무너진 옛 무인의 무덤. 안에서 찬바람이 새어 나온다.',o:[[r=>`들어가 본다 · ${iPct('yang',.3)}`,r=>{if(rnd()<iCh('yang',.3)){getItem('oldbook');return '관 위에 놓인 책 한 권. 무인이 남긴 비급이다! (낡은 비급)'}r.qi=Math.max(QI[r.gy],r.qi-.3);return '음기가 뼛속까지 스몄다. 서둘러 나왔다. 내공이 조금 깎였다.'}],['절만 하고 간다',r=>{r.qi+=.1*qiMul();return '무덤 앞에 술 한 잔을 부었다. 마음이 맑아졌다.'}]]},
+ {t:'거리의 악사',k:'일상',b:'다리 위에서 눈먼 악사가 해금을 켠다. 처음 듣는데 어디서 들은 곡 같다.',o:[['동전을 던진다 (1냥)',r=>{r.money=Math.max(0,r.money-1);r.qi+=.1*qiMul();return '곡이 끝날 때까지 서 있었다. 마음이 가라앉았다.'}],[r=>`가락에 맞춰 노래한다 · ${iPct('wis',.35)}`,r=>{if(rnd()<iCh('wis',.35)){r.fame+=2;r.money+=3;return '사람들이 모여들고 동전이 쏟아졌다. 악사와 반씩 나눴다. 명성 +2 · +3냥'}return '음이 하나도 안 맞았다. 악사가 웃음을 참는다.'}]]},
+ {t:'술 취한 관리',k:'소문',c:r=>r.day>30,b:'관아 아전 하나가 술에 취해 비틀거린다. 입이 가볍다.',o:[['비위를 맞춘다',r=>{r.sus=Math.max(0,(r.sus||0)-3);const p=peekAhead(1);return '술값을 대 주자 관아 소식이 줄줄 나왔다. 의심 -3'+(p?' · '+p:'')}],['못 본 척한다',r=>'아전이 도랑에 빠졌다.']]}
+);
+/* 고르기: 이어지는 이야기 먼저(70%) · 최근 6장은 다시 안 나옴 · 많이 본 건 덜 나옴 */
+interPick=function(){const r=run;r.interSeen=r.interSeen||{};r.interLast=r.interLast||[];
+  const ok=INTER.map((x,i)=>i).filter(i=>!INTER[i].c||INTER[i].c(r));const fresh=ok.filter(i=>!r.interLast.includes(i));const L=fresh.length?fresh:ok;
+  const chain=L.filter(i=>INTER[i].k==='이어지는 이야기');let i;
+  if(chain.length&&rnd()<.7)i=pick(chain);else{const w=L.map(j=>1/(1+(r.interSeen[j]||0)*2.5)*(INTER[j].k==='수수께끼'?.6:1)),T=w.reduce((a,b)=>a+b,0);let x=rnd()*T;i=L[L.length-1];for(let n=0;n<L.length;n++){x-=w[n];if(x<=0){i=L[n];break}}}
+  r.interSeen[i]=(r.interSeen[i]||0)+1;r.interLast.push(i);if(r.interLast.length>6)r.interLast.shift();
+  const I=INTER[i],o={i};if(I.riddle){const q=pick(RIDDLE),sw=rnd()<.5;o.q=q;o.sw=sw}return o};
+const iLab=(x,r)=>typeof x[0]==='function'?x[0](r):x[0];
+interBox=function(){const r=run,o=r.inter,I=INTER[o.i];let b=typeof I.b==='function'?I.b(r):I.b,opts=I.o;const kc=IK[I.k]||'#e8b456';
+  if(I.riddle){b=`수련 중 문득 물음 하나가 떠올랐다. ${o.q[0]}`;opts=[[o.q[1],1],[o.q[2],0]];if(o.sw)opts=[opts[1],opts[0]]}
+  return `<div class="memo inter ikd" style="--k:${kc}"><span class="ikind">${I.k||'사건'}</span><div><p><b>${I.t}</b></p><p>${b}</p>${o.done?`${o.pick?`<p class="sub" style="color:var(--gold)">→ ${o.pick}</p>`:''}<p class="line" style="font-size:16px">${o.done}</p>`:`<div class="seg3" style="grid-template-columns:1fr 1fr">${opts.map((x,k)=>{const l=iLab(x,r),m=l.split(' · ');return B('inter',k,m[0],m[1]||'','')}).join('')}</div>`}</div></div>`};
+interChoose=function(k){const r=run,o=r.inter;if(!o||o.done)return;const I=INTER[o.i];let t;
+  if(I.riddle){let opts=[[o.q[1],1],[o.q[2],0]];if(o.sw)opts=[opts[1],opts[0]];if(opts[k][1]){r.sp+=2;t='맞다. 단전이 따뜻해졌다. 수련점 +2'}else t=`…아니다. 답은 「${o.q[1]}」. 다음엔 알 것 같다.`}
+  else{const lb=iLab(I.o[k],r);t=I.o[k][1](r)}o.pick=I.riddle?null:iLab(I.o[k],r).split(' · ')[0].replace(/ \([^)]*\)$/,'');o.done=t;save();render()};
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
