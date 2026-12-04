@@ -4236,6 +4236,10 @@ const DUEL_GROW=2;
 endDuel=(o=>function(res){const r=run;if(!r)return o.apply(this,arguments);const b={qi:r.qi,m:r.money,f:r.fame,a:Object.assign({},r.arts)};const x=o.apply(this,arguments);
   try{const k=DUEL_GROW-1,cap=typeof mCap==='function'?mCap():99;if(r.qi>b.qi)r.qi+=(r.qi-b.qi)*k;if(r.money>b.m)r.money+=Math.round((r.money-b.m)*k);if(r.fame>b.f)r.fame+=Math.round((r.fame-b.f)*k);
     for(const a in r.arts)if(a in b.a&&r.arts[a]>b.a[a])r.arts[a]=Math.min(cap,r.arts[a]+(r.arts[a]-b.a[a])*k)}catch(_){}return x})(endDuel);
+/* 예전(360일) 판을 이어 하면 날짜를 새 달력(120일)으로 옮긴다 — 한 번만 */
+function v120Fix(){try{const r=run;if(!r||r.v120)return;if(r.day>1||r.month>1){r.day=Math.max(1,Math.ceil(r.day/3));r.month=Math.max(1,Math.ceil(r.day/PER));r.pendingMonth=false;if(r.hurt)r.hurt=Math.ceil(r.hurt/3)}r.v120=1;save()}catch(_){}}
+render=(o=>function(){v120Fix();return o.apply(this,arguments)})(render);
+startRun=(o=>function(){const x=o.apply(this,arguments);try{run.v120=1}catch(_){}return x})(startRun);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
