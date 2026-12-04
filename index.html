@@ -461,6 +461,11 @@ button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180
 .box.wsp{border-color:rgba(232,180,86,.45);background:linear-gradient(160deg,rgba(232,180,86,.1),transparent 60%)}.box.wsp.hid{border-color:rgba(201,166,255,.55);background:linear-gradient(160deg,rgba(201,166,255,.14),transparent 60%)}.wspn{color:var(--gold)}.wspn.hid{color:#c9a6ff}
 .wqbar{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 2px}.wqbar u{display:block;height:100%;background:linear-gradient(90deg,#cc4431,var(--gold))}.box.wsp.lock{opacity:.95}
 .rcb{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}.rcb.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.rcb.hid .seal{background:#6b3fa0}.rcb em{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;color:#e8d8ff;background:rgba(107,63,160,.8);border-radius:99px;padding:1px 6px}
+body.heuk{--gold:#e5533f;--line:rgba(210,70,55,.32)}body.heuk #app::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 0%,rgba(150,20,10,.22),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(120,10,5,.3),transparent 55%)}
+body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10,.92)}body.heuk .hud .nm{color:#ff8a7a}
+.heukb{border-color:#a8322a!important;background:linear-gradient(135deg,#2a0d0a,#4a1510)!important;color:#ffd5cc!important}.heukb small{color:#ff9a8a!important}
+.hkban{text-align:center;font-family:var(--title);color:#ff6a5a;letter-spacing:.2em;padding:8px;margin-bottom:8px;border:1px solid rgba(229,83,63,.5);border-radius:12px;background:rgba(80,15,10,.35)}
+.hkbox{border-color:rgba(229,83,63,.55)!important}.hkmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.hkc{display:flex;flex-direction:column;align-items:center;padding:7px 4px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line)}.hkc b{font-size:12.5px;color:#d9cdb4}.hkc i{font-style:normal;font-size:11px;letter-spacing:2px;color:#7a5a50}.hkc.t1 i,.hkc.t2 i{color:#ff9a7a}.hkc.t3{background:rgba(160,30,20,.35);border-color:#e5533f}.hkc.t3 b{color:#fff}.hkc.t3 i{color:#ff6a5a}
 </style>
 
 <div id="app"></div>
@@ -1384,7 +1389,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 12:46';
+const BUILD='12/04 12:50';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1397,7 +1402,7 @@ const freshMeta=()=>({runs:0,mem:{},unlocked:{gs:1,gy:1,us:1,gb:1,sj:1,dw:1,mg:1
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.meta){meta=Object.assign(freshMeta(),d.meta);ORDER.forEach(k=>meta.unlocked[k]=1);/* 당분간 회귀자 모두 열어 둠 */['npc','item','lover','end','place','art'].forEach(k=>meta.codex[k]=meta.codex[k]||{});run=d.run||null;if(run&&run.path===undefined){run.path='su';run.pch=run.stage>=4?3:(run.stage>=2||run.gy>=1)?2:1;run.pst=0;run.pf={};run.pchg=0}return}}catch(e){}meta=freshMeta();run=null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({meta,run}))}catch(e){}}
 const W=()=>WHO[run.who], mod=k=>W().mod[k];
-const susMul=()=>(mod('sus')||1)*(run.calm?.5:1)*(run.bag&&run.bag.talisman>0?.5:1);
+const susMul=()=>(run&&run.mode==='heuk'?0:1)*(mod('sus')||1)*(run.calm?.5:1)*(run.bag&&run.bag.talisman>0?.5:1);
 const known=id=>!!(meta.mem[id]||W().mem.includes(id)||run.peek[id]);
 const memCount=()=>Object.keys(meta.mem).length;
 const costOf=c=>!c||!c.c?0:c.c==='half'?Math.floor(run.money/2):c.c==='third'?Math.floor(run.money/3):c.c;
@@ -3691,6 +3696,99 @@ render=(o=>function(){try{wspCheck()}catch(_){}return o.apply(this,arguments)})(
 questBox=(o=>function(){const r=run,h=o.apply(this,arguments);if(!r||!WQ[r.who])return h;const q=WQ[r.who],[c,g]=q.v(r),on=r.wspOn;
   return `<div class="box wsp ${WSP[r.who].hid?'hid':''}"><div class="lbl">회귀자 전용 의뢰${on?' · 완료':''}</div><div class="row"><span class="qch ${on?'':'now'}">${on?'✓ 완료':'진행'}</span><div class="grow"><b>${q.t}</b><small>${q.d}</small>${on?'':`<i class="wqbar"><u style="width:${Math.min(100,Math.round(c/g*100))}%"></u></i><small>${Math.min(c,g)} / ${g} · 보상: ${WSP[r.who].pn} · ${WSP[r.who].an}</small>`}</div></div></div>`+h})(questBox);
 
+/* ═════════ 흑도 모드(12/4) — "이번 생은 악인으로 산다" · 당분간 무료로 열어 둠 ═════════
+   명성 대신 악명 · 의심 없음 · 고을 9곳 장악(패거리 심기) · 수하 수금 · 악명이 오르면 정파 토벌대가 온다 · 흑도 전용 이야기 3장·엔딩 4개 */
+const isHeuk=()=>!!(run&&run.mode==='heuk');
+const HONOR_N=HONOR.slice(),HONLINE_N=HONLINE.slice();
+const HONOR_H=['풋내기 건달','뒷골목 칼잡이','흑도 두목','마두','천하흉성'];
+const HONLINE_H=['아무도 내 이름을 모른다. 아직은.','뒷골목 아이들이 내 이름을 속삭인다. 장사꾼들이 눈을 피한다.','이제 고을 건달들이 나를 「두목」이라 부른다. 술값을 내는 놈이 없다.','이제 사람들이 나를 「마두」라 부른다. 아이 울음도 내 이름에 그친다.','「천하흉성」. 정파의 명부 맨 위에 내 이름이 붉게 적혔다.'];
+const HK_PL=['bridge','market','inn','road','smithy','office','ferry','hill','sect'];
+const turf=p=>((run.turf||{})[p]||0),turfN=()=>HK_PL.filter(p=>turf(p)>=3).length;
+PATHS.heuk={hid:'_heuk',h:'黑',n:'흑도',vow:'이번 생은 악인으로 산다',d:'뒷골목을 먹고, 고을을 쥐고, 나를 잡으러 온 정파를 꺾는다.',img:'demon',c:'#e5533f',fail:'heuk_fail',
+  stat:r=>['장악한 곳',`${turfN()}/9`],
+  vl:[['','지난 생, 나는 착하게 살았다. 그리고 개처럼 죽었다.'],['','정파는 나를 버렸고, 이웃은 내 시체를 밟고 지나갔다.'],['나','이번 생엔 내가 밟는다.'],['','먼저 다리 밑. 거기 패거리부터 내 것으로 만든다.','bridge']],
+  ch:[{t:'뒷골목의 왕',img:'bridge',goal:'다리 밑 패거리를 꺾고 장터를 손에 넣는다',in:[['','뒷골목은 힘이 법이다.'],['','다리 밑 패거리 두목부터 무릎 꿇린다. 그다음은 장터다.']],
+     st:[{p:'bridge',a:'다리 밑 패거리 두목을 꺾는다',ep:'hk1a'},{p:'market',a:'장터에 패거리를 심는다',cond:r=>turf('market')>=3,hint:"장터에서 '패거리를 심는다'를 눌러 장악 3칸을 채운다",prog:r=>`장터 장악 ${turf('market')}/3`}]},
+   {t:'고을을 쥔다',img:'office',goal:'관아를 손에 넣고 객잔에 깃발을 꽂는다',in:[['','장터를 먹자 돈이 흘러들었다. 그런데 관아가 눈을 번득인다.'],['','포졸을 사거나, 사또를 쥐거나.']],
+     st:[{p:'office',a:'사또의 약점을 쥔다',ep:'hk2a',need:{fame:30}},{p:'inn',a:'객잔을 본거지로 삼는다',ep:'hk2b',need:{gy:2}}]},
+   {t:'천하흉성',img:'demon',goal:'나를 잡으러 온 무림맹 토벌대장을 쓰러뜨린다',in:[['','고을이 내 것이 되자, 정파가 움직였다.'],['','무림맹이 토벌대를 보냈다. 대장은 「청류검」 남궁휘. 지난 생, 나를 버린 그 사람이다.']],
+     st:[{p:'road',a:'무림맹 토벌대와 맞선다',ep:'hkF',need:{gy:3,fame:70}}]}]};
+Object.assign(ENDINGS,{
+ heuk_lord:{t:'무림 패왕',s:'demon',lv:1,l:['남궁휘의 검이 부러지는 소리가 고을 끝까지 울렸다.','그날 이후 아무도 내 이름을 크게 부르지 않았다. 대신 고개를 숙였다.','이번 생, 나는 밟히지 않았다. 밟았다.']},
+ heuk_demon:{t:'마교의 개',s:'demon',l:['마교의 손을 잡았다. 토벌대는 하룻밤에 사라졌다.','대신 내 목에도 보이지 않는 줄이 걸렸다.','…이것도 밟히는 거라는 걸, 너무 늦게 알았다.']},
+ heuk_fall:{t:'토벌당한 악인',s:'rain',l:['무림맹의 칼이 내 등을 꿰뚫었다.','마지막으로 본 건, 나를 피해 고개를 돌리는 고을 사람들이었다.','…다음 생엔.']},
+ heuk_fail:{t:'뒷골목 건달로 끝나다',s:'bridge',l:['한 해가 끝났다. 나는 여전히 다리 밑 건달이었다.','악명은 술자리 안주로나 오르내렸다.']}});
+Object.assign(EPS,{
+ hk1a:{t:'다리 밑의 주인',img:'bridge',beats:[
+  {n:[['','다리 밑은 악취와 고함으로 가득했다. 패거리 열둘, 두목은 외눈 독사.'],['외눈 독사','어이, 새 얼굴. 여기서 숨 쉬려면 세금부터 내.'],['나','세금은 이제 내가 걷는다.']]},
+  {c:'어떻게 할까?',o:[
+   {l:'졸개 하나를 붙잡아 다리 아래로 던진다',ic:'力',need:{str:5},ok:{n:[['','첨벙. 웃음소리가 뚝 끊겼다.'],['외눈 독사','…제법이군. 그럼 나랑 하자.']],e:{f:3}},ng:{n:[['','졸개가 버둥대며 빠져나갔다. 비웃음이 쏟아졌다.']],e:{}}},
+   {l:'두목의 술병을 발로 걷어찬다',ic:'怒',ok:{n:[['','술병이 산산조각 났다.'],['외눈 독사','죽고 싶어 환장했구나!']],e:{f:2}}}]},
+  {d:{lv:'gy',n:'외눈 독사',hz:'蛇'},win:{n:[['','독사가 진흙탕에 얼굴을 박았다. 패거리가 하나둘 칼을 내려놓았다.'],['외눈 독사','…형님이라 부르겠소.']],e:{f:6,men:3}},lose:{n:[['','진흙탕에 쓰러진 건 나였다. 그래도 끝까지 눈을 감지 않았다.'],['외눈 독사','…독한 놈. 오늘은 봐준다.']],e:{f:2,men:1}}},
+  {n:[['','다리 밑 패거리가 내 것이 됐다.'],['','다음은 장터다. 보호비를 걷고, 패거리를 심는다.']],e:{turf:{bridge:3}}},{e:{}}]},
+ hk2a:{t:'사또의 약점',img:'office',beats:[
+  {n:[['','관아 뒷문. 아전 하나가 장부를 품에 안고 벌벌 떨고 있었다.'],['아전','이, 이건 사또 나리가 세금을 빼돌린 장부요… 살려만 주시오.']]},
+  {c:'장부를 어떻게 쓸까?',o:[
+   {l:'사또를 찾아가 장부를 흔든다',ic:'脅',ok:{n:[['사또','…원하는 게 뭐냐.'],['나','앞으로 관아는 내 일에 눈을 감는다.']],e:{f:5,heat:-20}}},
+   {l:'장부를 무림맹에 팔아넘긴다',ic:'金',ok:{n:[['','무림맹 밀정이 금자를 던졌다. 사또는 그달로 쫓겨났다.']],e:{m:120,heat:10}}},
+   {l:'아전을 내 사람으로 만든다',ic:'人',need:{wis:5},ok:{n:[['아전','…목숨을 빚졌소. 관아 일은 제가 먼저 알려 드리리다.']],e:{peek:2,men:1,heat:-10}},ng:{n:[['','아전은 밤사이 도망쳤다.']],e:{}}}]},
+  {n:[['','관아가 조용해졌다. 고을이 내 손 안으로 굴러들어 오고 있다.']],e:{turf:{office:3}}},{e:{}}]},
+ hk2b:{t:'객잔의 깃발',img:'inn',beats:[
+  {n:[['','객잔 이층. 고을 건달 두목 셋이 술상을 차려 놓고 나를 기다렸다.'],['칼자국','다리 밑 애송이가 고을을 먹겠다고?'],['나','먹었다. 너희가 몰랐을 뿐.']]},
+  {c:'세 두목을 어떻게 할까?',o:[
+   {l:'술잔에 칼을 꽂고 셋을 한꺼번에 상대한다',ic:'鬪',duel:{lv:'gy',n:'건달 두목 셋',hz:'黨',hp:1.6},win:{n:[['','셋 다 바닥에 엎드렸다. 객잔 주인이 내 깃발을 내걸었다.']],e:{f:8,men:4}},lose:{n:[['','셋에게 밀려 계단을 굴렀다. 그래도 둘은 데리고 굴렀다.']],e:{f:3,men:1}}},
+   {l:'한 놈씩 따로 불러 돈으로 산다 (60냥)',ic:'金',cost:60,ok:{n:[['','돈을 받은 두목들이 서로를 의심하기 시작했다. 사흘 뒤 둘이 서로를 찔렀다.']],e:{f:4,men:2}}}]},
+  {n:[['','객잔 처마에 검은 깃발이 걸렸다. 흑도의 본거지.']],e:{turf:{inn:3}}},{e:{}}]},
+ hkF:{t:'무림맹 토벌대',img:'demon',days:2,beats:[
+  {n:[['','새벽, 고을 입구에 하얀 깃발 백 개가 섰다. 무림맹 토벌대.'],['남궁휘','악인은 들어라. 오늘 해가 지기 전에 네 목을 걷는다.'],['나','지난 생에 나를 버리던 그 얼굴이군. 이번엔 네가 버려진다.']]},
+  {c:'싸우기 전에',o:[
+   {l:'수하들로 토벌대의 보급로를 끊는다',ic:'黨',ok:{n:[['','밤사이 토벌대의 쌀 수레가 불탔다. 무사들이 술렁인다.']],e:{f:5}}},
+   {l:'마교의 밀사를 만난다 — 손을 잡자고 한다',ic:'魔',ok:{n:[['마교 밀사','토벌대는 우리가 치워 주지. 대신 너는 우리 개가 된다.'],['','…고개를 끄덕였다.']],e:{pend:'heuk_demon'}}}]},
+  {d:{lv:'gy+1',n:'청류검 남궁휘',hz:'劍',hp:1.4,atk:1.1},win:{n:[['','남궁휘의 검이 두 동강 났다. 하얀 깃발이 하나둘 쓰러졌다.']],e:{f:30,pend:'heuk_lord'}},lose:{n:[['','남궁휘의 검이 내 가슴을 꿰뚫었다.']],e:{pend:'heuk_fall'}}},
+  {e:{}}]}});
+/* 이야기 효과 더하기: 장악(turf) · 수하(men) · 토벌 위험(heat) */
+epEff=(o=>function(e){o.apply(this,arguments);const r=run;if(!e||!r)return;const G=r.ep&&r.ep.gain;
+  if(e.turf){r.turf=r.turf||{};for(const p in e.turf){r.turf[p]=Math.max(r.turf[p]||0,e.turf[p]);G&&G.push(`${PL[p].n} 장악`)}}
+  if(e.men){r.followers=(r.followers||0)+e.men;G&&G.push(`수하 +${e.men}`)}
+  if(e.heat){r.heat=clamp((r.heat||0)+e.heat,0,200);G&&G.push(e.heat<0?`토벌 위험 ${e.heat}`:`토벌 위험 +${e.heat}`)}})(epEff);
+/* 장소 행동: 보호비 · 패거리 심기 · 수하 수금(거처) */
+extraActs=(o=>function(p){const L=o.apply(this,arguments);if(!isHeuk()||!HK_PL.includes(p))return L;const r=run,t=turf(p);
+  L.unshift({id:'hk_shake',n:'보호비를 뜯는다',m:`돈과 악명을 얻는다 · 장악할수록 많이 · 지금 장악 ${t}/3`,rep:1},
+            {id:'hk_plant',n:'패거리를 심는다',m:t>=3?'이미 장악했다':`수하 1명을 심어 장악 +1 · 지금 ${t}/3 · 수하 ${r.followers||0}명`,dis:t>=3||!(r.followers>0)});
+  return L})(extraActs);
+actOnce=(o=>function(id){if(!isHeuk()||!/^hk_/.test(id))return o.apply(this,arguments);const r=run,p=r.place,t=turf(p);let x='',sub='',warn='';
+  if(id==='hk_shake'){if(rnd()<clamp(.22-t*.06-(r.gy*.03),.03,.3)){r.hurt=Math.max(r.hurt||0,1);x=pick(['상인들이 몽둥이를 들고 버텼다. 한 대 맞고 물러났다.','호위 무사가 끼어들었다. 오늘은 공쳤다.']);warn='하루 몸이 무겁다'}
+    else{const m=3+t*4+r.gy*2;r.money+=m;r.fame+=1;r.heat=clamp((r.heat||0)+2,0,200);x=pick(['주인장이 떨리는 손으로 돈주머니를 내밀었다.','"이번 달 치요…" 눈도 못 마주친다.','침 한 번 뱉자 돈이 나왔다.']);sub=`+${m}냥 · 악명 +1`}}
+  else if(id==='hk_plant'){if(t>=3||!(r.followers>0))return {x:'심을 수하가 없다.'};r.followers--;r.turf=r.turf||{};r.turf[p]=t+1;r.fame+=2;r.heat=clamp((r.heat||0)+4,0,200);
+    x=r.turf[p]>=3?`${PL[p].n}에 검은 깃발이 올랐다. 이제 이곳은 내 것이다.`:`수하 하나를 ${PL[p].n}에 심었다. 골목마다 눈이 생겼다.`;sub=`장악 ${r.turf[p]}/3 · 악명 +2${r.turf[p]>=3?' · 보름마다 15냥':''}`}
+  else if(id==='hk_collect'){const n=r.followers||0,m=n*2+turfN()*3;r.money+=m;r.heat=clamp((r.heat||0)+1,0,200);x=n?`수하 ${n}명이 고을을 돌며 돈을 걷어 왔다.`:'부릴 수하가 없다.';sub=m?`+${m}냥`:''}
+  return {x,sub,warn}})(actOnce);
+/* 거처: 흑도 칸(장악 지도·수하·토벌 위험·수금) */
+function heukBox(){const r=run,h=r.heat||0;return `<div class="box hkbox"><div class="lbl">흑도 · 세력</div>
+  <div class="hkmap">${HK_PL.map(p=>`<span class="hkc t${turf(p)}"><b>${PL[p].n}</b><i>${'■'.repeat(turf(p))}${'□'.repeat(3-turf(p))}</i></span>`).join('')}</div>
+  <div class="facts"><div><small>수하</small><b>${r.followers||0}명</b></div><div><small>토벌 위험</small><b style="color:${h>=60?'#ff6a5a':h>=30?'#ffb36b':'inherit'}">${h}</b></div></div>
+  <div class="row"><div class="grow"><b>수하를 풀어 돈을 걷는다</b><small>수하 한 명당 2냥 + 장악한 곳마다 3냥 · 토벌 위험 +1</small></div>${B('act','hk_collect','한다','','',!(r.followers>0)||staLack('hk_collect'))}</div>
+  <p class="sub" style="font-size:12.5px">악명을 쌓을수록 토벌 위험이 오른다. 30을 넘으면 보름마다 정파 무사가 찾아온다. 관아를 쥐면 위험이 줄어든다.</p></div>`}
+homeView=(o=>function(){const h=o.apply(this,arguments);if(!isHeuk()||!meta.guided)return h;const pc=pathCard();return pc&&h.startsWith(pc)?pc+heukBox()+h.slice(pc.length):heukBox()+h})(homeView);
+/* 보름마다: 장악 수입 + 토벌대 */
+monthEnd=(o=>function(){const r=run;let inc=0;if(isHeuk()){inc=turfN()*15;r.money+=inc;r.heat=clamp((r.heat||0)-5+Math.floor((r.fame||0)/40),0,200);if((r.heat||0)>=30)r.raid=1}
+  const x=o.apply(this,arguments);if(inc&&run)run.toast=`장악한 곳에서 보름 몫이 들어왔다 +${inc}냥`+(run.toast?' · '+run.toast:'');return x})(monthEnd);
+const RAIDN=['정파 순찰 무사','무림맹 검수','화산파 제자','소림 무승','무림맹 집법대'];
+function raidStart(){const r=run;r.raid=0;const lv=clamp(Math.floor((r.heat||0)/35)+Math.max(0,r.gy-1),0,5);startDuel({lv,n:pick(RAIDN),key:'흑의인',t:'토벌',hz:'正',ctx:{type:'raid'},b:'정파 무사가 거처 앞을 막아섰다. "악인은 나와라!"'})}
+endDuel=(o=>function(res){const r=run,d=r&&r.duel,isR=d&&d.ctx&&d.ctx.type==='raid';if(isR){if(res==='win'){r.heat=clamp((r.heat||0)-25,0,200);r.fame+=5;r.toast='정파 무사를 쫓아냈다. 악명 +5 · 토벌 위험 -25'}else{const own=HK_PL.filter(p=>turf(p)>0);if(own.length){const p=pick(own);r.turf[p]--;r.toast=`토벌대에 밀렸다. ${PL[p].n} 장악이 하나 줄었다`}r.heat=clamp((r.heat||0)-10,0,200)}}
+  return o.apply(this,arguments)})(endDuel);
+/* 흑도로 시작 · 뜻은 흑도로 고정 · 화면 색·말 바꾸기 */
+startRun=(o=>function(){const hk=!!meta.heukNext;const x=o.apply(this,arguments);if(hk&&run){run.mode='heuk';run.turf={};run.heat=0;run.followers=0;run.sus=0}meta.heukNext=0;save();return x})(startRun);
+render=(o=>function(){const r=run;try{const hk=isHeuk();HONOR.splice(0,5,...(hk?HONOR_H:HONOR_N));HONLINE.splice(0,5,...(hk?HONLINE_H:HONLINE_N));document.body&&document.body.classList&&document.body.classList.toggle('heuk',hk||(!r&&!!meta.heukNext));
+    if(hk&&r.view==='vow'&&!r.path){chooseVow('heuk');return}if(hk&&r.raid&&r.view==='home'&&!tab&&!r.duel){raidStart();return}}catch(_){}
+  const x=o.apply(this,arguments);
+  try{if(isHeuk()){const a=document.getElementById('app');document.querySelectorAll('[data-a="pchg"]').forEach(e=>e.remove());
+    const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(n.nodeValue.includes('명성'))n.nodeValue=n.nodeValue.replace(/명성/g,'악명')}}catch(_){}return x})(render);
+/* 첫 화면에 흑도 단추 */
+renderTitle=(o=>function(){o.apply(this,arguments);try{const t=document.querySelector('.tbtns');if(t&&!t.querySelector('[data-a="heuk"]')){const b=document.createElement('div');b.innerHTML=B('heuk','','흑도로 회귀한다','이번 생은 악인으로 · 새 모드','heukb');t.insertBefore(b.firstChild,t.children[2]||null)}}catch(_){}})(renderTitle);
+function heukGo(){if(run&&!run.over&&!slotStash()){alertSlot();return}showTitle=false;meta.heukNext=1;meta.lastWho=run?run.who:null;run=null;meta.draft=null;BGM.battle=0;save();render()}
+renderDraft=(o=>function(){const x=o.apply(this,arguments);try{if(meta.heukNext){const w=document.querySelector('button[data-a="wake"] span');if(w)w.textContent=w.textContent.replace(/(으로|로) 깨어난다$/,' · 흑도로 깨어난다');const ap=document.getElementById('app');if(ap&&!ap.querySelector('.hkban'))ap.insertAdjacentHTML('afterbegin','<div class="hkban">흑도 회귀 · 이번 생은 악인으로 산다</div>')}}catch(_){}return x})(renderDraft);
+
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
 const sndBtn=()=>`<button class="tiny ${meta.snd?'on':''}" data-a="snd">${meta.snd?'소리 ♪':'소리 끔'}</button>`;
@@ -3915,6 +4013,7 @@ const appClick=e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)
   else if(a==='tcont'){showTitle=false;render()}
   else if(a==='slot')slotAct(v);
   else if(a==='wsp')wspUse();
+  else if(a==='heuk')heukGo();
   else if(a==='pickwho'){if(WHO[v]&&meta.unlocked[v]){meta.draft=v;meta.sarts=null;sfx.card&&sfx.card();save();holdY=1;render()}}
   else if(a==='tnew'){if(run&&!run.over&&!slotStash()){alertSlot();return}showTitle=false;quitArm=false;meta.lastWho=run?run.who:null;run=null;meta.draft=null;BGM.battle=0;wind(false);save();render()}
   else if(a==='quit'){if(!quitArm){quitArm=true;render();return}menuOpen=false;quitArm=false;meta.lastWho=run.who;run=null;meta.draft=null;BGM.battle=0;wind(false);save();render()}
