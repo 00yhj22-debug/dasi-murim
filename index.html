@@ -468,10 +468,15 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .hkbox{border-color:rgba(229,83,63,.55)!important}.hkmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.hkc{display:flex;flex-direction:column;align-items:center;padding:7px 4px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line)}.hkc b{font-size:12.5px;color:#d9cdb4}.hkc i{font-style:normal;font-size:11px;letter-spacing:2px;color:#7a5a50}.hkc.t1 i,.hkc.t2 i{color:#ff9a7a}.hkc.t3{background:rgba(160,30,20,.35);border-color:#e5533f}.hkc.t3 b{color:#fff}.hkc.t3 i{color:#ff6a5a}
 .lookpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.lookpick .lk{padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--paper);cursor:pointer}.lookpick .lk img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}.lookpick .lk.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,180,86,.35)}
 .mindon{margin:8px 2px 0;padding:6px 10px;border-left:2px solid #e8c0ff;color:#e8c0ff;font-size:.82rem;line-height:1.45}
-/* 기술 그림: 화면 꽉 채우지 않고 가운데 작은 카드로(눈 피로) */
-.cast.img{background:radial-gradient(circle,rgba(0,0,0,.45) 0%,rgba(0,0,0,.25) 60%,transparent 100%)}
-.cast .castimg{inset:auto;left:50%;top:50%;width:min(56vw,260px);height:auto;aspect-ratio:4/5;translate:-50% -50%;border-radius:18px;opacity:.82;filter:brightness(.82) saturate(.9);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
-@keyframes castimg{0%{transform:scale(1.06);opacity:0}14%{opacity:.82}72%{opacity:.82}100%{transform:scale(1);opacity:0}}
+/* 기술 그림: 컷인 띠 — 화면 가운데 가로 띠로 미끄러져 들어왔다 빠진다(화면 전체를 덮지 않음) */
+.cast.img{background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 30%,rgba(0,0,0,.5) 70%,transparent 100%)}
+.cast .castimg{inset:auto;left:0;top:50%;width:100%;height:min(38vh,320px);translate:0 -50%;object-fit:cover;border-radius:0;opacity:1;filter:saturate(1.05) contrast(1.04);mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-composite:intersect;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%);animation:castimg 2.3s cubic-bezier(.2,.9,.3,1) both}
+.cast.img::before,.cast.img::after{content:'';position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--c) 20%,#fff8 50%,var(--c) 80%,transparent);box-shadow:0 0 12px var(--c);animation:castimg 2.3s cubic-bezier(.2,.9,.3,1) both}
+.cast.img::before{top:calc(50% - min(19vh,160px))}.cast.img::after{top:calc(50% + min(19vh,160px) - 2px)}
+.cast.img b{text-shadow:0 0 10px #000,0 0 18px var(--c),0 0 40px var(--c)}
+.cast.img span{background:rgba(0,0,0,.45);padding:2px 12px;border-radius:999px}
+.cast.img{justify-content:flex-end;padding-bottom:calc(50vh - min(19vh,160px) + 14px)}.cast.img b{font-size:min(60px,var(--fs,15vw))!important}.cast.img span{font-size:17px}.cast .castimg{object-position:50% 30%}
+@keyframes castimg{0%{transform:translateX(-35%);opacity:0}13%{transform:translateX(0);opacity:1}74%{transform:translateX(2%);opacity:1}100%{transform:translateX(8%);opacity:0}}
 .roster .rcimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;filter:saturate(.95)}
 .roster button.rc:has(.rcimg){padding:5px 5px 8px}
 .roster .rc.sel .rcimg{box-shadow:0 0 0 2px var(--gold)}
@@ -1398,7 +1403,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 22:23';
+const BUILD='12/04 22:25';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
