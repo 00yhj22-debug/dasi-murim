@@ -1391,7 +1391,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 22:04';
+const BUILD='12/04 22:06';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1451,7 +1451,7 @@ function startRun(){const who=meta.draft,w=WHO[who];
     view:'home',place:null,cur:null,res:null,sta:3,learned:[],calm:false,over:false,end:null,monthLog:[],crisis:null,found:{},spawn:spawnNpc(),newFound:[],
     lfound:{},lspawn:loverSpawn(),love:{},lovers:{},lmet:{},likeKnown:{},newLover:[],places:{},pendingMonth:false,enc:null,daily:null,talk:null,lv:null,arts:{qy_mind:0,qy1:0},focus:'qy1',stat:(()=>{const o={str:3,agi:3,wis:3,yin:3,yang:3},b=WHO_STAT[who]||{};for(const k in b)o[k]+=b[k];return o})(),sp:3,spx:0,cnt:{},wins:0,hon:null,celeb:[],visSeen:{},visMonth:0,duel:null,duelRes:null,dsnap:null,path:null,pch:1,pst:0,pf:{},pchg:0};
   meta.codex.art.qy_mind=1;meta.codex.art.qy1=1;
-  if(meta.buff==='money')run.money+=25;if(meta.buff==='gy'){run.gy=Math.min(5,run.gy+1);run.qi=Math.max(run.qi,QI[run.gy])}if(meta.buff==='calm')run.calm=true;(meta.sarts||[]).forEach(k=>{if(ARTS[k]&&!run.arts[k]){run.arts[k]=0;meta.codex.art[k]=1;(run.artWhy=run.artWhy||{})[k]={w:'타고났다',d:1}}});meta.sarts=null;meta.buff=null;meta.look=null;applyMyArt();artCheck();rollToday();run.hon=honorLv();
+  if(meta.buff==='money')run.money+=25;if(meta.buff==='gy'){run.gy=Math.min(5,run.gy+1);run.qi=Math.max(run.qi,QI[run.gy])}if(meta.buff==='calm')run.calm=true;(meta.sarts||[]).forEach(k=>{if(ARTS[k]&&!run.arts[k]){run.arts[k]=0;meta.codex.art[k]=1;(run.artWhy=run.artWhy||{})[k]={w:'타고났다',d:1}}});meta.sarts=null;meta.rerolled=false;meta.buff=null;meta.look=null;applyMyArt();artCheck();rollToday();run.hon=honorLv();
   wind(true);gong(0,.18,110);playScene(prologue())}
 const activeAt=p=>run.sched.filter(x=>!x.done&&x.p===p&&x.m<=run.month&&run.month<=x.m+1&&stg()>=(ALL[x.id].st||1));
 function chainAdd(id){const p=SC2P[ALL[id].s]||'market';run.sched.push({id,m:Math.min(LAST-1,run.month+1+Math.floor(rnd()*2)),p,done:0})}
@@ -2273,7 +2273,7 @@ function cardsView(g){if(g.cur==null)g.cur=1+Math.floor(rnd()*10);return `<div c
 function cardTap(g,v){let n;do{n=1+Math.floor(rnd()*10)}while(n===g.cur);const ok=v==='hi'?n>g.cur:n<g.cur;(g.hist=g.hist||[]).push(g.cur);g.cur=n;
   if(ok){g.hits++;pluck(PENT[5+g.hits],0,.12);if(g.hits>=3)return mgEnd(3)}else{pluck(PENT[0],0,.1,.6);g.msg=`${n}! 빗나갔다`;return mgEnd(g.hits)}save();render()}
 /* ═════════ 메뉴 · 첫 화면 ═════════ */
-let menuOpen=false,showTitle=false,quitArm=false;
+let menuOpen=false,showTitle=false,quitArm=false,picking=false;
 const fsOK=()=>{try{return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)}catch(_){return false}},fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function fsToggle(){try{const d=document,e=d.documentElement;if(fsOn())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}}catch(_){}setTimeout(()=>{holdY=1;render()},300)}
 function menuBox(){return `<div class="menu"><div class="menu-in"><div class="menu-h"><b>다시, 무림</b><button class="tiny" data-a="menu">닫기 ✕</button></div><div class="box"><div class="lbl">처음 하는 법</div>${[guideGoal(),...GUIDE.slice(1)].map(([h,t,d])=>`<div class="gl"><i>${h}</i><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>${glossBox()}${settingsBox()}
@@ -4274,7 +4274,7 @@ function codexEndBox(){const ks=ENDKEYS(),got=ks.filter(k=>meta.codex.end[k]);
 function renderIntro(){app.innerHTML=`<section class="intro"><div class="il" style="animation-delay:.1s">지난 생,<br>너는 <b>후회</b>만 남기고 죽었다.</div><div class="il" style="animation-delay:1.3s">배신당했고, 지키지 못했고, 끝까지 가지 못했다.</div><div class="il hit" style="animation-delay:2.5s">눈을 떴다.<br>삼백육십 일 전 봄이다.</div><div class="il red" style="animation-delay:3.7s">누구의 몸으로 깨어났을까.<br>이번 생은 어떻게 살까.</div><div class="il" style="animation-delay:4.6s">${B('to-draft','','회귀한다','','go')}</div></section>`}
 function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.look==null)meta.look=Math.floor(rnd()*8);if(!meta.sarts)meta.sarts=rollStartArts();save();
   const w=WHO[meta.draft],un=ORDER.filter(k=>meta.unlocked[k]).length,buff={money:'시작 은자 +25냥',gy:'경지 한 단계',calm:'의심 절반'}[meta.buff],g=meta.gender,lk=`pc_${g}_${meta.look}`;
-  app.innerHTML=`<div class="page"><div class="hrow"><span class="lbl" style="flex:1">제 ${meta.runs+1} 회차 · 기억 ${memCount()}/${TOTAL}</span><button class="tiny on" data-a="font" data-v="">글씨 ${FONTS[meta.font].n}</button>${sndBtn()}</div>
+  app.innerHTML=`<div class="page"><div class="hrow"><button class="tiny" data-a="backtitle">← 처음 화면</button><span class="lbl" style="flex:1">제 ${meta.runs+1} 회차 · 기억 ${memCount()}/${TOTAL}</span><button class="tiny on" data-a="font" data-v="">글씨 ${FONTS[meta.font].n}</button>${sndBtn()}</div>
    ${artBox(IMG[lk]?lk:(IMG['who_'+meta.draft]?'who_'+meta.draft:'fate'),'이번 생',w.n,w.h,'person')}<p class="line">${w.line}</p>
    <div class="lbl">회귀자 고르기 · ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k],hd=['dw','mg','sl'].includes(k);return on?`<button class="rc rcb ${hd?'hid':''} ${meta.draft===k?'sel':''}" data-a="pickwho" data-v="${k}"><i class="seal">${x.n[0]}</i><b>${x.n}</b>${hd?'<em>숨김</em>':''}</button>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
    <div class="seg3" style="grid-template-columns:1fr 1fr">${B('gender','m','남자','',g==='m'?'sel':'')}${B('gender','f','여자','',g==='f'?'sel':'')}</div>
@@ -4283,8 +4283,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
    <dl class="kv"><dt>얼굴</dt><dd>${LOOKS[g][meta.look]}</dd><dt>지난 생</dt><dd>${w.prev}</dd><dt>이번 생</dt><dd>${w.now}</dd><dt>특징</dt><dd>${w.trait}</dd><dt>타고난 무공</dt><dd>${meta.sarts.map((k,i)=>`<span class="sart ${i===1&&START_RARE.includes(k)?'rare':''}" style="--c:${ARTS[k].c||'#e8b456'}">${ARTS[k].n}${i===1&&START_RARE.includes(k)?' <em>희귀</em>':''}</span>`).join('')}</dd>${buff?`<dt>계승</dt><dd style="color:var(--gold)">${buff}</dd>`:''}</dl>
    ${B('wake','',`${ro(w.n)} 깨어난다`,'','go')}${B('reroll','','타고난 무공 다시 뽑기',meta.rerolled?'다 썼다':'한 판에 한 번 쓸 수 있다','ghost',meta.rerolled)}
    ${un<8?'<p class="sub">아직 만나지 못한 회귀자가 있다. 어떻게 여는지는 직접 찾아야 한다.</p>':''}
-   ${codexEndBox()}
-   ${B('wipe','','기록 지우기','','ghost')}</div>`}
+   ${codexEndBox()}</div>`}
 function renderEnd(){const r=run,e=r.end,w=W();
   app.innerHTML=`<div class="page"><div class="lbl">제 ${meta.runs} 회차 · ${w.n} · 회귀 ${Math.min(r.day,LASTDAY)}일</div>
    <div class="big">${e.endTitle}</div>${e.isNew?'<p class="sub" style="color:var(--gold)">처음 본 엔딩이다.</p>':''}
@@ -4296,7 +4295,7 @@ function renderEnd(){const r=run,e=r.end,w=W();
 let holdY=0,mapGrid=true;
 let lastVK='';const viewKey=()=>run?[run.view,tab,run.place||'',treeCat||'',artSel||'',showTitle,menuOpen].join('|'):'x';
 function render(){const vk=viewKey();if(vk===lastVK&&!holdY)holdY=1;lastVK=vk;setTimeout(()=>{try{document.querySelectorAll('.dayfx,.arrive,#app .cast').forEach(e=>e.remove())}catch(_){}},3000);ambient();let mS=0;try{mS=(document.querySelector('.menu')||{}).scrollTop||0}catch(_){}if(showTitle){renderTitle();menuHold(mS);preHint();return}let y=0,cars={};try{y=window.scrollY;document.querySelectorAll('.car[data-k]').forEach(e=>cars[e.dataset.k]=e.scrollLeft)}catch(e){}
-  if(run&&run.over&&run.view!=='scene')renderEnd();else if(run)renderGame();else if(!meta.seenIntro)renderIntro();else renderDraft();
+  if(run&&run.over&&run.view!=='scene')renderEnd();else if(run&&!picking)renderGame();else if(!meta.seenIntro&&!run)renderIntro();else renderDraft();
   try{if(holdY){window.scrollTo(0,y);document.querySelectorAll('.car[data-k]').forEach(e=>{if(cars[e.dataset.k]!=null)e.scrollLeft=cars[e.dataset.k]})}else window.scrollTo(0,0)}catch(e){}menuHold(mS);preHint();castLift();holdY=0}
 /* 12/3 · 초식 그림은 다음 화면으로 넘어가도 끝까지 보인다 */
 function castLift(){try{document.querySelectorAll('#app .cast').forEach(e=>{document.querySelectorAll('body>.cast').forEach(o=>o.remove());document.body.appendChild(e);setTimeout(()=>e.remove(),e.classList.contains("ult")?2400:2400)})}catch(_){}}
@@ -4333,7 +4332,8 @@ function goPlace(v){const r=run;if(r.sta<1){r.toast='기력이 다했다. 오늘
 const appClick=e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;if(askGate(a,v))return;if(a==='inter'){interChoose(+v);return}if(run&&run.inter&&run.inter.done)run.inter=null;if(a!=='tip')tipKey=null;
   if(['ev','act','act5','shop','enc','reply'].includes(a))sfx.choose(['y','n','z'].indexOf(v)+1);else if(['go','out','back','tab','dcat','fsel','tcat','stay','hudback','menu'].includes(a))try{sfx.tap()}catch(_){}
   if(a==='to-draft'){meta.seenIntro=true;drum(0,.4);render()}
-  else if(a==='wake')startRun();
+  else if(a==='wake'){if(picking&&run&&!run.over){if(!slotStash()){alertSlot();return}meta.lastWho=run.who;run=null;BGM.battle=0;wind(false)}picking=false;startRun()}
+  else if(a==='backtitle'){picking=false;showTitle=true;holdY=0;render()}
   else if(a==='reroll'){if(meta.rerolled)return;meta.rerolled=true;meta.sarts=rollStartArts();drum(0,.4);save();holdY=1;render()}
   else if(a==='gender'){meta.gender=v;save();holdY=1;render()}
   else if(a==='picklook'){meta.look=+v;sfx.card&&sfx.card();save();holdY=1;render()}
@@ -4378,8 +4378,8 @@ const appClick=e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)
   else if(a==='slot')slotAct(v);
   else if(a==='wsp')wspUse();
   else if(a==='heuk')heukGo();
-  else if(a==='pickwho'){if(WHO[v]&&meta.unlocked[v]){meta.draft=v;meta.sarts=null;sfx.card&&sfx.card();save();holdY=1;render()}}
-  else if(a==='tnew'){if(run&&!run.over&&!slotStash()){alertSlot();return}meta.heukNext=0;showTitle=false;quitArm=false;meta.lastWho=run?run.who:null;run=null;meta.draft=null;BGM.battle=0;wind(false);save();render()}
+  else if(a==='pickwho'){if(WHO[v]&&meta.unlocked[v]){meta.draft=v;sfx.card&&sfx.card();save();holdY=1;render()}}
+  else if(a==='tnew'){meta.heukNext=0;showTitle=false;quitArm=false;if(run&&!run.over){picking=true;meta.draft=null}else{meta.lastWho=run?run.who:null;run=null;meta.draft=null;BGM.battle=0;wind(false)}save();render()}
   else if(a==='quit'){if(!quitArm){quitArm=true;render();return}menuOpen=false;quitArm=false;meta.lastWho=run.who;run=null;meta.draft=null;BGM.battle=0;wind(false);save();render()}
   else if(a==='hudback'){if(artSel)artSel=null;else if(treeCat)treeCat=null;else{tab=null;if(run.pendingMonth){monthEnd();return}run.view='home';run.place=null;run.cur=null;run.enc=null;maybeVisit()}save();render()}
   else if(a==='mgtap')mgTap(v);
