@@ -1391,7 +1391,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 21:51';
+const BUILD='12/04 21:53';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1837,7 +1837,7 @@ function pickIntent(d){const f=d.f,w=[['heavy',30],['quick',30],['feint',f.lv>=1
 const canRead=d=>run.gy>=d.f.lv||honorLv()>=2||(run.who==='gb'&&run.wspOn);
 function foeTurnSetup(d,L){const f=d.f,sn=foeShort(f.n),fn=jo(sn,'이','가'),kd=foeKind(d);
   if(f.fear&&!f.beg&&f.hp<=f.mh*.3&&rnd()<.6){f.beg=1;f.run=0;L.push(`<b style="color:#ffcf70">${fn} 칼을 내던지고 무릎을 꿇었다.</b> "살려 주십시오, ${honorLv()>=2?honTitle():'나리'}! 몰라뵀습니다!"`);return}
-  if(f.fear&&!f.run&&f.hp<f.mh*.55&&rnd()<.4){f.run=1;L.push(`<b style="color:#ffcf70">${fn} 등을 보이고 달아나려 한다!</b>`);return}
+  if(f.fear&&!f.run&&!f.caught&&f.hp<f.mh*.55&&rnd()<.4){f.run=1;L.push(`<b style="color:#ffcf70">${fn} 등을 보이고 달아나려 한다!</b>`);return}
   if(f.stun){f.stun=0;L.push(`${fn} 비틀거린다. <b style="color:#9ad0ff">한 번 더 칠 틈이 생겼다.</b>`);d.phase='atk';return}
   const it=pickIntent(d),I=INTENT[it];d.intent=it;d.phase='def';d.dcat=null;
   L.push(`<b class="intent">${sn}의 차례</b> ${fn} ${((FOE_TELL[it]||{})[kd])||(['duel','shadow'].includes(kd)?I.tell:((FOE_TELL[it]||{}).gen||I.tell))}${it==='feint'&&!canRead(d)?'':` — <b style="color:#ff9a7a">${I.n}</b>`}`)}
@@ -1877,7 +1877,7 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
     allyAssist(d,L);if(f.hp<=0)return finish('win',`${fn} 그 자리에 무너졌다.`);d.phase='atk';d.intent=null;L.push(`<b class="intent me">나의 차례</b>`);d.turn++;return push()}
   /* ── 나의 차례: 공격 ── */
   if(k==='catch'){if(!f.run)return;const st=Object.keys(r.arts).some(a=>ARTS[a].t==='step'),ch=clamp(.6+(st?.25:0)+(r.gy-f.lv)*.08,.3,.97);
-    if(rnd()<ch){f.run=0;f.stun=1;d.cast={hz:'擒',n:'뒷덜미를 잡아챘다',c:'#ffcf70',st:'',ult:0};sfx.slash(false);drum(.1,.6);L.push(`몸을 날렸다. <b style="color:#ffcf70">뒷덜미를 잡아채 바닥에 메쳤다!</b> ${fn} 버둥거린다.`)}
+    if(rnd()<ch){f.run=0;f.caught=1;f.stun=1;d.cast={hz:'擒',n:'뒷덜미를 잡아챘다',c:'#ffcf70',st:'',ult:0};sfx.slash(false);drum(.1,.6);L.push(`몸을 날렸다. <b style="color:#ffcf70">뒷덜미를 잡아채 바닥에 메쳤다!</b> ${fn} 버둥거린다.`)}
     else return finish('escaped',`손끝이 옷자락을 스쳤다. ${fn} 담을 넘어 사라졌다.`)}
   else if(k==='flee'){if(d.boss)return;const st=Object.keys(r.arts).some(a=>ARTS[a].t==='step'),ch=clamp(.35+(st?.2:0)+(r.gy-f.lv)*.15,.1,.9);
     if(rnd()<ch)return finish('flee','틈을 보아 몸을 날렸다. 등 뒤로 욕설이 멀어진다.');L.push('등을 돌렸지만 길이 막혔다.')}
