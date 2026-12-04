@@ -3755,12 +3755,14 @@ epEff=(o=>function(e){o.apply(this,arguments);const r=run;if(!e||!r)return;const
 extraActs=(o=>function(p){const L=o.apply(this,arguments);if(!isHeuk()||!HK_PL.includes(p))return L;const r=run,t=turf(p);
   L.unshift({id:'hk_shake',n:'보호비를 뜯는다',m:`돈과 악명을 얻는다 · 장악할수록 많이 · 지금 장악 ${t}/3`,rep:1},
             {id:'hk_plant',n:'패거리를 심는다',m:t>=3?'이미 장악했다':`수하 1명을 심어 장악 +1 · 지금 ${t}/3 · 수하 ${r.followers||0}명`,dis:t>=3||!(r.followers>0)});
+  if(p==='bridge'||p==='inn')L.splice(2,0,{id:'hk_hire',n:'건달을 수하로 들인다',m:`${12+(r.followers||0)*2}냥 · 수하 +1 · 지금 ${r.followers||0}명`,dis:r.money<12+(r.followers||0)*2});
   return L})(extraActs);
 actOnce=(o=>function(id){if(!isHeuk()||!/^hk_/.test(id))return o.apply(this,arguments);const r=run,p=r.place,t=turf(p);let x='',sub='',warn='';
   if(id==='hk_shake'){if(rnd()<clamp(.22-t*.06-(r.gy*.03),.03,.3)){r.hurt=Math.max(r.hurt||0,1);x=pick(['상인들이 몽둥이를 들고 버텼다. 한 대 맞고 물러났다.','호위 무사가 끼어들었다. 오늘은 공쳤다.']);warn='하루 몸이 무겁다'}
     else{const m=3+t*4+r.gy*2;r.money+=m;r.fame+=1;r.heat=clamp((r.heat||0)+2,0,200);x=pick(['주인장이 떨리는 손으로 돈주머니를 내밀었다.','"이번 달 치요…" 눈도 못 마주친다.','침 한 번 뱉자 돈이 나왔다.']);sub=`+${m}냥 · 악명 +1`}}
   else if(id==='hk_plant'){if(t>=3||!(r.followers>0))return {x:'심을 수하가 없다.'};r.followers--;r.turf=r.turf||{};r.turf[p]=t+1;r.fame+=2;r.heat=clamp((r.heat||0)+4,0,200);
     x=r.turf[p]>=3?`${PL[p].n}에 검은 깃발이 올랐다. 이제 이곳은 내 것이다.`:`수하 하나를 ${PL[p].n}에 심었다. 골목마다 눈이 생겼다.`;sub=`장악 ${r.turf[p]}/3 · 악명 +2${r.turf[p]>=3?' · 보름마다 15냥':''}`}
+  else if(id==='hk_hire'){const c=12+(r.followers||0)*2;if(r.money<c)return {x:'돈이 모자라 아무도 따라오지 않았다.'};r.money-=c;r.followers=(r.followers||0)+1;x=pick(['술값을 쥐여 주자 건달 하나가 고개를 숙였다. "형님."','칼자국 난 사내가 따라나섰다. "밥만 먹여 주쇼."','굶주린 낭인이 칼을 내 앞에 내려놓았다.']);sub=`-${c}냥 · 수하 ${r.followers}명`}
   else if(id==='hk_collect'){const n=r.followers||0,m=n*2+turfN()*3;r.money+=m;r.heat=clamp((r.heat||0)+1,0,200);x=n?`수하 ${n}명이 고을을 돌며 돈을 걷어 왔다.`:'부릴 수하가 없다.';sub=m?`+${m}냥`:''}
   return {x,sub,warn}})(actOnce);
 /* 거처: 흑도 칸(장악 지도·수하·토벌 위험·수금) */
