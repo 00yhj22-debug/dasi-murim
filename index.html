@@ -1391,7 +1391,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 20:08';
+const BUILD='12/04 20:11';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4064,6 +4064,22 @@ pStats=(o=>function(){const s=o.apply(this,arguments);try{if(knowArt('qy_mind'))
 const mindOn=()=>Object.keys((run&&run.arts)||{}).filter(k=>ARTS[k]&&ARTS[k].t==='mind');
 duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel,M=mindOn();if(R&&d&&!d.over&&M.length)R[0]+=`<p class="sub mindon">늘 켜진 심법 · ${M.map(k=>ARTS[k].n).join(' · ')} — 따로 누르지 않아도 효과가 들어가 있다</p>`}catch(_){}return R})(duelView);
 artCard=(o=>function(k){let h=o.apply(this,arguments);try{const a=ARTS[k];if(a&&a.t==='mind'&&!/acard hidden/.test(h)){h=h.replace(' · 익힘</div>',' · 익힘 · 늘 켜짐</div>').replace(/(<p class="ad">[\s\S]*?<\/p>)/,`$1<div class="efs"><p><b>늘 켜진 무공</b> — 싸울 때 누르는 초식이 아니다. 익히기만 하면 효과가 계속 들어간다: ${MIND_EF[k]||'수련에 보탬이 된다.'}</p></div>`)}}catch(_){}return h})(artCard);
+
+/* ── 무공 그림을 주인공 성별에 맞춘다 ──
+   남자 주인공 → 남자가 나오는 그림만, 여자 주인공 → 여자가 나오는 그림만.
+   IMG['art_x_f'] / IMG['art_x_m'] 같은 성별 그림이 있으면 그걸 쓰고,
+   남자 주인공인데 여자만 그려진 그림은 (남자판이 올 때까지) 그 갈래 대표 그림으로 바꾼다. */
+const ART_FEM=['art_bk_flower','art_hr_dance','art_jn_cloud','art_yb_song','art_th_tea','art_tg_secret','art_po2','art_fx_target'];
+const GIMG={orig:{},cur:{}};
+const gOf=()=>{try{if(typeof run!=='undefined'&&run&&run.gender)return run.gender==='f'?'f':'m'}catch(_){}return 'm'};
+function gImgSync(){const g=gOf();
+  for(const k in IMG){if(!/^(art_|cat_|fuse_)/.test(k)||/_[fm]$/.test(k))continue;
+    if(IMG[k]!==GIMG.cur[k])GIMG.orig[k]=IMG[k];}
+  for(const k in GIMG.orig){let v=IMG[k+'_'+g];
+    if(!v&&g==='m'&&ART_FEM.includes(k)){let c='sword';try{c=catOf(k.slice(4))||'sword'}catch(_){}
+      const ck=IMG['cat_'+c]?'cat_'+c:'cat_sword';v=GIMG.orig[ck]||IMG[ck]}
+    v=v||GIMG.orig[k];IMG[k]=v;GIMG.cur[k]=v}}
+render=(o=>function(){try{gImgSync()}catch(_){}return o.apply(this,arguments)})(render);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
