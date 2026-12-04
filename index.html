@@ -417,6 +417,7 @@ button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180
 .sk.cool{opacity:.55;filter:saturate(.4)}
 .sk .cdt{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#cfe3ff;background:rgba(120,160,220,.18);border:1px solid rgba(150,185,235,.4);vertical-align:2px}
 .gchips{justify-content:flex-start;margin-top:6px;gap:4px}.gchips span{font-size:11.5px;padding:2px 8px;color:#d9cdb4}.gchips span.dn{color:#ff9a7a}.gchips em{font-style:normal;font-size:11px;margin-left:2px}.gchips em.up{color:var(--jade)}.gchips em.dn{color:#ff9a7a}.gbtn{display:flex;flex-direction:column;gap:6px;flex:none}.gbtn button{min-width:76px}.gfacts{grid-template-columns:repeat(3,1fr)}.gfacts em{font-style:normal;font-size:12px;color:var(--jade)}
+.ainfo-img{height:230px;border-radius:18px;overflow:hidden;position:relative;margin:0 0 6px;border:1px solid var(--line)}.ainfo-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.ainfo-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,13,11,.85))}.aimg img.mix2{position:absolute;inset:0;clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}.castimg.mix2{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}.aimg .mixseam{position:absolute;inset:0;background:rgba(255,215,106,.9);clip-path:polygon(59.3% 0,60.7% 0,40.7% 100%,39.3% 100%);pointer-events:none;z-index:1;filter:drop-shadow(0 0 4px #ffd76a)}.cast .mixseam{display:none}
 </style>
 
 <div id="app"></div>
@@ -1242,7 +1243,8 @@ const FIGHT_ART={'시비':'fight_street','뒷골목 패거리':'fight_street','�
  '산적':'fight_bandit','산적 두목':'fight_bandit','객잔 난투':'fight_inn','수적':'fight_river','산짐승':'fight_beast',
  '흑의인 습격':'fight_shadow','마교 정찰대':'fight_shadow','밤도둑':'fight_shadow','지난 생의 원수':'fight_shadow','맹의 표적':'fight_shadow',
  '시험 대련':'fight_duel','도전자':'fight_duel','연적':'fight_duel'};
-const fightArt=n=>{const k=FIGHT_ART[n];return k&&IMG[k]?k:'fight'};
+/* 정해 둔 그림이 없는 상대: 짐승이면 짐승 싸움, 사람이면 이름에 따라 싸움 그림 하나를 고정해서 고른다 */
+const fightArt=n=>{const k=FIGHT_ART[n];if(k&&IMG[k])return k;n=String(n||'');if(/늑대|호랑이|범|멧돼지|곰|뱀|짐승|이리/.test(n)&&IMG.fight_beast)return 'fight_beast';const P=['fight_duel','fight_street','fight_shadow','fight_bandit','fight_inn','fight_river'].filter(q=>IMG[q]);if(!P.length)return 'fight';let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return P[h%P.length]};
 const SCN={
  market:['市','#2a2230','#5a3b2e','#e8b35a','lanterns'],inn:['客','#1c1a24','#4a2d22','#f0a050','lanterns'],road:['路','#1d2433','#4b5568','#e9e2d0','moon'],
  bridge:['橋','#151c2a','#35435a','#d8dde8','bridge'],gate:['門','#1a1f2b','#3c4a5c','#e9e2d0','roof'],smithy:['鐵','#1b1210','#5a2414','#ff8a3d','sparks'],
@@ -1870,7 +1872,7 @@ function visitChoose(k){const r=run,v=VISITORS.find(x=>x.id===r.visit);if(!v){r.
   r.visit=null;r.duelRes=null;done(v.t,'dawn',x,b,warn,sub,0)}
 /* ── 그리기 ── */
 const bar=(v,m,c,lbl)=>`<div class="bar"><span>${lbl} <b>${Math.max(0,Math.round(v))}</b>/${m}</span><i style="width:${clamp(v/m,0,1)*100}%;background:${c}"></i></div>`;
-function castFx(c){const im=c.k&&ARTS[c.k]?artImg(c.k):null;return `<div class="cast ${c.ult?'ult':''} ${im?'img':''}" style="--c:${c.c};--fs:${Math.min(c.ult?22:18,Math.floor(86/Math.max(1,String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'').length)))}vw">${im?`<img class="castimg" alt="" src="${IMG[im]}"${artImgSt(c.k)}>`:''}<i class="sl a"></i><i class="sl b"></i>${c.ult?'<i class="sl e"></i>':''}<b style="font-family:var(--title)">${String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'')}</b><span>${c.n&&/^청운검법/.test(c.n)?c.n.replace(/ · .*$/,''):''}</span><small>${c.st||''}</small></div>`}
+function castFx(c){const im=c.k&&ARTS[c.k]?artImg(c.k):null;return `<div class="cast ${c.ult?'ult':''} ${im?'img':''}" style="--c:${c.c};--fs:${Math.min(c.ult?22:18,Math.floor(86/Math.max(1,String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'').length)))}vw">${im?artPic(c.k,'castimg'):''}<i class="sl a"></i><i class="sl b"></i>${c.ult?'<i class="sl e"></i>':''}<b style="font-family:var(--title)">${String(c.n||c.hz||'').replace(/^청운검법 (비전 )?제\d식 · /,'')}</b><span>${c.n&&/^청운검법/.test(c.n)?c.n.replace(/ · .*$/,''):''}</span><small>${c.st||''}</small></div>`}
 function duelChoices(){const r=run,d=r.duel,me=d.me,f=d.f,T=k=>ARTS[k].t,all=Object.keys(r.arts).filter(k=>T(k)!=='mind'&&r.gy>=ARTS[k].rq);
   const sc=k=>ARTS[k].pw*(1+(r.arts[k]||0)*.005)+((ARTS[k].ef||{}).stun?30:0);
   if(d.phase==='def'){const df=all.filter(k=>T(k)==='def').sort((a,b)=>ARTS[b].ef.guard-ARTS[a].ef.guard),st=all.filter(k=>T(k)==='step').sort((a,b)=>ARTS[b].ef.dodge-ARTS[a].ef.dodge);return {top:[...df.slice(0,2),...st.slice(0,2)],rest:[]}}
@@ -1999,7 +2001,7 @@ function efWords(a){const e=a.ef||{},L=[],pc=v=>Math.round(v*100)+'%';
   if(e.heal)L.push(`<b>회복</b> — 몸(기혈)을 ${pc(e.heal)} 되찾는다`);
   return L}
 function artInfo(k){const r=run,a=ARTS[k];if(!a)return artsTab();const own=knowArt(k),m=own?r.arts[k]:0,st=mStage(m),T=TYPE_INFO[a.t],p=pStats(),why=(r.artWhy||{})[k],use=(r.artUse||{})[k]||0;
-  let h=`<div class="ainfo" style="--c:${a.c||'#e8b456'}"><b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${a.sch} · ${T[0]}${a.rq?` · ${RANK[a.rq]}부터 쓸 수 있다`:''}</div></div>
+  let h=`${artImg(k)?`<div class="aimg ainfo-img">${artPic(k)}</div>`:''}<div class="ainfo" style="--c:${a.c||'#e8b456'}"><b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${a.sch} · ${T[0]}${a.rq?` · ${RANK[a.rq]}부터 쓸 수 있다`:''}</div></div>
    <p class="line" style="font-size:17px">${a.d}</p><div class="box"><div class="lbl">어떤 무공인가</div><p class="sub" style="color:var(--fg)">${T[1]}</p>`;
   if(a.t==='mind')h+=`<p class="sub" style="color:var(--gold)">${MIND_EF[k]||'수련에 보탬이 된다.'}</p></div>`;
   else{const mul=1+m*.005;
@@ -2148,7 +2150,7 @@ function artCard(k){const r=run,a=ARTS[k],L=artLv(k),own=L>0,c=CATM[catOf(k)],se
   const T=TYPE_INFO[a.t],s=statOf(k),nb=whyNotBuy(k),nl=whyNotLv(k),ef=efWords(a).slice(0,3);
   let btn='';if(!own)btn=a.base?B('abuy',k,nb?'배울 수 없다':`배운다 (수련점 ${buyCost(k)}점)`,nb||'',nb?'':'go',!!nb):`<p class="sub">${a.how} — 숨은 무공은 만나야 익힌다</p>`;
   else if(a.t!=='mind')btn=B('alv',k,nl?(L>=5?'극의':'올릴 수 없다'):`${L+1}단계 ${['','소성','대성','화후','극의'][L]}으로 올린다 (수련점 ${lvCost(k)}점)`,nl&&L<5?nl:'',nl?'':'go',!!nl);
-  const im=artImg(k);return `<div class="acard ${own?'own':''} ${im?'hasimg':''}" style="--c:${a.c||c.c}">${im?`<div class="aimg"><img alt="" src="${IMG[im]}"${artImgSt(k)}></div>`:''}<b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${T[0]}${a.t!=='mind'?` · ${own?stars(L)+' '+L+'단계 '+MASTERY[L-1][1]:'아직 안 배움'}`:own?' · 익힘':''}</div>
+  const im=artImg(k);return `<div class="acard ${own?'own':''} ${im?'hasimg':''}" style="--c:${a.c||c.c}">${im?`<div class="aimg">${artPic(k)}</div>`:''}<b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${T[0]}${a.t!=='mind'?` · ${own?stars(L)+' '+L+'단계 '+MASTERY[L-1][1]:'아직 안 배움'}`:own?' · 익힘':''}</div>
    <p class="ad">${a.d}</p>${a.pw?`<div class="chips"><span>위력 ${a.pw}</span><span>쓰는 기운 ${a.mp}</span></div>`:''}${ef.length?`<div class="efs">${ef.map(t=>`<p>${t}</p>`).join('')}</div>`:''}
    <div class="chips">${(()=>{const nx=own&&a.t!=='mind';if(nx&&L>=5)return '';const nd=artNeed(k)+(nx?L:0);return `<span class="${r.stat[s]>=nd?'ok':'no'}">${nx?`${L+1}단계에 `:''}${STATN[s][0]} ${nd} 필요</span>`})()}${a.rq?`<span class="${r.gy>=a.rq?'ok':'no'}">${RANK[a.rq]} 이상</span>`:''}${a.pre?`<span class="${preOk(k)?'ok':'no'}">${ARTS[a.pre].n.replace(/^청운검법 /,'')} 소성</span>`:''}</div>
    ${btn}${B('artinfo',k,'자세히 ›','','ghost')}</div>`}
@@ -2244,7 +2246,11 @@ function spkImg(sp){if(!sp||sp==='나')return null;{const q=pathSpk(sp);if(q)ret
   for(const k in LOVERS)if(LOVERS[k].n===sp&&IMG['lover_'+k])return 'lover_'+k;
   for(const k in NPC)if((NPC[k].n===sp||NPC[k].n.endsWith(' '+sp)||sp===NPC[k].n.split(' ')[0])&&IMG['npc_'+k])return 'npc_'+k;
   if(sp==='사형'&&IMG.npc_senior)return 'npc_senior';return null}
-const artImg=k=>IMG['art_'+k]?'art_'+k:(IMG['cat_'+catOf(k)]?'cat_'+catOf(k):null);
+const mySrcOf=k=>k&&k.indexOf('my_')===0&&k!=='my_own'&&typeof mySrc==='function'&&run?mySrc(k,(run.myDefs||{})[k]):null;
+const artImg=k=>{if(IMG['art_'+k])return 'art_'+k;const s=mySrcOf(k);if(s){const a=artImg(s[0]);if(a)return a}return IMG['cat_'+catOf(k)]?'cat_'+catOf(k):null};
+/* 나의 무공(합성)은 재료 둘의 그림을 비스듬히 반씩 붙인다 */
+const artImg2=k=>{const s=mySrcOf(k);return s?artImg(s[1]):null};
+const artPic=(k,cls)=>{const a=artImg(k);if(!a)return '';const b=artImg2(k),two=b&&b!==a;return `<img ${cls?`class="${cls}"`:''} alt="" src="${IMG[a]}"${two?'':artImgSt(k)}>${two?`<img class="${cls?cls+' ':''}mix2" alt="" src="${IMG[b]}"><i class="mixseam"></i>`:''}`};
 /* 제 그림이 아직 없는 초식은 갈래 그림을 초식마다 다르게 비틀어 쓴다(뒤집기·잘라 보기·빛깔) — 같은 그림이 겹쳐 보이지 않게 */
 const artImgSt=k=>{if(IMG['art_'+k])return '';let h=2166136261;for(const ch of k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h>>>=0;const fl=h%2?-1:1,z=1.2+(h>>>1)%4*.1,x=20+(h>>>3)%7*10,y=20+(h>>>6)%7*10,hu=((h>>>9)%9-4)*9,sat=.85+(h>>>13)%5*.1;
   return ` style="scale:${(fl*z).toFixed(2)} ${z.toFixed(2)};transform-origin:${x}% ${y}%;object-position:${x}% ${y}%;filter:hue-rotate(${hu}deg) saturate(${sat.toFixed(2)})"`};
@@ -3124,6 +3130,7 @@ quizGen=(orig=>function(g){const lv=Math.min(2,Math.floor((meta.runs||0)/3));
   const q=orig(g);if(g.ty==='qread'&&lv>=1){q.o=q.o.concat(['버틴다']);}if(g.ty==='qtrade'&&lv>=2){q.o=q.o.concat(['그대로다 ―']);}return q})(quizGen);
 
 /* ── 8. 무공 합성: 익힌 공격 무공 둘을 섞어 '나의 무공'을 만든다 ── */
+if(!IMG.cat_my&&IMG.art_my_own)IMG.cat_my=IMG.art_my_own;/* 나의 무공 갈래 카드 그림 */
 CATS.push({k:'my',n:'나의 무공',h:'我',c:'#ffd76a',st:'wis',d:'익힌 무공 둘을 섞어 내가 만든 초식. 무공 합성으로 생긴다.'});CATM.my=CATS[CATS.length-1];
 let fuseSel=[];const FUSE_SP=5;const joP=(n,a,b)=>jo(n,a,b).slice(n.length);
 function mySrc(id,def){if(def&&def.src)return def.src;const t=id.slice(3);for(let i=1;i<t.length;i++){if(t[i]!=='_')continue;const x=t.slice(0,i),y=t.slice(i+1);if((ARTS[x]||(run.myDefs||{})[x])&&(ARTS[y]||(run.myDefs||{})[y]))return [x,y]}return null}
