@@ -488,7 +488,7 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .gr-d{color:var(--faint);font-size:12px;line-height:1.5}
 .grow-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;background:rgba(0,0,0,.25)}
 .grow-r>i{font-style:normal;font-size:20px;color:var(--c);width:26px;text-align:center}.grow-r>div{flex:1;min-width:0}.grow-r b{display:block;font-size:14px}.grow-r small{color:var(--faint);font-size:12px}
-.grow-r button{flex:none;padding:6px 12px;min-height:36px}
+.grainbox .grow-r button{flex:0 0 auto;width:auto!important;max-width:42%;padding:6px 14px;min-height:38px;font-size:15px;margin:0}.grainbox .grow-r button small{font-size:11px}.grainbox>button{width:100%}
 </style>
 
 <div id="app"></div>
@@ -1412,7 +1412,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 23:20';
+const BUILD='12/04 23:21';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
