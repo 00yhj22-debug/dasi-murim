@@ -482,6 +482,13 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .roster .rc.sel .rcimg{box-shadow:0 0 0 2px var(--gold)}
 .quickfin{margin:10px 0 4px}.quickfin button{width:100%}
 .pill.tw{color:#ffd76a;border-color:rgba(255,215,106,.45)}
+.grainbox{gap:8px}.grainbox .gr-h{display:flex;justify-content:space-between;align-items:baseline}.grainbox .gr-h b{font-size:16px;color:var(--gold)}
+.gr-n{font-size:20px;font-weight:800;color:#f6eddf}.gr-n.full{color:#ff9a7a}
+.gr-bar{display:flex;gap:4px;flex-wrap:wrap}.gr-bar i{flex:1;min-width:14px;height:8px;border-radius:4px;background:rgba(255,255,255,.1)}.gr-bar i.on{background:var(--gold)}.gr-bar i.over{background:#c0503a}
+.gr-d{color:var(--faint);font-size:12px;line-height:1.5}
+.grow-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;background:rgba(0,0,0,.25)}
+.grow-r>i{font-style:normal;font-size:20px;color:var(--c);width:26px;text-align:center}.grow-r>div{flex:1;min-width:0}.grow-r b{display:block;font-size:14px}.grow-r small{color:var(--faint);font-size:12px}
+.grow-r button{flex:none;padding:6px 12px;min-height:36px}
 </style>
 
 <div id="app"></div>
@@ -1405,7 +1412,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 23:10';
+const BUILD='12/04 23:20';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4174,12 +4181,12 @@ const foeDraw=n=>/철권|장사|씨름|무승/.test(n)?'주먹을 말아 쥐었�
    4) 회차마다 다른 판: 새 판마다 '이번 생의 변수' 하나. */
 
 /* 1) 하루 행동 하나 = 예전 사흘치 */
-const GROW=3;
+const GROW=3,GROW_SP=1;/* 수련점은 세 배에서 뺀다(12/4 성장 아껴 주기) */
 actOnce=(o=>function(id){const r=run;if(!r)return o.apply(this,arguments);
   const b={sp:r.sp||0,spx:r.spx||0,qi:r.qi,m:r.money,p:r.prep,f:r.fame,s:r.sus,a:Object.assign({},r.arts),st:Object.assign({},r.stat||{}),lv:Object.assign({},r.love||{})};
   const x=o.apply(this,arguments);
   try{const k=GROW-1;
-    {const g=((r.sp||0)-b.sp)*4+((r.spx||0)-b.spx);if(g>0){r.spx=(r.spx||0)+g*k;while(r.spx>=4){r.spx-=4;r.sp=(r.sp||0)+1;r.spGain=(r.spGain||0)+1}}}
+    if(GROW_SP>1){const g=((r.sp||0)-b.sp)*4+((r.spx||0)-b.spx);if(g>0){r.spx=(r.spx||0)+g*(GROW_SP-1);while(r.spx>=4){r.spx-=4;r.sp=(r.sp||0)+1;r.spGain=(r.spGain||0)+1}}}
     if(r.qi>b.qi)r.qi+=(r.qi-b.qi)*k;
     if(r.money>b.m)r.money+=Math.round((r.money-b.m)*k);
     if(typeof r.prep==='number'&&r.prep>b.p)r.prep+=(r.prep-b.p)*k;
@@ -4240,6 +4247,45 @@ endDuel=(o=>function(res){const r=run;if(!r)return o.apply(this,arguments);const
 function v120Fix(){try{const r=run;if(!r||r.v120)return;if(r.day>1||r.month>1){r.day=Math.max(1,Math.ceil(r.day/3));r.month=Math.max(1,Math.ceil(r.day/PER));r.pendingMonth=false;if(r.hurt)r.hurt=Math.ceil(r.hurt/3)}r.v120=1;save()}catch(_){}}
 render=(o=>function(){v120Fix();return o.apply(this,arguments)})(render);
 startRun=(o=>function(){const x=o.apply(this,arguments);try{run.v120=1}catch(_){}return x})(startRun);
+
+/* ── 12/4 '성장을 아껴 주기' ──
+   1) 무공 그릇: 몸에 담는 무공(심법 빼고)은 6 + 경지×2 개까지(삼류 6 · 이류 8 · 일류 10 · 절정 12 …).
+      넘치게 배우면 '서책'에 적어 두고, 무공창에서 하나를 비우고 바꿔 담는다. 숙련은 서책에서도 그대로 남는다.
+   2) 수련점은 '세 배'에서 뺐다(murim_short.js GROW_SP). 늘 조금 모자라게. */
+const grainCap=()=>((run&&run.gbase)||6)+2*((run&&run.gy)||0);
+const grainKeys=()=>Object.keys((run&&run.arts)||{}).filter(k=>ARTS[k]&&ARTS[k].t!=='mind');
+const grainN=()=>grainKeys().length;
+const grainFull=()=>grainN()>=grainCap();
+const grainFree=(k,w)=>!ARTS[k]||ARTS[k].t==='mind'||k==='my_own'||/합성|내가 만들/.test(w||'');
+learnArt=(o=>function(k,w){const r=run;try{if(r&&ARTS[k]&&!knowArt(k)&&!grainFree(k,w)&&!(r.fusedAway&&r.fusedAway[k])&&grainFull()){
+    r.shelf=r.shelf||{};if(r.shelf[k])return false;r.shelf[k]={w:w||ARTS[k].how||'',d:r.day,m:0};meta.codex.art=meta.codex.art||{};meta.codex.art[k]=1;
+    r.toast=`「${ARTS[k].n}」 — 무공 그릇이 찼다(${grainN()}/${grainCap()}). 서책에 적어 두었다. 무공창에서 하나를 비우면 담을 수 있다.`;return false}}catch(_){}
+  return o.apply(this,arguments)})(learnArt);
+whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{const r=run;if(r.shelf&&r.shelf[k])return '서책에 적어 두었다 · 위에서 그릇에 담는다';
+  if(!knowArt(k)&&ARTS[k].base&&ARTS[k].t!=='mind'&&grainFull()&&x!=='이미 익혔다')return `무공 그릇이 찼다 (${grainN()}/${grainCap()}) · 경지가 오르면 두 칸 늘어난다`}catch(_){}return x})(whyNotBuy);
+/* 경지를 넘으면 그릇이 넓어졌다고 알려 준다 */
+tryBreak=(o=>function(){const g0=run?run.gy:0;const x=o.apply(this,arguments);try{if(run.gy>g0)run.toast=`경지가 올랐다 — 무공 그릇이 ${grainCap()}칸으로 넓어졌다.`}catch(_){}return x})(tryBreak);
+/* 서책 ↔ 그릇 */
+function shelfIn(k,out){const r=run,s=r.shelf&&r.shelf[k];if(!s)return;
+  if(out){if(!knowArt(out)||ARTS[out].t==='mind')return;r.shelf[out]={w:((r.artWhy||{})[out]||{}).w||'',d:r.day,m:r.arts[out]||0};delete r.arts[out];if(r.focus===out)r.focus=null}
+  else if(grainFull()){r.swapIn=k;return}
+  r.arts[k]=s.m||0;delete r.shelf[k];(r.artWhy=r.artWhy||{})[k]=r.artWhy[k]||{w:s.w,d:s.d};r.swapIn=null;
+  r.toast=`「${ARTS[k].n}」${joP(ARTS[k].n,'을','를')} 그릇에 담았다.`+(out?` 「${ARTS[out].n}」${joP(ARTS[out].n,'은','는')} 서책으로.`:'');try{sfx.level()}catch(_){}try{artCheck()}catch(_){}}
+askGate=(o=>function(a,v){if(a==='shin'){shelfIn(v);save();holdY=1;render();return true}
+  if(a==='shout'){if(run.swapIn)shelfIn(run.swapIn,v);save();holdY=1;render();return true}
+  if(a==='shno'){run.swapIn=null;save();holdY=1;render();return true}return o.apply(this,arguments)})(askGate);
+function grainBox(){const r=run,n=grainN(),cap=grainCap(),sh=Object.keys(r.shelf||{}).filter(k=>ARTS[k]&&!knowArt(k)),over=n>cap;
+  const row=(k,btn)=>{const a=ARTS[k],T=TYPE_INFO[a.t]||['',''];return `<div class="grow-r" style="--c:${a.c||'#c9a35a'}"><i>${a.hz}</i><div><b>${a.n}</b><small>${T[0]}${a.pw?` · 위력 ${a.pw}`:''}</small></div>${btn}</div>`};
+  let h=`<div class="box grainbox"><div class="gr-h"><b>무공 그릇</b><span class="gr-n ${n>=cap?'full':''}">${n} / ${cap}</span></div>
+   <div class="gr-bar">${Array.from({length:Math.max(cap,n)},(_,i)=>`<i class="${i<n?(i<cap?'on':'over'):''}"></i>`).join('')}</div>
+   <small class="gr-d">몸에 담아 싸울 때 쓰는 무공 수. 경지가 오를 때마다 두 칸 늘어난다. 심법은 따로 센다.${over?' · 예전 판이라 넘쳐 있다 — 새로 담으려면 비워야 한다.':''}</small>`;
+  if(r.swapIn&&ARTS[r.swapIn]){const ks=grainKeys().sort((a,b)=>artLv(a)-artLv(b));
+    h+=`<div class="lbl">「${ARTS[r.swapIn].n}」${joP(ARTS[r.swapIn].n,'을','를')} 담으려면 하나를 비운다 (숙련은 서책에 남는다)</div>${ks.map(k=>row(k,B('shout',k,'비운다',artLv(k)?stars(artLv(k)):'',''))).join('')}${B('shno','','그만둔다','','ghost')}`}
+  else if(sh.length)h+=`<div class="lbl">서책에 적어 둔 무공 ${sh.length}</div>${sh.map(k=>row(k,B('shin',k,n>=cap?'바꿔 담는다':'담는다','','go'))).join('')}`;
+  return h+'</div>'}
+treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat)return grainBox()+x}catch(_){}return x})(treeView);
+/* 시작할 때 받은 무공이 많아도 한 칸은 비어 있게 */
+startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;r.gbase=Math.max(6,grainN()+1-2*(r.gy||0))}catch(_){}return x})(startRun);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
