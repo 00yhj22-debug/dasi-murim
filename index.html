@@ -460,6 +460,7 @@ button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180
 @media (prefers-reduced-motion:reduce){.tbg{animation:none}}
 .box.wsp{border-color:rgba(232,180,86,.45);background:linear-gradient(160deg,rgba(232,180,86,.1),transparent 60%)}.box.wsp.hid{border-color:rgba(201,166,255,.55);background:linear-gradient(160deg,rgba(201,166,255,.14),transparent 60%)}.wspn{color:var(--gold)}.wspn.hid{color:#c9a6ff}
 .wqbar{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 2px}.wqbar u{display:block;height:100%;background:linear-gradient(90deg,#cc4431,var(--gold))}.box.wsp.lock{opacity:.95}
+.rcb{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}.rcb.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.rcb.hid .seal{background:#6b3fa0}.rcb em{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;color:#e8d8ff;background:rgba(107,63,160,.8);border-radius:99px;padding:1px 6px}
 </style>
 
 <div id="app"></div>
@@ -477,7 +478,7 @@ const WHO={
  sj:{n:'몰락세가 서자',h:'庶',prev:'집에서 쫓겨나 길에서 죽은 첩의 아들',now:'큰 가문에서 찬밥 신세인 첩의 아들',line:'형들은 아직 내가 어떤 사람인지 모른다.',trait:'보름마다 용돈 4냥 · 명성 10',money:10,gy:1,fame:10,mem:['marriage','newoff'],mod:{allow:4},sp:['sj_family','sj_mother'],lock:'청운문을 다시 일으켜 세우기'},
  sl:{n:'살수',h:'殺',prev:'돈 받고 사람을 죽이던 이름 없는 자객',now:'뒷골목 고아',line:'날 죽이라고 돈 낸 얼굴을 안다.',trait:'의심 덜 쌓임 · 복수 보상 두 배',money:5,gy:2,mem:['traitor','nokrim'],mod:{sus:0.6,revenge:2},sp:['sl_client','sl_list'],lock:'배신할 사형을 먼저 혼내 주기'}
 };
-const ORDER=['gs','gy','us','dw','gb','mg','sj','sl'];
+const ORDER=['gs','gy','us','gb','sj','dw','mg','sl'];/* 숨겨진 회귀자(독왕·마교 장로·살수)는 맨 뒤 */
 
 /* ═════════ 사건 ═════════
    k: bet=기억이 답 / fight=경지 / choice=고정 / gamble=운 / fame=명성
@@ -1383,7 +1384,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 12:41';
+const BUILD='12/04 12:46';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1393,7 +1394,7 @@ function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지�
 let meta,run,tab=null,skipEv=false;
 const PER=15, LASTDAY=LAST*PER;
 const freshMeta=()=>({runs:0,mem:{},unlocked:{gs:1,gy:1,us:1,gb:1,sj:1},buff:null,draft:null,rerolled:false,seenIntro:false,lastWho:null,snd:true,bgm:true,font:0,gender:'m',look:null,codex:{npc:{},item:{},lover:{},end:{},place:{},art:{}}});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.meta){meta=Object.assign(freshMeta(),d.meta);meta.unlocked.gb=1;meta.unlocked.sj=1;['npc','item','lover','end','place','art'].forEach(k=>meta.codex[k]=meta.codex[k]||{});run=d.run||null;if(run&&run.path===undefined){run.path='su';run.pch=run.stage>=4?3:(run.stage>=2||run.gy>=1)?2:1;run.pst=0;run.pf={};run.pchg=0}return}}catch(e){}meta=freshMeta();run=null}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.meta){meta=Object.assign(freshMeta(),d.meta);ORDER.forEach(k=>meta.unlocked[k]=1);/* 당분간 회귀자 모두 열어 둠 */['npc','item','lover','end','place','art'].forEach(k=>meta.codex[k]=meta.codex[k]||{});run=d.run||null;if(run&&run.path===undefined){run.path='su';run.pch=run.stage>=4?3:(run.stage>=2||run.gy>=1)?2:1;run.pst=0;run.pf={};run.pchg=0}return}}catch(e){}meta=freshMeta();run=null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({meta,run}))}catch(e){}}
 const W=()=>WHO[run.who], mod=k=>W().mod[k];
 const susMul=()=>(mod('sus')||1)*(run.calm?.5:1)*(run.bag&&run.bag.talisman>0?.5:1);
@@ -3819,7 +3820,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
    <div class="seg3" style="grid-template-columns:1fr 1fr">${B('gender','m','남자','',g==='m'?'sel':'')}${B('gender','f','여자','',g==='f'?'sel':'')}</div>
    <dl class="kv"><dt>얼굴</dt><dd>${LOOKS[g][meta.look]}</dd><dt>지난 생</dt><dd>${w.prev}</dd><dt>이번 생</dt><dd>${w.now}</dd><dt>특징</dt><dd>${w.trait}</dd><dt>타고난 무공</dt><dd>${meta.sarts.map((k,i)=>`<span class="sart ${i===1&&START_RARE.includes(k)?'rare':''}" style="--c:${ARTS[k].c||'#e8b456'}">${ARTS[k].n}${i===1&&START_RARE.includes(k)?' <em>희귀</em>':''}</span>`).join('')}</dd>${buff?`<dt>계승</dt><dd style="color:var(--gold)">${buff}</dd>`:''}</dl>
    ${B('wake','',`${ro(w.n)} 깨어난다`,'','go')}${B('reroll','','다시 뽑기',meta.rerolled?'다 썼다':'한 판에 한 번 쓸 수 있다','ghost',meta.rerolled)}
-   <div class="lbl">회귀자 ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k];return on?`<div class="rc"><i class="seal">${x.n[0]}</i><b>${x.n}</b></div>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
+   <div class="lbl">회귀자 ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k],hd=!!x.lock;return on?`<button class="rc rcb ${hd?'hid':''} ${meta.draft===k?'sel':''}" data-a="pickwho" data-v="${k}"><i class="seal">${x.n[0]}</i><b>${x.n}</b>${hd?'<em>숨김</em>':''}</button>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
    ${un<8?'<p class="sub">아직 만나지 못한 회귀자가 있다. 어떻게 여는지는 직접 찾아야 한다.</p>':''}
    ${codexEndBox()}
    ${B('wipe','','기록 지우기','','ghost')}</div>`}
@@ -3914,6 +3915,7 @@ const appClick=e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)
   else if(a==='tcont'){showTitle=false;render()}
   else if(a==='slot')slotAct(v);
   else if(a==='wsp')wspUse();
+  else if(a==='pickwho'){if(WHO[v]&&meta.unlocked[v]){meta.draft=v;meta.sarts=null;sfx.card&&sfx.card();save();holdY=1;render()}}
   else if(a==='tnew'){if(run&&!run.over&&!slotStash()){alertSlot();return}showTitle=false;quitArm=false;meta.lastWho=run?run.who:null;run=null;meta.draft=null;BGM.battle=0;wind(false);save();render()}
   else if(a==='quit'){if(!quitArm){quitArm=true;render();return}menuOpen=false;quitArm=false;meta.lastWho=run.who;run=null;meta.draft=null;BGM.battle=0;wind(false);save();render()}
   else if(a==='hudback'){if(artSel)artSel=null;else if(treeCat)treeCat=null;else{tab=null;if(run.pendingMonth){monthEnd();return}run.view='home';run.place=null;run.cur=null;run.enc=null;maybeVisit()}save();render()}
