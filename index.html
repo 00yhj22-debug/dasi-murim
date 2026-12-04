@@ -1342,7 +1342,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 11:35';
+const BUILD='12/04 11:37';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3367,8 +3367,10 @@ spoilAct=(o=>function(k){const S=run&&run.spoil;if(k==='weapon'&&S&&!S._g){S._g=
    처음 소리를 낼 때 한 번에 불러 두고, 다 오기 전에는 예전 합성음으로 대신한다. 기술마다 고르는 파일·높낮이를 이름으로 고정 ═════════ */
 const SFXN={slash:6,clash:8,knife:5,punchH:5,punch:11,fire:5,ice:5,water:5,wind:5,bolt:5,earth:5,plant:5,heal:6,boom:7};
 const SBUF={};let sfxLd=0;
-function sfxLoad(c){if(sfxLd||!c||typeof fetch!=='function')return;sfxLd=1;for(const g in SFXN)for(let i=1;i<=SFXN[g];i++)
-  fetch(`sfx/${g}${i}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{(SBUF[g]=SBUF[g]||[])[i-1]=buf}).catch(()=>{})}
+function sfxLoad(c){if(sfxLd||!c||typeof fetch!=='function')return;sfxLd=1;/* 83개를 한 파일(sfx/all.json, base64)로 묶어 한 번에 받는다 */
+  fetch('sfx/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{for(const key in J){const m=key.match(/^([a-zA-Z]+?)(\d+)$/);if(!m||!SFXN[m[1]])continue;const g=m[1],i=+m[2];
+    const bin=atob(J[key]),u=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);
+    new Promise((ok,no)=>c.decodeAudioData(u.buffer,ok,no)).then(buf=>{(SBUF[g]=SBUF[g]||[])[i-1]=buf}).catch(()=>{})}}).catch(()=>{sfxLd=0})}
 const sHas=g=>!!(SBUF[g]&&SBUF[g].filter(Boolean).length);
 function sPlay(g,o){const c=ac();if(!c)return false;const L=(SBUF[g]||[]).filter(Boolean);if(!L.length)return false;o=o||{};
   const s=c.createBufferSource(),v=c.createGain(),t=c.currentTime+(o.at||0);s.buffer=L[(o.i>>>0)%L.length];s.playbackRate.value=o.rate||1;
