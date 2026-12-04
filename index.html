@@ -1298,7 +1298,7 @@ const FIGHT_ART={'시비':'fight_street','뒷골목 패거리':'fight_street','�
  '흑의인 습격':'fight_shadow','마교 정찰대':'fight_shadow','밤도둑':'fight_shadow','지난 생의 원수':'fight_shadow','맹의 표적':'fight_shadow',
  '시험 대련':'fight_duel','도전자':'fight_duel','연적':'fight_duel'};
 /* 정해 둔 그림이 없는 상대: 짐승이면 짐승 싸움, 사람이면 이름에 따라 싸움 그림 하나를 고정해서 고른다 */
-const fightArt=n=>{const k=FIGHT_ART[n];if(k&&IMG[k])return k;n=String(n||'');if(/늑대|호랑이|범|멧돼지|곰|뱀|짐승|이리/.test(n)&&IMG.fight_beast)return 'fight_beast';const P=['fight_duel','fight_street','fight_shadow','fight_bandit','fight_inn','fight_river'].filter(q=>IMG[q]);if(!P.length)return 'fight';let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return P[h%P.length]};
+const fightArt=n=>{const k=FIGHT_ART[n];if(k&&IMG[k])return k;n=String(n||'');if(/늑대|호랑이|멧돼지|곰|뱀|짐승|이리|(^|\s)범($|\s)/.test(n)&&!/현상범|수배범|범인|탈옥/.test(n)&&IMG.fight_beast)return 'fight_beast';const P=['fight_duel','fight_street','fight_shadow','fight_bandit','fight_inn','fight_river'].filter(q=>IMG[q]);if(!P.length)return 'fight';let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return P[h%P.length]};
 const SCN={
  market:['市','#2a2230','#5a3b2e','#e8b35a','lanterns'],inn:['客','#1c1a24','#4a2d22','#f0a050','lanterns'],road:['路','#1d2433','#4b5568','#e9e2d0','moon'],
  bridge:['橋','#151c2a','#35435a','#d8dde8','bridge'],gate:['門','#1a1f2b','#3c4a5c','#e9e2d0','roof'],smithy:['鐵','#1b1210','#5a2414','#ff8a3d','sparks'],
@@ -1391,7 +1391,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 20:24';
+const BUILD='12/04 21:51';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3714,7 +3714,7 @@ PATHS.heuk={hid:'_heuk',h:'黑',n:'흑도',vow:'이번 생은 악인으로 산�
   stat:r=>['장악한 곳',`${turfN()}/9`],
   vl:[['','지난 생, 나는 착하게 살았다. 그리고 개처럼 죽었다.'],['','정파는 나를 버렸고, 이웃은 내 시체를 밟고 지나갔다.'],['나','이번 생엔 내가 밟는다.'],['','먼저 다리 밑. 거기 패거리부터 내 것으로 만든다.','bridge']],
   ch:[{t:'뒷골목의 왕',img:'bridge',goal:'다리 밑 패거리를 꺾고 장터를 손에 넣는다',in:[['','뒷골목은 힘이 법이다.'],['','다리 밑 패거리 두목부터 무릎 꿇린다. 그다음은 장터다.']],
-     st:[{p:'bridge',a:'다리 밑 패거리 두목을 꺾는다',ep:'hk1a'},{p:'market',a:'장터에 패거리를 심는다',cond:r=>turf('market')>=3,hint:"장터에서 '패거리를 심는다'를 눌러 장악 3칸을 채운다",prog:r=>`장터 장악 ${turf('market')}/3`}]},
+     st:[{p:'bridge',a:'다리 밑 패거리 두목을 꺾는다',ep:'hk1a'},{p:'market',a:'장터에 패거리를 심는다',cond:r=>turf('market')>=3,hint:"먼저 '건달을 수하로 들인다'(장터·다리 밑·객잔, 12냥부터)로 수하를 모으고, 장터에서 '패거리를 심는다'를 눌러 장악 3칸을 채운다",prog:r=>`장터 장악 ${turf('market')}/3 · 수하 ${r.followers||0}명`}]},
    {t:'고을을 쥔다',img:'office',goal:'관아를 손에 넣고 객잔에 깃발을 꽂는다',in:[['','장터를 먹자 돈이 흘러들었다. 그런데 관아가 눈을 번득인다.'],['','포졸을 사거나, 사또를 쥐거나.']],
      st:[{p:'office',a:'사또의 약점을 쥔다',ep:'hk2a',need:{fame:30}},{p:'inn',a:'객잔을 본거지로 삼는다',ep:'hk2b',need:{gy:2}}]},
    {t:'천하흉성',img:'demon',goal:'나를 잡으러 온 무림맹 토벌대장을 쓰러뜨린다',in:[['','고을이 내 것이 되자, 정파가 움직였다.'],['','무림맹이 토벌대를 보냈다. 대장은 「청류검」 남궁휘. 지난 생, 나를 버린 그 사람이다.']],
@@ -3760,8 +3760,8 @@ epEff=(o=>function(e){o.apply(this,arguments);const r=run;if(!e||!r)return;const
 /* 장소 행동: 보호비 · 패거리 심기 · 수하 수금(거처) */
 extraActs=(o=>function(p){const L=o.apply(this,arguments);if(!isHeuk()||!HK_PL.includes(p))return L;const r=run,t=turf(p);
   L.unshift({id:'hk_shake',n:'보호비를 뜯는다',m:`돈과 악명을 얻는다 · 장악할수록 많이 · 지금 장악 ${t}/3`,rep:1},
-            {id:'hk_plant',n:'패거리를 심는다',m:t>=3?'이미 장악했다':`수하 1명을 심어 장악 +1 · 지금 ${t}/3 · 수하 ${r.followers||0}명`,dis:t>=3||!(r.followers>0)});
-  if(p==='bridge'||p==='inn')L.splice(2,0,{id:'hk_hire',n:'건달을 수하로 들인다',m:`${12+(r.followers||0)*2}냥 · 수하 +1 · 지금 ${r.followers||0}명`,dis:r.money<12+(r.followers||0)*2});
+            {id:'hk_plant',n:'패거리를 심는다',m:t>=3?'이미 장악했다':r.followers>0?`수하 1명을 심어 장악 +1 · 지금 ${t}/3 · 수하 ${r.followers}명`:`수하가 없다 — 장터·다리 밑·객잔에서 '건달을 수하로 들인다'로 먼저 들인다 · 지금 ${t}/3`,dis:t>=3||!(r.followers>0)});
+  if(p==='bridge'||p==='inn'||p==='market')L.splice(1,0,{id:'hk_hire',n:'건달을 수하로 들인다',m:`${12+(r.followers||0)*2}냥 · 수하 +1 · 지금 ${r.followers||0}명`,dis:r.money<12+(r.followers||0)*2});
   return L})(extraActs);
 actOnce=(o=>function(id){if(!isHeuk()||!/^hk_/.test(id))return o.apply(this,arguments);const r=run,p=r.place,t=turf(p);let x='',sub='',warn='';
   if(id==='hk_shake'){if(rnd()<clamp(.22-t*.06-(r.gy*.03),.03,.3)){r.hurt=Math.max(r.hurt||0,1);x=pick(['상인들이 몽둥이를 들고 버텼다. 한 대 맞고 물러났다.','호위 무사가 끼어들었다. 오늘은 공쳤다.']);warn='하루 몸이 무겁다'}
@@ -4084,10 +4084,11 @@ artCard=(o=>function(k){let h=o.apply(this,arguments);try{const a=ARTS[k];if(a&&
 const ART_FEM=['art_bk_flower','art_hr_dance','art_jn_cloud','art_yb_song','art_th_tea','art_tg_secret','art_po2','art_fx_target'];
 const GIMG={orig:{},cur:{}};
 const gOf=()=>{try{if(typeof run!=='undefined'&&run&&run.gender)return run.gender==='f'?'f':'m'}catch(_){}return 'm'};
-function gImgSync(){const g=gOf();
+const gNeedPack=()=>{try{return typeof location!=='undefined'&&location.protocol!=='file:'&&!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)}catch(_){return false}};
+function gImgSync(){const g=gOf(),np=gNeedPack();if(np)try{gpackLoad(g)}catch(_){}
   for(const k in IMG){if(!/^(art_|cat_|fuse_)/.test(k)||/_[fm]$/.test(k))continue;
     if(IMG[k]!==GIMG.cur[k])GIMG.orig[k]=IMG[k];}
-  for(const k in GIMG.orig){let v=IMG[k+'_'+g];
+  for(const k in GIMG.orig){let v=IMG[k+'_'+g];if(v&&np&&!GPK.has(k+'_'+g))v=null;
     if(!v&&g==='m'&&ART_FEM.includes(k)){let c='sword';try{c=catOf(k.slice(4))||'sword'}catch(_){}
       const ck=IMG['cat_'+c]?'cat_'+c:'cat_sword';v=GIMG.orig[ck]||IMG[ck]}
     v=v||GIMG.orig[k];IMG[k]=v;GIMG.cur[k]=v}}
@@ -4116,6 +4117,12 @@ function ipackLoad(){if(ipackLd||typeof fetch!=='function'||typeof location==='u
     const bin=atob(J[k]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
     IMG[k]=URL.createObjectURL(new Blob([a],{type:'image/jpeg'}))}catch(e){}}}).catch(()=>{}))}
 ipackLoad();
+/* 성별판 무공 그림 묶음: 남자판(8장)은 남자 주인공일 때, 여자판(약 180장)은 여자 주인공일 때만 받는다. */
+const GPACKS={m:['img/pk_gm.json'],f:['img/pk_gf1.json','img/pk_gf2.json','img/pk_gf3.json']},gpLd={},GPK=new Set();
+function gpackLoad(g){if(gpLd[g]||typeof fetch!=='function'||typeof location==='undefined')return;gpLd[g]=1;
+  (GPACKS[g]||[]).forEach(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{for(const k in J){try{
+    const bin=atob(J[k]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    IMG[k]=URL.createObjectURL(new Blob([a],{type:'image/jpeg'}));GPK.add(k)}catch(e){}}}).catch(()=>{}))}
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
