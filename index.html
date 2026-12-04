@@ -1405,7 +1405,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 23:09';
+const BUILD='12/04 23:10';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4214,7 +4214,7 @@ const TWISTS={
  watch:{n:'관의 눈',d:'관아가 날이 섰다. 의심이 1.5배로 쌓이지만 투자 수익 +30%',mod:{sus:1.5,inv:1.3}},
  fortune:{n:'기연의 해',d:'하늘이 돕는 해. 수련점 3점을 더 들고 시작한다',sp:3},
  romance:{n:'인연의 해',d:'봄바람이 분다. 인연이 더 일찍 나타난다',love:1},
- early:{n:'일찍 오는 마교',d:'마교의 움직임이 한 달 빠르다. 마교 쪽 사건이 앞당겨진다',early:['spy','war','scout','mg_contact']}};
+ early:{n:'일찍 오는 마교',d:'마교의 움직임이 열흘 빠르다. 마교 쪽 사건이 앞당겨진다',early:['spy','war','scout','mg_contact']}};
 const TW_ORIG={};
 function twSync(){try{const r=run;if(!r||!r.who||!WHO[r.who])return;const w=WHO[r.who];if(!TW_ORIG[r.who])TW_ORIG[r.who]=Object.assign({},w.mod||{});
   const m=Object.assign({},TW_ORIG[r.who]),T=TWISTS[r.twist];if(T&&T.mod)for(const k in T.mod){const v=m[k];m[k]=(typeof v==='number'?v:1)*T.mod[k]}w.mod=m}catch(_){}}
@@ -4228,7 +4228,7 @@ startRun=(o=>function(){const t=twNext();const x=o.apply(this,arguments);try{con
   twSync();r.toast=`이번 생의 변수 — ${T.n}. ${T.d}`;save()}catch(_){}return x})(startRun);
 /* 고르는 화면·HUD에 보이기 */
 renderDraft=(o=>function(){const x=o.apply(this,arguments);try{const T=TWISTS[twNext()];save();const dl=document.querySelector('#app dl.kv');
-  if(dl&&!dl.querySelector('.twdd'))dl.insertAdjacentHTML('beforeend',`<dt>이번 생</dt><dd class="twdd"><b style="color:var(--gold)">${T.n}</b> · ${T.d}</dd>`)}catch(_){}return x})(renderDraft);
+  if(dl&&!dl.querySelector('.twdd'))dl.insertAdjacentHTML('beforeend',`<dt>이번 생의 변수</dt><dd class="twdd"><b style="color:var(--gold)">${T.n}</b> · ${T.d}</dd>`)}catch(_){}return x})(renderDraft);
 /* 위 정보줄에 이번 생의 변수 알약(누르면 설명) */
 hud=(o=>function(){let h=o.apply(this,arguments);try{const T=TWISTS[run.twist];if(T){TIPS.twist=`이번 생의 변수 · <b>${T.n}</b> — ${T.d}`;h=h.replace('</span><button class="tiny hmenu"',`<button class="pill tw" data-a="tip" data-v="twist">${T.n}</button></span><button class="tiny hmenu"`)}}catch(_){}return h})(hud);
 /* 싸움도 예전의 절반쯤만 나니, 싸워서 얻는 내공·명성·초식 숙련·돈은 두 배 */
