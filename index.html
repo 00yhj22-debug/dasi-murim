@@ -1342,7 +1342,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 11:26';
+const BUILD='12/04 11:35';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3276,7 +3276,9 @@ function sxBus(c){if(SND.sxb&&SND.sxb.c===c)return SND.sxb.i;
   const o=c.createGain();o.gain.value=1.2;const rv=c.createConvolver(),len=Math.floor(c.sampleRate*.55),ir=c.createBuffer(2,len,c.sampleRate);
   for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,3.5)}rv.buffer=ir;const wet=c.createGain();wet.gain.value=.16;
   i.connect(ws);ws.connect(cp);i.connect(rv);rv.connect(wet);wet.connect(cp);cp.connect(o);o.connect(c.destination);SND.sxb={c,i};return i}
-const sxDest=c=>SXOUT===2?sxSoft(c):SXOUT?sxBus(c):c.destination;
+const sxDest=c=>SXOUT===3?sxClean(c):SXOUT===2?sxSoft(c):SXOUT?sxBus(c):c.destination;
+/* 녹음 소리용: 찌그러뜨리지 않고 살짝만 눌러 담아 또렷하게 */
+function sxClean(c){if(SND.sxc&&SND.sxc.c===c)return SND.sxc.i;const i=c.createGain();i.gain.value=1;const cp=c.createDynamicsCompressor();cp.threshold.value=-12;cp.knee.value=4;cp.ratio.value=12;cp.attack.value=.001;cp.release.value=.2;const o=c.createGain();o.gain.value=1.0;i.connect(cp);cp.connect(o);o.connect(c.destination);SND.sxc={c,i};return i}
 /* 회복·심법은 눌러 담기만 하고 찌그러뜨리지 않는다(부드럽게) */
 function sxSoft(c){if(SND.sxs&&SND.sxs.c===c)return SND.sxs.i;const i=c.createGain();i.gain.value=1;const cp=c.createDynamicsCompressor();cp.threshold.value=-22;cp.ratio.value=4;cp.attack.value=.01;cp.release.value=.25;const o=c.createGain();o.gain.value=1.6;i.connect(cp);cp.connect(o);o.connect(c.destination);SND.sxs={c,i};return i}
 /* 맞는 순간: 낮은 쿵 + 짧은 딱 + 둔탁한 몸통 (큰 기술은 더 길고 깊게) */
@@ -3360,6 +3362,53 @@ function gearBag(){const r=run;gearFix();const p=pStats(),G=gearSum(),agi=(((r.s
 tabView=(o=>function(){if(tab==='bag')return gearBag();return o.apply(this,arguments)})(tabView);
 /* 이긴 상대에게서 빼앗는 물건에 장비를 섞는다 (센 상대일수록 좋은 것) */
 spoilAct=(o=>function(k){const S=run&&run.spoil;if(k==='weapon'&&S&&!S._g){S._g=1;S.loot=(S.loot||[]).concat(S.lv<=1?['wood','cloth','dagger','beads']:S.lv===2?['spear','leather','dagger','bracelet','fan']:['broad','ironvest','ring','sword2','coldiron','silk'])}return o.apply(this,arguments)})(spoilAct);
+
+/* ═════════ 진짜 녹음 효과음(12/4) — sfx/<묶음><번호>.mp3, CC0 (opengameart: 150 Combat SFX · 37 hits/punches · StarNinjas 칼 소리)
+   처음 소리를 낼 때 한 번에 불러 두고, 다 오기 전에는 예전 합성음으로 대신한다. 기술마다 고르는 파일·높낮이를 이름으로 고정 ═════════ */
+const SFXN={slash:6,clash:8,knife:5,punchH:5,punch:11,fire:5,ice:5,water:5,wind:5,bolt:5,earth:5,plant:5,heal:6,boom:7};
+const SBUF={};let sfxLd=0;
+function sfxLoad(c){if(sfxLd||!c||typeof fetch!=='function')return;sfxLd=1;for(const g in SFXN)for(let i=1;i<=SFXN[g];i++)
+  fetch(`sfx/${g}${i}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{(SBUF[g]=SBUF[g]||[])[i-1]=buf}).catch(()=>{})}
+const sHas=g=>!!(SBUF[g]&&SBUF[g].filter(Boolean).length);
+function sPlay(g,o){const c=ac();if(!c)return false;const L=(SBUF[g]||[]).filter(Boolean);if(!L.length)return false;o=o||{};
+  const s=c.createBufferSource(),v=c.createGain(),t=c.currentTime+(o.at||0);s.buffer=L[(o.i>>>0)%L.length];s.playbackRate.value=o.rate||1;
+  v.gain.setValueAtTime(o.vol==null?1:o.vol,t);if(o.cut){v.gain.setValueAtTime(o.vol==null?1:o.vol,t+o.cut);v.gain.exponentialRampToValueAtTime(.0001,t+o.cut+.15)}
+  s.connect(v);v.connect(sxDest(c));s.start(t);return true}
+ac=(o=>function(){const c=o.apply(this,arguments);if(c&&!sfxLd)sfxLoad(c);return c})(ac);
+const SFX_RULE=[ /* 이름 → [주 소리, 덧소리] */
+ [/뇌정|벼락|천붕|번개/,['bolt','punchH']],[/사자후|기합/,['earth','boom']],[/천근추|철추|웅패|칭추|철산고|태산/,['earth','punchH']],
+ [/금종조|철포삼|금강|호체|단철|철벽/,['clash','earth']],[/태극|양의/,['wind','slash']],
+ [/금전표|비도|투골|비황석|낙일시|시$|침$|비침|폭우|비우/,['knife',null]],[/편$|포박|홍편/,['wind','knife']],
+ [/용|룡/,['water','boom']],[/폭포|분수|운하|소파|물/,['water','slash']],[/바람|풍|광풍/,['wind','slash']],
+ [/낙화|산화|백련|월하|꽃|매화/,['plant','slash']],[/설|빙|한빙|한기|동결/,['ice',null]],[/화염|열양|염|불/,['fire',null]],
+ [/그림자|흑영|암수|무영|야행/,['wind','knife']],[/혈|천마/,['slash','punchH']],[/독/,['plant',null]]
+];
+const SFX_CAT={sword:'slash',my:'slash',blade:'slash',fist:'punch',fire:'fire',ice:'ice',poison:'plant',step:'wind',guard:'clash',mind:'heal',heal:'heal'};
+const sfxSynth=sfx.skill,sfxHitSynth=sfx.hit;
+sfx.skill=function(k,ult){const a=ARTS[k];if(!a)return;const c=ac();if(!c)return;if(!sHas('slash')||!sHas('punch'))return sfxSynth.apply(this,arguments);
+  const h=sxHash(k),P=.88+(h%27)/100,cat=a.t==='heal'?'heal':catOf(k),e=a.ef||{},n=a.n.replace(/^청운검법 (비전 )?제\d식 · /,''),big=ult||a.t==='ult';
+  const hits=/난타|연환|쌍장|쾌검|폭우|비우|천라/.test(n)?3:/쌍|양의/.test(n)?2:1;
+  SXOUT=3;try{
+    const P2=(g,o)=>sPlay(g,Object.assign({i:h,rate:P},o));
+    if(a.t==='step'){P2('wind',{rate:P*1.15,vol:.8,cut:.6});P2('slash',{rate:P*1.3,vol:.55,i:h+2,cut:.35});if(/취/.test(n))P2('punch',{at:.25,vol:.35,i:h+3});return}
+    if(a.t==='def'){P2('clash',{vol:1.6});P2('punchH',{at:.01,vol:.5,rate:P*.8,i:h+1});if(/금종|철포|금강|철벽|단철/.test(n))P2('earth',{at:.02,vol:.55,cut:.7,rate:P*.85});return}
+    if(a.t==='heal'||a.t==='mind'){P2('heal',{rate:P*(a.t==='mind'?.82:1),vol:.75});return}
+    let main=null,add=null;for(const [re,v] of SFX_RULE)if(re.test(n)){[main,add]=v;break}
+    const form=/권$|권법$|각$|발차기/.test(n)?'punch':/장$|수$/.test(n)&&cat!=='sword'?'punchH':/도$|도법$|부$/.test(n)?'blade':null;
+    if(!main)main=form==='blade'?'slash':form||SFX_CAT[cat]||'slash';
+    const heavy=(a.pw||0)>=130||big;
+    for(let j=0;j<hits;j++){const at=j*.12,ii=h+j*3;
+      if(main==='punch'&&heavy)P2('punchH',{at,i:ii});else P2(main,{at,i:ii,rate:P*(form==='blade'||cat==='blade'?.8:1)*(1+j*.04),cut:main==='slash'||main==='knife'?.7:1.2})}
+    if(form==='blade'||cat==='blade')P2('punchH',{at:.08,vol:.55,rate:P*.8,i:h+1});
+    if(add)P2(add,{at:.06,vol:.5,i:h+2,cut:.9});
+    if(form&&form!=='blade'&&['fire','ice','poison'].includes(cat))P2({fire:'fire',ice:'ice',poison:'plant'}[cat],{at:.05,vol:.6,i:h+4,cut:1});
+    if(main!=='punch'&&main!=='punchH'&&!/earth|boom/.test(add||''))P2(cat==='fist'?'punchH':'punch',{at:.1,vol:.45,i:h+5});
+    if(e.stun&&!big)P2('punchH',{at:.2,vol:.45,rate:P*.75,i:h+6});
+    if(e.poison&&cat!=='poison')P2('plant',{at:.18,vol:.4,i:h+7,cut:.6});
+    if(big){P2('boom',{at:.12,vol:.7,i:h});try{gong(.18,.14,98*P)}catch(_){}}
+  }finally{SXOUT=0}};
+sfx.hit=function(big){if(!sHas('punch'))return sfxHitSynth.apply(this,arguments);SXOUT=3;try{sPlay(big?'punchH':'punch',{i:Math.floor(Math.random()*20),rate:.92+Math.random()*.16,vol:big?.9:.7})}finally{SXOUT=0}};
+settingsBox=(o=>function(){return o.apply(this,arguments)+'<p class="sub" style="font-size:12px;color:var(--faint)">효과음 출처(CC0): OpenGameArt — 150 Combat Sound Effects(untamedpixels 외), 37 hits/punches(Independent.nu), 20 Sword Sound Effects(StarNinjas)</p>'})(settingsBox);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
