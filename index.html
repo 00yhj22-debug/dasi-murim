@@ -418,6 +418,7 @@ button.known{background:linear-gradient(180deg,rgba(232,180,86,.16),rgba(232,180
 .sk .cdt{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#cfe3ff;background:rgba(120,160,220,.18);border:1px solid rgba(150,185,235,.4);vertical-align:2px}
 .gchips{justify-content:flex-start;margin-top:6px;gap:4px}.gchips span{font-size:11.5px;padding:2px 8px;color:#d9cdb4}.gchips span.dn{color:#ff9a7a}.gchips em{font-style:normal;font-size:11px;margin-left:2px}.gchips em.up{color:var(--jade)}.gchips em.dn{color:#ff9a7a}.gbtn{display:flex;flex-direction:column;gap:6px;flex:none}.gbtn button{min-width:76px}.gfacts{grid-template-columns:repeat(3,1fr)}.gfacts em{font-style:normal;font-size:12px;color:var(--jade)}
 .ainfo-img{height:230px;border-radius:18px;overflow:hidden;position:relative;margin:0 0 6px;border:1px solid var(--line)}.ainfo-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.ainfo-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,13,11,.85))}.aimg img.mix2{position:absolute;inset:0;clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}.castimg.mix2{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}.aimg .mixseam{position:absolute;inset:0;background:rgba(255,215,106,.9);clip-path:polygon(59.3% 0,60.7% 0,40.7% 100%,39.3% 100%);pointer-events:none;z-index:1;filter:drop-shadow(0 0 4px #ffd76a)}.cast .mixseam{display:none}
+.danbox{grid-template-columns:116px minmax(0,1fr)}.dside,.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dside>div,.facts>div{min-width:0}.dside b,.facts b{display:block;overflow-wrap:break-word;word-break:keep-all;line-height:1.25}.dside b.sm{font-size:14.5px;letter-spacing:-.2px}@media (max-width:370px){.danbox{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:12px}.danbox .dan,.danbox .dan svg{width:96px;height:96px}}
 </style>
 
 <div id="app"></div>
@@ -1337,7 +1338,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/04 11:06';
+const BUILD='12/04 11:11';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3428,7 +3429,7 @@ function homeView(){const r=run,w=W(),pk=portraitKey(),top=r.gy<5?QI[r.gy+1]:QI[
    ${r.toast?`<p class="sub" style="color:var(--gold)">${r.toast}</p>`:''}
    ${todayBox()}
    <div class="danbox"><div class="dan"><div class="glow"></div><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="t"/><circle cx="60" cy="60" r="50" class="f" stroke-dasharray="${(pct*314.2).toFixed(1)} 314.2" transform="rotate(-90 60 60)"/></svg><div class="c"><small>내공</small><b>${Math.floor(r.qi)}</b><u>년${Math.round((r.qi%1)*12)?` ${Math.round((r.qi%1)*12)}개월`:''}</u></div></div>
-    <div class="dside"><div><small>경지</small><b>${RANK[r.gy]}</b></div><div><small>명성</small><b>${r.fame}</b></div><div><small>돈</small><b>${won(r.money)}</b></div><div><small>${PATHS[r.path]?PATHS[r.path].stat(r)[0]:'청운문 방어'}</small><b>${PATHS[r.path]?PATHS[r.path].stat(r)[1]:Math.round(r.prep)}</b></div>
+    <div class="dside"><div><small>경지</small><b>${RANK[r.gy]}</b></div><div><small>명성</small><b>${r.fame}</b></div><div><small>돈</small><b>${won(r.money)}</b></div>${(()=>{const ps=PATHS[r.path]?PATHS[r.path].stat(r):['청운문 방어',Math.round(r.prep)],v=String(ps[1]);return `<div><small>${ps[0]}</small><b class="${v.length>7?'sm':''}">${v.replace('/','/<wbr>')}</b></div>`})()}
     <div class="wide">${r.gy<5?(r.qi>=top?(r.wallTry===r.month?`${RANK[r.gy+1]} 도전은 다음 보름부터 다시 (${Math.max(1,r.month*PER-r.day+1)}일 뒤)`:`${RANK[r.gy+1]}에 도전할 수 있다 · 아래 단추`):`${RANK[r.gy+1]}까지 내공 ${fmtQi(top-r.qi)} 더`):'더 오를 곳이 없다'}${r.qi>=60?' · '+(r.qi/60).toFixed(1)+'갑자':''}</div></div></div>
    <div class="ladder">${RANK.map((n,i)=>`<div class="${i<r.gy?'done':i===r.gy?'now':''}"><b>${n}</b><small>${QI[i]?QI[i]+'년':'시작'}</small></div>`).join('<i>›</i>')}</div>
    ${canBreak()?B('wall','','다음 경지에 도전한다',`${RANK[r.gy+1]}에 오를 확률 ${Math.round(breakChance()*100)}%`,'known'):''}
