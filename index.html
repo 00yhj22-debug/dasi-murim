@@ -489,6 +489,11 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .grow-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;background:rgba(0,0,0,.25)}
 .grow-r>i{font-style:normal;font-size:20px;color:var(--c);width:26px;text-align:center}.grow-r>div{flex:1;min-width:0}.grow-r b{display:block;font-size:14px}.grow-r small{color:var(--faint);font-size:12px}
 .grainbox .grow-r button{flex:0 0 auto;width:auto!important;max-width:42%;padding:6px 14px;min-height:38px;font-size:15px;margin:0}.grainbox .grow-r button small{font-size:11px}.grainbox>button{width:100%}
+.adbtn small{color:#e8c77a}.adnote{display:block;text-align:center;color:#ff9a7a;font-size:12px;min-height:0}
+.adph{position:fixed;inset:0;z-index:9999;background:rgba(5,4,3,.94);display:flex;align-items:center;justify-content:center}
+.adph-in{width:min(86vw,360px);aspect-ratio:9/12;border:1px dashed rgba(232,199,122,.5);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f6eddf;text-align:center;position:relative}
+.adph-in small{position:absolute;top:10px;left:12px;font-size:11px;color:#000;background:#e8c77a;padding:1px 6px;border-radius:4px}
+.adph-in b{font-size:24px}.adph-in p{color:var(--faint);font-size:13px;margin:0}.adph-n{font-style:normal;font-size:40px;font-weight:800;color:#e8c77a}
 </style>
 
 <div id="app"></div>
@@ -1412,7 +1417,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 03:54';
+const BUILD='12/05 04:00';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4286,6 +4291,26 @@ function grainBox(){const r=run,n=grainN(),cap=grainCap(),sh=Object.keys(r.shelf
 treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat)return grainBox()+x}catch(_){}return x})(treeView);
 /* 시작할 때 받은 무공이 많아도 한 칸은 비어 있게 */
 startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;r.gbase=Math.max(6,grainN()+1-2*(r.gy||0))}catch(_){}return x})(startRun);
+
+/* ── 12/5 광고 보고 타고난 무공 다시 뽑기 ──
+   공짜 다시 뽑기(한 판 한 번)를 쓴 뒤에, 광고를 보면 한 번 더(한 판에 AD_ROLL_MAX번까지).
+   진짜 광고: 구글 애드센스 'H5 게임 광고'(Ad Placement API)의 adBreak 가 페이지에 있으면 그걸 쓴다.
+   아직 없으면 '광고 자리' 화면(5초)으로 대신한다 — 광고 계정이 붙기 전 시험용. */
+const AD_ROLL_MAX=3,AD_SEC=5;
+function adReward(name,ok){
+  try{if(typeof adBreak==='function'){let got=false;
+    adBreak({type:'reward',name,beforeReward:show=>show(),adViewed:()=>{got=true},adDismissed:()=>{},
+      adBreakDone:()=>{if(got)ok();else{adNote('광고를 끝까지 봐야 다시 뽑을 수 있다.')}}});return}}catch(_){}
+  try{if(!document.body)return ok();const id='adph';document.getElementById(id)?.remove();
+    document.body.insertAdjacentHTML('beforeend',`<div id="${id}" class="adph"><div class="adph-in"><small>광고</small><b>광고 자리</b><p>여기에 광고가 나온다 (아직 준비 중)</p><em class="adph-n">${AD_SEC}</em></div></div>`);
+    let n=AD_SEC;const el=document.getElementById(id),t=setInterval(()=>{n--;const e=el.querySelector('.adph-n');if(e)e.textContent=n;if(n<=0){clearInterval(t);el.remove();ok()}},1000)}catch(_){ok()}}
+function adNote(t){try{const n=document.querySelector('#app .adnote');if(n)n.textContent=t}catch(_){}}
+askGate=(o=>function(a,v){if(a==='adroll'){if(!meta.rerolled||(meta.adRolls||0)>=AD_ROLL_MAX)return true;
+    adReward('reroll_arts',()=>{meta.adRolls=(meta.adRolls||0)+1;meta.sarts=rollStartArts();try{drum(0,.4)}catch(_){}save();holdY=1;render()});return true}
+  return o.apply(this,arguments)})(askGate);
+renderDraft=(o=>function(){const x=o.apply(this,arguments);try{const rb=document.querySelector('#app button[data-a="reroll"]');if(rb&&meta.rerolled&&!document.querySelector('#app [data-a="adroll"]')){const n=meta.adRolls||0;
+    rb.insertAdjacentHTML('afterend',B('adroll','','광고 보고 한 번 더 뽑기',n>=AD_ROLL_MAX?'이번 판은 다 썼다':`광고 하나 = 한 번 · 이번 판 ${AD_ROLL_MAX-n}번 남음`,'ghost adbtn',n>=AD_ROLL_MAX)+'<small class="adnote"></small>')}}catch(_){}return x})(renderDraft);
+startRun=(o=>function(){meta.adRolls=0;return o.apply(this,arguments)})(startRun);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
