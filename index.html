@@ -1393,7 +1393,7 @@ function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지�
 /* ═════════ 저장·도구 ═════════ */
 let meta,run,tab=null,skipEv=false;
 const PER=15, LASTDAY=LAST*PER;
-const freshMeta=()=>({runs:0,mem:{},unlocked:{gs:1,gy:1,us:1,gb:1,sj:1},buff:null,draft:null,rerolled:false,seenIntro:false,lastWho:null,snd:true,bgm:true,font:0,gender:'m',look:null,codex:{npc:{},item:{},lover:{},end:{},place:{},art:{}}});
+const freshMeta=()=>({runs:0,mem:{},unlocked:{gs:1,gy:1,us:1,gb:1,sj:1,dw:1,mg:1,sl:1},buff:null,draft:null,rerolled:false,seenIntro:false,lastWho:null,snd:true,bgm:true,font:0,gender:'m',look:null,codex:{npc:{},item:{},lover:{},end:{},place:{},art:{}}});
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.meta){meta=Object.assign(freshMeta(),d.meta);ORDER.forEach(k=>meta.unlocked[k]=1);/* 당분간 회귀자 모두 열어 둠 */['npc','item','lover','end','place','art'].forEach(k=>meta.codex[k]=meta.codex[k]||{});run=d.run||null;if(run&&run.path===undefined){run.path='su';run.pch=run.stage>=4?3:(run.stage>=2||run.gy>=1)?2:1;run.pst=0;run.pf={};run.pchg=0}return}}catch(e){}meta=freshMeta();run=null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({meta,run}))}catch(e){}}
 const W=()=>WHO[run.who], mod=k=>W().mod[k];
