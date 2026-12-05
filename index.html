@@ -509,6 +509,7 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .cc-shut{display:inline-block;font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:99px;border:1px solid #6b5a44;color:#b9a888;margin-bottom:4px;width:max-content}
 .shutbox{gap:6px}.shutrow{display:flex;flex-wrap:wrap;gap:6px}.shutrow span{font-size:13px;padding:5px 10px;border-radius:99px;border:1px dashed color-mix(in srgb,var(--c) 40%,#4a3e30);color:#8f8170;background:rgba(0,0,0,.25)}
 .shutbox small{color:#a8987c}
+.jobgrid .ccard .cc-cap,.jobgrid .ccard .cc-cap *{text-align:left!important;justify-content:flex-start}.jobgrid .ccard .cc-cap b{font-size:24px!important;line-height:1.2}.jobgrid .ccard .cc-cap small{display:block;font-size:13.5px!important;color:#e8d6b0!important}
 @keyframes jobIn{from{opacity:0}to{opacity:1}}
 .adph{position:fixed;inset:0;z-index:9999;background:rgba(5,4,3,.94);display:flex;align-items:center;justify-content:center}
 .adph-in{width:min(86vw,360px);aspect-ratio:9/12;border:1px dashed rgba(232,199,122,.5);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f6eddf;text-align:center;position:relative}
@@ -1438,7 +1439,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:09';
+const BUILD='12/05 16:10';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
