@@ -586,6 +586,7 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .qch{min-width:62px!important;text-align:left!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;font-size:12.5px!important;line-height:1.3;color:var(--dim)!important;display:flex;align-items:center;gap:5px;align-self:flex-start;margin-top:3px}
 .qch::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
 .qch.now{color:var(--gold)!important}.qch.soon{color:#ffb3c0!important}
+.crow.fuserow{margin:2px 0 6px;width:100%}.fuserow .crow-t{flex:1 1 auto;min-width:0}.fuserow .crow-t small{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1510,7 +1511,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 17:54';
+const BUILD='12/05 17:56';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4847,6 +4848,13 @@ learnArt=(o=>function(k,why){try{const r=run;if(r&&r.gy0!=null&&MEM_WHY.test(why
 celebFx=(o=>function(list){if(!list||!list.length)return o.apply(this,arguments);const sp=list.filter(c=>c&&c.kind==='sp'),rest=list.filter(c=>!c||c.kind!=='sp');if(!sp.length)return o.apply(this,arguments);
   const box=sp.map(c=>`<div class="memo celeb"><i>✦</i><div><p><b>수련점 +${c.n}</b></p><small>${c.why}. 무공을 배우거나 올리는 데 쓴다.</small></div></div>`).join('');
   if(!rest.length){try{setTimeout(()=>{[5,7,9].forEach((q,i)=>pluck(PENT[q],i*.12,.1,1.4))},50)}catch(_){}return box}return o.call(this,rest)+box})(celebFx);
+
+/* ── 12/5 '무공합성은 어디갔어' ──
+   합성은 '나의 무공' 갈래 안에 있는데, 만든 초식이 없으면 그 줄이 숨겨져 들어갈 길이 없었다.
+   무공창 '내 무공' 바로 아래에 '무공 합성' 줄을 늘 둔다. 누르면 합성 화면(나의 무공 갈래)으로 간다. */
+function fuseRow(){const r=run,mx=fuseMax(),us=fuseUsed(),can=mx>us&&fuseCand().length>=2&&r.sp>=FUSE_SP;
+  return `<button class="crow fuserow" data-a="tcat" data-v="my" style="--c:#ffd76a"><img alt="" src="${art('cat_my','我')}"><span class="crow-t"><b>무공 합성</b><small>${mx?`익힌 무공 둘을 섞어 나만의 초식을 만든다 · 만든 초식 ${us}/${mx}`:'일류에 오르면 익힌 무공 둘을 섞어 나만의 초식을 만든다'}</small></span>${can?'<em class="crow-n">할 수 있다</em>':''}<i class="crow-go">›</i></button>`}
+treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&typeof x==='string'&&!x.includes('fuserow')){const m=myArtsBox();if(m&&x.includes(m))return x.replace(m,m+fuseRow());return fuseRow()+x}}catch(_){}return x})(treeView);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
