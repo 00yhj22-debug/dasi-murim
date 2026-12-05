@@ -1520,7 +1520,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 21:54';
+const BUILD='12/05 21:57';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4951,6 +4951,14 @@ treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&typeof 
 /* '새' 표시: 무공 탭에 들어가 본 뒤 나오면 지운다 */
 render=(o=>function(){try{const r=run;if(r&&r.artNews&&r.artNews.length){if(tab==='arts')r._newsSeen=1;else if(r._newsSeen){r.artNews=[];r._newsSeen=0}}}catch(_){}
   const x=o.apply(this,arguments);try{const r=run;if(r&&r.artNews&&r.artNews.length){const b=document.querySelector('#app footer button[data-a="tab"][data-v="arts"]');if(b&&!b.querySelector('.newdot')){const s=b.querySelector('span')||b;s.insertAdjacentHTML('beforeend',' <b class="newdot" style="color:var(--gold)">● 새</b>')}}}catch(_){}return x})(render);
+
+/* ── 12/5 '바꿔 담기 취소하면 화면 쭉 내려가' ──
+   장착·해제·바꿔 장착·그만·칸 누르기 뒤에, 누른 무공 칸(없으면 '내 무공' 상자)이 화면의 같은 자리에 그대로 있게 스크롤을 맞춘다.
+   (위쪽의 안내 띠·설명 줄이 생기거나 사라져도 보던 자리가 밀리지 않게) */
+const eqAnchor=v=>{try{return (v&&document.querySelector(`.mabox .mt[data-v="${v}"]`))||document.querySelector('.mabox:not(.unlbox)')}catch(_){return null}};
+askGate=(o=>function(a,v){if(!['eqon','eqoff','eqswap','eqno','mtsel'].includes(a))return o.apply(this,arguments);
+  const key=a==='eqno'?eqSwap:v;let el=eqAnchor(key),t0=el?el.getBoundingClientRect().top:null;const x=o.apply(this,arguments);
+  try{if(t0!=null){const el2=eqAnchor(key);if(el2){const d=el2.getBoundingClientRect().top-t0;if(Math.abs(d)>1)window.scrollBy(0,d)}}}catch(_){}return x})(askGate);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
