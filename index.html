@@ -1531,7 +1531,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/06 01:12';
+const BUILD='12/06 01:13';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4634,7 +4634,7 @@ Object.assign(EPS,{
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
-const IPACKS=['img/pk_lov.json','img/pk_fuse.json'];let ipackLd=0;
+const IPACKS=['img/pk_lov.json','img/pk_fuse.json','img/pk_demon.json'];let ipackLd=0;
 function ipackLoad(){if(ipackLd||typeof fetch!=='function'||typeof location==='undefined')return;ipackLd=1;
   if(/github\.io$/.test(location.hostname))return;
   IPACKS.forEach(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{for(const k in J){try{
