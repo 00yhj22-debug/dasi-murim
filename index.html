@@ -1510,7 +1510,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 17:48';
+const BUILD='12/05 17:54';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4591,6 +4591,41 @@ function gpackLoad(g){if(gpLd[g]||typeof fetch!=='function'||typeof location==='
   (GPACKS[g]||[]).forEach(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{for(const k in J){try{
     const bin=atob(J[k]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
     IMG[k]=URL.createObjectURL(new Blob([a],{type:'image/jpeg'}));GPK.add(k)}catch(e){}}}).catch(()=>{}))}
+
+/* ── 12/5 '마공은 흑도로 가거나 마교장로만 뜨게 하자 마공스킬도 만들자' ──
+   - 새 갈래 '마공'(양기). 흑도 판(run.mode==='heuk')이거나 마교 장로(who 'mg')일 때만 무공창에 뜨고, 처음부터 열려 있다.
+   - 화공·보법에 흩어져 있던 마교 무공(흑염장·혈영보·천마군림·혈마대법·혈조공·천마보)을 마공 갈래로 옮긴다.
+   - 새 마공 여섯(수련점으로 배운다): 혈수장 → 귀영조·혈막호체·혈천심법 → 섭혼음 → 마라천멸.
+   - 그 밖의 회귀자는 마공을 어떤 길로도 익히지 못한다(인연·사람·비급 포함). 이미 익힌 예전 판 무공은 그대로. */
+const DEMON_CAT={k:'demon',n:'마공',h:'魔',c:'#e0303f',st:'yang',d:'피와 원한으로 기운을 끓인다. 세지만 몸과 이름을 갉아먹는다. 흑도와 마교만 익힌다.'};
+CATM.demon=DEMON_CAT;
+Object.assign(ARTS,{
+ dm1:{n:'혈수장',hz:'血手',sch:'마공',t:'atk',rq:0,mp:5,pw:130,ef:{drain:.12},c:'#e0303f',d:'피를 머금은 손바닥. 때린 만큼 내 기혈이 돌아온다.',how:'기본 무공',base:1},
+ dm2:{n:'귀영조',hz:'鬼影',sch:'마공',t:'atk',rq:1,mp:8,pw:160,ef:{bleed:6},c:'#b0283a',d:'귀신 그림자처럼 스쳐 지나며 살을 찢는다. 상처가 오래 아물지 않는다.',how:'기본 무공',base:1,pre:'dm1'},
+ dm3:{n:'혈막호체',hz:'血幕',sch:'마공',t:'def',rq:1,mp:7,ef:{guard:.5,drain:.2},c:'#c0404a',d:'핏빛 기운을 막처럼 둘러 칼을 받고, 받은 힘을 빨아들인다.',how:'기본 무공',base:1,pre:'dm1'},
+ dm_mind:{n:'혈천심법',hz:'血天',sch:'마공',t:'mind',rq:1,d:'원한을 땔감 삼아 기운을 끓인다. 양기와 근력이 늘고 기혈이 두꺼워진다.',how:'기본 무공',base:1,pre:'dm1'},
+ dm4:{n:'섭혼음',hz:'攝魂',sch:'마공',t:'atk',rq:2,mp:11,pw:150,ef:{stun:.35},c:'#d05070',d:'웃음소리에 기운을 실어 상대의 혼을 흔든다. 들은 자는 잠시 손이 굳는다.',how:'기본 무공',base:1,pre:'dm2'},
+ dm5:{n:'마라천멸',hz:'魔羅',sch:'마공',t:'ult',rq:3,mp:30,pw:320,ef:{drain:.3,bleed:8},c:'#ff2030',d:'하늘을 덮는 핏빛 손이 내려와 모든 것을 짓이긴다. 마공의 끝.',how:'기본 무공',base:1,pre:'dm4'}});
+['mg_palm','mg_step','mg_ult','mg_secret','fx_demon','yy_step','dm1','dm2','dm3','dm_mind','dm4','dm5'].forEach(k=>{if(ARTS[k])ART_CAT[k]='demon'});
+try{if(typeof IMG!=='undefined'&&!IMG.cat_demon&&IMG.cat_fire)IMG.cat_demon=IMG.cat_fire}catch(_){}
+art=(o=>function(key){if(key==='cat_demon'&&typeof IMG!=='undefined'&&!IMG.cat_demon){const a=[].slice.call(arguments);a[0]='cat_fire';return o.apply(this,a)}return o.apply(this,arguments)})(art);
+const canDemon=()=>{try{return !!run&&(run.who==='mg'||run.mode==='heuk')}catch(_){return false}};
+const isDemonArt=k=>ART_CAT[k]==='demon';
+/* 무공창 갈래 목록: 흑도·마교 장로 판에만 마공 갈래가 있고, 처음부터 열려 있다 */
+function demonSync(){try{const i=CATS.findIndex(c=>c.k==='demon'),want=canDemon();
+  if(want&&i<0){const j=CATS.findIndex(c=>c.k==='mind');CATS.splice(j<0?CATS.length:j,0,DEMON_CAT)}else if(!want&&i>=0)CATS.splice(i,1);
+  if(want&&run.open&&!run.open.demon)run.open.demon=1}catch(_){}}
+render=(o=>function(){demonSync();return o.apply(this,arguments)})(render);
+startRun=(o=>function(){const x=o.apply(this,arguments);demonSync();return x})(startRun);
+/* 그 밖의 회귀자는 마공을 익히지 못한다 */
+learnArt=(o=>function(k){try{if(run&&isDemonArt(k)&&!canDemon())return false}catch(_){}const x=o.apply(this,arguments);
+  try{if(x&&k==='dm_mind'&&run.stat){run.stat.yang+=1;run.stat.str+=1}}catch(_){}return x})(learnArt);
+whyNotBuy=(o=>function(k){if(isDemonArt(k)&&!canDemon())return '흑도나 마교만 익힌다';return o.apply(this,arguments)})(whyNotBuy);
+/* 혈천심법: 기혈 +10% */
+try{pStats=(o=>function(){const s=o.apply(this,arguments);try{if(s&&knowArt('dm_mind'))s.hp=Math.round(s.hp*1.1)}catch(_){}return s})(pStats)}catch(_){}
+try{CATM.fire.d='뜨거운 기운을 불꽃으로 터뜨린다. 맞은 자리가 탄다.'}catch(_){}
+/* 천마군림은 '몸이 기억'이 수련점으로 바뀌어 얻을 길이 없으니, 마라천멸 다음 단계로 수련점을 들여 배운다 */
+Object.assign(ARTS.mg_ult,{base:1,pre:'dm5',how:'기본 무공'});
 
 /* ── 12/5 '브금들 좀 좋게' ──
    예전 배경음은 음을 그때그때 무작위로 골라 곡처럼 들리지 않았다.
