@@ -1525,7 +1525,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 22:31';
+const BUILD='12/05 22:42';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2448,13 +2448,13 @@ function spkImg(sp){if(!sp||sp==='나')return null;{const q=pathSpk(sp);if(q)ret
 const mySrcOf=k=>k&&k.indexOf('my_')===0&&k!=='my_own'&&typeof mySrc==='function'&&run?mySrc(k,(run.myDefs||{})[k]):null;
 /* 나의 무공: 재료 두 갈래의 짝 그림(fuse_검_빙 등)이 있으면 그걸 쓴다. 합성한 걸 또 합성하면 처음 재료 갈래로 */
 const rootCat=k=>{const s=mySrcOf(k);return s?rootCat(s[0]):(ARTS[k]?catOf(k):'sword')};
-const fuseKey=k=>{const s=mySrcOf(k);if(!s)return null;const O=['sword','blade','fist','step','guard','ice','fire','poison','mind'];let x=rootCat(s[0]),y=rootCat(s[1]);if(O.indexOf(x)<0)x='sword';if(O.indexOf(y)<0)y='sword';if(O.indexOf(x)>O.indexOf(y))[x,y]=[y,x];return 'fuse_'+x+'_'+y};
+const fuseKey=k=>{const s=mySrcOf(k);if(!s)return null;const O=['sword','blade','fist','step','guard','ice','fire','poison','mind'];let x=rootCat(s[0]),y=rootCat(s[1]);const RC={demon:'fire',my:'sword'};if(O.indexOf(x)<0)x=RC[x]||'sword';if(O.indexOf(y)<0)y=RC[y]||'sword';if(O.indexOf(x)>O.indexOf(y))[x,y]=[y,x];return 'fuse_'+x+'_'+y};
 const artImg=k=>{if(IMG['art_'+k])return 'art_'+k;const fk=fuseKey(k);if(fk&&IMG[fk])return fk;const s=mySrcOf(k);if(s){const a=artImg(s[0]);if(a)return a}return IMG['cat_'+catOf(k)]?'cat_'+catOf(k):null};
 /* 나의 무공(합성)은 재료 둘의 그림을 비스듬히 반씩 붙인다 */
 const artImg2=k=>{const fk=fuseKey(k);if(fk&&IMG[fk])return null;const s=mySrcOf(k);return s?artImg(s[1]):null};
 const artPic=(k,cls)=>{const a=artImg(k);if(!a)return '';const b=artImg2(k),two=b&&b!==a;return `<img ${cls?`class="${cls}"`:''} alt="" src="${IMG[a]}"${two?'':artImgSt(k)}>${two?`<img class="${cls?cls+' ':''}mix2" alt="" src="${IMG[b]}"><i class="mixseam"></i>`:''}`};
 /* 제 그림이 아직 없는 초식은 갈래 그림을 초식마다 다르게 비틀어 쓴다(뒤집기·잘라 보기·빛깔) — 같은 그림이 겹쳐 보이지 않게 */
-const artImgSt=k=>{if(IMG['art_'+k])return '';{const fk=fuseKey(k);if(fk&&IMG[fk])return ''}let h=2166136261;for(const ch of k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h>>>=0;const fl=h%2?-1:1,z=1.2+(h>>>1)%4*.1,x=20+(h>>>3)%7*10,y=20+(h>>>6)%7*10,hu=((h>>>9)%9-4)*9,sat=.85+(h>>>13)%5*.1;
+const artImgSt=k=>{if(IMG['art_'+k])return '';{const fk=fuseKey(k);if(fk&&IMG[fk]&&!Object.keys((run&&run.arts)||{}).some(q=>q<k&&fuseKey(q)===fk))return ''}let h=2166136261;for(const ch of k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h>>>=0;const fl=h%2?-1:1,z=1.2+(h>>>1)%4*.1,x=20+(h>>>3)%7*10,y=20+(h>>>6)%7*10,hu=((h>>>9)%9-4)*9,sat=.85+(h>>>13)%5*.1;
   return ` style="scale:${(fl*z).toFixed(2)} ${z.toFixed(2)};transform-origin:${fl<0?50:x}% ${y}%;object-position:${x}% ${y}%;filter:hue-rotate(${hu}deg) saturate(${sat.toFixed(2)})"`};
 const artImgOwn=k=>!!IMG['art_'+k];
 
@@ -3352,7 +3352,7 @@ function fusePlan(a,b){const A=ARTS[a],Bx=ARTS[b];if(!A||!Bx||a===b)return null;
   let s1=shortN(A.n),s2=shortN(Bx.n);if(s1===s2)s2=Bx.n.replace(/[「」\s·]/g,'').slice(-2);if(s1===s2)s2='';
   return {id,def:{n:s1+s2+suf,hz:(A.hz||'?')[0]+(Bx.hz||'?')[0],sch:'나의 무공',t,rq:Math.max(A.rq||0,Bx.rq||0),mp,pw:pwv||0,ef,c:A.c||'#ffd76a',
    d:`「${A.n}」${joP(A.n,'과','와')} 「${Bx.n}」${joP(Bx.n,'을','를')} 섞어 내가 처음 만든 초식. ${note||'두 무공의 좋은 점을 함께 쓴다'}.`,how:'무공 합성'}}}
-function fuseCand(){const r=run;return Object.keys(r.arts||{}).filter(k=>ARTS[k]&&(ARTS[k].t==='mind'||artLv(k)>=2))}
+function fuseCand(){const r=run;return Object.keys(r.arts||{}).filter(k=>ARTS[k]&&k.indexOf('my_')!==0&&catOf(k)!=='my'&&(ARTS[k].t==='mind'||artLv(k)>=2))}/* 12/5 나의 무공(합성·나만의 초식)끼리는 다시 섞지 않는다 */
 const fuseMax=()=>Math.max(0,(run.gy||0)-1),fuseUsed=()=>Object.keys(run.myDefs||{}).length;
 function fuseBox(){const r=run,C=fuseCand();fuseSel=fuseSel.filter(k=>C.includes(k));
   let h=`<div class="box fuse"><div class="lbl">무공 합성 · 수련점 ${FUSE_SP}점</div><p class="sub">익힌 무공 두 개를 고르면, 둘을 섞은 나만의 초식이 생긴다. 공격끼리는 더 센 공격, 막기끼리는 더 단단한 막기, 심법끼리는 회복 기술이 된다. 특수 효과는 모두 가진다. <b style="color:#ff9a7a">섞은 두 무공은 새 초식에 녹아 사라진다.</b></p>`;
