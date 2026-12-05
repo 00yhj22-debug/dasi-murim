@@ -1506,7 +1506,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 17:24';
+const BUILD='12/05 17:32';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4587,6 +4587,90 @@ function gpackLoad(g){if(gpLd[g]||typeof fetch!=='function'||typeof location==='
   (GPACKS[g]||[]).forEach(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{for(const k in J){try{
     const bin=atob(J[k]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
     IMG[k]=URL.createObjectURL(new Blob([a],{type:'image/jpeg'}));GPK.add(k)}catch(e){}}}).catch(()=>{}))}
+
+/* ── 12/5 '브금들 좀 좋게' ──
+   예전 배경음은 음을 그때그때 무작위로 골라 곡처럼 들리지 않았다.
+   이제 작곡해 둔 곡을 악보대로 연주한다. 장면 셋:
+     평소(calm)  — 72박, 가야금 뜯는 소리 반주 + 대금 가락, 16마디 한 바퀴(약 53초), 바퀴마다 조금씩 바뀐다
+     싸움(battle) — 126박, 큰북·딱딱이 + 낮은 줄 소리 되풀이 + 대금 찌르는 가락
+     긴장(tense) — 마교가 코앞(마지막 석 달)이거나 의심이 높을 때. 느린 심장 북 + 낮은 울림 + 드문드문 줄 소리
+   악기: 줄 소리는 진짜 줄을 뜯은 것처럼 계산(카플러스-스트롱), 피리는 숨소리·떨림·미끄러짐, 끝에 넓은 방 울림(잔향). */
+const BG_D3=146.83,bgF=n=>BG_D3*Math.pow(2,n/12);
+const BG_KS={};
+function bgKs(c,f){const key=Math.round(f*4);if(BG_KS[key])return BG_KS[key];const sr=c.sampleRate,N=Math.max(2,Math.round(sr/f)),dur=f<120?3.2:f<300?2.6:1.9,len=Math.floor(sr*dur),
+  b=c.createBuffer(1,len,sr),d=b.getChannelData(0),buf=new Float32Array(N);let p=0;for(let i=0;i<N;i++){const w=Math.random()*2-1;p=p*.35+w*.65;buf[i]=p}
+  const dec=f<120?.9992:f<300?.9985:.997;for(let n=0;n<len;n++){const j=n%N,v=buf[j];d[n]=v*(n<40?n/40:1);buf[j]=dec*.5*(v+buf[(j+1)%N])}
+  return BG_KS[key]={b,rate:f/(sr/(N-.5))}}
+function bgBus(c){if(BGM.c2===c&&BGM.dry)return BGM;const g=bgmOut(c),cv=c.createConvolver(),wet=c.createGain(),sr=c.sampleRate,L=Math.floor(sr*3),ir=c.createBuffer(2,L,sr);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)*(i<sr*.012?i/(sr*.012):1)}
+  cv.buffer=ir;wet.gain.value=.32;wet.connect(cv);cv.connect(g);BGM.c2=c;BGM.dry=g;BGM.wet=wet;return BGM}
+/* 줄 소리: n = D3에서 몇 반음, vol, bend = 끝에 농현(떨기) */
+function bgPluck(c,t,n,vol,bend,pan){const B=bgBus(c),f=bgF(n),k=bgKs(c,f),s=c.createBufferSource(),g=c.createGain(),lp=c.createBiquadFilter();
+  s.buffer=k.b;s.playbackRate.setValueAtTime(k.rate,t);if(bend){const r=k.rate,c2=Math.pow(2,1/12*.18);for(let i=0;i<5;i++){s.playbackRate.setValueAtTime(r,t+.28+i*.2);s.playbackRate.linearRampToValueAtTime(r*c2,t+.38+i*.2)}s.playbackRate.linearRampToValueAtTime(r,t+1.4)}
+  lp.type='lowpass';lp.frequency.value=Math.min(9000,f*9);g.gain.value=vol;s.connect(lp);lp.connect(g);
+  let o=g;if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);o=p}o.connect(B.dry);o.connect(B.wet);s.start(t)}
+/* 피리: 숨소리 + 늦게 드는 떨림 + 앞 음에서 미끄러져 들어감 */
+function bgFlute(c,t,n,dur,vol,from){const B=bgBus(c),f=bgF(n),o=c.createOscillator(),o2=c.createOscillator(),g2=c.createGain(),v=c.createOscillator(),vg=c.createGain(),lp=c.createBiquadFilter(),g=c.createGain();
+  o.type='sine';o2.type='triangle';g2.gain.value=.18;const f0=from!=null?bgF(from):f;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f,t+(from!=null?.07:.02));o2.frequency.setValueAtTime(f0*2,t);o2.frequency.exponentialRampToValueAtTime(f*2,t+(from!=null?.07:.02));
+  v.frequency.value=5.4;vg.gain.setValueAtTime(0,t);vg.gain.setValueAtTime(0,t+Math.min(.35,dur*.4));vg.gain.linearRampToValueAtTime(f*.011,t+Math.min(.9,dur*.8));v.connect(vg);vg.connect(o.frequency);
+  lp.type='lowpass';lp.frequency.value=2600;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol*.92,t+Math.max(.08,dur-.12));g.gain.linearRampToValueAtTime(.0001,t+dur+.05);
+  o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(B.dry);g.connect(B.wet);
+  const nz=c.createBufferSource(),bp=c.createBiquadFilter(),ng=c.createGain();nz.buffer=noiseBuf(c,Math.min(2,dur+.1));bp.type='bandpass';bp.frequency.value=f*2;bp.Q.value=1.4;
+  ng.gain.setValueAtTime(.0001,t);ng.gain.linearRampToValueAtTime(vol*.5,t+.03);ng.gain.exponentialRampToValueAtTime(vol*.08,t+.2);ng.gain.linearRampToValueAtTime(.0001,t+dur);nz.connect(bp);bp.connect(ng);ng.connect(B.dry);
+  [o,o2,v,nz].forEach(x=>{x.start(t);x.stop(t+dur+.1)})}
+/* 깔린 울림(두 줄을 살짝 어긋나게) */
+function bgPad(c,t,ns,dur,vol){const B=bgBus(c);ns.forEach((n,i)=>{[-6,6].forEach(dt=>{const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=bgF(n);o.detune.value=dt;
+  lp.type='lowpass';lp.frequency.value=480;lp.Q.value=.3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol/ns.length,t+Math.min(2,dur*.35));g.gain.setValueAtTime(vol/ns.length,t+dur*.7);g.gain.linearRampToValueAtTime(.0001,t+dur+.4);
+  o.connect(lp);lp.connect(g);g.connect(B.dry);g.connect(B.wet);o.start(t);o.stop(t+dur+.5)})})}
+/* 큰북·작은북·딱딱이·바라 */
+function bgDrum(c,t,k,vol){const B=bgBus(c);
+  if(k==='taiko'||k==='tom'){const o=c.createOscillator(),g=c.createGain(),hi=k==='taiko'?62:120;o.frequency.setValueAtTime(hi*1.9,t);o.frequency.exponentialRampToValueAtTime(hi,t+.09);o.frequency.exponentialRampToValueAtTime(hi*.8,t+.5);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+(k==='taiko'?.9:.45));o.connect(g);g.connect(B.dry);g.connect(B.wet);o.start(t);o.stop(t+1);
+    const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();n.buffer=noiseBuf(c,.15);f.type='lowpass';f.frequency.value=900;ng.gain.setValueAtTime(vol*.6,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.12);n.connect(f);f.connect(ng);ng.connect(B.dry);n.start(t)}
+  if(k==='wood'){const o=c.createOscillator(),g=c.createGain(),bp=c.createBiquadFilter();o.type='square';o.frequency.value=1250;bp.type='bandpass';bp.frequency.value=1300;bp.Q.value=6;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(bp);bp.connect(g);g.connect(B.dry);g.connect(B.wet);o.start(t);o.stop(t+.1)}
+  if(k==='cym'){const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=noiseBuf(c,1.6);f.type='highpass';f.frequency.value=5200;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);n.connect(f);f.connect(g);g.connect(B.dry);g.connect(B.wet);n.start(t)}
+  if(k==='heart'){[0,.16].forEach((d,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(70,t+d);o.frequency.exponentialRampToValueAtTime(44,t+d+.2);g.gain.setValueAtTime(vol*(i?.6:1),t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.35);o.connect(g);g.connect(B.dry);o.start(t+d);o.stop(t+d+.4)})}}
+
+/* ── 악보 ── 음 = D3에서 반음 수 (D 단조 오음계: 0 D · 3 F · 5 G · 7 A · 10 C · 12 D · 15 F · 17 G · 19 A · 22 C · 24 D) */
+const BG_CH={Dm:[0,7,12,15,19],F:[3,10,15,19,22],C:[-2,5,10,12,17],G:[5,12,17,19,24],Bb:[-4,3,8,12,15],Am:[-5,7,12,16,19]};
+/* 평소: 16마디. 앞 8마디는 대금(또는 가야금) 가락, 뒤 8마디는 높은 가야금 대답 + 쉼 */
+const CALM={bpm:72,prog:['Dm','Dm','F','C','Dm','G','C','Dm','F','C','Dm','Dm','F','G','C','Dm'],
+ melA:[[[0,19,6],[6,17,2],[8,15,4],[12,17,4]],[[0,19,12],[12,22,2],[14,19,2]],[[0,24,6],[6,22,2],[8,19,4],[12,22,4]],[[0,17,12],[12,19,4]],
+       [[0,24,4],[4,27,4],[8,24,2],[10,22,2],[12,19,4]],[[0,17,8],[8,19,4],[12,22,4]],[[0,24,6],[6,22,2],[8,19,2],[10,17,2],[12,15,4]],[[0,12,14]]],
+ melB:[[[0,27,2],[2,24,2],[4,22,4],[8,24,8]],[[4,22,2],[6,19,2],[8,17,8]],[[0,19,4],[4,22,4],[8,24,4],[12,27,4]],[[0,29,10],[12,27,4]],
+       [[0,24,6],[6,22,2],[8,24,8]],[[0,17,4],[4,19,4],[8,22,8]],[[0,19,6],[6,17,2],[8,15,4],[12,12,4]],[[0,12,16]]]};
+const BATTLE={bpm:126,prog:['Dm','Dm','Bb','C','Dm','Dm','F','C'],
+ mel:[[[0,19,3],[3,19,3],[6,22,2],[8,24,6],[14,22,2]],[[0,19,8],[8,17,4],[12,15,4]],[[0,24,3],[3,24,3],[6,27,2],[8,24,4],[12,22,4]],[[0,22,6],[6,24,2],[8,22,8]],
+      [[0,24,2],[2,22,2],[4,24,2],[6,27,2],[8,31,8]],[[0,29,4],[4,27,4],[8,24,8]],[[0,27,3],[3,24,3],[6,22,2],[8,19,8]],[[0,22,4],[4,24,4],[8,24,8]]],
+ ost:[0,0,7,0,10,0,7,5]};
+const TENSE={bpm:58,prog:['Dm','Dm','Bb','Dm','Dm','Dm','C','Dm'],
+ mel:[[[0,24,14]],[[0,25,6],[6,24,8]],[[0,20,14]],[[0,19,16]],[[]],[[0,24,6],[6,27,8]],[[0,22,14]],[[0,24,16]]]};
+function bgMood(){try{if(BGM.battle)return 'battle';if(run&&!run.over&&(run.month>=LAST-3||(run.sus||0)>=60))return 'tense'}catch(_){}return 'calm'}
+bgmTick=function(){const c=SND.c;if(!c||!meta.snd||!meta.bgm)return;bgBus(c);
+  const mood=bgMood();if(BGM.mood!==mood){BGM.mood=mood;BGM.step=0;BGM.cyc=0;BGM.lastFl=null;if(BGM.next<c.currentTime)BGM.next=c.currentTime+.1}
+  const S=mood==='battle'?BATTLE:mood==='tense'?TENSE:CALM,s16=60/S.bpm/4;
+  while(BGM.next<c.currentTime+.6){const t=BGM.next,s=BGM.step%16,barN=Math.floor(BGM.step/16),bar=barN%S.prog.length,cyc=Math.floor(barN/S.prog.length),ch=BG_CH[S.prog[bar]],root=ch[0];
+    if(mood==='calm'){
+      if(s===0){bgPluck(c,t,root-12,.16,0,-.1);if(bar%2===0)bgPad(c,t,[root-12,root-5],s16*32,.05)}
+      /* 가야금 반주: 뿌리-5도-옥타브-3도 흐름, 두 바퀴째부터 조금 바뀜 */
+      const arp={0:1,4:2,6:3,10:4,12:2}[s];if(arp!=null)bgPluck(c,t,ch[arp]+(cyc%2&&s===10?12:0),.075,0,s%4?.25:-.2);
+      if(s===14&&bar%4===3){[0,3,5,7,10].forEach((d,i)=>bgPluck(c,t+i*s16*.42,12+d,.05,0,.3))} /* 네 마디마다 짧은 훑기 */
+      /* 가락: 앞 8마디는 A(홀수 바퀴엔 가야금이 받음), 뒤 8마디는 B */
+      const half=bar<8,L=(half?CALM.melA:CALM.melB)[bar%8];const lead=half?(cyc%2?'pluck':'flute'):(cyc%2?'flute':'pluck');
+      L.forEach(([st,n,d])=>{if(st!==s||n==null)return;if(lead==='flute'){bgFlute(c,t,n,d*s16*.98,.055,BGM.lastFl!=null&&Math.abs(BGM.lastFl-n)<=5?BGM.lastFl:null);BGM.lastFl=n}else bgPluck(c,t,n,.1,d>=8,.15)});
+      if(s===0&&bar===0&&cyc>0)bgDrum(c,t,'cym',.025)}
+    else if(mood==='battle'){
+      const drum={0:'taiko',3:'tom',6:'tom',8:'taiko',10:'tom',11:'tom',14:'tom'}[s];if(drum)bgDrum(c,t,drum,drum==='taiko'?.34:.16);
+      if(s===4||s===12)bgDrum(c,t,'wood',.09);if(bar%4===3&&s>=12)bgDrum(c,t,'tom',.12+(s-12)*.03);if(s===0&&bar%4===0)bgDrum(c,t,'cym',.05);
+      if(s%2===0)bgPluck(c,t,root-12+BATTLE.ost[(s/2)%8],.085,0,-.15);
+      if(s===0&&bar%2===0)bgPad(c,t,[root-12,root-5,root],s16*32,.045);
+      if(cyc%2===0||bar>=4)BATTLE.mel[bar].forEach(([st,n,d])=>{if(st===s){bgFlute(c,t,n,d*s16*.95,.05,BGM.lastFl!=null&&Math.abs(BGM.lastFl-n)<=5?BGM.lastFl:null);BGM.lastFl=n}})}
+    else{
+      if(s===0||s===8)bgDrum(c,t,'heart',s?.12:.17);
+      if(s===0&&bar%2===0){bgPad(c,t,[root-12,root-5],s16*32,.06);bgPad(c,t,[root-11],s16*32,.012)}
+      if(s===0)bgPluck(c,t,root-12,.15,1,0);if(s===10&&bar%2)bgPluck(c,t,ch[2]+(Math.random()<.5?1:0),.06,1,.3);
+      (TENSE.mel[bar]||[]).forEach(([st,n,d])=>{if(st===s&&n!=null){bgFlute(c,t,n,d*s16*.97,.04,null);BGM.lastFl=n}})}
+    BGM.next+=s16;BGM.step++}};
 
 /* ── 12/5 게임 전체 화면 점검 뒤 정리 ──
    - 갈래 안 무공: 옆으로 한 장씩 넘기던 카드 → 세로 목록(가진 것 / 지금 배울 수 있다 / 아직 못 배운다 / 만나야 익힌다)
