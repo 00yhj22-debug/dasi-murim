@@ -499,6 +499,17 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .statgood{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
 .statgood .sg-h{font-size:12.5px;color:var(--gold);letter-spacing:.06em}.statgood p{margin:0;display:flex;gap:10px;font-size:13.5px;line-height:1.45;color:#d6c9ae}
 .statgood p b{flex:0 0 34px;color:#f3e6cc}.statgood small{color:#9a8c74;font-size:12px}
+.mabox{gap:8px}.ma-h{display:flex;justify-content:space-between;align-items:baseline}.ma-h b{font-size:18px;color:#f3e6cc}.ma-h span{font-size:13px;color:#b9a888}.ma-h span.full{color:var(--gold)}
+.ma-g{display:flex;flex-direction:column;gap:4px}.ma-gh{font-size:12.5px;letter-spacing:.08em;color:var(--gold);margin-top:6px}.ma-gh span{color:#8f8170;margin-left:2px}
+.ma-r{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 12px;border-radius:12px;background:rgba(0,0,0,.24);border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));cursor:pointer}
+.ma-r:active{transform:scale(.985)}.ma-dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.ma-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}.ma-t b{font-size:15.5px;color:#f1e4c8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ma-t small{font-size:12px;color:#9c8e76}
+.ma-f{font-style:normal;font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(232,180,86,.16);color:var(--gold);white-space:nowrap}
+.ma-lv{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:#e8d6b0;white-space:nowrap}.ma-lv small{font-size:10.5px;color:var(--gold);letter-spacing:1px}
+.ma-d{font-size:12px;color:#8f8170}
+.shutpg{position:relative;border-radius:16px;overflow:hidden;min-height:170px;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}.shutpg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:grayscale(.5)}
+.sp-in{position:relative;padding:18px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,rgba(10,8,6,.2),rgba(10,8,6,.85))}.sp-in small{color:#a99a80;font-size:12px;letter-spacing:.1em}.sp-in b{font-size:26px;color:#f3e6cc}.sp-in p{margin:0;color:#cfc2a6;font-size:14px}
+.jqtip .jq-w{margin:0;font-size:16px;line-height:1.6;color:#f0e2c4}.jqtip .jq-w b{color:var(--gold)}
 .jobov{position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 15%,#2a1d10,#0b0806 70%);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:jobIn .45s ease-out}
 .jobin{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;text-align:center}
 .jobin .jobk{color:var(--gold);letter-spacing:.12em;font-size:13px}.jobin h2{margin:0;font-family:var(--title,inherit);font-size:30px;color:#f3e4c4}
@@ -1441,7 +1452,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:18';
+const BUILD='12/05 16:23';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4371,7 +4382,7 @@ epEff=(o=>function(e){const x=o.apply(this,arguments);try{if(e&&e.stage&&run)run
    크기를 키워도 찢어지지 않게 끝에 한계 장치(리미터)를 단다.
    설정에서 소리 크기 4단계(작게·보통·크게·아주 크게). 기본은 '크게'(예전의 약 2배). */
 const VOLS=[{n:'작게',g:.7},{n:'보통',g:1.2},{n:'크게',g:2},{n:'아주 크게',g:3}];
-const volIdx=()=>{const v=meta&&meta.vol;return v==null?2:Math.max(0,Math.min(VOLS.length-1,v))};
+const volIdx=()=>3; /* 12/5 '아주 크게'로 고정 · 설정의 소리 크기 줄은 뺐다 */
 const VOLM={c:null,g:null};
 function volSetup(c){if(!c||VOLM.c===c)return;try{const real=c.destination,g=c.createGain(),lim=c.createDynamicsCompressor();
   lim.threshold.value=-6;lim.knee.value=6;lim.ratio.value=12;lim.attack.value=.003;lim.release.value=.2;
@@ -4379,59 +4390,65 @@ function volSetup(c){if(!c||VOLM.c===c)return;try{const real=c.destination,g=c.c
   Object.defineProperty(c,'destination',{value:g,configurable:true});VOLM.c=c;VOLM.g=g}catch(_){}}
 function volApply(){try{if(VOLM.g&&VOLM.c)VOLM.g.gain.setTargetAtTime(VOLS[volIdx()].g,VOLM.c.currentTime,.05)}catch(_){}}
 ac=(o=>function(){const c=o.apply(this,arguments);if(c)volSetup(c);return c})(ac);
-settingsBox=(o=>function(){const h=o.apply(this,arguments),i=volIdx();
-  return h.replace('<p class="sub">휴대폰이 무음 모드면',`<div class="lbl" style="letter-spacing:.05em">소리 크기</div><div class="seg3" style="grid-template-columns:repeat(4,1fr)">${VOLS.map((v,k)=>`<button data-a="vol" data-v="${k}" class="${i===k?'sel':''}">${v.n}</button>`).join('')}</div><p class="sub">휴대폰이 무음 모드면`)})(settingsBox);
-askGate=(o=>function(a,v){if(a==='vol'){meta.vol=+v;save();volApply();try{const c=ac();if(c)pluck(PENT[6],0,.2)}catch(_){}holdY=1;render();return true}return o.apply(this,arguments)})(askGate);
 
-/* ── 12/5 갈래 닫아 두기 · 경지가 오르면 '전직'처럼 하나씩 연다 ──
-   처음엔 가진 무공의 갈래(청운검법 + 시작 무공 갈래)와 심법만 열린다.
-   경지가 오를 때마다 닫힌 갈래 중 셋을 보여 주고 하나를 골라 연다.
-   사건으로 얻은 무공은 갈래가 닫혀 있어도 그대로 익힌다(그 갈래는 '얻은 무공만' 보인다).
-   예전 판(run.open 없음)은 전부 열린 그대로. */
-const JOB_N=3;
+/* ── 12/5 무공창 정리 · 갈래는 퀘스트로 연다 ──
+   - 처음엔 가진 무공의 갈래(검법 + 타고난 무공 둘 + 몸에 맞는 공격)와 심법만 열린다.
+   - 닫힌 갈래는 경지와 상관없이, 그 갈래를 가르쳐 줄 사람을 찾아가 퀘스트를 깨면 열린다(murim_jobq.js).
+     닫힌 갈래를 누르면 '어디서 누구를 만나야 하는지' 팁만 보여 준다. 팁을 본 곳은 지도에 '퀘스트' 표시.
+   - 무공창 맨 위 '내 무공': 가진 것만 공격·막기·피하기·회복·심법으로 나눠 한 줄씩.
+   - 예전 판(run.open 없음)은 전부 열린 그대로. */
 const catOpen=k=>!run||!run.open||k==='mind'||k==='my'||!!run.open[k];
 const closedCats=()=>CATS.filter(c=>!catOpen(c.k));
-function jobOptions(){const r=run,who=WHO_STAT[r.who]||{};
-  return closedCats().filter(c=>c.k!==r.jobQuest&&JQ[c.k]).map(c=>({k:c.k,s:(r.stat[c.st]||0)+(who[c.st]||0)*2+rnd()*3})).sort((a,b)=>b.s-a.s).slice(0,JOB_N).map(x=>x.k)}
-function jobNext(){const r=run;if(!r||!r.open)return;if(!(r.jobQ>0)||!closedCats().length){r.jobQ=0;r.jobOpts=null;return}
-  if(!r.jobOpts||!r.jobOpts.length)r.jobOpts=jobOptions()}
-function jobBox(){const r=run,who=WHO_STAT[r.who]||{},top=Object.keys(who).sort((a,b)=>who[b]-who[a])[0];
-  const card=k=>{const c=CATM[k],ks=Object.keys(ARTS).filter(x=>catOf(x)===k&&!artGone(x)),fit=c.st===top;
-    return `<button class="ccard jobcard" data-a="jobpick" data-v="${k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+k,c.h)}">
-     <span class="cc-cap"><b>${c.n}${fit?'<em class="jobfit">나에게 어울림</em>':''}</b><small>${jo(STATN[c.st][0],'으로','로')} 쓴다 (지금 ${r.stat[c.st]}) · 무공 ${ks.length}개</small><span class="cc-d">${c.d}</span>${JQ[k]?`<span class="jobq">퀘스트 · ${PL[JQ[k].p].n}의 ${JQ[k].who}</span>`:''}</span></button>`};
-  return `<div class="jobov"><div class="jobin"><small class="jobk">${RANK[r.gy]||''} 경지</small><h2>새 갈래를 연다</h2>
-   <p class="sub">닫혀 있던 갈래 중 하나를 고른다. 그 갈래를 가르쳐 줄 사람을 찾아가는 퀘스트가 생기고, 깨면 갈래가 열린다.</p>
-   <div class="jobgrid">${r.jobOpts.map(card).join('')}</div><p class="sub">고르지 않은 갈래는 다음 경지에서 다시 나올 수 있다.</p></div></div>`}
+const jqPlace=k=>JQ[k]?PL[JQ[k].p].n:'';
+const jqHow=k=>{const q=JQ[k];return q?`${jqPlace(k)}에서 ${q.who}${joP(q.who,'을','를')} 만난다`:''};
 /* 시작: 청운검법(검법) · '타고난 무공' 둘 · 몸에 맞는 공격(처음 세팅)의 갈래만 연다. 처음 세팅의 보법·호신은 갈래를 열지 않는다 */
-startRun=(o=>function(){const sa=(meta.sarts||[]).slice();const x=o.apply(this,arguments);try{const r=run;r.open={sword:1};sa.concat((r.kit||[]).filter(k=>ARTS[k]&&!['step','def'].includes(ARTS[k].t))).forEach(k=>{if(ARTS[k])r.open[catOf(k)]=1});
-  r.jobQ=0;r.jobOpts=null}catch(_){}return x})(startRun);
-/* 경지가 오르면 열 기회 하나 */
-tryBreak=(o=>function(){const g0=run?run.gy:0;const x=o.apply(this,arguments);try{const r=run;if(r.open&&r.gy>g0&&closedCats().length){r.jobQ=(r.jobQ||0)+1;jobNext()}}catch(_){}return x})(tryBreak);
+startRun=(o=>function(){const sa=(meta.sarts||[]).slice();const x=o.apply(this,arguments);try{const r=run;r.open={sword:1};r.jqSeen={};
+  sa.concat((r.kit||[]).filter(k=>ARTS[k]&&!['step','def'].includes(ARTS[k].t))).forEach(k=>{if(ARTS[k])r.open[catOf(k)]=1})}catch(_){}return x})(startRun);
 /* 닫힌 갈래의 기본 무공은 배울 수 없다 */
-whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{if(x!=='이미 익혔다'&&ARTS[k]&&ARTS[k].base&&!catOpen(catOf(k)))return run.jobQuest===catOf(k)?'퀘스트를 깨면 열린다':'닫힌 갈래 · 경지가 오르면 퀘스트로 연다'}catch(_){}return x})(whyNotBuy);
-/* 무공창 갈래 목록: 큰 그림 카드 2열 → 한 줄짜리 목록(12/5 '보기 안 좋고 힘들다') */
+whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{if(x!=='이미 익혔다'&&ARTS[k]&&ARTS[k].base&&!catOpen(catOf(k)))return `닫힌 갈래 · ${jqHow(catOf(k))}`}catch(_){}return x})(whyNotBuy);
+
+/* ── 내 무공: 가진 것만, 종류별로 ── */
+const MY_GROUPS=[['공격',['atk','ult']],['막기',['def']],['피하기',['step']],['회복',['heal']],['심법',['mind']]];
+function myArtsBox(){const r=run,ks=Object.keys(r.arts||{}).filter(k=>ARTS[k]&&!artGone(k)),n=grainN(),cap=grainCap();
+  const row=k=>{const a=ARTS[k],L=artLv(k),mind=a.t==='mind',c=CATM[catOf(k)]||{};
+    return `<button class="ma-r" data-a="artinfo" data-v="${k}" style="--c:${a.c||c.c||'#e8b456'}"><i class="ma-dot"></i><span class="ma-t"><b>${a.n}</b><small>${c.n||''}${a.pw?` · 위력 ${a.pw}`:''}${r.gy<a.rq?` · ${RANK[a.rq]}부터`:''}</small></span>
+     ${r.focus===k?'<em class="ma-f">연마 중</em>':''}<span class="ma-lv">${mind?'익힘':`${MASTERY[L-1]?MASTERY[L-1][1]:''}<small>${stars(L)}</small>`}</span></button>`};
+  const gs=MY_GROUPS.map(([nm,ts])=>{const g=ks.filter(k=>ts.includes(ARTS[k].t)).sort((a,b)=>artLv(b)-artLv(a)||(ARTS[b].pw||0)-(ARTS[a].pw||0));
+    return g.length?`<div class="ma-g"><div class="ma-gh">${nm} <span>${g.length}</span></div>${g.map(row).join('')}</div>`:''}).join('');
+  return `<div class="box mabox"><div class="ma-h"><b>내 무공</b><span class="${n>=cap?'full':''}">그릇 ${n} / ${cap}</span></div>${gs}<small class="ma-d">누르면 자세히 본다 · 그릇은 경지가 오를 때마다 두 칸 늘어난다 (심법은 따로)</small></div>`}
+/* 그릇 상자는 서책에 적어 둔 무공이 있을 때만 */
+grainBox=(o=>function(){try{const r=run,sh=Object.keys(r.shelf||{}).filter(k=>ARTS[k]&&!knowArt(k));if(!r.swapIn&&!sh.length)return ''}catch(_){}return o.apply(this,arguments)})(grainBox);
+
+/* ── 갈래 목록: 한 줄씩 ── */
 catCard=function(c){const r=run,ks=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&!artGone(k)),got=ks.filter(knowArt).length,open=catOpen(c.k);
-  if(!open&&!got)return '';if(c.k==='my'&&!ks.length)return '';
+  if(c.k==='my'&&!ks.length)return '';if(!open)return '';
   const can=ks.filter(k=>(!whyNotBuy(k))||(knowArt(k)&&!whyNotLv(k))).length;
-  return `<button class="crow ${open?'':'shut'}" data-a="tcat" data-v="${c.k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+c.k,c.h)}">
-   <span class="crow-t"><b>${c.n}</b><small>${STATN[c.st][0]} ${r.stat[c.st]} · ${got} / ${ks.length} 익힘${open?'':' · 닫힌 갈래'}</small></span>
+  return `<button class="crow" data-a="tcat" data-v="${c.k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+c.k,c.h)}">
+   <span class="crow-t"><b>${c.n}</b><small>${STATN[c.st][0]} ${r.stat[c.st]} · ${got} / ${ks.length} 익힘</small></span>
    ${can?`<em class="crow-n">할 것 ${can}</em>`:''}<i class="crow-go">›</i></button>`};
-treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&run.open){const cl=closedCats();if(cl.length)return x+`<div class="box shutbox"><div class="lbl">닫힌 갈래 ${cl.length}</div><div class="shutrow">${cl.map(c=>`<span style="--c:${c.c}">${c.n}</span>`).join('')}</div>${run.jobQuest&&JQ[run.jobQuest]?`<p class="jqnow">진행 중 퀘스트 · <b>${CATM[run.jobQuest].n}</b> — ${PL[JQ[run.jobQuest].p].n}에 가서 ${JQ[run.jobQuest].who}${joP(JQ[run.jobQuest].who,'을','를')} 찾는다</p>`:''}<small>경지가 오를 때마다 하나를 골라 퀘스트를 받는다. 퀘스트를 깨면 열린다.</small></div>`}}catch(_){}return x})(treeView);
-askGate=(o=>function(a,v){if(a==='jobpick'){const r=run;if(!r.jobOpts||!r.jobOpts.includes(v))return true;r.jobQuest=v;r.jobQ=Math.max(0,(r.jobQ||1)-1);r.jobOpts=null;
-    r.toast=`「${CATM[v].n}」 퀘스트를 받았다 — ${PL[JQ[v].p].n}에 가서 ${JQ[v].who}${joP(JQ[v].who,'을','를')} 찾는다.`;try{sfx.level()}catch(_){}try{gong(.3,.2,150)}catch(_){}save();holdY=0;render();return true}
-  return o.apply(this,arguments)})(askGate);
-/* 거처로 돌아오면 고르는 화면을 띄운다 */
-render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(!showTitle&&r&&r.open&&!r.jobQuest&&r.jobQ>0&&r.jobOpts&&r.jobOpts.length&&r.view==='home'&&!r.cur&&r.enc==null){
-  const app=document.getElementById('app');if(app&&!app.querySelector('.jobov')&&!app.querySelector('[data-a="guideok"]')&&!app.querySelector('.loading'))app.insertAdjacentHTML('beforeend',jobBox())}}catch(_){}return x})(render);
+function shutRow(c){const r=run,got=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&knowArt(k)).length;
+  return `<button class="crow shut" data-a="tcat" data-v="${c.k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+c.k,c.h)}">
+   <span class="crow-t"><b>${c.n}</b><small>${(r.jqSeen||{})[c.k]?jqHow(c.k):'누르면 여는 법을 본다'}${got?` · 가진 것 ${got}`:''}</small></span><i class="crow-go">›</i></button>`}
+/* 닫힌 갈래를 누르면: 팁만 */
+function shutPage(k){const r=run,c=CATM[k],q=JQ[k],mine=Object.keys(r.arts||{}).filter(x=>ARTS[x]&&catOf(x)===k);(r.jqSeen=r.jqSeen||{})[k]=1;
+  return `<div class="shutpg" style="--c:${c.c}"><img alt="" src="${art('cat_'+k,c.h)}"><div class="sp-in"><small>닫힌 갈래</small><b>${c.n}</b><p>${c.d}</p></div></div>
+   <div class="box jqtip"><div class="lbl">여는 법</div>${q?`<p class="jq-w"><b>${jqPlace(k)}</b>에서 <b>${q.who}</b>${joP(q.who,'을','를')} 만난다.</p>
+   <p class="sub">대결에서 이기거나, ${STATN[c.st][0]} 시험을 넘기거나, 사정을 풀어 주면 이 갈래를 가르쳐 준다. 지도에 '퀘스트'로 표시해 두었다.</p>`:'<p class="sub">아직 이 갈래를 가르쳐 줄 사람을 모른다.</p>'}</div>
+   ${mine.length?`<div class="box"><div class="lbl">이 갈래에서 가진 무공</div>${mine.map(x=>`<button class="ma-r" data-a="artinfo" data-v="${x}" style="--c:${ARTS[x].c||c.c}"><i class="ma-dot"></i><span class="ma-t"><b>${ARTS[x].n}</b></span><i class="crow-go">›</i></button>`).join('')}</div>`:''}`}
+treeView=(o=>function(){try{if(treeCat&&run.open&&!catOpen(treeCat))return shutPage(treeCat)}catch(_){}const x=o.apply(this,arguments);
+  try{if(!treeCat){const cl=closedCats();return myArtsBox()+x+(run.open&&cl.length?`<div class="lbl">닫힌 갈래 ${cl.length} · 퀘스트를 깨면 열린다</div><div class="catgrid">${cl.map(shutRow).join('')}</div>`:'')}}catch(_){}return x})(treeView);
+
+/* ── 퀘스트: 닫힌 갈래의 사람은 언제든 그 장소에 있다 ── */
+const jqAt=p=>closedCats().filter(c=>JQ[c.k]&&JQ[c.k].p===p).map(c=>c.k);
+placeActs=(o=>function(p){const L=o.apply(this,arguments);try{if(run.open&&Array.isArray(L))jqAt(p).forEach(k=>L.unshift({id:'jq_'+k,n:`갈래 퀘스트 · ${JQ[k].t}`,m:`이기거나 시험을 넘기거나 사정을 풀어 주면 「${CATM[k].n}」 갈래가 열린다`,cls:'known'}))}catch(_){}return L})(placeActs);
+placeCard=(o=>function(p){const h=o.apply(this,arguments);try{const ks=jqAt(p).filter(k=>(run.jqSeen||{})[k]);if(ks.length)return h.replace('<div class="pinfo">',`<div class="pinfo"><p class="tg2 td">갈래 퀘스트 · ${ks.map(k=>CATM[k].n).join('·')}</p>`)}catch(_){}return h})(placeCard);
+tile=(o=>function(p){const h=o.apply(this,arguments);try{if(jqAt(p).some(k=>(run.jqSeen||{})[k]))return h.replace('<span class="mk">','<span class="mk"><span class="dot td">퀘스트</span>')}catch(_){}return h})(tile);
+epEff=(o=>function(e){const x=o.apply(this,arguments);try{const r=run;if(e&&e.job&&r.open&&!r.open[e.job]){r.open[e.job]=1;try{r.ep&&r.ep.gain&&r.ep.gain.push(`「${CATM[e.job].n}」 갈래가 열렸다`)}catch(_){}try{sfx.level()}catch(_){}}}catch(_){}return x})(epEff);
+
 /* 12/5 '지금 해 볼 만한 것' 상자 뺌 · 스탯 칸 아래에 '1 올리면 무엇이 좋아지나'를 한 줄씩 */
 recBox=function(){return ''};
 const STAT_GOOD={str:'기혈 +4 · 도법·권장·호신 위력 +3%',agi:'피하기 +1.2% · 검법·보법 위력 +3%',wis:'수련 효과 +8% · 심법·의술 위력 +3%',yin:'빙공·독 위력 +3% · 얼리기·중독 +1%',yang:'화공 위력 +3% · 싸우는 중 매 합 기혈 회복 +0.4%'};
 statPanel=(o=>function(){const h=o.apply(this,arguments);try{return h.replace('<details class="help">',`<div class="statgood"><div class="sg-h">1 올리면</div>${STATK.map(s=>`<p><b>${STATN[s][0]}</b><span>${STAT_GOOD[s]}</span></p>`).join('')}<small>그 갈래 무공을 배우고 올릴 때도 이 스탯이 있어야 한다.</small></div><details class="help">`)}catch(_){return h}})(statPanel);
-/* 퀘스트: 장소 할 일 맨 위 · 장소 카드 표시 · 깨면 갈래 열기 */
-placeActs=(o=>function(p){const L=o.apply(this,arguments);try{const r=run,k=r.jobQuest;if(k&&JQ[k]&&JQ[k].p===p&&Array.isArray(L))L.unshift({id:'jq_'+k,n:`갈래 퀘스트 · ${JQ[k].t}`,m:`이기거나 시험을 넘기거나 사정을 풀어 주면 「${CATM[k].n}」 갈래가 열린다`,cls:'known'})}catch(_){}return L})(placeActs);
-placeCard=(o=>function(p){const h=o.apply(this,arguments);try{const k=run.jobQuest;if(k&&JQ[k]&&JQ[k].p===p)return h.replace('<div class="pinfo">',`<div class="pinfo"><p class="tg2 td">갈래 퀘스트 · ${CATM[k].n}</p>`)}catch(_){}return h})(placeCard);
-epEff=(o=>function(e){const x=o.apply(this,arguments);try{const r=run;if(e&&e.job&&r.open&&!r.open[e.job]){r.open[e.job]=1;if(r.jobQuest===e.job)r.jobQuest=null;jobNext();try{r.ep&&r.ep.gain&&r.ep.gain.push(`「${CATM[e.job].n}」 갈래가 열렸다`)}catch(_){}try{sfx.level()}catch(_){}}}catch(_){}return x})(epEff);
-tile=(o=>function(p){const h=o.apply(this,arguments);try{const k=run.jobQuest;if(k&&JQ[k]&&JQ[k].p===p)return h.replace('<span class="mk">','<span class="mk"><span class="dot td">퀘스트</span>')}catch(_){}return h})(tile);
 
 /* ── 12/5 갈래 여는 퀘스트 ──
    경지가 올라 갈래를 고르면, 그 갈래를 가르쳐 줄 사람을 찾아가는 퀘스트가 생긴다.
