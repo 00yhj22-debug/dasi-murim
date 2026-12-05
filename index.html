@@ -496,6 +496,9 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .crow-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.crow-t b{font-size:17px;color:#f3e6cc;font-weight:700}.crow-t small{font-size:13px;color:#a99a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crow-n{font-style:normal;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:rgba(232,180,86,.1);white-space:nowrap}
 .crow-go{font-style:normal;color:#7d6f5a;font-size:20px;line-height:1}.crow.shut{opacity:.62}.crow.shut img{filter:grayscale(.7)}
+.statgood{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.statgood .sg-h{font-size:12.5px;color:var(--gold);letter-spacing:.06em}.statgood p{margin:0;display:flex;gap:10px;font-size:13.5px;line-height:1.45;color:#d6c9ae}
+.statgood p b{flex:0 0 34px;color:#f3e6cc}.statgood small{color:#9a8c74;font-size:12px}
 .jobov{position:fixed;inset:0;z-index:900;background:radial-gradient(ellipse at 50% 20%,rgba(60,40,18,.55),rgba(6,5,4,.96) 70%);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:jobIn .45s ease-out}
 .jobin{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;text-align:center}
 .jobin .jobk{color:var(--gold);letter-spacing:.12em;font-size:13px}.jobin h2{margin:0;font-family:var(--title,inherit);font-size:30px;color:#f3e4c4}
@@ -1435,7 +1438,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:05';
+const BUILD='12/05 16:07';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4417,6 +4420,10 @@ askGate=(o=>function(a,v){if(a==='jobpick'){const r=run;if(!r.jobOpts||!r.jobOpt
 /* 거처로 돌아오면 고르는 화면을 띄운다 */
 render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(!showTitle&&r&&r.open&&r.jobQ>0&&r.jobOpts&&r.jobOpts.length&&r.view==='home'&&!r.cur&&r.enc==null){
   const app=document.getElementById('app');if(app&&!app.querySelector('.jobov'))app.insertAdjacentHTML('beforeend',jobBox())}}catch(_){}return x})(render);
+/* 12/5 '지금 해 볼 만한 것' 상자 뺌 · 스탯 칸 아래에 '1 올리면 무엇이 좋아지나'를 한 줄씩 */
+recBox=function(){return ''};
+const STAT_GOOD={str:'기혈 +4 · 도법·권장·호신 위력 +3%',agi:'피하기 +1.2% · 검법·보법 위력 +3%',wis:'수련 효과 +8% · 심법·의술 위력 +3%',yin:'빙공·독 위력 +3% · 얼리기·중독 +1%',yang:'화공 위력 +3% · 싸우는 중 매 합 기혈 회복 +0.4%'};
+statPanel=(o=>function(){const h=o.apply(this,arguments);try{return h.replace('<details class="help">',`<div class="statgood"><div class="sg-h">1 올리면</div>${STATK.map(s=>`<p><b>${STATN[s][0]}</b><span>${STAT_GOOD[s]}</span></p>`).join('')}<small>그 갈래 무공을 배우고 올릴 때도 이 스탯이 있어야 한다.</small></div><details class="help">`)}catch(_){return h}})(statPanel);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
