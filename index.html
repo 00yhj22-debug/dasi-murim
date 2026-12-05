@@ -1511,7 +1511,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 17:56';
+const BUILD='12/05 21:39';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4738,7 +4738,12 @@ codexEndBox=(o=>function(){const h=o.apply(this,arguments);try{return h.replace(
 /* 대결 화면 */
 duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel;if(Array.isArray(R)&&d){
     if(!d.over){R[0]=R[0].replace('<div class="lbl">지금 형세</div>','').replace(/<em> \(초식을[^<]*<\/em>/,'');if((d.turn||1)>1)R[0]=R[0].replace(/<p class="sub mindon">[\s\S]*?<\/p>/,'')}
-    const sig=(d.story||[]).length+':'+(d.phase||'')+':'+(d.over||'');if(d._ub!==sig){d._ub=sig;setTimeout(()=>{try{if(run&&run.view==='duel')window.scrollTo(0,document.documentElement.scrollHeight)}catch(_){}},160)}}}catch(_){}return R})(duelView);
+    const sl=(d.story||[]).length,sig=sl+':'+(d.phase||'')+':'+(d.over||'');if(d._ub!==sig){d._ub=sig;
+      /* 12/5 '스킬을 쓰면 합 화면으로': 새 합(이야기)이 붙었으면 그 합 머리로 올려 보여 주고, 아니면(차례만 바뀜) 아래 단추로 */
+      const grew=d._ubs!=null&&sl>d._ubs;d._ubs=sl;
+      setTimeout(()=>{try{if(!run||run.view!=='duel')return;const b=grew&&(document.querySelector('.story .blk:last-child')||document.querySelector('#app main .art'));
+        if(b){const hud=document.querySelector('#app .hud,#app header');const off=(hud&&getComputedStyle(hud).position.match(/sticky|fixed/)?hud.getBoundingClientRect().height:0)+28;window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.scrollY-off))}
+        else window.scrollTo(0,document.documentElement.scrollHeight)}catch(_){}},160)}}}catch(_){}return R})(duelView);
 
 /* 설명이 긴 단추 → 제목 아래로 설명을 쌓는다(오른쪽 정렬로 들쭉날쭉하던 것) */
 function uiPost(){try{document.querySelectorAll('#app button').forEach(b=>{if(b.classList.contains('stk'))return;const s=b.querySelector(':scope>small');
