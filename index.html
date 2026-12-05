@@ -560,6 +560,13 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .sense{padding-top:10px!important}
 .dcol button>small{margin:0 auto!important;text-align:center!important}
 .vowc em,.vowc .vh em,.gchips span{font-size:12.5px!important}
+.sstat{gap:6px}.ss-h{display:flex;justify-content:space-between;align-items:baseline}.ss-h b{font-size:18px;color:#f3e6cc}.ss-h span{font-size:14px;color:var(--danger);font-weight:700}.ss-h span.done{color:var(--jade)}
+.ss-r{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.ss-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.ss-t b{font-size:16px;color:#f1e4c8;display:flex;align-items:center;gap:6px}.ss-t b i{font-style:normal;font-size:12px;padding:1px 7px;border-radius:99px;background:rgba(232,180,86,.18);color:var(--gold)}
+.ss-t small{font-size:12.5px;color:#a8987c;line-height:1.35}.ss-r.use{background:rgba(232,180,86,.05)}
+.ss-b{flex:0 0 40px;width:40px!important;height:40px;min-height:40px;padding:0!important;margin:0!important;font-size:20px;justify-content:center;border-radius:10px}
+.ss-r em{flex:0 0 28px;text-align:center;font-style:normal;font-size:20px;font-weight:800;color:#f3e6cc;font-variant-numeric:tabular-nums}
+.ss-f{display:flex;gap:6px;margin-top:4px}.ss-f button{flex:1;margin:0}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1484,7 +1491,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:45';
+const BUILD='12/05 17:09';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1542,9 +1549,9 @@ function startRun(){const who=meta.draft,w=WHO[who];
   run={who,gender:meta.gender,look:meta.look==null?Math.floor(rnd()*8):meta.look,day:1,month:1,money:w.money+5,gy:w.gy,gexp:0,qi:QI[w.gy]+Math.round(rnd()*20)/10,chapter:1,quest:null,wallTry:0,wallFail:0,
     fame:w.fame||0,sus:w.sus||0,maxSus:w.sus||0,chg:0,stage:1,shop:null,shopLv:0,price:1,staff:0,ibonus:0,allow:w.mod.allow||0,prep:0,flags:{},peek:{},sched:schedule(who),bag:{},npc:{},stock:stock(),
     view:'home',place:null,cur:null,res:null,sta:3,learned:[],calm:false,over:false,end:null,monthLog:[],crisis:null,found:{},spawn:spawnNpc(),newFound:[],
-    lfound:{},lspawn:loverSpawn(),love:{},lovers:{},lmet:{},likeKnown:{},newLover:[],places:{},pendingMonth:false,enc:null,daily:null,talk:null,lv:null,arts:{qy_mind:0,qy1:0},focus:'qy1',stat:(()=>{const o={str:3,agi:3,wis:3,yin:3,yang:3},b=WHO_STAT[who]||{};for(const k in b)o[k]+=b[k];return o})(),sp:3,spx:0,cnt:{},wins:0,hon:null,celeb:[],visSeen:{},visMonth:0,duel:null,duelRes:null,dsnap:null,path:null,pch:1,pst:0,pf:{},pchg:0};
-  meta.codex.art.qy_mind=1;meta.codex.art.qy1=1;
-  if(meta.buff==='money')run.money+=25;if(meta.buff==='gy'){run.gy=Math.min(5,run.gy+1);run.qi=Math.max(run.qi,QI[run.gy])}if(meta.buff==='calm')run.calm=true;(meta.sarts||[]).forEach(k=>{if(ARTS[k]&&!run.arts[k]){run.arts[k]=0;meta.codex.art[k]=1;(run.artWhy=run.artWhy||{})[k]={w:'타고났다',d:1}}});meta.sarts=null;meta.rerolled=false;meta.buff=null;meta.look=null;applyMyArt();artCheck();rollToday();run.hon=honorLv();
+    lfound:{},lspawn:loverSpawn(),love:{},lovers:{},lmet:{},likeKnown:{},newLover:[],places:{},pendingMonth:false,enc:null,daily:null,talk:null,lv:null,arts:{},focus:null,stat:(()=>{const o={str:3,agi:3,wis:3,yin:3,yang:3},b=WHO_STAT[who]||{};for(const k in b)o[k]+=b[k];return o})(),sp:3,spx:0,cnt:{},wins:0,hon:null,celeb:[],visSeen:{},visMonth:0,duel:null,duelRes:null,dsnap:null,path:null,pch:1,pst:0,pf:{},pchg:0};
+  /* 12/5 시작 무공은 타고난 무공 하나뿐 (청운검법·청운심법은 나중에 배운다) */
+  if(meta.buff==='money')run.money+=25;if(meta.buff==='gy'){run.gy=Math.min(5,run.gy+1);run.qi=Math.max(run.qi,QI[run.gy])}if(meta.buff==='calm')run.calm=true;(meta.sarts||[]).forEach(k=>{if(ARTS[k]&&!run.arts[k]){run.arts[k]=0;meta.codex.art[k]=1;(run.artWhy=run.artWhy||{})[k]={w:'타고났다',d:1}}});if(!run.focus)run.focus=Object.keys(run.arts)[0]||null;meta.sarts=null;meta.rerolled=false;meta.buff=null;meta.look=null;applyMyArt();artCheck();rollToday();run.hon=honorLv();
   wind(true);gong(0,.18,110);playScene(prologue())}
 const activeAt=p=>run.sched.filter(x=>!x.done&&x.p===p&&x.m<=run.month&&run.month<=x.m+1&&stg()>=(ALL[x.id].st||1));
 function chainAdd(id){const p=SC2P[ALL[id].s]||'market';run.sched.push({id,m:Math.min(LAST-1,run.month+1+Math.floor(rnd()*2)),p,done:0})}
@@ -1678,7 +1685,7 @@ function actOnce(id){const r=run,pk=s=>pick(s.split('|'));let x='',warn='',sub='
    case 'mingle':r.money+=2;x=pk('거지들과 국을 끓여 먹었다.|다리 밑 지붕을 고쳐 줬다.|거지 아이들에게 글을 가르쳤다.');if(rnd()<.25)sub=peekAhead(1);if(r.month>=6&&rnd()<.06&&!r.places.blackmkt)sub=(sub?sub+' · ':'')+findPlace('blackmkt');break;
    case 'patrol':r.money+=2;r.sus=Math.max(0,r.sus-1);x='관아 병사들과 마을을 돌며 지켰다.';break;
    case 'train':r.qi+=.22*(mod('train')||1)*qiMul();sub=practice(r.focus,1);x=pk('검을 천 번 휘둘렀다. 손바닥이 터졌다.|새벽부터 밤까지 같은 동작만 했다.|숨을 고를 때마다 아랫배가 뜨거워진다.');break;
-   case 'meditate':r.qi+=.15*qiMul();x=pk('다리를 꼬고 앉아 기운을 몸에 한 바퀴 돌렸다.|눈을 감고 기를 돌렸다. 흩어진 기운이 아랫배로 모인다.|고요한 밤, 숨이 길어졌다.');break;
+   case 'meditate':r.qi+=.15*qiMul();sub=practice(r.focus,1);x=pk('다리를 꼬고 앉아 기운을 몸에 한 바퀴 돌렸다.|눈을 감고 기를 돌렸다. 흩어진 기운이 아랫배로 모인다.|고요한 밤, 숨이 길어졌다.');break;
    case 'falls':{const big=rnd()<.25;r.cnt.falls=(r.cnt.falls||0)+1;r.qi+=(.33+(big?.22:0))*(mod('train')||1)*qiMul();sub=practice(r.focus,.5);if(!r.flags.master&&rnd()<.06){r.qi=Math.max(QI[r.gy],r.qi-1);x='폭포에 맞다가 기운이 흐트러졌다. 기가 살짝 꼬였다.';warn='내공 1년이 흩어졌다';stop=true}else x=big?'폭포 소리가 멀어지더니, 물줄기 하나하나가 보였다.':'폭포가 어깨를 내리쳤다. 버텼다.';break}
    case 'spar':{r.qi+=.1;if(rnd()<.3)r.fame+=1;r.cnt.spar=(r.cnt.spar||0)+1;sub=practice(r.focus,1.3);const h=honorLv();x=h===0?pick(['사형들이 돌아가며 나를 바닥에 눕혔다. "막내, 또 졌네."','후배에게도 졌다. 등 뒤에서 웃음소리가 들렸다.']):h>=3?pick(['후배들이 줄을 서서 한 번 겨뤄 달라고 했다.','겨루기가 끝나자 선배들이 고개를 숙였다.']):pick(['후배들이 둘러서서 구경했다.','팽팽했다. 땀이 비 오듯 흘렀다.','한 번 이기고 한 번 졌다.']);break}
    case 'drill':r.prep+=.5;practice(r.focus,.3);x='제자들과 함께 싸울 때 설 자리를 맞췄다.';break;
@@ -2419,7 +2426,7 @@ const artImgOwn=k=>!!IMG['art_'+k];
 
 /* ═════════ 타고난 무공 (태어날 때 무작위 둘) ═════════ */
 const START_COMMON=['ic1','fr1','bl1','fs1','po1','gd1','mn2','bk_willow','qy_palm'],START_RARE=['fx_g1','tg_stone','el_drunk','bk_nameless','bk_iron','gb_drunk','py_sand','md_heal','mn1','sl_arhat','hr_dance'];
-function rollStartArts(){const a=pick(START_COMMON);let b;if(rnd()<.35)b=pick(START_RARE);else{do{b=pick(START_COMMON)}while(b===a)}return [a,b]}
+function rollStartArts(){/* 12/5 하나만 · 싸울 수 있게 공격 무공만 */const A=L=>L.filter(k=>ARTS[k]&&['atk','ult'].includes(ARTS[k].t)),C=A(START_COMMON),R=A(START_RARE);return [pick(rnd()<.3&&R.length?R:C)]}
 
 /* 문파 칸이 빈 무공은 갈래 이름으로 */
 Object.keys(ARTS).forEach(k=>{if(!ARTS[k].sch)ARTS[k].sch=CATM[catOf(k)].n});
@@ -2435,7 +2442,7 @@ const GLOSS=[['내공','몸 안에 쌓인 힘. 몇 년치가 쌓였는지로 센
  ['숙련','무공에 얼마나 익숙한지. 1단계(입문)부터 5단계(극의)까지. 높을수록 세고 기운이 덜 든다.'],
  ['수련점','수련하면 쌓이는 점수. 스탯을 올리거나 무공을 배우는 데 쓴다.'],
  ['스탯','내 몸의 다섯 가지 힘. 근력은 칼과 주먹, 민첩은 검과 발놀림, 오성은 깨달음(수련점이 빨리 쌓인다), 음기는 얼음과 독, 양기는 불과 회복에 쓴다.'],
- ['이번 생의 뜻','이번 생을 어떻게 살지 정한 목표. 복수·천하제일·거상·풍류·수호 가운데 하나를 고른다. 거처 맨 위 카드에 다음 할 일이 나온다.'],
+ ['이번 생의 뜻','이번 생을 어떻게 살지 정한 목표. 복수·천하제일·거상·풍류·수호 가운데 하나를 고른다. 수첩 맨 위 카드에 다음 할 일이 나온다.'],
  ['기력','하루에 쓸 수 있는 힘. 다 쓰면 하루를 마쳐야 한다.'],
  ['기운','싸움에서 무공을 쓰는 데 드는 힘. 숨을 고르면 다시 찬다.'],
  ['명성','사람들 사이에 퍼진 내 이름값. 좋은 일을 하면 오른다.'],
@@ -2449,7 +2456,7 @@ const TIPS={money:'돈 · 물건을 사고, 가게를 열고, 사람을 만나�
  sus:'의심 · 앞일을 너무 잘 맞히면 쌓인다. 100이 되면 암살당한다.',days:'마교가 쳐들어오기까지 남은 날. 이날 밤 청운문의 운명이 갈린다.',days2:'회귀한 첫 해의 남은 날. 이 한 해 동안 이번 생의 뜻을 이뤄야 한다. 다 지나면 이룬 만큼의 결말을 맞는다.',sta:'기력 · 하루에 할 수 있는 일의 수. 무슨 일이든 하나 할 때마다 1칸씩 준다. 다 쓰면 하루를 마친다.'};
 let tipKey=null;
 function guideGoal(){const r=run,P=r&&r.path&&PATHS[r.path];if(!r||!P||(typeof showTitle!=='undefined'&&showTitle))return ['目','목표','회귀하면 맨 먼저 이번 생의 뜻(목표)을 고른다 — 복수·천하제일·거상·풍류·수호 등. 고른 뜻을 한 해(120일) 안에 이뤄 내면 그 뜻의 엔딩을 본다. 흑도로 회귀하면 악인의 길을 간다.'];if(r.path==='su')return GUIDE[0];
-  return ['目','목표',`이번 생의 뜻은 ${P.n}. “${P.vow}.” ${P.d} 한 해(120일) 안에 세 장을 걸어 끝을 본다. 다음에 할 일은 위의 '이번 생의 뜻' 카드에 나온다.`]}
+  return ['目','목표',`이번 생의 뜻은 ${P.n}. “${P.vow}.” ${P.d} 한 해(120일) 안에 세 장을 걸어 끝을 본다. 다음에 할 일은 수첩 맨 위 '이번 생의 뜻' 카드에 나온다.`]}
 function guideBox(){return `<div class="box guide"><div class="lbl">처음 하는 법</div>${[guideGoal(),...GUIDE.slice(1)].map(([h,t,d])=>`<div class="gl"><i>${h}</i><div><b>${t}</b><p>${d}</p></div></div>`).join('')}${B('guideok','','알겠다','','go')}</div>`}
 function glossBox(){const su=!run||!run.path||run.path==='su';return `<div class="box"><div class="lbl">용어 사전</div>${GLOSS.filter(([t])=>su||t!=='청운문 방어').map(([t,d])=>`<div class="gl"><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>`}
 const MSTEP=m=>`${mStage(m)+1}단계 ${mName(m)}`;
@@ -4203,7 +4210,8 @@ function startKit(){const r=run;if(!r||!r.arts)return [];const has=t=>Object.key
   if(top>3){const pk={str:'bl1',yin:'ic1',yang:'fr1',wis:'mn2',agi:null}[best];
     if(pk){const T=ARTS[pk].t,c=catOf(pk);if(!Object.keys(r.arts).some(k=>ARTS[k]&&(T==='heal'?ARTS[k].t==='heal':['atk','ult'].includes(ARTS[k].t)&&catOf(k)===c)))give(pk)}}
   r.kit=got;return got}
-startRun=(o=>function(){const x=o.apply(this,arguments);try{startKit()}catch(_){}return x})(startRun);
+/* 12/5 '스킬 한 개만' — 처음 세팅(기본기 3개)은 더 주지 않는다 */
+startRun=(o=>function(){const x=o.apply(this,arguments);try{if(run)run.kit=[]}catch(_){}return x})(startRun);
 treeView=(o=>function(){let h=o.apply(this,arguments);try{const r=run;if(r&&r.kit&&r.kit.length&&r.day<=4&&!treeCat)
   h=`<div class="box kitnote"><div class="lbl">처음 세팅</div><p class="sub" style="color:var(--fg)">기본기 ${r.kit.length}가지를 익혀 두었다: ${r.kit.map(k=>`<b>${ARTS[k].n}</b>(${ARTS[k].t==='step'?'피하기':ARTS[k].t==='def'?'막기':ARTS[k].t==='heal'?'회복':'공격'})`).join(' · ')}. 수련점은 하나도 안 썼다 — 남은 ${r.sp}점은 직접 골라 쓴다.</p></div>`+h}catch(_){}return h})(treeView);
 
@@ -4425,7 +4433,7 @@ function volApply(){try{if(VOLM.g&&VOLM.c)VOLM.g.gain.setTargetAtTime(VOLS[volId
 ac=(o=>function(){const c=o.apply(this,arguments);if(c)volSetup(c);return c})(ac);
 
 /* ── 12/5 무공창 정리 · 갈래는 퀘스트로 연다 ──
-   - 처음엔 가진 무공의 갈래(검법 + 타고난 무공 둘 + 몸에 맞는 공격)와 심법만 열린다.
+   - 처음엔 가진 무공의 갈래(검법 + 타고난 무공 하나)와 심법만 열린다.
    - 닫힌 갈래는 경지와 상관없이, 그 갈래를 가르쳐 줄 사람을 찾아가 퀘스트를 깨면 열린다(murim_jobq.js).
      닫힌 갈래를 누르면 '어디서 누구를 만나야 하는지' 팁만 보여 준다. 팁을 본 곳은 지도에 '퀘스트' 표시.
    - 무공창 맨 위 '내 무공': 가진 것만 공격·막기·피하기·회복·심법으로 나눠 한 줄씩.
@@ -4598,6 +4606,62 @@ function uiPost(){try{document.querySelectorAll('#app button').forEach(b=>{if(b.
   if(s&&s.textContent.trim().length>12&&!b.closest('.seg3,.tabs,.dcats,.dcol,.fontpick,.lookpick,.roster,.hrow,.slb,.cathead,.mgopts,.grainbox'))b.classList.add('stk')})}catch(_){}}
 render=(o=>function(){const x=o.apply(this,arguments);uiPost();return x})(render);
 
+/* ── 12/5 시작 스탯은 직접 나눠 찍는다 ──
+   다섯 스탯은 모두 3에서 시작. 회귀자마다 정해져 있던 보너스 합(최소 4점)을 깨어나기 전에 직접 나눈다.
+   '어울리게 찍기'를 누르면 예전 회귀자 보너스대로 채운다. 다 찍어야 깨어날 수 있다. */
+const ssPts=()=>Math.max(4,Object.values(WHO_STAT[meta.draft]||{}).reduce((a,b)=>a+b,0));
+const ssSum=()=>Object.values(meta.sstat||{}).reduce((a,b)=>a+b,0),ssLeft=()=>ssPts()-ssSum();
+function ssBox(){const al=meta.sstat||{},left=ssLeft(),use=(meta.sarts||[]).map(k=>ARTS[k]&&statOf(k));
+  return `<div class="box sstat"><div class="ss-h"><b>타고난 몸</b><span class="${left?'':'done'}">${left?`${left}점 남음`:'다 찍었다'}</span></div>
+   <p class="sub">다섯 스탯은 모두 3에서 시작한다. ${ssPts()}점을 직접 나눠 찍는다.</p>
+   ${STATK.map(k=>{const v=al[k]||0;return `<div class="ss-r ${use.includes(k)?'use':''}"><div class="ss-t"><b>${STATN[k][0]}${use.includes(k)?'<i>타고난 무공</i>':''}</b><small>${(typeof STAT_GOOD!=='undefined'&&STAT_GOOD[k])||''}</small></div>
+     <button class="ss-b" data-a="sst" data-v="${k}:-" ${v?'':'disabled'} aria-label="${STATN[k][0]} 빼기">−</button><em>${3+v}</em><button class="ss-b" data-a="sst" data-v="${k}:+" ${left?'':'disabled'} aria-label="${STATN[k][0]} 더하기">+</button></div>`}).join('')}
+   <div class="ss-f">${B('ssrec','','이 회귀자에게 어울리게','','ghost')}${B('ssclr','','다시 찍기','','ghost',!ssSum())}</div></div>`}
+renderDraft=(o=>function(){const x=o.apply(this,arguments);try{const ap=document.getElementById('app'),h=ap.innerHTML;if(h.includes('data-a="wake"')&&!h.includes('box sstat')){const n=ssLeft();
+    ap.innerHTML=h.replace(/<button([^>]*data-a="wake"[^>]*)>([\s\S]*?)<\/button>/,(m,at,inn)=>ssBox()+(n>0?`<button${at} disabled>${inn}<small>스탯 ${n}점을 더 찍어야 한다</small></button>`:m))}}catch(_){}return x})(renderDraft);
+askGate=(o=>function(a,v){try{
+  if(a==='sst'){const [k,d]=String(v).split(':'),al=meta.sstat=meta.sstat||{};if(d==='+'&&ssLeft()>0)al[k]=(al[k]||0)+1;else if(d==='-'&&al[k]>0)al[k]--;try{pluck&&pluck(PENT[2],0,.06,1)}catch(_){}save();holdY=1;render();return true}
+  if(a==='ssrec'){meta.sstat=Object.assign({},WHO_STAT[meta.draft]||{});let n=ssLeft();const top=STATK.slice().sort((p,q)=>(meta.sstat[q]||0)-(meta.sstat[p]||0));while(n-->0)meta.sstat[top[0]]=(meta.sstat[top[0]]||0)+1;save();holdY=1;render();return true}
+  if(a==='ssclr'){meta.sstat={};save();holdY=1;render();return true}
+  if(a==='pickwho'&&v!==meta.draft)meta.sstat={};
+  if(a==='wake'&&ssLeft()>0)return true}catch(_){}return o.apply(this,arguments)})(askGate);
+startRun=(o=>function(){const who=meta.draft,al=Object.assign({},meta.sstat||{}),ok=ssSum()===ssPts();const x=o.apply(this,arguments);
+  try{if(ok&&run&&run.stat){const b=WHO_STAT[who]||{};STATK.forEach(k=>{run.stat[k]+=(al[k]||0)-(b[k]||0)})}}catch(_){}meta.sstat=null;try{save()}catch(_){}return x})(startRun);
+
+/* ── 12/5 거처 정리: 뜻·세력·오늘 소식·의뢰 같은 이벤트·퀘스트 상자는 전부 수첩으로 ──
+   거처에는 그림(밖으로 나간다)·내공·경지·운기조식 같은 '내 몸' 것만 남긴다.
+   수첩 맨 위에 순서대로: 이번 생의 뜻 → 흑도 세력 → 오늘 소식 → 연인 → 맡은 일 → (원래 수첩: 전용 의뢰 진행·의뢰·곧 올 일) */
+const QB={love:/<div class="memo" style="border-color:#ff8f9f[\s\S]*?<\/div><\/div>/,quest:/<div class="memo"><i>令<\/i>[\s\S]*?<\/div><\/div>/};
+function noteTop(){const r=run,L=[];if(!r)return '';
+  try{L.push(pathCard())}catch(_){}
+  try{if(typeof isHeuk!=='undefined'&&isHeuk())L.push(heukBox())}catch(_){}
+  try{if(todayOf())L.push(todayBox())}catch(_){}
+  return L.join('')}
+homeView=(o=>function(){let h=o.apply(this,arguments);if(!meta.guided)return h;const r=run;
+  try{const cut=s=>{if(s&&h.includes(s))h=h.split(s).join('')};
+    cut(pathCard());try{if(typeof isHeuk!=='undefined'&&isHeuk())cut(heukBox())}catch(_){}cut(todayBox());if(!r.wspOn)cut(wspBox());
+    if(r.toast&&/^이번 생의 변수/.test(r.toast))cut(`<p class="sub" style="color:var(--gold)">${r.toast}</p>`);
+    r._noteMemo=[(h.match(QB.love)||[''])[0],(h.match(QB.quest)||[''])[0]].join('');h=h.replace(QB.love,'').replace(QB.quest,'')}catch(_){}
+  return h})(homeView);
+tabView=(o=>function(){const x=o.apply(this,arguments);if(tab!=='note'||!run)return x;let m='';
+  try{homeView();m=run._noteMemo||''}catch(_){}
+  return noteTop()+m+x})(tabView);
+/* 수첩에서 '…로 간다'·'가 본다'를 누르면 수첩을 닫고 그곳으로 */
+askGate=(o=>function(a,v){try{if(tab==='note'&&(a==='go'||a==='pgo'))tab=null}catch(_){}return o.apply(this,arguments)})(askGate);
+/* 수첩 단추 점: 오늘만 열리는 일이 있거나 뜻의 다음 걸음을 지금 할 수 있으면 표시 */
+render=(o=>function(){const x=o.apply(this,arguments);try{const b=document.querySelector('#app footer button[data-a="tab"][data-v="note"]');if(b&&!/●/.test(b.textContent)){const st=typeof curStep==='function'&&curStep(),ready=st&&st.p&&!(st.cond&&st.cond(run))&&!stepLack(st);
+  if(todayOf()||ready){const s=b.querySelector('span')||b;s.innerHTML='수첩 <b style="color:var(--gold)">●</b>'}}}catch(_){}return x})(render);
+
+/* ── 12/5 '스킬 한 개만' 마무리: 시작할 땐 타고난 무공 하나만 ──
+   회귀자 전용 무공(WHO_ART)·경지 각성 무공(aw_*)·마교 장로 손버릇은 시작 경지에선 안 들어오고,
+   처음으로 경지를 한 번 올렸을 때 '지난 생의 몸이 기억해 냈다'로 들어온다. (예전 판은 gy0 이 없어 그대로) */
+const lateArt=k=>/^aw_/.test(k)||k==='mg_palm'||Object.values(WHO_ART).some(w=>w[0]===k);
+learnArt=(o=>function(k){try{const r=run;if(r&&r.gy0!=null&&r.gy<=r.gy0&&lateArt(k))return false}catch(_){}return o.apply(this,arguments)})(learnArt);
+startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run,keep=(meta.sarts||[])[0];r.gy0=r.gy;
+  Object.keys(r.arts).forEach(k=>{if(k!==keep&&lateArt(k)){delete r.arts[k];if(r.artWhy)delete r.artWhy[k]}});
+  if(r.celeb)r.celeb=r.celeb.filter(c=>!(c.k&&lateArt(c.k)&&c.k!==keep));
+  if(!r.arts[r.focus])r.focus=Object.keys(r.arts).find(k=>ARTS[k]&&ARTS[k].t!=='mind')||null;save()}catch(_){}return x})(startRun);
+
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
 const sndBtn=()=>`<button class="tiny ${meta.snd?'on':''}" data-a="snd">${meta.snd?'소리 ♪':'소리 끔'}</button>`;
@@ -4698,8 +4762,7 @@ function homeView(){const r=run,w=W(),pk=portraitKey(),top=r.gy<5?QI[r.gy+1]:QI[
    ${canBreak()?B('wall','','다음 경지에 도전한다',`${RANK[r.gy+1]}에 오를 확률 ${Math.round(breakChance()*100)}%`,'known'):''}
    ${lv.length?`<div class="memo" style="border-color:#ff8f9f;background:rgba(255,143,159,.1)"><i style="color:#ff8f9f">緣</i><div><p>연인 · ${lv.map(k=>LOVERS[k].n).join(', ')}</p><small>닷새에 한 번은 만나야 정이 식지 않는다${lv.length>1?' · 둘이면 들킬 수 있다':''}</small></div></div>`:''}
    ${r.quest?`<div class="memo"><i>令</i><div><p>${r.quest.t}</p><small>지금 ${RANK[r.gy]} · ${r.stage}단계 ${STN[r.stage]}</small></div></div>`:''}
-   <div class="row"><div class="grow"><b>운기조식</b><small>거처에서 내공을 쌓는다</small></div><span class="twob">${B('act','meditate','한다','','',staLack('meditate'))}${B('act5','meditate','닷새 내내','','ghost',run.sta<1)}</span></div>
-   <div class="row"><div class="grow"><b>무공 수련</b><small>수련점 <b style="color:var(--gold)">${r.sp}</b>점 · 다음 수련점까지 <span class="spbar"><i style="width:${Math.round((r.spx||0)/4*100)}%"></i></span></small></div>${B('act','form','한다','','',staLack('form'))}</div>
+   <div class="row"><div class="grow"><b>운기조식</b><small>내공이 쌓이고 수련점도 모인다 · 수련점 <b style="color:var(--gold)">${r.sp}</b> <span class="spbar"><i style="width:${Math.round((r.spx||0)/4*100)}%"></i></span></small></div><span class="twob">${B('act','meditate','한다','','',staLack('meditate'))}${B('act5','meditate','닷새 내내','','ghost',run.sta<1)}</span></div>
    ${(r.bag.herb||0)>=1?`<div class="row"><div class="grow"><b>단약을 빚는다</b><small>약초 다발 ${r.bag.herb||0}/3 · 불 조절이 관건</small></div>${B('act','alch','빚는다','','',(r.bag.herb||0)<3||staLack('alch'))}</div>`:''}
    ${r.sta<1?B('sleep','','☾ 하루를 마친다','기력이 다했다 · 잠자리에 든다','go'):''}`}
 function tabView(){const r=run;if(tab==='arts')return artSel?artInfo(artSel):treeView();
@@ -4728,7 +4791,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
    <div class="lbl">얼굴 고르기</div><div class="lookpick">${[0,1,2,3,4,5,6,7].filter(i=>IMG[`pc_${g}_${i}`]).map(i=>`<button class="lk ${meta.look===i?'sel':''}" data-a="picklook" data-v="${i}" aria-label="${LOOKS[g][i]}"><img alt="" src="${IMG[`pc_${g}_${i}`]}"></button>`).join('')}</div>
    <div class="lbl">회귀자 고르기 · ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k],hd=['dw','mg','sl'].includes(k);return on?`<button class="rc rcb ${hd?'hid':''} ${meta.draft===k?'sel':''}" data-a="pickwho" data-v="${k}">${IMG['rc_'+k]?`<img class="rcimg" alt="" src="${IMG['rc_'+k]}">`:`<i class="seal">${x.n[0]}</i>`}<b>${x.n}</b>${hd?'<em>숨김</em>':''}</button>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
 
-   <dl class="kv"><dt>얼굴</dt><dd>${LOOKS[g][meta.look]}</dd><dt>지난 생</dt><dd>${w.prev}</dd><dt>이번 생</dt><dd>${w.now}</dd><dt>특징</dt><dd>${w.trait}</dd><dt>타고난 무공</dt><dd>${meta.sarts.map((k,i)=>`<span class="sart ${i===1&&START_RARE.includes(k)?'rare':''}" style="--c:${ARTS[k].c||'#e8b456'}">${ARTS[k].n}${i===1&&START_RARE.includes(k)?' <em>희귀</em>':''}</span>`).join('')}</dd>${buff?`<dt>계승</dt><dd style="color:var(--gold)">${buff}</dd>`:''}</dl>
+   <dl class="kv"><dt>얼굴</dt><dd>${LOOKS[g][meta.look]}</dd><dt>지난 생</dt><dd>${w.prev}</dd><dt>이번 생</dt><dd>${w.now}</dd><dt>특징</dt><dd>${w.trait}</dd><dt>타고난 무공</dt><dd>${meta.sarts.map((k,i)=>`<span class="sart ${START_RARE.includes(k)?'rare':''}" style="--c:${ARTS[k].c||'#e8b456'}">${ARTS[k].n}${START_RARE.includes(k)?' <em>희귀</em>':''}</span>`).join('')}</dd>${buff?`<dt>계승</dt><dd style="color:var(--gold)">${buff}</dd>`:''}</dl>
    ${B('wake','',`${ro(w.n)} 깨어난다`,'','go')}${B('reroll','','타고난 무공 다시 뽑기',meta.rerolled?'다 썼다':'한 판에 한 번 쓸 수 있다','ghost',meta.rerolled)}
    ${un<8?'<p class="sub">아직 만나지 못한 회귀자가 있다. 어떻게 여는지는 직접 찾아야 한다.</p>':''}
    ${codexEndBox()}</div>`}
