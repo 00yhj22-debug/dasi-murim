@@ -596,6 +596,11 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .mabox.swapping .mt:not(.off) .mt-box{border-color:var(--gold);animation:eqPulse 1.4s ease-in-out infinite}.mabox.swapping .mt.off{opacity:.5}
 @keyframes eqPulse{50%{box-shadow:0 0 0 2px rgba(232,180,86,.55)}}@media (prefers-reduced-motion:reduce){.mabox.swapping .mt:not(.off) .mt-box{animation:none;box-shadow:0 0 0 2px rgba(232,180,86,.55)}}
 .unlbox .ma-r{align-items:center}.unlbox .ma-t{flex:1 1 auto;min-width:0}.unlbox .ma-t small{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}.unlbox .ar-tag{flex:0 0 auto}
+.mtw{position:relative;min-width:0}.mtw>.mt{width:100%}
+.mt-fav{position:absolute;top:4px;right:4px;z-index:2;width:26px!important;height:26px;min-height:0!important;margin:0!important;padding:0!important;display:grid;place-items:center;border:0!important;box-shadow:none!important;border-radius:50%;background:rgba(12,9,6,.62)!important;font-size:15px;line-height:1;color:rgba(243,230,200,.85);cursor:pointer}.mt-fav::before,.mt-fav::after{display:none!important}
+.mt-fav.on{color:#ffd36a;text-shadow:0 1px 3px #000,0 0 8px rgba(255,200,90,.6)}
+.mt-fav:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.dcats button[data-v="fav"] i{color:#ffd36a}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1520,7 +1525,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 21:57';
+const BUILD='12/05 22:06';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2096,17 +2101,17 @@ function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
     const hasT=t=>top.some(q=>ARTS[q].t===t),miss=read&&I.best==='step'&&!hasT('step')?' (피할 무공이 없다. 막거나 버텨라)':read&&I.best==='def'&&!hasT('def')?' (막을 무공이 없다. 피하거나 버텨라)':'';
     const cb=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)&&cdReady(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
     foot+=`<div class="intentbox"><i>${I.ic}</i><div><b>${foeShort(f.n)}의 차례 — ${d.intent==='feint'&&!canRead(d)?'무엇을 노리는지 알 수 없다':I.n}</b><small>${read?`수를 읽었다: ${I.hint}${miss}`:'아직 놈의 수를 읽지 못한다'}</small></div></div>`;
-    {const DA=Object.keys(r.arts).filter(k=>ARTS[k]&&['def','step'].includes(ARTS[k].t)&&r.gy>=(ARTS[k].rq||0)),G={};DA.forEach(k=>{const c=catOf(k)==='my'?'my':ARTS[k].t==='def'?'guard':'step';(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
-     const want=read?(I.best==='step'?'step':I.best==='def'?'guard':null):null;if(!d.dcat||!G[d.dcat])d.dcat=want&&G[want]?want:cs[0];
+    {const DA=Object.keys(r.arts).filter(k=>ARTS[k]&&['def','step'].includes(ARTS[k].t)&&r.gy>=(ARTS[k].rq||0)),G={};DA.sort((a,b)=>isFav(b)-isFav(a)).forEach(k=>{const c=isFav(k)?'fav':catOf(k)==='my'?'my':ARTS[k].t==='def'?'guard':'step';(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
+     const want=read?(I.best==='step'?'step':I.best==='def'?'guard':null):null;if(!d.dcat||!G[d.dcat])d.dcat=G.fav?'fav':want&&G[want]?want:cs[0];
      const good=k=>read&&((I.best==='def'&&ARTS[k].t==='def')||(I.best==='step'&&ARTS[k].t==='step'));
-     if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=CATM[c]||{h:'?',n:c};return `<button data-a="ddcat" data-v="${c}" class="${d.dcat===c?'sel':''}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
+     if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=c==='fav'?FAV_M:CATM[c]||{h:'?',n:c};return `<button data-a="ddcat" data-v="${c}" class="${d.dcat===c?'sel':''}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
      if(d.dcat&&G[d.dcat]){const mx=Math.max(...cs.map(c=>G[c].length));foot+=`<div class="dsk" style="min-height:${cs.length>1?mx*82:0}px">${G[d.dcat].map(k=>skBtn(k,'',good(k))).join('')}</div>`}}
     foot+='<div class="seg3 dcol" style="grid-template-columns:1fr 1fr">'+B('dk','counter','맞받아친다',(cb?`「${ARTS[cb].n}」로 · `:'맨손으로 · ')+(d.intent==='open'||d.intent==='feint'?(read?'지금이 기회':'모험'):'한 대 맞더라도 같이 친다'),read&&I.best==='counter'?'go':'')+B('dk','endure','버틴다','기운이 조금 돌아온다','')+'</div>'+B('dauto','','흐름에 맡긴다','끝날 때까지 알아서 싸운다','ghost');
     return [main,foot]}
   foot=`<div class="intentbox me"><i>我</i><div><b>나의 차례 — 공격</b><small>${d.bonus?'반격 기회다. 이번 공격이 더 세다':'어떤 초식으로 칠까'}</small></div></div>`+(f.run?B('dk','catch','쫓아가 붙잡는다','놓치면 그대로 도망친다','known'):'');
-  {const ALL=[...top,...rest],G={};ALL.forEach(k=>{const c=ARTS[k].t==='heal'?'heal':catOf(k);(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
-   if(!d.cat||!G[d.cat])d.cat=cs.length?(ALL.length?(ARTS[ALL[0]].t==='heal'?'heal':catOf(ALL[0])):cs[0]):null;
-   if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=c==='heal'?{h:'回',n:'회복'}:(CATM[c]||{h:'?',n:c}),ok=G[c].some(k=>me.mp>=artCost(k)&&cdReady(k));return `<button data-a="dcat" data-v="${c}" class="${d.cat===c?'sel':''} ${ok?'':'dim'}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
+  {const ALL=[...top,...rest].sort((a,b)=>isFav(b)-isFav(a)),G={};ALL.forEach(k=>{const c=isFav(k)?'fav':ARTS[k].t==='heal'?'heal':catOf(k);(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
+   if(!d.cat||!G[d.cat]||(G.fav&&d.favPick!==d.turn))d.cat=G.fav&&d.favPick!==d.turn?'fav':cs.length?(ALL.length?(ARTS[ALL[0]].t==='heal'?'heal':catOf(ALL[0])):cs[0]):null;
+   if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=c==='fav'?FAV_M:c==='heal'?{h:'回',n:'회복'}:(CATM[c]||{h:'?',n:c}),ok=G[c].some(k=>me.mp>=artCost(k)&&cdReady(k));return `<button data-a="dcat" data-v="${c}" class="${d.cat===c?'sel':''} ${ok?'':'dim'}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
    if(d.cat&&G[d.cat]){const mx=Math.max(...cs.map(c=>G[c].length));foot+=`<div class="dsk" style="min-height:${cs.length>1?mx*82:0}px">${G[d.cat].map(k=>skBtn(k)).join('')}</div>`}}
   if(!top.length||[...top,...rest].every(k=>me.mp<artCost(k)||!cdReady(k)))foot+=B('dk','basic','맨손으로 친다','기운이 안 든다 · 약하다 · 쉬는 턴 없음','go');
   foot+=`<div class="seg3 dcol" style="grid-template-columns:repeat(${d.boss?2:3},1fr)">${B('dk','rest','숨을 고른다','기운을 채운다')}${d.boss?'':B('dk','flee','물러난다','')}${B('dauto','','흐름에 맡긴다','알아서 끝까지 싸운다')}</div>`;
@@ -4959,6 +4964,18 @@ const eqAnchor=v=>{try{return (v&&document.querySelector(`.mabox .mt[data-v="${v
 askGate=(o=>function(a,v){if(!['eqon','eqoff','eqswap','eqno','mtsel'].includes(a))return o.apply(this,arguments);
   const key=a==='eqno'?eqSwap:v;let el=eqAnchor(key),t0=el?el.getBoundingClientRect().top:null;const x=o.apply(this,arguments);
   try{if(t0!=null){const el2=eqAnchor(key);if(el2){const d=el2.getBoundingClientRect().top-t0;if(Math.abs(d)>1)window.scrollBy(0,d)}}}catch(_){}return x})(askGate);
+
+/* ── 12/5 '스킬 아이콘 모아 둔 곳에 빈 별 · 누르면 즐겨찾기 · 전투할 때 카테고리 왔다 갔다 안 하게' ──
+   내 무공 칸 오른쪽 위 작은 별(☆/★)을 누르면 즐겨찾기. 대결에서는 별 찍은 무공이 '즐겨찾기' 묶음으로 맨 앞에 모이고,
+   내 차례가 올 때마다 그 묶음이 먼저 열린다(다른 묶음을 누르면 그 차례 동안은 거기 머문다). 심법은 대결에 안 쓰니 별이 없다. */
+const FAV_M={h:'★',n:'즐겨찾기'};
+function isFav(k){try{return !!(run&&run.fav&&run.fav[k])}catch(_){return false}}
+myArtsBox=(o=>function(){const h=o.apply(this,arguments);try{return h.replace(/<button class="mt[^"]*" data-a="mtsel" data-v="([^"]+)"[\s\S]*?<\/button>/g,(m,k)=>{if(!ARTS[k]||ARTS[k].t==='mind')return `<div class="mtw">${m}</div>`;const on=isFav(k);
+    return `<div class="mtw">${m}<button class="mt-fav ${on?'on':''}" data-a="fav" data-v="${k}" aria-label="${ARTS[k].n} 즐겨찾기${on?' 끄기':''}" aria-pressed="${on}">${on?'★':'☆'}</button></div>`})}catch(_){return h}})(myArtsBox);
+askGate=(o=>function(a,v){
+  if(a==='fav'&&run&&ARTS[v]){const r=run;r.fav=r.fav||{};if(r.fav[v])delete r.fav[v];else r.fav[v]=1;r.toast=r.fav[v]?`「${ARTS[v].n}」 즐겨찾기 — 대결에서 맨 앞 묶음에 나온다.`:`「${ARTS[v].n}」 즐겨찾기를 껐다.`;try{pluck(PENT[r.fav[v]?9:5],0,.07)}catch(_){}save();try{holdY=1}catch(_){}render();return true}
+  if((a==='dcat'||a==='ddcat')&&run&&run.duel)run.duel.favPick=run.duel.turn;
+  return o.apply(this,arguments)})(askGate);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
