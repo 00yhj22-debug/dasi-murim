@@ -490,6 +490,23 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .grow-r>i{font-style:normal;font-size:20px;color:var(--c);width:26px;text-align:center}.grow-r>div{flex:1;min-width:0}.grow-r b{display:block;font-size:14px}.grow-r small{color:var(--faint);font-size:12px}
 .grainbox .grow-r button{flex:0 0 auto;width:auto!important;max-width:42%;padding:6px 14px;min-height:38px;font-size:15px;margin:0}.grainbox .grow-r button small{font-size:11px}.grainbox>button{width:100%}
 .adbtn small{color:#e8c77a}.adnote{display:block;text-align:center;color:#ff9a7a;font-size:12px;min-height:0}
+.catgrid{grid-template-columns:1fr;gap:6px}
+.crow{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px 8px 8px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,#17120d),#120e0a 70%);border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));cursor:pointer}
+.crow:active{transform:scale(.985)}.crow img{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:0 0 48px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.crow-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.crow-t b{font-size:17px;color:#f3e6cc;font-weight:700}.crow-t small{font-size:13px;color:#a99a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow-n{font-style:normal;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:rgba(232,180,86,.1);white-space:nowrap}
+.crow-go{font-style:normal;color:#7d6f5a;font-size:20px;line-height:1}.crow.shut{opacity:.62}.crow.shut img{filter:grayscale(.7)}
+.jobov{position:fixed;inset:0;z-index:900;background:radial-gradient(ellipse at 50% 20%,rgba(60,40,18,.55),rgba(6,5,4,.96) 70%);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:jobIn .45s ease-out}
+.jobin{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;text-align:center}
+.jobin .jobk{color:var(--gold);letter-spacing:.12em;font-size:13px}.jobin h2{margin:0;font-family:var(--title,inherit);font-size:30px;color:#f3e4c4}
+.jobgrid{display:flex;flex-direction:column;gap:10px;text-align:left}.jobgrid .ccard{aspect-ratio:auto;max-height:none;min-height:132px}.jobgrid .ccard img{opacity:.42}
+.jobgrid .ccard .cc-cap{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px;background:linear-gradient(90deg,rgba(10,8,6,.92),rgba(10,8,6,.55))}
+.jobgrid .ccard b{font-size:20px;color:#fff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.jobgrid .ccard small{color:#d9c9a8}.jobgrid .ccard .cc-d{font-size:13.5px;color:#cbbfa6;line-height:1.5}
+.jobgrid .ccard:active{transform:scale(.98)}.jobfit{font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--gold);color:#1a120a;font-weight:700}
+.cc-shut{display:inline-block;font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:99px;border:1px solid #6b5a44;color:#b9a888;margin-bottom:4px;width:max-content}
+.shutbox{gap:6px}.shutrow{display:flex;flex-wrap:wrap;gap:6px}.shutrow span{font-size:13px;padding:5px 10px;border-radius:99px;border:1px dashed color-mix(in srgb,var(--c) 40%,#4a3e30);color:#8f8170;background:rgba(0,0,0,.25)}
+.shutbox small{color:#a8987c}
+@keyframes jobIn{from{opacity:0}to{opacity:1}}
 .adph{position:fixed;inset:0;z-index:9999;background:rgba(5,4,3,.94);display:flex;align-items:center;justify-content:center}
 .adph-in{width:min(86vw,360px);aspect-ratio:9/12;border:1px dashed rgba(232,199,122,.5);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f6eddf;text-align:center;position:relative}
 .adph-in small{position:absolute;top:10px;left:12px;font-size:11px;color:#000;background:#e8c77a;padding:1px 6px;border-radius:4px}
@@ -1418,7 +1435,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 15:56';
+const BUILD='12/05 16:05';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4359,6 +4376,47 @@ ac=(o=>function(){const c=o.apply(this,arguments);if(c)volSetup(c);return c})(ac
 settingsBox=(o=>function(){const h=o.apply(this,arguments),i=volIdx();
   return h.replace('<p class="sub">휴대폰이 무음 모드면',`<div class="lbl" style="letter-spacing:.05em">소리 크기</div><div class="seg3" style="grid-template-columns:repeat(4,1fr)">${VOLS.map((v,k)=>`<button data-a="vol" data-v="${k}" class="${i===k?'sel':''}">${v.n}</button>`).join('')}</div><p class="sub">휴대폰이 무음 모드면`)})(settingsBox);
 askGate=(o=>function(a,v){if(a==='vol'){meta.vol=+v;save();volApply();try{const c=ac();if(c)pluck(PENT[6],0,.2)}catch(_){}holdY=1;render();return true}return o.apply(this,arguments)})(askGate);
+
+/* ── 12/5 갈래 닫아 두기 · 경지가 오르면 '전직'처럼 하나씩 연다 ──
+   처음엔 가진 무공의 갈래(청운검법 + 시작 무공 갈래)와 심법만 열린다.
+   경지가 오를 때마다 닫힌 갈래 중 셋을 보여 주고 하나를 골라 연다.
+   사건으로 얻은 무공은 갈래가 닫혀 있어도 그대로 익힌다(그 갈래는 '얻은 무공만' 보인다).
+   예전 판(run.open 없음)은 전부 열린 그대로. */
+const JOB_N=3;
+const catOpen=k=>!run||!run.open||k==='mind'||k==='my'||!!run.open[k];
+const closedCats=()=>CATS.filter(c=>!catOpen(c.k));
+function jobOptions(){const r=run,who=WHO_STAT[r.who]||{};
+  return closedCats().map(c=>({k:c.k,s:(r.stat[c.st]||0)+(who[c.st]||0)*2+rnd()*3})).sort((a,b)=>b.s-a.s).slice(0,JOB_N).map(x=>x.k)}
+function jobNext(){const r=run;if(!r||!r.open)return;if(!(r.jobQ>0)||!closedCats().length){r.jobQ=0;r.jobOpts=null;return}
+  if(!r.jobOpts||!r.jobOpts.length)r.jobOpts=jobOptions()}
+function jobBox(){const r=run,who=WHO_STAT[r.who]||{},top=Object.keys(who).sort((a,b)=>who[b]-who[a])[0];
+  const card=k=>{const c=CATM[k],ks=Object.keys(ARTS).filter(x=>catOf(x)===k&&!artGone(x)),fit=c.st===top;
+    return `<button class="ccard jobcard" data-a="jobpick" data-v="${k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+k,c.h)}">
+     <span class="cc-cap"><b>${c.n}${fit?'<em class="jobfit">나에게 어울림</em>':''}</b><small>${jo(STATN[c.st][0],'으로','로')} 쓴다 (지금 ${r.stat[c.st]}) · 무공 ${ks.length}개</small><span class="cc-d">${c.d}</span></span></button>`};
+  return `<div class="jobov"><div class="jobin"><small class="jobk">${RANK[r.gy]||''} 경지</small><h2>새 갈래를 연다</h2>
+   <p class="sub">닫혀 있던 갈래 중 하나를 고른다. 고른 갈래의 무공을 배울 수 있게 된다.${r.jobQ>1?` (이번에 ${r.jobQ}번 연다)`:''}</p>
+   <div class="jobgrid">${r.jobOpts.map(card).join('')}</div><p class="sub">고르지 않은 갈래는 다음 경지에서 다시 나올 수 있다.</p></div></div>`}
+/* 시작: 청운검법(검법) · '타고난 무공' 둘 · 몸에 맞는 공격(처음 세팅)의 갈래만 연다. 처음 세팅의 보법·호신은 갈래를 열지 않는다 */
+startRun=(o=>function(){const sa=(meta.sarts||[]).slice();const x=o.apply(this,arguments);try{const r=run;r.open={sword:1};sa.concat((r.kit||[]).filter(k=>ARTS[k]&&!['step','def'].includes(ARTS[k].t))).forEach(k=>{if(ARTS[k])r.open[catOf(k)]=1});
+  r.jobQ=Math.min(r.gy||0,3);r.jobOpts=null;jobNext()}catch(_){}return x})(startRun);
+/* 경지가 오르면 열 기회 하나 */
+tryBreak=(o=>function(){const g0=run?run.gy:0;const x=o.apply(this,arguments);try{const r=run;if(r.open&&r.gy>g0&&closedCats().length){r.jobQ=(r.jobQ||0)+1;jobNext()}}catch(_){}return x})(tryBreak);
+/* 닫힌 갈래의 기본 무공은 배울 수 없다 */
+whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{if(x!=='이미 익혔다'&&ARTS[k]&&ARTS[k].base&&!catOpen(catOf(k)))return '닫힌 갈래 · 경지가 오를 때 열 수 있다'}catch(_){}return x})(whyNotBuy);
+/* 무공창 갈래 목록: 큰 그림 카드 2열 → 한 줄짜리 목록(12/5 '보기 안 좋고 힘들다') */
+catCard=function(c){const r=run,ks=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&!artGone(k)),got=ks.filter(knowArt).length,open=catOpen(c.k);
+  if(!open&&!got)return '';if(c.k==='my'&&!ks.length)return '';
+  const can=ks.filter(k=>(!whyNotBuy(k))||(knowArt(k)&&!whyNotLv(k))).length;
+  return `<button class="crow ${open?'':'shut'}" data-a="tcat" data-v="${c.k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+c.k,c.h)}">
+   <span class="crow-t"><b>${c.n}</b><small>${STATN[c.st][0]} ${r.stat[c.st]} · ${got} / ${ks.length} 익힘${open?'':' · 닫힌 갈래'}</small></span>
+   ${can?`<em class="crow-n">할 것 ${can}</em>`:''}<i class="crow-go">›</i></button>`};
+treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&run.open){const cl=closedCats();if(cl.length)return x+`<div class="box shutbox"><div class="lbl">닫힌 갈래 ${cl.length}</div><div class="shutrow">${cl.map(c=>`<span style="--c:${c.c}">${c.n}</span>`).join('')}</div><small>경지가 오를 때마다 하나를 골라 연다.${run.jobQ>0?' · 지금 열 수 있다':''}</small></div>`}}catch(_){}return x})(treeView);
+askGate=(o=>function(a,v){if(a==='jobpick'){const r=run;if(!r.jobOpts||!r.jobOpts.includes(v))return true;r.open[v]=1;r.jobQ=Math.max(0,(r.jobQ||1)-1);r.jobOpts=null;jobNext();
+    r.toast=`「${CATM[v].n}」 갈래가 열렸다. 무공창에서 배울 수 있다.`;try{sfx.level()}catch(_){}try{gong(.3,.2,150)}catch(_){}save();holdY=0;render();return true}
+  return o.apply(this,arguments)})(askGate);
+/* 거처로 돌아오면 고르는 화면을 띄운다 */
+render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(!showTitle&&r&&r.open&&r.jobQ>0&&r.jobOpts&&r.jobOpts.length&&r.view==='home'&&!r.cur&&r.enc==null){
+  const app=document.getElementById('app');if(app&&!app.querySelector('.jobov'))app.insertAdjacentHTML('beforeend',jobBox())}}catch(_){}return x})(render);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
