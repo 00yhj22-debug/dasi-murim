@@ -1510,7 +1510,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 17:45';
+const BUILD='12/05 17:48';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4803,6 +4803,15 @@ goPlace=(o=>function(p){const x=o.apply(this,arguments);try{const r=run;if(!r||r
   const k=ks[Math.floor(rnd()*ks.length)];r.jqDay=r.day;startEp('jq_'+k,'jq_'+k)}catch(_){}return x})(goPlace);
 /* 우연히 마주친 장면의 머리말은 '뜻밖의 만남' */
 render=(o=>function(){const x=o.apply(this,arguments);try{if(run&&run.view==='ep'&&run.ep&&/^jq_/.test(run.ep.id||'')){const ap=document.getElementById('app'),h=ap.innerHTML;if(h.includes('>오늘의 일<'))ap.innerHTML=h.replace('>오늘의 일<','>뜻밖의 만남<')}}catch(_){}return x})(render);
+
+/* ── 12/5 '몸이 기억해내서 무공 얻는거 없애 수련점을 얻는걸로' ──
+   회귀자 전용 무공('지난 생의 몸이 기억해 냈다')·마교 장로 손버릇('지난 생의 손버릇이 돌아왔다')은 무공 대신 수련점 +3 (한 번씩).
+   같은 무공을 인연·사람에게서 배우는 길은 그대로 둔다(이유 글로 구분). 예전 판(gy0 없음)은 그대로. */
+const MEM_WHY=/몸이 기억해 냈다|손버릇이 돌아왔다/;
+learnArt=(o=>function(k,why){try{const r=run;if(r&&r.gy0!=null&&MEM_WHY.test(why||'')){if(r.gy>r.gy0&&!knowArt(k)){r.memSp=r.memSp||{};if(!r.memSp[k]){r.memSp[k]=1;r.sp=(r.sp||0)+3;(r.celeb=r.celeb||[]).push({kind:'sp',n:3,why})}}return false}}catch(_){}return o.apply(this,arguments)})(learnArt);
+celebFx=(o=>function(list){if(!list||!list.length)return o.apply(this,arguments);const sp=list.filter(c=>c&&c.kind==='sp'),rest=list.filter(c=>!c||c.kind!=='sp');if(!sp.length)return o.apply(this,arguments);
+  const box=sp.map(c=>`<div class="memo celeb"><i>✦</i><div><p><b>수련점 +${c.n}</b></p><small>${c.why}. 무공을 배우거나 올리는 데 쓴다.</small></div></div>`).join('');
+  if(!rest.length){try{setTimeout(()=>{[5,7,9].forEach((q,i)=>pluck(PENT[q],i*.12,.1,1.4))},50)}catch(_){}return box}return o.call(this,rest)+box})(celebFx);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
