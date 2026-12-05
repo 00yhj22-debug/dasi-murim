@@ -1418,7 +1418,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 15:32';
+const BUILD='12/05 15:34';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4485,9 +4485,9 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
   const w=WHO[meta.draft],un=ORDER.filter(k=>meta.unlocked[k]).length,buff={money:'시작 은자 +25냥',gy:'경지 한 단계',calm:'의심 절반'}[meta.buff],g=meta.gender,lk=`pc_${g}_${meta.look}`;
   app.innerHTML=`<div class="page"><div class="hrow"><button class="tiny" data-a="backtitle">← 처음 화면</button><span class="lbl" style="flex:1">제 ${meta.runs+1} 회차 · 기억 ${memCount()}/${TOTAL}</span><button class="tiny on" data-a="font" data-v="">글씨 ${FONTS[meta.font].n}</button>${sndBtn()}</div>
    ${artBox(IMG[lk]?lk:(IMG['who_'+meta.draft]?'who_'+meta.draft:'fate'),'이번 생',w.n,w.h,'person')}<p class="line">${w.line}</p>
-   <div class="lbl">회귀자 고르기 · ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k],hd=['dw','mg','sl'].includes(k);return on?`<button class="rc rcb ${hd?'hid':''} ${meta.draft===k?'sel':''}" data-a="pickwho" data-v="${k}">${IMG['rc_'+k]?`<img class="rcimg" alt="" src="${IMG['rc_'+k]}">`:`<i class="seal">${x.n[0]}</i>`}<b>${x.n}</b>${hd?'<em>숨김</em>':''}</button>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
    <div class="seg3" style="grid-template-columns:1fr 1fr">${B('gender','m','남자','',g==='m'?'sel':'')}${B('gender','f','여자','',g==='f'?'sel':'')}</div>
    <div class="lbl">얼굴 고르기</div><div class="lookpick">${[0,1,2,3,4,5,6,7].filter(i=>IMG[`pc_${g}_${i}`]).map(i=>`<button class="lk ${meta.look===i?'sel':''}" data-a="picklook" data-v="${i}" aria-label="${LOOKS[g][i]}"><img alt="" src="${IMG[`pc_${g}_${i}`]}"></button>`).join('')}</div>
+   <div class="lbl">회귀자 고르기 · ${un}/8</div><div class="roster">${ORDER.map(k=>{const x=WHO[k],on=meta.unlocked[k],hd=['dw','mg','sl'].includes(k);return on?`<button class="rc rcb ${hd?'hid':''} ${meta.draft===k?'sel':''}" data-a="pickwho" data-v="${k}">${IMG['rc_'+k]?`<img class="rcimg" alt="" src="${IMG['rc_'+k]}">`:`<i class="seal">${x.n[0]}</i>`}<b>${x.n}</b>${hd?'<em>숨김</em>':''}</button>`:`<div class="rc"><i class="seal off">?</i><b style="color:var(--faint)">???</b></div>`}).join('')}</div>
 
    <dl class="kv"><dt>얼굴</dt><dd>${LOOKS[g][meta.look]}</dd><dt>지난 생</dt><dd>${w.prev}</dd><dt>이번 생</dt><dd>${w.now}</dd><dt>특징</dt><dd>${w.trait}</dd><dt>타고난 무공</dt><dd>${meta.sarts.map((k,i)=>`<span class="sart ${i===1&&START_RARE.includes(k)?'rare':''}" style="--c:${ARTS[k].c||'#e8b456'}">${ARTS[k].n}${i===1&&START_RARE.includes(k)?' <em>희귀</em>':''}</span>`).join('')}</dd>${buff?`<dt>계승</dt><dd style="color:var(--gold)">${buff}</dd>`:''}</dl>
    ${B('wake','',`${ro(w.n)} 깨어난다`,'','go')}${B('reroll','','타고난 무공 다시 뽑기',meta.rerolled?'다 썼다':'한 판에 한 번 쓸 수 있다','ghost',meta.rerolled)}
