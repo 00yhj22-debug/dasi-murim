@@ -1525,7 +1525,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 22:23';
+const BUILD='12/05 22:31';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2455,7 +2455,7 @@ const artImg2=k=>{const fk=fuseKey(k);if(fk&&IMG[fk])return null;const s=mySrcOf
 const artPic=(k,cls)=>{const a=artImg(k);if(!a)return '';const b=artImg2(k),two=b&&b!==a;return `<img ${cls?`class="${cls}"`:''} alt="" src="${IMG[a]}"${two?'':artImgSt(k)}>${two?`<img class="${cls?cls+' ':''}mix2" alt="" src="${IMG[b]}"><i class="mixseam"></i>`:''}`};
 /* 제 그림이 아직 없는 초식은 갈래 그림을 초식마다 다르게 비틀어 쓴다(뒤집기·잘라 보기·빛깔) — 같은 그림이 겹쳐 보이지 않게 */
 const artImgSt=k=>{if(IMG['art_'+k])return '';{const fk=fuseKey(k);if(fk&&IMG[fk])return ''}let h=2166136261;for(const ch of k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h>>>=0;const fl=h%2?-1:1,z=1.2+(h>>>1)%4*.1,x=20+(h>>>3)%7*10,y=20+(h>>>6)%7*10,hu=((h>>>9)%9-4)*9,sat=.85+(h>>>13)%5*.1;
-  return ` style="scale:${(fl*z).toFixed(2)} ${z.toFixed(2)};transform-origin:${x}% ${y}%;object-position:${x}% ${y}%;filter:hue-rotate(${hu}deg) saturate(${sat.toFixed(2)})"`};
+  return ` style="scale:${(fl*z).toFixed(2)} ${z.toFixed(2)};transform-origin:${fl<0?50:x}% ${y}%;object-position:${x}% ${y}%;filter:hue-rotate(${hu}deg) saturate(${sat.toFixed(2)})"`};
 const artImgOwn=k=>!!IMG['art_'+k];
 
 /* ═════════ 타고난 무공 (태어날 때 무작위 둘) ═════════ */
