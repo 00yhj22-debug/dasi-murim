@@ -510,6 +510,8 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .shutbox{gap:6px}.shutrow{display:flex;flex-wrap:wrap;gap:6px}.shutrow span{font-size:13px;padding:5px 10px;border-radius:99px;border:1px dashed color-mix(in srgb,var(--c) 40%,#4a3e30);color:#8f8170;background:rgba(0,0,0,.25)}
 .shutbox small{color:#a8987c}
 .jobgrid .ccard .cc-cap,.jobgrid .ccard .cc-cap *{text-align:left!important;justify-content:flex-start}.jobgrid .ccard .cc-cap b{font-size:24px!important;line-height:1.2}.jobgrid .ccard .cc-cap small{display:block;font-size:13.5px!important;color:#e8d6b0!important}
+.jobgrid .ccard .cc-cap .jobq{display:block;margin-top:4px;font-size:13px;color:var(--gold)!important}
+.jqnow{margin:2px 0 0;font-size:13.5px;color:#f0dcae;padding:8px 10px;border-radius:10px;background:rgba(232,180,86,.1);border:1px solid rgba(232,180,86,.35)}
 @keyframes jobIn{from{opacity:0}to{opacity:1}}
 .adph{position:fixed;inset:0;z-index:9999;background:rgba(5,4,3,.94);display:flex;align-items:center;justify-content:center}
 .adph-in{width:min(86vw,360px);aspect-ratio:9/12;border:1px dashed rgba(232,199,122,.5);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f6eddf;text-align:center;position:relative}
@@ -1439,7 +1441,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:12';
+const BUILD='12/05 16:16';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4390,15 +4392,15 @@ const JOB_N=3;
 const catOpen=k=>!run||!run.open||k==='mind'||k==='my'||!!run.open[k];
 const closedCats=()=>CATS.filter(c=>!catOpen(c.k));
 function jobOptions(){const r=run,who=WHO_STAT[r.who]||{};
-  return closedCats().map(c=>({k:c.k,s:(r.stat[c.st]||0)+(who[c.st]||0)*2+rnd()*3})).sort((a,b)=>b.s-a.s).slice(0,JOB_N).map(x=>x.k)}
+  return closedCats().filter(c=>c.k!==r.jobQuest&&JQ[c.k]).map(c=>({k:c.k,s:(r.stat[c.st]||0)+(who[c.st]||0)*2+rnd()*3})).sort((a,b)=>b.s-a.s).slice(0,JOB_N).map(x=>x.k)}
 function jobNext(){const r=run;if(!r||!r.open)return;if(!(r.jobQ>0)||!closedCats().length){r.jobQ=0;r.jobOpts=null;return}
   if(!r.jobOpts||!r.jobOpts.length)r.jobOpts=jobOptions()}
 function jobBox(){const r=run,who=WHO_STAT[r.who]||{},top=Object.keys(who).sort((a,b)=>who[b]-who[a])[0];
   const card=k=>{const c=CATM[k],ks=Object.keys(ARTS).filter(x=>catOf(x)===k&&!artGone(x)),fit=c.st===top;
     return `<button class="ccard jobcard" data-a="jobpick" data-v="${k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+k,c.h)}">
-     <span class="cc-cap"><b>${c.n}${fit?'<em class="jobfit">나에게 어울림</em>':''}</b><small>${jo(STATN[c.st][0],'으로','로')} 쓴다 (지금 ${r.stat[c.st]}) · 무공 ${ks.length}개</small><span class="cc-d">${c.d}</span></span></button>`};
+     <span class="cc-cap"><b>${c.n}${fit?'<em class="jobfit">나에게 어울림</em>':''}</b><small>${jo(STATN[c.st][0],'으로','로')} 쓴다 (지금 ${r.stat[c.st]}) · 무공 ${ks.length}개</small><span class="cc-d">${c.d}</span>${JQ[k]?`<span class="jobq">퀘스트 · ${PL[JQ[k].p].n}의 ${JQ[k].who}</span>`:''}</span></button>`};
   return `<div class="jobov"><div class="jobin"><small class="jobk">${RANK[r.gy]||''} 경지</small><h2>새 갈래를 연다</h2>
-   <p class="sub">닫혀 있던 갈래 중 하나를 고른다. 고른 갈래의 무공을 배울 수 있게 된다.${r.jobQ>1?` (이번에 ${r.jobQ}번 연다)`:''}</p>
+   <p class="sub">닫혀 있던 갈래 중 하나를 고른다. 그 갈래를 가르쳐 줄 사람을 찾아가는 퀘스트가 생기고, 깨면 갈래가 열린다.</p>
    <div class="jobgrid">${r.jobOpts.map(card).join('')}</div><p class="sub">고르지 않은 갈래는 다음 경지에서 다시 나올 수 있다.</p></div></div>`}
 /* 시작: 청운검법(검법) · '타고난 무공' 둘 · 몸에 맞는 공격(처음 세팅)의 갈래만 연다. 처음 세팅의 보법·호신은 갈래를 열지 않는다 */
 startRun=(o=>function(){const sa=(meta.sarts||[]).slice();const x=o.apply(this,arguments);try{const r=run;r.open={sword:1};sa.concat((r.kit||[]).filter(k=>ARTS[k]&&!['step','def'].includes(ARTS[k].t))).forEach(k=>{if(ARTS[k])r.open[catOf(k)]=1});
@@ -4406,7 +4408,7 @@ startRun=(o=>function(){const sa=(meta.sarts||[]).slice();const x=o.apply(this,a
 /* 경지가 오르면 열 기회 하나 */
 tryBreak=(o=>function(){const g0=run?run.gy:0;const x=o.apply(this,arguments);try{const r=run;if(r.open&&r.gy>g0&&closedCats().length){r.jobQ=(r.jobQ||0)+1;jobNext()}}catch(_){}return x})(tryBreak);
 /* 닫힌 갈래의 기본 무공은 배울 수 없다 */
-whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{if(x!=='이미 익혔다'&&ARTS[k]&&ARTS[k].base&&!catOpen(catOf(k)))return '닫힌 갈래 · 경지가 오를 때 열 수 있다'}catch(_){}return x})(whyNotBuy);
+whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{if(x!=='이미 익혔다'&&ARTS[k]&&ARTS[k].base&&!catOpen(catOf(k)))return run.jobQuest===catOf(k)?'퀘스트를 깨면 열린다':'닫힌 갈래 · 경지가 오르면 퀘스트로 연다'}catch(_){}return x})(whyNotBuy);
 /* 무공창 갈래 목록: 큰 그림 카드 2열 → 한 줄짜리 목록(12/5 '보기 안 좋고 힘들다') */
 catCard=function(c){const r=run,ks=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&!artGone(k)),got=ks.filter(knowArt).length,open=catOpen(c.k);
   if(!open&&!got)return '';if(c.k==='my'&&!ks.length)return '';
@@ -4414,17 +4416,87 @@ catCard=function(c){const r=run,ks=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&!
   return `<button class="crow ${open?'':'shut'}" data-a="tcat" data-v="${c.k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+c.k,c.h)}">
    <span class="crow-t"><b>${c.n}</b><small>${STATN[c.st][0]} ${r.stat[c.st]} · ${got} / ${ks.length} 익힘${open?'':' · 닫힌 갈래'}</small></span>
    ${can?`<em class="crow-n">할 것 ${can}</em>`:''}<i class="crow-go">›</i></button>`};
-treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&run.open){const cl=closedCats();if(cl.length)return x+`<div class="box shutbox"><div class="lbl">닫힌 갈래 ${cl.length}</div><div class="shutrow">${cl.map(c=>`<span style="--c:${c.c}">${c.n}</span>`).join('')}</div><small>경지가 오를 때마다 하나를 골라 연다.${run.jobQ>0?' · 지금 열 수 있다':''}</small></div>`}}catch(_){}return x})(treeView);
-askGate=(o=>function(a,v){if(a==='jobpick'){const r=run;if(!r.jobOpts||!r.jobOpts.includes(v))return true;r.open[v]=1;r.jobQ=Math.max(0,(r.jobQ||1)-1);r.jobOpts=null;jobNext();
-    r.toast=`「${CATM[v].n}」 갈래가 열렸다. 무공창에서 배울 수 있다.`;try{sfx.level()}catch(_){}try{gong(.3,.2,150)}catch(_){}save();holdY=0;render();return true}
+treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&run.open){const cl=closedCats();if(cl.length)return x+`<div class="box shutbox"><div class="lbl">닫힌 갈래 ${cl.length}</div><div class="shutrow">${cl.map(c=>`<span style="--c:${c.c}">${c.n}</span>`).join('')}</div>${run.jobQuest&&JQ[run.jobQuest]?`<p class="jqnow">진행 중 퀘스트 · <b>${CATM[run.jobQuest].n}</b> — ${PL[JQ[run.jobQuest].p].n}에 가서 ${JQ[run.jobQuest].who}${joP(JQ[run.jobQuest].who,'을','를')} 찾는다</p>`:''}<small>경지가 오를 때마다 하나를 골라 퀘스트를 받는다. 퀘스트를 깨면 열린다.</small></div>`}}catch(_){}return x})(treeView);
+askGate=(o=>function(a,v){if(a==='jobpick'){const r=run;if(!r.jobOpts||!r.jobOpts.includes(v))return true;r.jobQuest=v;r.jobQ=Math.max(0,(r.jobQ||1)-1);r.jobOpts=null;
+    r.toast=`「${CATM[v].n}」 퀘스트를 받았다 — ${PL[JQ[v].p].n}에 가서 ${JQ[v].who}${joP(JQ[v].who,'을','를')} 찾는다.`;try{sfx.level()}catch(_){}try{gong(.3,.2,150)}catch(_){}save();holdY=0;render();return true}
   return o.apply(this,arguments)})(askGate);
 /* 거처로 돌아오면 고르는 화면을 띄운다 */
-render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(!showTitle&&r&&r.open&&r.jobQ>0&&r.jobOpts&&r.jobOpts.length&&r.view==='home'&&!r.cur&&r.enc==null){
+render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(!showTitle&&r&&r.open&&!r.jobQuest&&r.jobQ>0&&r.jobOpts&&r.jobOpts.length&&r.view==='home'&&!r.cur&&r.enc==null){
   const app=document.getElementById('app');if(app&&!app.querySelector('.jobov')&&!app.querySelector('[data-a="guideok"]')&&!app.querySelector('.loading'))app.insertAdjacentHTML('beforeend',jobBox())}}catch(_){}return x})(render);
 /* 12/5 '지금 해 볼 만한 것' 상자 뺌 · 스탯 칸 아래에 '1 올리면 무엇이 좋아지나'를 한 줄씩 */
 recBox=function(){return ''};
 const STAT_GOOD={str:'기혈 +4 · 도법·권장·호신 위력 +3%',agi:'피하기 +1.2% · 검법·보법 위력 +3%',wis:'수련 효과 +8% · 심법·의술 위력 +3%',yin:'빙공·독 위력 +3% · 얼리기·중독 +1%',yang:'화공 위력 +3% · 싸우는 중 매 합 기혈 회복 +0.4%'};
 statPanel=(o=>function(){const h=o.apply(this,arguments);try{return h.replace('<details class="help">',`<div class="statgood"><div class="sg-h">1 올리면</div>${STATK.map(s=>`<p><b>${STATN[s][0]}</b><span>${STAT_GOOD[s]}</span></p>`).join('')}<small>그 갈래 무공을 배우고 올릴 때도 이 스탯이 있어야 한다.</small></div><details class="help">`)}catch(_){return h}})(statPanel);
+/* 퀘스트: 장소 할 일 맨 위 · 장소 카드 표시 · 깨면 갈래 열기 */
+placeActs=(o=>function(p){const L=o.apply(this,arguments);try{const r=run,k=r.jobQuest;if(k&&JQ[k]&&JQ[k].p===p&&Array.isArray(L))L.unshift({id:'jq_'+k,n:`갈래 퀘스트 · ${JQ[k].t}`,m:`이기거나 시험을 넘기거나 사정을 풀어 주면 「${CATM[k].n}」 갈래가 열린다`,cls:'known'})}catch(_){}return L})(placeActs);
+placeCard=(o=>function(p){const h=o.apply(this,arguments);try{const k=run.jobQuest;if(k&&JQ[k]&&JQ[k].p===p)return h.replace('<div class="pinfo">',`<div class="pinfo"><p class="tg2 td">갈래 퀘스트 · ${CATM[k].n}</p>`)}catch(_){}return h})(placeCard);
+epEff=(o=>function(e){const x=o.apply(this,arguments);try{const r=run;if(e&&e.job&&r.open&&!r.open[e.job]){r.open[e.job]=1;if(r.jobQuest===e.job)r.jobQuest=null;jobNext();try{r.ep&&r.ep.gain&&r.ep.gain.push(`「${CATM[e.job].n}」 갈래가 열렸다`)}catch(_){}try{sfx.level()}catch(_){}}}catch(_){}return x})(epEff);
+
+/* ── 12/5 갈래 여는 퀘스트 ──
+   경지가 올라 갈래를 고르면, 그 갈래를 가르쳐 줄 사람을 찾아가는 퀘스트가 생긴다.
+   싸워 이기거나 · 스탯으로 시험을 넘기거나 · 돈으로 사정을 풀어 주면 갈래가 열린다. 실패하면 다른 날 다시 간다.
+   ep.e.job = 열 갈래 (epEff 에서 처리, murim_job.js) */
+const JQ={
+ blade:{p:'smithy',who:'외팔 도객',t:'외팔 도객의 칼'},
+ fist:{p:'bridge',who:'술 취한 늙은 거지',t:'다리 밑 늙은 거지의 주먹'},
+ step:{p:'ferry',who:'장대 든 뱃사공',t:'물 위를 걷는 뱃사공'},
+ guard:{p:'sect',who:'돌부처 사숙',t:'뒷방 사숙의 쇠몸'},
+ ice:{p:'hill',who:'얼음 굴 노파',t:'뒷산 얼음 굴의 노파'},
+ fire:{p:'inn',who:'불 다루는 숙수',t:'객잔 부엌의 불'},
+ poison:{p:'market',who:'장터 약장수',t:'약장수의 바늘'}};
+const jqEnd=k=>[{if:r=>!!(r.open&&r.open[k]),n:[['',`「${CATM[k].n}」 갈래가 열렸다. 무공창에서 이 갈래의 무공을 배울 수 있다.`]]},
+  {if:r=>!(r.open&&r.open[k]),n:[['','오늘은 여기까지다. 다른 날 다시 찾아오자.']]}];
+Object.assign(EPS,{
+ jq_blade:{t:'외팔 도객의 칼',img:'smithy',beats:[
+  {n:[['','대장간 구석, 한 팔뿐인 사내가 자기 키만 한 칼을 갈고 있었다.'],['외팔 도객','칼을 배우겠다고? 검 쓰는 놈들은 칼을 우습게 알지.'],['외팔 도객','도(刀)는 가르는 게 아니다. 내리찍는 거다. 막아도 소용없게.']]},
+  {c:'도객에게 어떻게 가르침을 받을까?',o:[
+   {l:'"한 수 받아 보겠습니다."',duel:{lv:'gy',n:'외팔 도객',hz:'刀'},win:{n:[['외팔 도객','…한 팔로는 이제 무리구나. 좋다, 가르쳐 주마.']],e:{job:'blade',f:2}},lose:{n:[['외팔 도객','칼끝이 가볍다. 근력부터 길러 오너라.']],e:{}}},
+   {l:'모루 앞에서 무거운 칼을 백 번 내리찍는다',need:{str:6},ok:{n:[['','아흔아홉 번째에 팔이 떨렸다. 백 번째, 모루가 갈라졌다.'],['외팔 도객','…됐다. 내일부터 나와라.']],e:{job:'blade'}},ng:{n:[['','쉰 번을 못 넘기고 칼을 떨어뜨렸다.'],['외팔 도객','그 팔로는 아직이다.']],e:{}}},
+   {l:'밀린 쇳값 60냥을 대신 갚아 준다',cost:60,ok:{n:[['','도객이 한참 돈주머니를 보다가 고개를 끄덕였다.'],['외팔 도객','빚은 갚는다. 내가 아는 칼로.']],e:{job:'blade'}}}]},
+  ...jqEnd('blade')]},
+ jq_fist:{t:'다리 밑 늙은 거지의 주먹',img:'bridge',beats:[
+  {n:[['','다리 밑, 술에 취한 늙은 거지가 기둥을 툭툭 치고 있었다. 칠 때마다 다리가 울렸다.'],['늙은 거지','주먹이 궁금하냐? 주먹은 몸이 곧 무기란 걸 아는 데서 시작한다.']]},
+  {c:'늙은 거지에게 어떻게 배울까?',o:[
+   {l:'"한 판 붙어 주십시오."',duel:{lv:'gy',n:'술 취한 늙은 거지',hz:'拳'},win:{n:[['늙은 거지','끄윽. 이 늙은이를 눕히다니. 좋다, 가르쳐 주마.']],e:{job:'fist',f:2}},lose:{n:[['늙은 거지','비틀거리는 주먹도 못 피하면서. 다시 와라.']],e:{}}},
+   {l:'맨주먹으로 다리 기둥을 친다',need:{str:6},ok:{n:[['','손등이 터졌다. 그래도 다리가 한 번 울렸다.'],['늙은 거지','허허, 그 울림이면 됐다.']],e:{job:'fist'}},ng:{n:[['','기둥은 꿈쩍도 안 했다. 손만 퉁퉁 부었다.']],e:{}}},
+   {l:'술 한 동이와 국밥을 산다 (40냥)',cost:40,ok:{n:[['','늙은 거지가 국밥 세 그릇을 비우고 트림을 했다.'],['늙은 거지','배부르니 가르칠 맛이 나는구나.']],e:{job:'fist'}}}]},
+  ...jqEnd('fist')]},
+ jq_step:{t:'물 위를 걷는 뱃사공',img:'river',beats:[
+  {n:[['','나루의 늙은 뱃사공은 흔들리는 뱃전 위를 땅처럼 걸었다.'],['뱃사공','발이 땅만 믿으면 느리다. 물도 바람도 디딜 데가 된다.']]},
+  {c:'뱃사공에게 어떻게 배울까?',o:[
+   {l:'"장대를 피해 보겠습니다."',duel:{lv:'gy',n:'장대 든 뱃사공',hz:'步'},win:{n:[['뱃사공','장대 끝이 한 번도 안 닿았군. 됐다.']],e:{job:'step',f:2}},lose:{n:[['','물에 세 번 빠졌다.'],['뱃사공','발이 무겁다. 더 가볍게 하고 와라.']],e:{}}},
+   {l:'강에 박힌 말뚝을 밟고 건넌다',need:{agi:6},ok:{n:[['','열두 개의 말뚝. 마지막 하나는 발끝만 스쳤다. 건넜다.'],['뱃사공','허, 젖지도 않았군.']],e:{job:'step'}},ng:{n:[['','여섯 번째 말뚝에서 미끄러졌다. 강물이 차다.']],e:{}}},
+   {l:'열흘치 뱃삯 40냥을 미리 낸다',cost:40,ok:{n:[['뱃사공','손님이면 태워 줘야지. 배 위에서 서는 법부터 가르쳐 주마.']],e:{job:'step'}}}]},
+  ...jqEnd('step')]},
+ jq_guard:{t:'뒷방 사숙의 쇠몸',img:'gate',beats:[
+  {n:[['','청운문 뒷방에 오래 앓아누운 사숙이 있다. 젊은 날엔 칼이 몸에 박히지 않았다고 한다.'],['사숙','몸을 굳히는 건 숨을 굳히는 거다. 맞을 때 숨을 멈추지 마라.']]},
+  {c:'사숙에게 어떻게 배울까?',o:[
+   {l:'"제 주먹을 받아 주십시오."',duel:{lv:'gy',n:'돌부처 사숙',hz:'護'},win:{n:[['사숙','허허. 내 몸에 금이 가는구나. 이제 네 차례다.']],e:{job:'guard',f:2}},lose:{n:[['','사숙은 한 걸음도 안 물러났다. 내 주먹만 아팠다.']],e:{}}},
+   {l:'폭포 아래서 반나절을 버틴다',need:{str:6},ok:{n:[['','물줄기가 바위처럼 어깨를 때렸다. 해가 기울 때까지 버텼다.'],['사숙','몸이 먼저 알았구나. 가르쳐 주마.']],e:{job:'guard'}},ng:{n:[['','한 시진도 못 버티고 물살에 휩쓸렸다.']],e:{}}},
+   {l:'사숙의 약값 50냥을 대 드린다',cost:50,ok:{n:[['','약 냄새가 뒷방에 가득 찼다. 사숙이 오랜만에 일어나 앉았다.'],['사숙','은혜는 몸으로 갚으마.']],e:{job:'guard'}}}]},
+  ...jqEnd('guard')]},
+ jq_ice:{t:'뒷산 얼음 굴의 노파',img:'herbs',beats:[
+  {n:[['','한여름에도 서리가 끼는 뒷산 굴. 그 안에 머리가 하얗게 센 노파가 살았다.'],['노파','찬 기운은 사람을 얼리기 전에 먼저 나를 얼린다. 그래도 배우겠느냐?']]},
+  {c:'노파에게 어떻게 배울까?',o:[
+   {l:'"한 수 겨뤄 주십시오."',duel:{lv:'gy',n:'얼음 굴 노파',hz:'冰'},win:{n:[['노파','추위를 이겨 냈구나. 그럼 다룰 수도 있겠지.']],e:{job:'ice',f:2}},lose:{n:[['','손끝부터 얼어붙었다. 굴 밖으로 기어 나왔다.']],e:{}}},
+   {l:'얼음물 속에서 운기를 한다',need:{yin:6},ok:{n:[['','숨이 하얗게 얼었다. 그런데 몸속 기운은 오히려 고요해졌다.'],['노파','됐다. 너는 찬 기운과 맞는 몸이다.']],e:{job:'ice'}},ng:{n:[['','이가 딱딱 부딪쳤다. 오래 못 버텼다.']],e:{}}},
+   {l:'굴에 쌓아 둘 땔감과 약초를 사 온다 (50냥)',cost:50,ok:{n:[['노파','이 늙은이 겨울 걱정을 덜어 주는구나. 앉거라.']],e:{job:'ice'}}}]},
+  ...jqEnd('ice')]},
+ jq_fire:{t:'객잔 부엌의 불',img:'inn',beats:[
+  {n:[['','객잔 숙수는 맨손으로 솥뚜껑을 들었다. 아궁이 불이 그의 손짓을 따라 일렁였다.'],['숙수','불은 겁내면 문다. 다룰 줄 알면 따라온다.']]},
+  {c:'숙수에게 어떻게 배울까?',o:[
+   {l:'"뒷마당에서 한 판 겨뤄 주십시오."',duel:{lv:'gy',n:'불 다루는 숙수',hz:'火'},win:{n:[['숙수','앞치마가 다 탔네. 좋아, 불 쓰는 법 알려 주지.']],e:{job:'fire',f:2}},lose:{n:[['','소매에 불이 붙었다. 물동이를 뒤집어썼다.']],e:{}}},
+   {l:'아궁이 앞에서 하루 종일 불을 지킨다',need:{yang:6},ok:{n:[['','땀이 마르고 또 났다. 해 질 녘, 손을 대자 불길이 한 번 크게 일었다.'],['숙수','불이 너를 알아봤군.']],e:{job:'fire'}},ng:{n:[['','점심도 못 넘기고 쓰러졌다. 숙수가 찬물을 끼얹었다.']],e:{}}},
+   {l:'부엌 일손이 모자란 사흘치 품삯 50냥을 낸다',cost:50,ok:{n:[['숙수','일손 걱정이 줄었으니, 그 시간에 너를 가르치지.']],e:{job:'fire'}}}]},
+  ...jqEnd('fire')]},
+ jq_poison:{t:'약장수의 바늘',img:'market',beats:[
+  {n:[['','장터 약장수는 약을 팔면서 손가락 사이로 바늘을 굴렸다. 파리가 바늘에 꿰여 떨어졌다.'],['약장수','약과 독은 한 끗 차이야. 바늘은 그 한 끗을 옮기는 거고.']]},
+  {c:'약장수에게 어떻게 배울까?',o:[
+   {l:'"바늘을 피해 보겠습니다."',duel:{lv:'gy',n:'장터 약장수',hz:'毒'},win:{n:[['약장수','바늘 다섯 개를 다 피하다니. 좋아, 손님 말고 제자로 받지.']],e:{job:'poison',f:2}},lose:{n:[['','팔이 저려 왔다. 약장수가 해독약을 내밀었다.'],['약장수','공짜는 이번뿐이야.']],e:{}}},
+   {l:'약초 서른 가지 중 독초를 가려낸다',need:{yin:6},ok:{n:[['','냄새와 잎맥으로 일곱 가지를 골라냈다. 하나도 틀리지 않았다.'],['약장수','눈이 좋군. 가르쳐 볼 만하다.']],e:{job:'poison'}},ng:{n:[['','두 개를 틀렸다. 하나는 혀끝이 아직도 얼얼하다.']],e:{}}},
+   {l:'약상자를 통째로 산다 (50냥)',cost:50,ok:{n:[['약장수','큰손이시네. 덤으로 바늘 쥐는 법도 알려 드리지.']],e:{job:'poison'}}}]},
+  ...jqEnd('poison')]}
+});
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
