@@ -1441,7 +1441,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:16';
+const BUILD='12/05 16:18';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4431,6 +4431,7 @@ statPanel=(o=>function(){const h=o.apply(this,arguments);try{return h.replace('<
 placeActs=(o=>function(p){const L=o.apply(this,arguments);try{const r=run,k=r.jobQuest;if(k&&JQ[k]&&JQ[k].p===p&&Array.isArray(L))L.unshift({id:'jq_'+k,n:`갈래 퀘스트 · ${JQ[k].t}`,m:`이기거나 시험을 넘기거나 사정을 풀어 주면 「${CATM[k].n}」 갈래가 열린다`,cls:'known'})}catch(_){}return L})(placeActs);
 placeCard=(o=>function(p){const h=o.apply(this,arguments);try{const k=run.jobQuest;if(k&&JQ[k]&&JQ[k].p===p)return h.replace('<div class="pinfo">',`<div class="pinfo"><p class="tg2 td">갈래 퀘스트 · ${CATM[k].n}</p>`)}catch(_){}return h})(placeCard);
 epEff=(o=>function(e){const x=o.apply(this,arguments);try{const r=run;if(e&&e.job&&r.open&&!r.open[e.job]){r.open[e.job]=1;if(r.jobQuest===e.job)r.jobQuest=null;jobNext();try{r.ep&&r.ep.gain&&r.ep.gain.push(`「${CATM[e.job].n}」 갈래가 열렸다`)}catch(_){}try{sfx.level()}catch(_){}}}catch(_){}return x})(epEff);
+tile=(o=>function(p){const h=o.apply(this,arguments);try{const k=run.jobQuest;if(k&&JQ[k]&&JQ[k].p===p)return h.replace('<span class="mk">','<span class="mk"><span class="dot td">퀘스트</span>')}catch(_){}return h})(tile);
 
 /* ── 12/5 갈래 여는 퀘스트 ──
    경지가 올라 갈래를 고르면, 그 갈래를 가르쳐 줄 사람을 찾아가는 퀘스트가 생긴다.
