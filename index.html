@@ -597,7 +597,7 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 @keyframes eqPulse{50%{box-shadow:0 0 0 2px rgba(232,180,86,.55)}}@media (prefers-reduced-motion:reduce){.mabox.swapping .mt:not(.off) .mt-box{animation:none;box-shadow:0 0 0 2px rgba(232,180,86,.55)}}
 .unlbox .ma-r{align-items:center}.unlbox .ma-t{flex:1 1 auto;min-width:0}.unlbox .ma-t small{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}.unlbox .ar-tag{flex:0 0 auto}
 .mtw{position:relative;min-width:0}.mtw>.mt{width:100%}
-.mt-fav{position:absolute;top:4px;right:4px;z-index:2;width:26px!important;height:26px;min-height:0!important;margin:0!important;padding:0!important;display:grid;place-items:center;border:0!important;box-shadow:none!important;border-radius:50%;background:rgba(12,9,6,.62)!important;font-size:15px;line-height:1;color:rgba(243,230,200,.85);cursor:pointer}.mt-fav::before,.mt-fav::after{display:none!important}
+.mt-fav{position:absolute;top:4px;right:4px;z-index:2;width:26px!important;height:26px;min-height:0!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center;letter-spacing:0;border:0!important;box-shadow:none!important;border-radius:50%;background:rgba(12,9,6,.62)!important;font-size:15px;line-height:1;color:rgba(243,230,200,.85);cursor:pointer}.mt-fav::before,.mt-fav::after{display:none!important}
 .mt-fav.on{color:#ffd36a;text-shadow:0 1px 3px #000,0 0 8px rgba(255,200,90,.6)}
 .mt-fav:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .dcats button[data-v="fav"] i{color:#ffd36a}
@@ -1525,7 +1525,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 22:06';
+const BUILD='12/05 22:23';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4976,6 +4976,14 @@ askGate=(o=>function(a,v){
   if(a==='fav'&&run&&ARTS[v]){const r=run;r.fav=r.fav||{};if(r.fav[v])delete r.fav[v];else r.fav[v]=1;r.toast=r.fav[v]?`「${ARTS[v].n}」 즐겨찾기 — 대결에서 맨 앞 묶음에 나온다.`:`「${ARTS[v].n}」 즐겨찾기를 껐다.`;try{pluck(PENT[r.fav[v]?9:5],0,.07)}catch(_){}save();try{holdY=1}catch(_){}render();return true}
   if((a==='dcat'||a==='ddcat')&&run&&run.duel)run.duel.favPick=run.duel.turn;
   return o.apply(this,arguments)})(askGate);
+
+/* ── 12/5 '절정으로 시작하는데 수련점이 너무 적다' ──
+   시작 수련점이 경지와 상관없이 3점이었다(삼류부터 오르면 경지마다 +4를 받는데, 높게 시작하면 그걸 못 받음).
+   이제 무공도 모두 수련점으로 배우니, 시작 경지 한 단계마다 +6점(이류 9 · 일류 15 · 절정 21 · 초절정 27).
+   이미 하고 있는 판도 한 번 채워 준다. */
+const SP_PER_GY=6;
+startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.spBoost){const g=r.gy0!=null?r.gy0:(r.gy||0);r.sp=(r.sp||0)+SP_PER_GY*g;r.spBoost=1;save()}}catch(_){}return x})(startRun);
+render=(o=>function(){try{const r=run;if(r&&!r.over&&!r.spBoost&&r.gy0!=null){r.spBoost=1;const n=SP_PER_GY*r.gy0;if(n>0){r.sp=(r.sp||0)+n;r.toast=`${RANK[r.gy0]}로 시작한 몫 — 수련점 +${n}. 무공창에서 배우고 올린다.`}save()}}catch(_){}return o.apply(this,arguments)})(render);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
