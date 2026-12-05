@@ -528,6 +528,38 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .adph-in{width:min(86vw,360px);aspect-ratio:9/12;border:1px dashed rgba(232,199,122,.5);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f6eddf;text-align:center;position:relative}
 .adph-in small{position:absolute;top:10px;left:12px;font-size:11px;color:#000;background:#e8c77a;padding:1px 6px;border-radius:4px}
 .adph-in b{font-size:24px}.adph-in p{color:var(--faint);font-size:13px;margin:0}.adph-n{font-style:normal;font-size:40px;font-weight:800;color:#e8c77a}
+/* ── 12/5 전체 화면 점검 ── */
+.tlogo small{font-size:14px!important;letter-spacing:.16em!important}
+.menu-h .tiny{min-height:40px;padding:8px 16px!important;font-size:14px!important;border:1px solid var(--line);border-radius:999px}
+.fontpick{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.fontpick button{flex:1 1 30%;flex-direction:column;gap:2px;min-height:64px;padding:8px 4px;margin:0}
+.fontpick button b{font-size:22px;line-height:1.15;font-weight:400;color:#f3e6cc}.fontpick button small{font-family:"Noto Sans KR",sans-serif!important;font-size:12.5px!important;color:var(--dim)!important;margin:0!important}
+.fontpick button.sel b{color:var(--gold)}
+.credit{font-size:12px!important;color:var(--faint)!important;margin:10px 0 0;line-height:1.5}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px;margin:0}
+details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:'▾';font-size:15px;color:var(--gold);transition:transform .2s;margin-left:8px}
+details.fold[open]>summary::after{transform:rotate(180deg)}details.fold[open]>summary{margin-bottom:8px}
+details.fold.more{margin-top:4px}details.fold.more>summary{font-size:14px;color:var(--gold);padding:6px 2px;letter-spacing:0}
+.slotface{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid rgba(232,180,86,.45)}.slotface.off{filter:grayscale(1) brightness(.6)}
+img.face{width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid rgba(232,180,86,.4);background:#1a1410}
+.rc img.face{width:46px;height:46px;margin:0 auto}img.face.sm{width:30px;height:30px;flex-basis:30px}
+.pseals{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tiny{position:relative}.tiny::after{content:'';position:absolute;inset:-8px -4px}
+.hrow .tiny{min-height:36px;padding:7px 12px!important;font-size:13.5px!important;border:1px solid var(--line);border-radius:999px}
+.tiny[data-a="sleep"]{font-size:13.5px!important;padding:6px 12px!important;border:1px solid rgba(232,180,86,.5)!important;border-radius:999px;color:#f0dcae!important}
+.tiny[data-a="pchg"]{font-size:13px!important;padding:6px 12px!important;border:1px solid var(--line)!important;border-radius:999px}
+footer.foot:has(>.tabs){position:sticky;bottom:0;z-index:20;margin-top:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(17,13,10,0),rgba(17,13,10,.96) 26%)}
+.cbgrid{grid-template-columns:1fr!important}.cb{min-height:0!important;padding:12px 14px!important}.cbg em{font-size:12.5px!important}
+.art:not(.short):not(.person):not(.mini){max-height:36vh}
+button.stk{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;text-align:left!important}
+button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-align:left!important;max-width:100%}
+.ma-r .ar-tag{flex:0 0 auto;font-style:normal;font-size:12px;padding:3px 8px;border-radius:99px;background:rgba(232,180,86,.16);color:var(--gold);white-space:nowrap}
+.treel .ma-t small{white-space:normal;line-height:1.35}.tl-hid{margin:6px 0 0;font-size:13.5px}
+.rc small,.ladder small,.mtable small,.dcats button small,.rcb em,.tile .tn small,.ma-lv small{font-size:12px!important}
+.story .th,.story .inner u,.vsbar small,.sk small,.dcol button small,.cathead button small,.grainbox .grow-r button small,.ma-f,.tg,.more,.statbox .st small,.statbox .st em,.tipbox small,.gchips em,.slot b em,.dside small,.dan .c small,.mgseq i small,.catgrid .ccard .cc-can,.sart em,.ldtip b{font-size:12.5px!important}
+.dcats button small{opacity:.85}
+.sense{padding-top:10px!important}
+.dcol button>small{margin:0 auto!important;text-align:center!important}
+.vowc em,.vowc .vh em,.gchips span{font-size:12.5px!important}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1382,7 +1414,7 @@ function art(key,hz,small){
     const gl=g.createRadialGradient(cx,cy,0,cx,cy,rad*3.5);gl.addColorStop(0,s[3]+'66');gl.addColorStop(1,s[3]+'00');g.fillStyle=gl;g.fillRect(0,0,W,H);
     g.fillStyle=s[3]+'e0';g.beginPath();g.arc(cx,cy,rad,0,7);g.fill();
     if(s[4]==='stars')for(let i=0;i<90;i++){g.fillStyle=`rgba(255,240,220,${R()*.6})`;g.fillRect(R()*W,R()*H*.55,1.6,1.6)}
-    if(!small){g.font=`${300+R()*60}px "Song Myung", serif`;g.fillStyle='rgba(255,240,220,.07)';g.textBaseline='middle';g.fillText(hz||s[0],W*.38,H*.42)}
+    /* 12/5 한자 워터마크 뺌 */
     for(let L=0;L<5;L++){const base=H*(.38+L*.12),amp=(40+L*18)*k,t=L/4;
       g.beginPath();g.moveTo(0,H);const p=[R()*6,R()*6,R()*6];
       for(let x=0;x<=W;x+=5){g.lineTo(x,base-amp*(.55*Math.sin(x/(90*k)+p[0])+.3*Math.sin(x/(37*k)+p[1])+.15*Math.sin(x/(13*k)+p[2])))}
@@ -1452,9 +1484,9 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:24';
+const BUILD='12/05 16:45';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
-  <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
+  <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
   <p class="sub">휴대폰이 무음 모드면 소리가 안 날 수 있다.</p></div>`}
 
@@ -2056,7 +2088,7 @@ function celebFx(list){if(!list||!list.length)return '';const c=list[list.length
   return castFx(fx).replace('class="cast','class="cast celebcast')+box}
 function artsTab(){const r=run,ks=Object.keys(r.arts),all=Object.keys(ARTS),cx=meta.codex.art||{},TN={ult:'절초',atk:'공격',def:'막기',step:'보법',heal:'회복',mind:'심법'};
   return `<div class="box"><div class="lbl">익힌 무공 ${ks.length} · 연마할 초식을 고른다</div>${ks.map(k=>{const a=ARTS[k],m=r.arts[k],st=mStage(m),nx=mNext(m),base=MASTERY[st][0],pc=st>=4?1:clamp((m-base)/(nx-base),0,1);
-    return `<div class="row art-row" style="--c:${a.c||'#e8b456'}"><button class="arow" data-a="artinfo" data-v="${k}"><i class="seal ahz">${a.hz}</i><span class="grow"><b>${a.n} <em class="more">자세히 ›</em></b><small>${a.sch} · ${TN[a.t]}${a.pw?` · 위력 ${a.pw}`:''}${a.mp?` · 내력 ${a.mp}`:''}${r.gy<a.rq?` · <span style="color:var(--danger)">${RANK[a.rq]} 이상이면 쓸 수 있다</span>`:''}</small>
+    return `<div class="row art-row" style="--c:${a.c||'#e8b456'}"><button class="arow" data-a="artinfo" data-v="${k}"><i class="seal ahz">${a.hz}</i><span class="grow"><b>${a.n} <em class="more">자세히 ›</em></b><small>${a.sch} · ${TN[a.t]}${a.pw?` · 위력 ${a.pw}`:''}${a.mp?` · 기운 ${a.mp}`:''}${r.gy<a.rq?` · <span style="color:var(--danger)">${RANK[a.rq]} 이상이면 쓸 수 있다</span>`:''}</small>
      ${a.t==='mind'?`<small style="color:var(--dim)">${a.d}</small>`:`<span class="mbar"><i style="width:${pc*100}%"></i></span><small>${MASTERY[st][1]}${st<4?` · ${MASTERY[st+1][1]}까지 ${Math.ceil(nx-m)}`:''}${m>=mCap()&&m<100?' · <span style="color:var(--danger)">경지가 막는다</span>':''}</small>`}</span></button>
      ${a.t==='mind'?'':B('focus',k,r.focus===k?'연마 중':'연마','',r.focus===k?'sel':'')}</div>`}).join('')}
    <p class="sub">수련·대련·폭포·폐관을 하면 '연마 중'인 초식이 는다. 대결에서 쓴 초식도 는다. 입문→소성→대성→화후→극의. 높은 단계는 경지가 받쳐 줘야 오른다.</p></div>
@@ -2130,7 +2162,7 @@ function artInfo(k){const r=run,a=ARTS[k];if(!a)return artsTab();const own=knowA
   if(a.t==='mind')h+=`<p class="sub" style="color:var(--gold)">${MIND_EF[k]||'수련에 보탬이 된다.'}</p></div>`;
   else{const mul=1+m*.005;
     if(a.pw){const lo=Math.max(1,Math.round(p.atk*pwMul(a.pw)*mul*.85)),hi=Math.round(p.atk*pwMul(a.pw)*mul*1.15);h+=`<div class="facts"><div><small>위력</small><b>${a.pw}</b></div><div><small>평타의</small><b>${(pwMul(a.pw)/pwMul(85)).toFixed(2)}배</b></div><div><small>지금 피해</small><b>${lo}~${hi}</b></div><div><small>급소 확률</small><b>${Math.round(8+m/10)}%</b></div></div>`}
-    h+=`<div class="facts"><div><small>내력 소모</small><b>${own?artCost(k):a.mp}</b></div><div><small>지금 내력으로</small><b>${Math.floor(p.mp/Math.max(1,own?artCost(k):a.mp))}번</b></div></div>`;
+    h+=`<div class="facts"><div><small>쓰는 기운</small><b>${own?artCost(k):a.mp}</b></div><div><small>지금 기운으로</small><b>${Math.floor(p.mp/Math.max(1,own?artCost(k):a.mp))}번</b></div></div>`;
     const ef=efWords(a);if(ef.length)h+=`<div class="lbl" style="margin-top:8px">효과</div>`+ef.map(t=>`<p class="sub" style="color:var(--fg)">· ${t}</p>`).join('');
     h+=`</div><div class="box"><div class="lbl">숙련 · 지금 ${own?MASTERY[st][1]:'못 익힘'}</div><div class="mtable">${MASTERY.map(([v,n],i)=>`<div class="${own&&i<=st?'on':''} ${own&&i===st?'now':''}"><b>${n}</b><small>위력 +${Math.round(v*.5)}%</small><small>소모 -${Math.round(v/2.5)}%</small><small>급소 ${Math.round(8+v/10)}%</small></div>`).join('')}</div>
      ${own&&m>=mCap()&&m<100?`<p class="sub" style="color:var(--danger)">경지가 막고 있다. ${RANK[Math.min(5,r.gy+1)]}에 올라야 ${MASTERY[Math.min(4,st+1)][1]}로 갈 수 있다.</p>`:''}
@@ -2276,7 +2308,7 @@ function artCard(k){const r=run,a=ARTS[k],L=artLv(k),own=L>0,c=CATM[catOf(k)],se
   let btn='';if(!own)btn=a.base?B('abuy',k,nb?'배울 수 없다':`배운다 (수련점 ${buyCost(k)}점)`,nb||'',nb?'':'go',!!nb):`<p class="sub">${a.how} — 숨은 무공은 만나야 익힌다</p>`;
   else if(a.t!=='mind')btn=B('alv',k,nl?(L>=5?'극의':'올릴 수 없다'):`${L+1}단계 ${['','소성','대성','화후','극의'][L]}으로 올린다 (수련점 ${lvCost(k)}점)`,nl&&L<5?nl:'',nl?'':'go',!!nl);
   const im=artImg(k);return `<div class="acard ${own?'own':''} ${im?'hasimg':''}" style="--c:${a.c||c.c}">${im?`<div class="aimg">${artPic(k)}</div>`:''}<b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${T[0]}${a.t!=='mind'?` · ${own?stars(L)+' '+L+'단계 '+MASTERY[L-1][1]:'아직 안 배움'}`:own?' · 익힘':''}</div>
-   <p class="ad">${a.d}</p>${a.pw?`<div class="chips"><span>위력 ${a.pw}</span><span>쓰는 기운 ${a.mp}</span></div>`:''}${ef.length?`<div class="efs">${ef.map(t=>`<p>${t}</p>`).join('')}</div>`:''}
+   <p class="ad">${a.d}</p>${a.pw?`<div class="chips"><span>위력 ${a.pw}</span><span>기운 ${a.mp}</span></div>`:''}${ef.length?`<div class="efs">${ef.map(t=>`<p>${t}</p>`).join('')}</div>`:''}
    <div class="chips">${(()=>{const nx=own&&a.t!=='mind';if(nx&&L>=5)return '';const nd=artNeed(k)+(nx?L:0);return `<span class="${r.stat[s]>=nd?'ok':'no'}">${nx?`${L+1}단계에 `:''}${STATN[s][0]} ${nd} 필요</span>`})()}${a.rq?`<span class="${r.gy>=a.rq?'ok':'no'}">${RANK[a.rq]} 이상</span>`:''}${a.pre&&!artGone(a.pre)?`<span class="${preOk(k)?'ok':'no'}">${ARTS[a.pre].n.replace(/^청운검법 /,'')} 소성</span>`:''}</div>
    ${btn}${B('artinfo',k,'자세히 ›','','ghost')}</div>`}
 function treeView(){const r=run;if(!treeCat)return statPanel()+`<div class="lbl">무공 갈래</div><div class="catgrid">${CATS.map(catCard).join('')}</div>`;
@@ -2289,7 +2321,7 @@ function placeCard(p){const r=run,isShop=p==='shop',pl=isShop?{n:`내 ${SHOPS[r.
   const tags=[];if(T&&T.p===p)tags.push(`<p class="tg2 td">오늘 · ${T.t}</p>`);kn.forEach(x=>tags.push(`<p class="tg2 kn">기억 · ${ALL[x.id].t}</p>`));if(evs.length>kn.length)tags.push('<p class="tg2 ev">! 무슨 일이 벌어지고 있다</p>');
   if(isShop)tags.push(`<p class="tg2">닷새마다 +${income()}냥</p>`);
   return `<div class="pcard"><button class="pimg" data-a="go" data-v="${p}"><img alt="" src="${art(pl.s,pl.h)}"><span class="pn">${pl.n}</span></button>
-   <div class="pinfo">${tags.join('')||'<p class="tg2 dim">조용하다</p>'}${npcs.length||lvs.length?`<div class="pseals">${lvs.map(([k,L])=>`<i class="seal npc" style="background:${r.lovers[k]?'var(--seal)':'#4a2a2a'};color:#ffd9d0">${L.n[0]}</i>`).join('')}${npcs.map(([k,n])=>`<i class="seal npc">${n.n[0]}</i>`).join('')}</div>`:''}
+   <div class="pinfo">${tags.join('')||'<p class="tg2 dim">조용하다</p>'}${npcs.length||lvs.length?`<div class="pseals">${lvs.map(([k,L])=>IMG['lover_'+k]?`<img class="face sm" alt="${L.n}" src="${IMG['lover_'+k]}">`:`<i class="seal npc" style="background:${r.lovers[k]?'var(--seal)':'#4a2a2a'};color:#ffd9d0">${L.n[0]}</i>`).join('')}${npcs.map(([k,n])=>IMG['npc_'+k]?`<img class="face sm" alt="${n.n}" src="${IMG['npc_'+k]}">`:`<i class="seal npc">${n.n[0]}</i>`).join('')}</div>`:''}
    ${B('go',p,`${pl.n}${ro(pl.n).slice(pl.n.length)} 간다`,'','go')}</div></div>`}
 
 Object.assign(SCN,{cat_sword:['劍','#101a28','#2a4a6a','#9ad0ff','moon'],cat_blade:['刀','#1c0f08','#5a2a14','#ff9a5a','sun'],cat_fist:['拳','#1c140a','#5a3a1a','#f0b060','sun'],cat_step:['步','#101820','#2e4a5e','#cfe3ff','moon'],cat_guard:['護','#1a160c','#4a3e1c','#ffd27a','sun'],cat_ice:['冰','#081420','#1e4a66','#e0f6ff','stars'],cat_fire:['火','#1a0604','#7a1e0a','#ff5a3a','sparks'],cat_poison:['毒','#08140a','#1e4a24','#80e080','moon'],cat_mind:['心','#140e1c','#3e2a5a','#e8c0ff','stars']});
@@ -2339,8 +2371,9 @@ function cardTap(g,v){let n;do{n=1+Math.floor(rnd()*10)}while(n===g.cur);const o
 let menuOpen=false,showTitle=false,quitArm=false,picking=false;
 const fsOK=()=>{try{return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)}catch(_){return false}},fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function fsToggle(){try{const d=document,e=d.documentElement;if(fsOn())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}}catch(_){}setTimeout(()=>{holdY=1;render()},300)}
-function menuBox(){return `<div class="menu"><div class="menu-in"><div class="menu-h"><b>다시, 무림</b><button class="tiny" data-a="menu">닫기 ✕</button></div><div class="box"><div class="lbl">처음 하는 법</div>${[guideGoal(),...GUIDE.slice(1)].map(([h,t,d])=>`<div class="gl"><i>${h}</i><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</div>${glossBox()}${settingsBox()}
-  <div class="box"><div class="lbl">진행</div>${B('totitle','','첫 화면으로','이어 하기로 돌아올 수 있다','')}${run&&!run.over?B('quit','',quitArm?'정말? 한 번 더 누르면 이번 생을 접는다':'이번 생을 접고 다시 회귀한다','지금 판은 사라진다 · 해금과 도감은 남는다',quitArm?'go':'ghost'):''}</div></div></div>`}
+function menuBox(){return `<div class="menu"><div class="menu-in"><div class="menu-h"><b>다시, 무림</b><button class="tiny" data-a="menu">닫기 ✕</button></div>${settingsBox()}
+  <div class="box"><div class="lbl">진행</div>${B('totitle','','첫 화면으로','이어 하기로 돌아올 수 있다','')}${run&&!run.over?B('quit','',quitArm?'정말? 한 번 더 누르면 이번 생을 접는다':'이번 생을 접고 다시 회귀한다','지금 판은 사라진다 · 해금과 도감은 남는다',quitArm?'go':'ghost'):''}</div>
+  <details class="box fold"><summary class="lbl">처음 하는 법 · 눌러서 보기</summary>${[guideGoal(),...GUIDE.slice(1)].map(([h,t,d])=>`<div class="gl"><i>${h}</i><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</details>${glossBox().replace('<div class="box"><div class="lbl">용어 사전</div>','<details class="box fold"><summary class="lbl">용어 사전 · 눌러서 보기</summary>').replace(/<\/div>$/,'</details>')}</div></div>`}
 function renderTitle(){app.innerHTML=`<section class="title"><div class="tlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div>
   <div class="tbtns">${run&&!run.over?B('tcont','','이어 하기',`${W().n} · ${dayName(Math.min(run.day,LASTDAY))} · ${RANK[run.gy]}`,'go'):''}${B('tnew','',run&&!run.over?'새로 회귀한다':'회귀한다',run&&!run.over?'지금 판은 사라진다':'','')}${B('menu','','설정','','ghost')}</div>
   <p class="sub" style="text-align:center">지금까지 ${meta.runs}번 회귀했다 · 엔딩 ${Object.keys(meta.codex.end).length}종 · 무공 ${Object.keys(meta.codex.art||{}).length}종</p></section>`+(menuOpen?menuBox():'')}
@@ -2611,7 +2644,7 @@ function epView(){const r=run,ep=r.ep,E=EPS[ep.k],bt=E.beats[ep.bi]||{},cur=ep.l
   const atEnd=ep.li>=ep.lines.length-1;
   if(atEnd&&bt.c&&!ep.chosen&&!ep.fail){main+=`<div class="epq">${pf(bt.c)}</div>`;
     return [main,'<div class="cbgrid">'+bt.o.map((o,i)=>{if(o.if&&!o.if(r,ep))return '';const p=Math.min(.97,epChance(o.need)*(ep.flags.epEdge&&o.need?1.1:1)),ch=o.duel?Ls('대결'):o.need?(o.need.lover?(p?Gn('인연 있음'):Ls('인연 없음')):Object.entries(o.need).map(([s,v])=>`${(r.stat[s]>=v?Gn:Ls)(`${STN2[s][1]} ${r.stat[s]} / ${v}`)}`).join('')+Nt(`확률 ${Math.round(p*100)}%`)):Nt('확실');
-      return CB('epc',i,o.ic||'行',pf(o.l),o.cost?`${o.cost}냥 든다`:'',ch+(o.cost?Ls(`-${o.cost}냥`):''),'',o.cost&&r.money<o.cost)}).join('')+'</div>']}
+      return CB('epc',i,o.ic||'行',pf(o.l),o.cost?(r.money<o.cost?`${o.cost}냥 든다 · 지금 ${r.money}냥뿐`:`${o.cost}냥 든다`):'',ch+(o.cost?Ls(`-${o.cost}냥`):''),'',o.cost&&r.money<o.cost)}).join('')+'</div>']}
   return [main,B('epn','',atEnd?'다음 장면 ▸':'계속 ▸','',atEnd?'go':'')]}
 
 /* ═════════ 이번 생의 뜻 (인생길) ═════════
@@ -3535,7 +3568,7 @@ sfx.skill=function(k,ult){const a=ARTS[k];if(!a)return;const c=ac();if(!c)return
     if(big){P2('boom',{at:.12,vol:.7,i:h});try{gong(.18,.14,98*P)}catch(_){}}
   }finally{SXOUT=0}};
 sfx.hit=function(big){if(!sHas('punch'))return sfxHitSynth.apply(this,arguments);SXOUT=3;try{sPlay(big?'punchH':'punch',{i:Math.floor(Math.random()*20),rate:.92+Math.random()*.16,vol:big?.9:.7})}finally{SXOUT=0}};
-settingsBox=(o=>function(){return o.apply(this,arguments)+'<p class="sub" style="font-size:12px;color:var(--faint)">효과음 출처(CC0): OpenGameArt — 150 Combat Sound Effects(untamedpixels 외), 37 hits/punches(Independent.nu), 20 Sword Sound Effects(StarNinjas)</p>'})(settingsBox);
+settingsBox=(o=>function(){return o.apply(this,arguments).replace(/<\/div>$/,'')+'<p class="sub credit">효과음 출처(CC0): OpenGameArt — 150 Combat Sound Effects(untamedpixels 외), 37 hits/punches(Independent.nu), 20 Sword Sound Effects(StarNinjas)</p></div>'})(settingsBox);
 
 /* ═════════ 의뢰 수첩(12/4): 수첩에 적힌 앞일·만난 사람을 가벼운 서브퀘스트로 ═════════
    앞일 의뢰 = 알고 있는 사건(기억·소문) → 그 때 그 곳에 가서 직접 겪으면 '완료'(수련점 +1), 지나가 버리면 '놓침'
@@ -3555,13 +3588,13 @@ function questBox(){const r=run,q=qLists(),go=(p,lb)=>B('qgo',p,lb||'가 본다'
   let h=`<div class="box"><div class="lbl">의뢰 · 지금 할 수 있는 일 ${q.open.length}</div>`;
   h+=q.open.length?q.open.map(x=>{const t=qDays(x),ev=ALL[x.id];return row(x,'지금','now',`${PL[x.p].n} · ${t.d}일 안에 · ${ev.hint||ev.b}`,go(x.p))}).join(''):'<p class="sub">지금 열린 의뢰가 없다. 아래 곧 올 일을 기다리거나, 소문을 모으면 의뢰가 생긴다.</p>';
   h+=`<p class="sub" style="font-size:12.5px;color:var(--faint)">그 때 그 곳에 가서 직접 겪으면 완료 · 수련점 +1. 그냥 지나가면 놓친다.</p></div>`;
-  h+=`<div class="box"><div class="lbl">곧 올 일 ${q.soon.length}</div>${q.soon.length?q.soon.map(x=>{const t=qDays(x),ev=ALL[x.id];return row(x,t.s==='soon'?`${t.d}일 뒤`:'기다림','soon',`${monthName(x.m)}부터 · ${PL[x.p].n}${t.s==='soon'?'':' · 이름이 더 나야 열린다'} · ${ev.hint||ev.b}`)}).join(''):'<p class="sub">아직 아는 앞일이 없다. 거지·찻집 주인·아전과 친해지면 소문으로 앞일을 듣는다.</p>'}
+  h+=`<div class="box"><div class="lbl">곧 올 일 ${q.soon.length}</div>${q.soon.length?(()=>{const R=x=>{const t=qDays(x),ev=ALL[x.id];return row(x,t.s==='soon'?`${t.d}일 뒤`:'기다림','soon',`${monthName(x.m)}부터 · ${PL[x.p].n}${t.s==='soon'?'':' · 이름이 더 나야 열린다'} · ${ev.hint||ev.b}`)},A=q.soon.slice(0,5),Z=q.soon.slice(5);return A.map(R).join('')+(Z.length?`<details class="fold more"><summary>나머지 ${Z.length}개 더 보기</summary>${Z.map(R).join('')}</details>`:'')})():'<p class="sub">아직 아는 앞일이 없다. 거지·찻집 주인·아전과 친해지면 소문으로 앞일을 듣는다.</p>'}
     ${r.chg>=20?'<p class="warn" style="font-size:14px">요즘 지난 생과 어긋난다. 기억이 틀릴 수도.</p>':''}</div>`;
   h+=`<div class="box"><div class="lbl">사람 의뢰 · 정 3칸 채우기 ${q.ppl.length}</div>${q.ppl.length?q.ppl.map(k=>{const n=NPC[k],v=r.npc[k]||0;return `<div class="row qrow"><span class="qch soon">${'♥'.repeat(v)}${'♡'.repeat(3-v)}</span><div class="grow"><b>${jo(n.n,'과','와')} 가까워지기</b><small>${PL[n.p].n}${n.cost?` · 만날 때 ${n.cost}냥`:''} · 보상: ${qRw(k)}</small></div>${go(n.p,'만나러')}</div>`}).join(''):'<p class="sub">만난 사람이 생기면 여기 적힌다.</p>'}</div>`;
   const fn=q.fin.length+q.pdone.length;if(fn)h+=`<details class="box qfin"><summary class="lbl">끝난 의뢰 ${fn} ▾</summary>${q.fin.map(x=>`<p class="sub">${x.won?'<b class="okc">✓ 완료</b>':'<span style="color:var(--faint)">놓침</span>'} · ${ALL[x.id].t}</p>`).join('')}${q.pdone.map(k=>`<p class="sub"><b class="okc">✓ 완료</b> · ${jo(NPC[k].n,'과','와')} 가까워지기</p>`).join('')}</details>`;
   return h}
 tabView=(o=>function(){if(tab!=='note')return o.apply(this,arguments);const r=run;
-  return questBox()+`<div class="box"><div class="lbl">지금</div><div class="facts"><div><small>명성</small><b>${r.fame}</b></div><div><small>문파 준비</small><b>${Math.round(r.prep)}</b></div><div><small>어긋남</small><b>${r.chg}</b></div><div><small>기억</small><b>${memCount()}/${TOTAL}</b></div></div></div>${settingsBox()}`})(tabView);
+  return questBox()+`<div class="box"><div class="lbl">지금</div><div class="facts"><div><small>명성</small><b>${r.fame}</b></div><div><small>문파 준비</small><b>${Math.round(r.prep)}</b></div><div><small>어긋남</small><b>${r.chg}</b></div><div><small>기억</small><b>${memCount()}/${TOTAL}</b></div></div></div>`})(tabView);
 
 /* ═════════ 사건 카드 다양하게(12/4): 12 → 36가지 · 종류별 색 · 최근 것 안 겹치게 · 확률 보이기 · 이어지는 이야기 ═════════ */
 const IK={위기:'#ff8a7a',기회:'#ffd76a',인연:'#ff9fb3',수수께끼:'#c9a6ff',소문:'#9fc4ff',일상:'#b8d8a0',계절:'#8fe3c8',기억:'#e8c0ff','이어지는 이야기':'#ffb070'};
@@ -3641,7 +3674,7 @@ function renderSlots(){const L=slotsGet().sort((a,b)=>(b.ts||0)-(a.ts||0)),sv=sl
   let h=`<section class="slots"><div class="slh"><b>${sv?'저장하기':'불러오기'}</b><small>${sv?'지금 판을 칸에 넣어 둔다. 칸마다 다른 캐릭터를 따로 키울 수 있다.':'저장해 둔 판으로 돌아간다. 지금 하던 판은 자기 칸에 자동으로 보관된다.'} · ${L.length}/${SLOTMAX}칸</small></div>`;
   if(sv)h+=B('slot','new','새 칸에 저장',L.length>=SLOTMAX?'칸이 꽉 찼다 · 아래에서 덮어쓰거나 지운다':'빈 칸 하나를 쓴다','go',L.length>=SLOTMAX);
   h+=L.length?L.map(s=>{const me=cur&&s.id===cur,w=WHO[s.who]||{};const del=slotArm==='del:'+s.id,ow=slotArm==='ow:'+s.id;
-    return `<div class="slot ${me?'me':''}"><i class="seal ${s.over?'off':'npc'}" style="width:44px;height:44px;font-size:20px">${(w.n||'?')[0]}</i><div class="grow"><b>${w.n||'회귀자'}${me?' <em>지금 판</em>':''}${s.over?' <em class="off">끝난 판</em>':''}</b><small>${slotLine(s)}<br>명성 ${s.fame||0} · ${s.money||0}냥 · 저장 ${s.at}</small></div>
+    return `<div class="slot ${me?'me':''}">${IMG['rc_'+s.who]?`<img class="slotface ${s.over?'off':''}" alt="" src="${IMG['rc_'+s.who]}">`:`<i class="seal ${s.over?'off':'npc'}" style="width:44px;height:44px;font-size:20px">${(w.n||'?')[0]}</i>`}<div class="grow"><b>${w.n||'회귀자'}${me?' <em>지금 판</em>':''}${s.over?' <em class="off">끝난 판</em>':''}</b><small>${slotLine(s)}<br>명성 ${s.fame||0} · ${s.money||0}냥 · 저장 ${s.at}</small></div>
       <div class="slb">${sv?B('slot','ow:'+s.id,ow?'정말 덮기':'덮어쓰기','',ow?'go':''):B('slot','load:'+s.id,me?'이 판으로':'불러온다','','go',!!s.over)}${B('slot','del:'+s.id,del?'정말 지우기':'지우기','','ghost')}</div></div>`}).join(''):'<p class="sub" style="text-align:center">저장한 판이 없다.</p>';
   h+=B('slot','close','돌아가기','','ghost')+'</section>';app.innerHTML=h;try{window.scrollTo(0,0)}catch(_){}}
 function slotAct(v){const [k,id]=v.split(':');const L=slotsGet();
@@ -4532,6 +4565,39 @@ function gpackLoad(g){if(gpLd[g]||typeof fetch!=='function'||typeof location==='
     const bin=atob(J[k]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
     IMG[k]=URL.createObjectURL(new Blob([a],{type:'image/jpeg'}));GPK.add(k)}catch(e){}}}).catch(()=>{}))}
 
+/* ── 12/5 게임 전체 화면 점검 뒤 정리 ──
+   - 갈래 안 무공: 옆으로 한 장씩 넘기던 카드 → 세로 목록(가진 것 / 지금 배울 수 있다 / 아직 못 배운다 / 만나야 익힌다)
+   - 엔딩 도감은 접어 둔다(회귀자 고르기·엔딩 화면에서 아래 단추가 멀리 밀리던 것)
+   - 대결: '지금 형세' 머리말·설명 줄 빼고, 심법 안내는 첫 합에만, 합마다 아래(칠 단추)로 자동으로 내려 준다
+   - 설명이 긴 단추는 제목 아래 설명을 왼쪽 정렬로 쌓는다 */
+function artRow(k,tag,sub){const a=ARTS[k],c=CATM[catOf(k)]||{};
+  return `<button class="ma-r" data-a="artinfo" data-v="${k}" style="--c:${a.c||c.c||'#e8b456'}"><i class="ma-dot"></i><span class="ma-t"><b>${a.n}</b><small>${sub||''}</small></span>${tag?`<em class="ar-tag">${tag}</em>`:''}<i class="crow-go">›</i></button>`}
+function treeList(ck){const ks=Object.keys(ARTS).filter(k=>catOf(k)===ck&&!artGone(k)),own=[],can=[],wait=[],met=[];let hid=0;
+  ks.forEach(k=>{const a=ARTS[k];if(knowArt(k))own.push(k);else if(!(a.base||((meta.codex||{}).art||{})[k]))hid++;else if(a.base)(whyNotBuy(k)?wait:can).push(k);else met.push(k)});
+  const T=k=>((TYPE_INFO[ARTS[k].t]||[''])[0]),pw=k=>ARTS[k].pw?` · 위력 ${ARTS[k].pw}`:'',rq=(a,b)=>(ARTS[a].rq||0)-(ARTS[b].rq||0);
+  const sec=(t,arr,f)=>arr.length?`<div class="ma-g"><div class="ma-gh">${t} <span>${arr.length}</span></div>${arr.sort(rq).map(f).join('')}</div>`:'';
+  return `<div class="box mabox treel">`
+   +sec('가진 것',own,k=>{const L=artLv(k),mind=ARTS[k].t==='mind',up=!mind&&!whyNotLv(k);return artRow(k,up?'올릴 수 있다':'',`${T(k)}${mind?' · 늘 켜짐':` · ${stars(L)} ${MASTERY[L-1]?MASTERY[L-1][1]:''}`}${pw(k)}`)})
+   +sec('지금 배울 수 있다',can,k=>artRow(k,`수련점 ${buyCost(k)}`,`${T(k)}${pw(k)}`))
+   +sec('아직 못 배운다',wait,k=>artRow(k,'',whyNotBuy(k)))
+   +sec('만나야 익힌다',met,k=>artRow(k,'',ARTS[k].how||'숨은 무공'))
+   +(hid?`<p class="sub tl-hid">숨은 무공 ${hid}개가 더 있다 · 사람, 인연, 비급, 숨은 곳, 이긴 상대에게서 만난다</p>`:'')
+   +`<small class="ma-d">누르면 자세히 보고, 거기서 배우거나 올린다</small></div>`}
+treeView=(o=>function(){const x=o.apply(this,arguments);try{if(treeCat&&catOpen(treeCat)){const i=x.indexOf('<div class="car" data-k="arts_');if(i>=0)return x.slice(0,i)+treeList(treeCat)}}catch(_){}return x})(treeView);
+
+/* 엔딩 도감 접기 */
+codexEndBox=(o=>function(){const h=o.apply(this,arguments);try{return h.replace('<div class="box"><div class="lbl">','<details class="box fold"><summary class="lbl">').replace('</div><div class="roster">',' · 눌러서 보기</summary><div class="roster">').replace(/<\/div>$/,'</details>')}catch(_){return h}})(codexEndBox);
+
+/* 대결 화면 */
+duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel;if(Array.isArray(R)&&d){
+    if(!d.over){R[0]=R[0].replace('<div class="lbl">지금 형세</div>','').replace(/<em> \(초식을[^<]*<\/em>/,'');if((d.turn||1)>1)R[0]=R[0].replace(/<p class="sub mindon">[\s\S]*?<\/p>/,'')}
+    const sig=(d.story||[]).length+':'+(d.phase||'')+':'+(d.over||'');if(d._ub!==sig){d._ub=sig;setTimeout(()=>{try{if(run&&run.view==='duel')window.scrollTo(0,document.documentElement.scrollHeight)}catch(_){}},160)}}}catch(_){}return R})(duelView);
+
+/* 설명이 긴 단추 → 제목 아래로 설명을 쌓는다(오른쪽 정렬로 들쭉날쭉하던 것) */
+function uiPost(){try{document.querySelectorAll('#app button').forEach(b=>{if(b.classList.contains('stk'))return;const s=b.querySelector(':scope>small');
+  if(s&&s.textContent.trim().length>12&&!b.closest('.seg3,.tabs,.dcats,.dcol,.fontpick,.lookpick,.roster,.hrow,.slb,.cathead,.mgopts,.grainbox'))b.classList.add('stk')})}catch(_){}}
+render=(o=>function(){const x=o.apply(this,arguments);uiPost();return x})(render);
+
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
 const sndBtn=()=>`<button class="tiny ${meta.snd?'on':''}" data-a="snd">${meta.snd?'소리 ♪':'소리 끔'}</button>`;
@@ -4613,7 +4679,7 @@ function renderGame(){const r=run;let main='',foot='';pathCheck();
   else if(tab){main=tabView()+'';foot=tab==='arts'&&artSel?B('artinfo','','무공 목록으로','','ghost'):tab==='arts'&&treeCat?B('tcat','','갈래 목록으로','','ghost')+B('tab','','거처로','','ghost'):B('tab','','거처로','','ghost')}
   else{ // 지도
     const tiles=PORDER.concat(SECRETS.filter(k=>r.places[k]));
-    main=`<div class="mapbar"><span>${dayName(Math.min(r.day,LASTDAY))} · ${isSu()?`${r.stage}단계 ${STN[r.stage]}`:`${PATHS[r.path].n} 제${r.pch}장`}</span><span>${isSu()?'마교까지':'남은 날'} ${Math.max(0,LASTDAY+1-r.day)}일</span></div>`+(mapGrid?`<div class="grid">${tiles.map(tile).join('')}${r.shop?`<button class="tile wide" data-a="go" data-v="shop"><img alt="" src="${art('shop','店',1)}"><span class="tn">내 ${SHOPS[r.shop].n}<small>닷새마다 +${income()}냥</small></span></button>`:''}</div>`
+    main=`<div class="mapbar"><span>${isSu()?`문파 ${r.stage}단계 · ${STN[r.stage]}`:`${PATHS[r.path].n} 제${r.pch}장`}</span><span>어디로 갈까</span></div>`+(mapGrid?`<div class="grid">${tiles.map(tile).join('')}${r.shop?`<button class="tile wide" data-a="go" data-v="shop"><img alt="" src="${art('shop','店',1)}"><span class="tn">내 ${SHOPS[r.shop].n}<small>닷새마다 +${income()}냥</small></span></button>`:''}</div>`
       :`<div class="car" data-k="map">${(()=>{const T=todayOf(),L=tiles.concat(r.shop?['shop']:[]);return L.sort((a,b)=>((T&&T.p===b)-(T&&T.p===a))||(activeAt(b).length-activeAt(a).length)).map(placeCard).join('')})()}</div><p class="sub" style="text-align:center">← 옆으로 넘겨 갈 곳을 고른다 →</p>`)+B('mapgrid','',mapGrid?'카드로 넘겨 보기':'한눈에 보기','','ghost');
     foot=B('home','','거처로 돌아간다','','ghost')}
   if(r.trans&&['home','monthend','visit','scene'].includes(r.view)){main=dayFx(r.trans[0],Math.min(r.trans[1],LASTDAY))+main;r.trans=null}
@@ -4640,16 +4706,16 @@ function tabView(){const r=run;if(tab==='arts')return artSel?artInfo(artSel):tre
   if(tab==='note'){const L=r.sched.filter(x=>!x.done&&x.m+1>=r.month&&known(x.id)).sort((a,b)=>a.m-b.m);
     return `<div class="box"><div class="lbl">회귀자의 수첩 · 앞으로 올 일</div>${L.length?L.map(x=>`<div class="row"><div class="grow"><b>${monthName(x.m)}부터 · ${PL[x.p].n}</b><small>${ALL[x.id].t} — ${ALL[x.id].hint||ALL[x.id].b}</small></div></div>`).join(''):'<p class="sub">아직 아는 앞일이 없다. 겪거나 소문을 들으면 적힌다.</p>'}
       ${r.chg>=20?'<p class="warn" style="font-size:14px">요즘 지난 생과 어긋난다. 기억이 틀릴 수도.</p>':''}</div>
-      <div class="box"><div class="lbl">지금</div><div class="facts"><div><small>명성</small><b>${r.fame}</b></div><div><small>문파 준비</small><b>${Math.round(r.prep)}</b></div><div><small>어긋남</small><b>${r.chg}</b></div><div><small>기억</small><b>${memCount()}/${TOTAL}</b></div></div></div>${settingsBox()}`}
+      <div class="box"><div class="lbl">지금</div><div class="facts"><div><small>명성</small><b>${r.fame}</b></div><div><small>문파 준비</small><b>${Math.round(r.prep)}</b></div><div><small>어긋남</small><b>${r.chg}</b></div><div><small>기억</small><b>${memCount()}/${TOTAL}</b></div></div></div>`}
   if(tab==='bag'){const ks=Object.keys(r.bag).filter(k=>r.bag[k]>0),hid=Object.keys(ITEMS).filter(k=>ITEMS[k].hid),got=hid.filter(k=>meta.codex.item[k]);
     return `<div class="box"><div class="lbl">가방</div>${ks.length?ks.map(k=>`<div class="row"><div class="grow"><b>${ITEMS[k].n} ×${r.bag[k]}${k===bestWeapon()?' <span style="color:var(--gold);font-size:12px">손에 든 검</span>':''}</b><small>${ITEMS[k].d}</small></div>${ITEMS[k].use?B('use',k,'쓴다'):''}</div>`).join(''):'<p class="sub">비어 있다.</p>'}</div>
     <div class="box"><div class="lbl">보물 도감 ${got.length}/${hid.length}</div><div class="roster">${hid.map(k=>meta.codex.item[k]?`<div class="rc"><i class="seal npc" style="width:34px;height:34px;font-size:15px">${ITEMS[k].n[0]}</i><b>${ITEMS[k].n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>`}
   const met=Object.keys(NPC).filter(k=>r.found[k]),lf=Object.keys(LOVERS).filter(k=>r.lfound[k]),here=Object.keys(r.spawn).filter(k=>!r.found[k]).length+Object.keys(r.lspawn).filter(k=>!r.lfound[k]).length;
-  return `<div class="box"><div class="lbl">인연 ${lf.length}</div>${lf.length?lf.map(k=>{const L=LOVERS[k],a=r.love[k]||0;return `<div class="row"><i class="seal npc" style="width:34px;height:34px;font-size:20px;background:${r.lovers[k]?'var(--seal)':'#4a2a2a'};color:#ffd9d0">${L.n[0]}</i><div class="grow"><b>${L.n} <span class="hearts">${hearts(a)}</span></b><small>${PL[L.p].n} · ${r.lovers[k]?'연인':LSTAGE(a)}</small></div></div>`}).join(''):'<p class="sub">아직 마음 가는 사람을 못 만났다.</p>'}</div>
-    <div class="box"><div class="lbl">만난 사람 ${met.length}</div>${met.length?met.map(k=>{const n=NPC[k],h=r.npc[k]||0;return `<div class="row"><i class="seal npc" style="width:34px;height:34px;font-size:20px">${n.n[0]}</i><div class="grow"><b>${n.n} <span class="hearts">${'♥'.repeat(h)}${'♡'.repeat(3-h)}</span></b><small>${PL[n.p].n} · ${h>=3?'동료':n.lines[h]}</small></div></div>`}).join(''):'<p class="sub">아직 아무도 못 만났다.</p>'}
+  return `<div class="box"><div class="lbl">인연 ${lf.length}</div>${lf.length?lf.map(k=>{const L=LOVERS[k],a=r.love[k]||0;return `<div class="row">${IMG['lover_'+k]?`<img class="face" alt="" src="${IMG['lover_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px;background:${r.lovers[k]?'var(--seal)':'#4a2a2a'};color:#ffd9d0">${L.n[0]}</i>`}<div class="grow"><b>${L.n} <span class="hearts">${hearts(a)}</span></b><small>${PL[L.p].n} · ${r.lovers[k]?'연인':LSTAGE(a)}</small></div></div>`}).join(''):'<p class="sub">아직 마음 가는 사람을 못 만났다.</p>'}</div>
+    <div class="box"><div class="lbl">만난 사람 ${met.length}</div>${met.length?met.map(k=>{const n=NPC[k],h=r.npc[k]||0;return `<div class="row">${IMG['npc_'+k]?`<img class="face" alt="" src="${IMG['npc_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px">${n.n[0]}</i>`}<div class="grow"><b>${n.n} <span class="hearts">${'♥'.repeat(h)}${'♡'.repeat(3-h)}</span></b><small>${PL[n.p].n} · ${h>=3?'동료':n.lines[h]}</small></div></div>`}).join(''):'<p class="sub">아직 아무도 못 만났다.</p>'}
     <p class="sub">이 고을 어딘가에 아직 못 만난 사람이 <b style="color:var(--gold)">${here}명</b> 더 있다.</p></div>
-    <div class="box"><div class="lbl">인연 도감 ${Object.keys(meta.codex.lover).length}/${Object.keys(LOVERS).length}</div><div class="roster">${Object.entries(LOVERS).map(([k,L])=>meta.codex.lover[k]?`<div class="rc"><i class="seal npc" style="width:34px;height:34px;font-size:20px;background:#4a2a2a;color:#ffd9d0">${L.n[0]}</i><b>${L.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>
-    <div class="box"><div class="lbl">인물 도감 ${Object.keys(meta.codex.npc).length}/${NPCN}</div><div class="roster">${Object.entries(NPC).map(([k,n])=>meta.codex.npc[k]?`<div class="rc"><i class="seal npc" style="width:34px;height:34px;font-size:20px">${n.n[0]}</i><b>${n.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>`}
+    <div class="box"><div class="lbl">인연 도감 ${Object.keys(meta.codex.lover).length}/${Object.keys(LOVERS).length}</div><div class="roster">${Object.entries(LOVERS).map(([k,L])=>meta.codex.lover[k]?`<div class="rc">${IMG['lover_'+k]?`<img class="face" alt="" src="${IMG['lover_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px;background:#4a2a2a;color:#ffd9d0">${L.n[0]}</i>`}<b>${L.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>
+    <div class="box"><div class="lbl">인물 도감 ${Object.keys(meta.codex.npc).length}/${NPCN}</div><div class="roster">${Object.entries(NPC).map(([k,n])=>meta.codex.npc[k]?`<div class="rc">${IMG['npc_'+k]?`<img class="face" alt="" src="${IMG['npc_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px">${n.n[0]}</i>`}<b>${n.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>`}
 function codexEndBox(){const ks=ENDKEYS(),got=ks.filter(k=>meta.codex.end[k]);
   return `<div class="box"><div class="lbl">엔딩 도감 ${got.length}/${ks.length}</div><div class="roster">${ks.map(k=>{if(!meta.codex.end[k]){const pk=k.split('_')[0],P=PATHS[pk],g=k.startsWith('wedding_')?'인연과 혼례':k==='assassin'?'의심이 쌓이면':P?`${P.n}${/길$/.test(P.n)?'':'의 길'}`:'수호의 길';return `<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b><small style="color:var(--faint);font-size:11px">${g}</small></div>`}
     const w=k.startsWith('wedding_'),L=w?LOVERS[k.slice(8)]:null;return `<div class="rc"><i class="seal npc" style="width:34px;height:34px;font-size:16px">${w?L.n[0]:'끝'}</i><b>${w?'혼례 · '+L.n:ENDINGS[k].t}</b></div>`}).join('')}</div></div>`}
