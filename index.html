@@ -1531,7 +1531,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 23:26';
+const BUILD='12/05 23:28';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3876,7 +3876,7 @@ Object.assign(EPS,{
   {c:'어떻게 할까?',o:[
    {l:'졸개 하나를 붙잡아 다리 아래로 던진다',ic:'力',need:{str:5},ok:{n:[['','첨벙. 웃음소리가 뚝 끊겼다.'],['외눈 독사','…제법이군. 그럼 나랑 하자.']],e:{f:3}},ng:{n:[['','졸개가 버둥대며 빠져나갔다. 비웃음이 쏟아졌다.']],e:{}}},
    {l:'두목의 술병을 발로 걷어찬다',ic:'怒',ok:{n:[['','술병이 산산조각 났다.'],['외눈 독사','죽고 싶어 환장했구나!']],e:{f:2}}}]},
-  {d:{lv:'gy',n:'외눈 독사',hz:'蛇'},win:{n:[['','독사가 진흙탕에 얼굴을 박았다. 패거리가 하나둘 칼을 내려놓았다.'],['외눈 독사','…형님이라 부르겠소.']],e:{f:6,men:3}},lose:{n:[['','진흙탕에 쓰러진 건 나였다. 그래도 끝까지 눈을 감지 않았다.'],['외눈 독사','…독한 놈. 오늘은 봐준다.']],e:{f:2,men:1}}},
+  {d:{lv:'gy',n:'외눈 독사',hz:'蛇'},win:{n:[['','독사가 진흙탕에 얼굴을 박았다. 패거리가 하나둘 칼을 내려놓았다.'],['외눈 독사','…형님이라 부르겠소.']],e:{f:6,men:3}},lose:{n:[['','진흙탕에 쓰러진 건 나였다. 그래도 끝까지 눈을 감지 않았다.'],['외눈 독사','…독한 놈. 다음에 또 기어 오면 그땐 다리 밑에 묻어 주마.'],['','다리 밑은 아직 독사 것이다. 더 강해져서 다시 온다.']],e:{f:1,noadv:1},end:1}},
   {n:[['','다리 밑 패거리가 내 것이 됐다.'],['','다음은 장터다. 보호비를 걷고, 패거리를 심는다.']],fx:{turf:{bridge:3}}},{e:{}}]},
  hk2a:{t:'사또의 약점',img:'office',beats:[
   {n:[['','관아 뒷문. 아전 하나가 장부를 품에 안고 벌벌 떨고 있었다.'],['아전','이, 이건 사또 나리가 세금을 빼돌린 장부요… 살려만 주시오.']]},
@@ -3888,7 +3888,7 @@ Object.assign(EPS,{
  hk2b:{t:'객잔의 깃발',img:'inn',beats:[
   {n:[['','객잔 이층. 고을 건달 두목 셋이 술상을 차려 놓고 나를 기다렸다.'],['칼자국','다리 밑 애송이가 고을을 먹겠다고?'],['나','먹었다. 너희가 몰랐을 뿐.']]},
   {c:'세 두목을 어떻게 할까?',o:[
-   {l:'술잔에 칼을 꽂고 셋을 한꺼번에 상대한다',ic:'鬪',duel:{lv:'gy',n:'건달 두목 셋',hz:'黨',hp:1.6},win:{n:[['','셋 다 바닥에 엎드렸다. 객잔 주인이 내 깃발을 내걸었다.']],e:{f:8,men:4}},lose:{n:[['','셋에게 밀려 계단을 굴렀다. 그래도 둘은 데리고 굴렀다.']],e:{f:3,men:1}}},
+   {l:'술잔에 칼을 꽂고 셋을 한꺼번에 상대한다',ic:'鬪',duel:{lv:'gy',n:'건달 두목 셋',hz:'黨',hp:1.6},win:{n:[['','셋 다 바닥에 엎드렸다. 객잔 주인이 내 깃발을 내걸었다.']],e:{f:8,men:4}},lose:{n:[['','셋에게 밀려 계단을 굴렀다. 그래도 둘은 데리고 굴렀다.'],['','객잔에 깃발을 꽂기엔 아직 이르다. 더 강해져서 다시 온다.']],e:{f:1,noadv:1},end:1}},
    {l:'한 놈씩 따로 불러 돈으로 산다 (60냥)',ic:'金',cost:60,ok:{n:[['','돈을 받은 두목들이 서로를 의심하기 시작했다. 사흘 뒤 둘이 서로를 찔렀다.']],e:{f:4,men:2}}}]},
   {n:[['','객잔 처마에 검은 깃발이 걸렸다. 흑도의 본거지.']],fx:{turf:{inn:3}}},{e:{}}]},
  hkF:{t:'무림맹 토벌대',img:'gate',days:2,beats:[
