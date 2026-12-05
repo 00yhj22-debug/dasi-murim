@@ -506,7 +506,7 @@ body.heuk .box,body.heuk .danbox,body.heuk .pcard{background-color:rgba(28,12,10
 .ma-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}.ma-t b{font-size:15.5px;color:#f1e4c8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ma-t small{font-size:12px;color:#9c8e76}
 .ma-f{font-style:normal;font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(232,180,86,.16);color:var(--gold);white-space:nowrap}
 .ma-lv{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:#e8d6b0;white-space:nowrap}.ma-lv small{font-size:10.5px;color:var(--gold);letter-spacing:1px}
-.ma-d{font-size:12px;color:#8f8170}
+.ma-d{font-size:12px;color:#8f8170}.ma-t,.ma-t *{text-align:left!important;align-items:flex-start;justify-content:flex-start}.ma-t small{display:block}.ma-f{margin-right:6px}
 .shutpg{position:relative;border-radius:16px;overflow:hidden;min-height:170px;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}.shutpg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:grayscale(.5)}
 .sp-in{position:relative;padding:18px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,rgba(10,8,6,.2),rgba(10,8,6,.85))}.sp-in small{color:#a99a80;font-size:12px;letter-spacing:.1em}.sp-in b{font-size:26px;color:#f3e6cc}.sp-in p{margin:0;color:#cfc2a6;font-size:14px}
 .jqtip .jq-w{margin:0;font-size:16px;line-height:1.6;color:#f0e2c4}.jqtip .jq-w b{color:var(--gold)}
@@ -1452,7 +1452,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 16:23';
+const BUILD='12/05 16:24';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4411,8 +4411,8 @@ whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{if(x!=='이미 익
 const MY_GROUPS=[['공격',['atk','ult']],['막기',['def']],['피하기',['step']],['회복',['heal']],['심법',['mind']]];
 function myArtsBox(){const r=run,ks=Object.keys(r.arts||{}).filter(k=>ARTS[k]&&!artGone(k)),n=grainN(),cap=grainCap();
   const row=k=>{const a=ARTS[k],L=artLv(k),mind=a.t==='mind',c=CATM[catOf(k)]||{};
-    return `<button class="ma-r" data-a="artinfo" data-v="${k}" style="--c:${a.c||c.c||'#e8b456'}"><i class="ma-dot"></i><span class="ma-t"><b>${a.n}</b><small>${c.n||''}${a.pw?` · 위력 ${a.pw}`:''}${r.gy<a.rq?` · ${RANK[a.rq]}부터`:''}</small></span>
-     ${r.focus===k?'<em class="ma-f">연마 중</em>':''}<span class="ma-lv">${mind?'익힘':`${MASTERY[L-1]?MASTERY[L-1][1]:''}<small>${stars(L)}</small>`}</span></button>`};
+    return `<button class="ma-r" data-a="artinfo" data-v="${k}" style="--c:${a.c||c.c||'#e8b456'}"><i class="ma-dot"></i><span class="ma-t"><b>${a.n}</b><small>${r.focus===k?'<em class="ma-f">연마 중</em>':''}${c.n||''}${a.pw?` · 위력 ${a.pw}`:''}${r.gy<a.rq?` · ${RANK[a.rq]}부터`:''}</small></span>
+     <span class="ma-lv">${mind?'익힘':`${MASTERY[L-1]?MASTERY[L-1][1]:''}<small>${stars(L)}</small>`}</span></button>`};
   const gs=MY_GROUPS.map(([nm,ts])=>{const g=ks.filter(k=>ts.includes(ARTS[k].t)).sort((a,b)=>artLv(b)-artLv(a)||(ARTS[b].pw||0)-(ARTS[a].pw||0));
     return g.length?`<div class="ma-g"><div class="ma-gh">${nm} <span>${g.length}</span></div>${g.map(row).join('')}</div>`:''}).join('');
   return `<div class="box mabox"><div class="ma-h"><b>내 무공</b><span class="${n>=cap?'full':''}">그릇 ${n} / ${cap}</span></div>${gs}<small class="ma-d">누르면 자세히 본다 · 그릇은 경지가 오를 때마다 두 칸 늘어난다 (심법은 따로)</small></div>`}
