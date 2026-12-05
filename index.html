@@ -605,6 +605,7 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .unl-fold b{font-size:17px;flex:1 1 auto}.unl-fold small{order:3;flex-basis:100%;font-size:14px;opacity:.75;text-align:left!important}.unl-fold em{color:var(--gold);font-style:normal;font-weight:700}.unl-fold i{font-style:normal;font-size:14px;color:var(--gold);flex:0 0 auto}
 .unlbox .unl-fold{padding:0 0 10px!important;min-height:0}
 .endhint{display:block;color:var(--faint);font-size:12.5px;line-height:1.35;word-break:keep-all}
+.cb.evil{border-color:rgba(224,48,63,.55)!important;background:linear-gradient(180deg,rgba(90,16,22,.55),rgba(40,10,12,.6))!important}.cb.evil small{color:#ff9a9a!important}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1530,7 +1531,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 23:21';
+const BUILD='12/05 23:26';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4215,6 +4216,43 @@ placeActs=(o=>function(p){hkSync();const L=o.apply(this,arguments);if(!isHeuk())
   L.forEach(a=>{const h=HK_ACT[a.id];if(!h)return;if(h.n)a.n=h.n;if(h.m)a.m=typeof h.m==='function'?h.m(r):h.m});return L})(placeActs);
 actOnce=(o=>function(id){hkSync();if(isHeuk()&&HK_DO[id]){const R=HK_DO[id](run);return {x:R.x||'',warn:R.warn||'',sub:R.sub||'',stop:!!R.stop}}return o.apply(this,arguments)})(actOnce);
 
+/* ── 12/5 '미니퀘스트들 착한일 많던데' → 흑도 판에선 착한 일 사건마다 '흑도의 길' 선택지를 하나 더 붙인다(h).
+   원래 착한 선택지도 그대로 남아 흑도도 가끔 착한 일을 할 수 있다. f=악명, heat=토벌 위험 ── */
+const HK_EVIL={
+ drunk:{l:'노인 술병을 빼앗아 판다',x:'노인이 빈손으로 멍하니 앉아 있었다. 술병은 2냥에 팔렸다.',e:{m:2,f:1}},
+ orphan:{l:'아이를 소매치기로 부린다',x:'아이 손이 빨랐다. 첫날부터 전낭 세 개를 물어 왔다.',e:{m:8,f:2,heat:2}},
+ purse:{l:'주인을 찾아가 사례금을 뜯는다',x:'"찾아 줬으니 반은 내 몫이지." 주인이 떨며 20냥을 세어 줬다.',e:{m:20,f:2,heat:2}},
+ monk:{l:'스님의 시줏돈을 턴다',x:'"아미타불…" 스님이 빈 주머니를 털어 보이고 돌아섰다.',e:{m:6,f:1,heat:2}},
+ thief:{l:'소매치기를 내 밑에 들인다',x:'"형님이라 부르겠수." 다음 날부터 장터 소식이 들어왔다.',e:{m:5,f:2}},
+ lostkid:{l:'부모를 찾아 사례금을 뜯는다',x:'부모가 아이를 끌어안고, 내 손에 12냥을 쥐여 줬다. 눈은 못 마주쳤다.',e:{m:12,f:2,heat:2}},
+ dog:{l:'사납게 길들여 구역을 지키게 한다',x:'누렁이가 낯선 놈만 보면 이를 드러낸다. 다리 밑에 얼씬하는 놈이 줄었다.',e:{f:3}},
+ snake:{l:'약초 바구니부터 챙긴다',x:'약초꾼이 뭐라 소리쳤지만 다리가 부어 쫓아오지 못했다.',e:{m:10,f:1,heat:1}},
+ debt:{l:'빚쟁이를 쫓고 객잔을 내 밑에 둔다',x:'빚쟁이가 달아났다. 객잔 주인은 이제 다달이 내게 돈을 바친다.',e:{m:15,f:4,heat:3}},
+ coffin:{l:'다 짠 관을 빼돌려 판다',x:'관 하나가 8냥. 노인은 밤새 관 수를 다시 셌다.',e:{m:8,f:1,heat:1}},
+ kite:{l:'아이들을 심부름꾼으로 부린다',x:'연 하나씩 사 주자 아이들이 고을 소식을 물어 오기 시작했다.',e:{m:-2,f:2,peek:1}},
+ famine:{l:'쌀 창고를 털어 비싸게 판다',x:'굶는 사람들이 내 쌀 앞에 줄을 섰다. 값은 내가 정했다.',e:{m:60,f:3,heat:6}},
+ flood:{l:'물난리 난 틈에 빈집을 턴다',x:'다들 지붕 위에 있었다. 아무도 집 안을 보지 않았다.',e:{m:30,f:2,heat:5}},
+ nextfire:{l:'불난 틈에 옆 가게 돈궤를 챙긴다',x:'연기 속에서 돈궤 하나가 사라졌다. 다들 불만 봤다.',e:{m:25,f:1,heat:4}},
+ festival:{l:'인파 속에 소매치기를 푼다',x:'등불 아래 전낭들이 하나둘 사라졌다. 오늘 밤 장사는 내가 제일 잘했다.',e:{m:25,f:2,heat:3}},
+ envoy:{l:'세가 하인들에게 바가지를 씌운다',x:'하인들이 투덜대며 값을 치렀다. 세가 이름으로는 따지지 못했다.',e:{m:20,f:1,heat:1}},
+ forged:{l:'위조 전표를 뒷골목에 돌린다',x:'장물아비가 반값에 받아 갔다. 고을에 가짜 돈표가 돌기 시작했다.',e:{m:40,f:2,heat:6}},
+ defector:{l:'마교에 되팔아 넘긴다',x:'마교 사람이 금자를 던지고 탈주자를 끌고 갔다. 뒤돌아보지 않았다.',e:{m:50,f:3,heat:-3}},
+ scholar:{l:'선비를 시켜 가짜 장부를 만든다',x:'선비 솜씨가 좋았다. 관아가 봐도 모를 장부가 나왔다.',e:{m:20,f:1,heat:-2}},
+ olddebt:{l:'빚 문서 가져온 자를 겁줘 쫓는다',x:'문서는 그 자리에서 찢어졌다. 그자는 다시 오지 않았다.',e:{f:2,heat:1}},
+ pricewar:{l:'맞은편 가게 간판을 부순다',x:'밤사이 간판이 박살 났다. 다음 날 맞은편 가게는 문을 열지 않았다.',e:{f:3,heat:4}},
+ elder:{l:'장로 앞에서 대놓고 시비를 건다',x:'장로가 기가 막힌다는 얼굴로 떠났다. 고을에 내 이름이 돌았다.',e:{f:5,heat:5}},
+ us_clinic:{l:'약값을 세 배로 받는다',x:'아픈 사람은 값을 따지지 못한다. 진료소 대신 돈궤가 찼다.',e:{m:30,f:2,heat:2}},
+ dw_antidote:{l:'해독약 값으로 전 재산을 부른다',x:'무사가 떨리는 손으로 전낭을 통째로 내밀었다.',e:{m:40,f:2,heat:2}},
+ gb_old:{l:'아이를 졸개로 삼는다',x:'아이가 떡을 받아 들고 "형님!" 했다. 지난 생과는 다른 형님이다.',e:{f:2}},
+ us_patient:{l:'살려 주는 값을 미리 받는다',x:'사또가 이를 갈며 돈을 내밀었다. 아들은 살았다.',e:{m:60,f:3,heat:3}},
+ debt2:{l:'"보답이면 이 객잔을 내놓으시오."',x:'주인 얼굴이 하얘졌다. 그날부터 객잔 뒷방은 내 것이다.',e:{m:10,f:3,heat:2}},
+ letter:{l:'고향 놈들에게 돈을 뜯어 부친다',x:'어머니 약값은 고향 장터 상인들이 냈다. 어머니는 모르신다.',e:{m:5,f:1,heat:1}},
+ rain:{l:'남의 지붕 고치는 값을 받는다',x:'"비 온다." 한마디에 집집마다 돈을 냈다. 지붕은 대충 고쳤다.',e:{m:15,f:1}},
+ boar:{l:'멧돼지 잡은 값을 마을에서 걷는다',x:'멧돼지는 잡았고, 마을은 고기 대신 돈을 냈다.',e:{m:12,f:2,heat:1}}};
+hkApply=(o=>function(on){const was=HKSW.on;o.apply(this,arguments);try{if(!!on&&!was)EV.concat(Object.values(ALL).filter(e=>!EV.includes(e))).forEach(e=>{const h=HK_EVIL[e.id];if(h&&!e.h)hkSet(e,'h',h)})}catch(_){}})(hkApply);
+/* 사건 효과에 토벌 위험(heat)도 */
+apply=(o=>function(e,cost){const n=o.apply(this,arguments);try{if(e&&e.heat&&run){run.heat=clamp((run.heat||0)+e.heat,0,200);return [n,`토벌 위험 ${e.heat>0?'+':''}${e.heat}`].filter(Boolean).join(' · ')}}catch(_){}return n})(apply);
+
 /* ── 심법: 늘 켜진 무공 — 싸울 때 누르지 않아도 효과가 들어간다 ── */
 Object.assign(MIND_EF,{qy_mind:'대결에서 내공(기운) +15%. 청운문 무공의 바탕이다.',ic_mind:'음기 +2 · 대결에서 내공(기운) +10%',fr_mind:'양기 +2 · 대결에서 몸(기혈) +10%',mn1:'내공이 쌓이는 속도 +8%'});
 pStats=(o=>function(){const s=o.apply(this,arguments);try{if(knowArt('qy_mind'))s.mp=Math.round(s.mp*1.15);if(knowArt('ic_mind'))s.mp=Math.round(s.mp*1.1);if(knowArt('fr_mind'))s.hp=Math.round(s.hp*1.1)}catch(_){}return s})(pStats);
@@ -5011,9 +5049,9 @@ function hud(){const r=run,w=W();const segs=Array.from({length:LAST},(_,i)=>`<i 
 function evView(cd){const r=run,ev=ALL[cd.id],kn=known(ev.id);const danger=ev.k==='fight'||!!r.crisis;let main=artBox(IMG['ev_'+ev.id]?'ev_'+ev.id:danger?fightArt(ev.t):ev.s,r.crisis?'불청객':PL[r.place]?PL[r.place].n:'',ev.t,danger?'鬪':undefined,danger?'danger':'')+`<p class="line">${ev.b}</p>`;
   if(kn&&ev.hint&&!cd.pre)main+=`<div class="memo"><i>憶</i><div><p>${ev.hint}</p>${ev.flip&&r.chg>=20?'<small>요즘 미래가 어긋난다. 틀릴 수도.</small>':''}</div></div>`;
   let foot='';if(cd.pre)foot=B('ev','pre','돌아선다','','go');
-  else{let open=0;['y','n','z'].forEach(k=>{const c=ev[k];if(!c||(k==='z'&&!kn))return;const cost=costOf(c),lack=typeof c.c==='number'&&r.money<c.c,s=[];
-    if(cost)s.push(`-${won(cost)}냥`);if(c.req!=null)s.push(`상대 ${RANK[c.req]} · ${oddsWord(duelOdds(c.req))}`);if(c.fame!=null)s.push(`명성 ${c.fame} 이상`);if(k==='z')s.push('기억의 길');
-    if(!lack)open++;foot+=CB('ev',k,{y:'行',n:'止',z:'憶'}[k],!kn&&c.lu?c.lu:c.l,lack?'돈 부족':(!kn&&c.guess?[...s,'운에 맡긴다'].join(' · '):s.join(' · ')),'',k==='z'?'hi':'',lack)});
+  else{let open=0;['y','n','z','h'].forEach(k=>{const c=ev[k];if(!c||(k==='z'&&!kn))return;const cost=costOf(c),lack=typeof c.c==='number'&&r.money<c.c,s=[];
+    if(cost)s.push(`-${won(cost)}냥`);if(c.req!=null)s.push(`상대 ${RANK[c.req]} · ${oddsWord(duelOdds(c.req))}`);if(c.fame!=null)s.push(`명성 ${c.fame} 이상`);if(k==='z')s.push('기억의 길');if(k==='h')s.push('흑도의 길');
+    if(!lack)open++;foot+=CB('ev',k,{y:'行',n:'止',z:'憶',h:'惡'}[k],!kn&&c.lu?c.lu:c.l,lack?'돈 부족':(!kn&&c.guess?[...s,'운에 맡긴다'].join(' · '):s.join(' · ')),'',k==='z'?'hi':k==='h'?'evil':'',lack)});
     if(!open)foot+=CB('ev','pass','觀','지켜본다','돈이 없다','','');
     foot='<div class="cbgrid">'+foot+'</div>';if(!r.crisis)foot+=B('skipev','','이 일은 두고 다른 일을 본다','','ghost')}
   return [main,foot]}
