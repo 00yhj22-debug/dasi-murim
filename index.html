@@ -1510,7 +1510,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 17:41';
+const BUILD='12/05 17:45';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4780,6 +4780,29 @@ myArtsBox=function(){const r=run,ks=Object.keys(r.arts||{}).filter(k=>ARTS[k]&&!
     return `<div class="ma-gh">${nm} <span>${g.length}</span></div><div class="mtgrid">${g.map(tile).join('')}</div>${mtSel&&g.includes(mtSel)?info(mtSel):''}`};
   return `<div class="box mabox"><div class="ma-h"><b>내 무공</b><span class="${n>=cap?'full':''}">그릇 ${n} / ${cap}</span></div>${grp('공격',['atk','ult'])}${grp('그 밖',['def','step','heal','mind'])}<small class="ma-d">칸을 누르면 설명 · 숫자는 숙련 단계 · 그릇은 경지가 오를 때마다 두 칸 늘어난다</small></div>`};
 askGate=(o=>function(a,v){if(a==='mtsel'){mtSel=mtSel===v?null:v;try{holdY=1}catch(_){}render();return true}return o.apply(this,arguments)})(askGate);
+
+/* ── 12/5 '무공 퀘스트 우연하게 얻게 하자 힌트없이' ──
+   갈래 퀘스트는 장소의 단추·지도 '퀘스트' 표시·'어디서 누구를 만나라' 안내를 모두 없앤다.
+   대신 닫힌 갈래의 사람이 있는 장소에 들어서면 가끔(하루 한 번, 22%) 그 사람과 우연히 마주친다.
+   실패해도 다른 날 또 우연히 마주칠 수 있다. */
+const JQ_P=.22;
+placeActs=(o=>function(p){const L=o.apply(this,arguments);try{if(Array.isArray(L))return L.filter(x=>!(x&&typeof x.id==='string'&&x.id.indexOf('jq_')===0))}catch(_){}return L})(placeActs);
+whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);return typeof x==='string'&&x.indexOf('닫힌 갈래')===0?'닫힌 갈래 · 아직 가르쳐 줄 사람과 인연이 닿지 않았다':x})(whyNotBuy);
+shutRow=function(c){const got=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&knowArt(k)).length;
+  return `<button class="crow shut" data-a="tcat" data-v="${c.k}" style="--c:${c.c}"><img alt="" src="${art('cat_'+c.k,c.h)}"><span class="crow-t"><b>${c.n}</b><small>아직 인연이 닿지 않았다${got?` · 가진 것 ${got}`:''}</small></span><i class="crow-go">›</i></button>`};
+shutPage=function(k){const r=run,c=CATM[k],mine=Object.keys(r.arts||{}).filter(x=>ARTS[x]&&catOf(x)===k);
+  return `<div class="shutpg" style="--c:${c.c}"><img alt="" src="${art('cat_'+k,c.h)}"><div class="sp-in"><small>닫힌 갈래</small><b>${c.n}</b><p>${c.d}</p></div></div>
+   <div class="box jqtip"><div class="lbl">여는 법</div><p class="sub">이 갈래를 가르쳐 줄 사람이 고을 어딘가에 있다. 어디서 누구를 만날지는 모른다. 여기저기 다니다 보면 우연히 인연이 닿는다.</p></div>
+   ${mine.length?`<div class="box"><div class="lbl">이 갈래에서 가진 무공</div>${mine.map(x=>`<button class="ma-r" data-a="artinfo" data-v="${x}" style="--c:${ARTS[x].c||c.c}"><i class="ma-dot"></i><span class="ma-t"><b>${ARTS[x].n}</b></span><i class="crow-go">›</i></button>`).join('')}</div>`:''}`};
+treeView=(o=>function(){const x=o.apply(this,arguments);return typeof x==='string'?x.replace(/· 퀘스트를 깨면 열린다/,'· 우연히 인연이 닿으면 열린다'):x})(treeView);
+/* 예전 판에 남은 '본 적 있음' 표시는 지운다 (지도 '퀘스트' 표시가 안 뜨게) */
+render=(o=>function(){try{if(run&&run.jqSeen&&Object.keys(run.jqSeen).length)run.jqSeen={}}catch(_){}return o.apply(this,arguments)})(render);
+/* 장소에 들어서면 가끔 우연히 마주친다 */
+goPlace=(o=>function(p){const x=o.apply(this,arguments);try{const r=run;if(!r||r.over||!r.open||r.view!=='place'||r.place!==p||r.cur||r.enc!=null||r.jqDay===r.day||r.sta<1)return x;
+  const ks=closedCats().filter(c=>JQ[c.k]&&JQ[c.k].p===p&&EPS['jq_'+c.k]).map(c=>c.k);if(!ks.length||rnd()>=JQ_P)return x;
+  const k=ks[Math.floor(rnd()*ks.length)];r.jqDay=r.day;startEp('jq_'+k,'jq_'+k)}catch(_){}return x})(goPlace);
+/* 우연히 마주친 장면의 머리말은 '뜻밖의 만남' */
+render=(o=>function(){const x=o.apply(this,arguments);try{if(run&&run.view==='ep'&&run.ep&&/^jq_/.test(run.ep.id||'')){const ap=document.getElementById('app'),h=ap.innerHTML;if(h.includes('>오늘의 일<'))ap.innerHTML=h.replace('>오늘의 일<','>뜻밖의 만남<')}}catch(_){}return x})(render);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
