@@ -1417,7 +1417,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 10:17';
+const BUILD='12/05 10:26';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="seg3" style="grid-template-columns:repeat(4,1fr)">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}" style="font-family:${f.t.replace(/"/g,"'")}">${f.n}</button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2645,8 +2645,8 @@ const PATHS={
   vl:[['','지난 생, 그 밤. 마교가 청운문을 불태웠다. 무림 사람이면 다 아는 이야기다.','fire'],['','한 해 뒤 마교가 온다. 그걸 아는 사람은 나 하나다.']],
   ch:[{t:'무너질 곳',img:'gate',goal:'청운문을 찾아가 장문인의 믿음을 얻는다',in:[],
      st:[{p:'sect',a:'장문인을 찾아간다',ep:'su1a'},{p:'sect',a:'이류에 오른다',cond:r=>r.gy>=1,hint:'수련과 운기조식으로 내공을 채우고, 벽 앞에서 넘는다.',prog:r=>`내공 ${fmtQi(r.qi)}/10년`}]},
-   {t:'다시 세우는 문파',img:'hall',goal:'돈을 모아 청운문을 다시 세운다',in:[['','문파를 세우는 건 검이 아니라 돈이다.'],['','가게를 열고, 큰 장사판에 끼고, 장문인께 문파를 다시 세우자고 청한다.']],
-     st:[{p:'market',a:'장터에서 가게를 연다',cond:r=>!!r.shop,hint:`${NEED[2]}냥을 모아 장터에서 '가게를 연다'를 누른다`,prog:r=>`${won(r.money)}/${NEED[2]}냥`},{p:'ferry',a:'큰 상인들의 연회에 간다',cond:r=>r.stage>=3,hint:`${NEED[3]}냥을 모아 나루에서 '큰 상인들의 연회'를 누른다`,prog:r=>`${won(r.money)}/${won(NEED[3])}냥`},{p:'sect',a:'장문인께 문파를 다시 세우자고 청한다',cond:r=>r.stage>=4,hint:`${NEED[4]}냥을 모아 청운문에서 '장문인을 뵙는다'를 누른다`,prog:r=>`${won(r.money)}/${won(NEED[4])}냥`}]},
+   {t:'흩어진 문파',img:'hall',goal:'떠난 사람들을 다시 모으고, 청운문의 터를 지킨다',in:[['','문파는 건물이 아니라 사람이다.'],['','떠난 사형제를 데려오고, 청운문 땅을 노리는 자들을 막고, 장문인께 문파를 다시 세우자고 청한다.']],
+     st:[{p:'market',a:'떠난 사형제를 찾아 나선다',ep:'su2a'},{p:'road',a:'청운문 땅을 노리는 무리를 막는다',ep:'su2b'},{p:'sect',a:'장문인께 문파를 다시 세우자고 청한다',ep:'su2c',need:{money:300},cond:r=>r.stage>=4}]},
    {t:'청운의 밤',img:'demon',goal:'마교가 오는 밤까지 청운문을 지킬 준비를 쌓는다',in:[['','청운문이 다시 섰다. 이제 그 밤을 준비한다.']],
      st:[{p:'sect',a:'방어 준비 40을 쌓는다',cond:r=>r.prep>=40,hint:'청운문에서 제자를 모으고, 산문을 고치고, 무기를 나눠 주고, 제자들을 훈련시킨다.',prog:r=>`방어 준비 ${Math.round(r.prep)}/40`},{a:'대침공의 밤까지 버틴다',cond:()=>false,hint:'남은 날 동안 경지를 올리고 동료를 모은다. 그 밤, 마교 장로와 결판이 난다.'}]}]},
  heal:{hid:'us',h:'救',n:'구세',vow:'이번엔 한 사람도 잃지 않는다',d:'전염병이 오기 전에 원인을 찾고, 해독약을 만들고, 우물에 독을 푸는 자를 막는다.',img:'herbs',c:'#9be0c0',fail:'heal_fail',
@@ -2703,7 +2703,7 @@ function pf(s){if(typeof s!=='string'||s.indexOf('{')<0)return s;return s.replac
 const isSu=()=>!run.path||run.path==='su';
 const curCh=()=>{const P=PATHS[run.path];return P?P.ch[Math.min(3,run.pch||1)-1]:null};
 const curStep=()=>{const c=curCh();return c?c.st[run.pst||0]:null};
-const stg=()=>{const r=run;return isSu()?r.stage:Math.max(r.stage,Math.min(4,1+Math.floor((r.month-1)/6)))};
+const stg=()=>{const r=run;return Math.max(r.stage,Math.min(4,1+Math.floor((r.month-1)/6)))};/* 12/5 수호도 장사 단계 없이 날짜로 열린다 */
 const PGATE=[0,0,31,61];
 function stepLack(st){const r=run,n=st&&st.need,od=PGATE[r.pch]||0;if(st&&st.ep&&r.path!=='su'&&r.day<od)return `${dayName(od)}부터 열린다 · ${od-r.day}일 남음`;if(!n)return '';const L=[];
   if(n.gy!=null&&r.gy<n.gy)L.push(`${RANK[n.gy]} 이상 (지금 ${RANK[r.gy]})`);
@@ -4311,6 +4311,36 @@ askGate=(o=>function(a,v){if(a==='adroll'){if(!meta.rerolled||(meta.adRolls||0)>
 renderDraft=(o=>function(){const x=o.apply(this,arguments);try{const rb=document.querySelector('#app button[data-a="reroll"]');if(rb&&meta.rerolled&&!document.querySelector('#app [data-a="adroll"]')){const n=meta.adRolls||0;
     rb.insertAdjacentHTML('afterend',B('adroll','','광고 보고 한 번 더 뽑기',n>=AD_ROLL_MAX?'이번 판은 다 썼다':`광고 하나 = 한 번 · 이번 판 ${AD_ROLL_MAX-n}번 남음`,'ghost adbtn',n>=AD_ROLL_MAX)+'<small class="adnote"></small>')}}catch(_){}return x})(renderDraft);
 startRun=(o=>function(){meta.adRolls=0;return o.apply(this,arguments)})(startRun);
+
+/* ── 12/5 수호 2장 '흩어진 문파' ──
+   예전 2장은 장사 줄거리(가게→큰 상인 연회→800냥)를 그대로 써서 '수호'와 안 맞았다.
+   이제: 떠난 사형제를 데려오고(su2a) → 청운문 땅을 노리는 무리를 막고(su2b) → 장문인께 다시 세우자고 청한다(su2c, 300냥).
+   su2c 가 문파 재건(stage 4)을 해 준다. 장사로 4단계에 먼저 닿아도 그대로 넘어간다. */
+Object.assign(EPS,{
+ su2a:{t:'떠난 사형제',img:'market',beats:[
+  {n:[['','장터 끝 짐꾼 줄에 낯익은 등이 보였다. 청운문 대사형이었던 사람이다.'],['대사형','…너냐. 아직도 그 다 쓰러져 가는 문파에 붙어 있냐?'],['','지난 생, 이 사람은 청운문이 불타던 밤 그 자리에 없었다. 그리고 평생 그걸 후회하며 술로 살았다.']]},
+  {c:'대사형을 어떻게 데려올까?',o:[
+   {l:'"한 해 뒤 청운문이 불탑니다. 그 밤에 사형이 있어야 합니다."',ic:'告',need:{wis:5},ok:{n:[['대사형','…무슨 소리냐.'],['','지난 생에 본 그 밤을 그대로 말했다. 대사형의 손에서 짐이 떨어졌다.'],['대사형','…가자. 이번엔 도망 안 친다.']],e:{prep:4,pf:{back:2},f:2}},ng:{n:[['대사형','미친 소리 그만하고 가라.'],['','장터를 떠나며 뒤를 돌아보니, 대사형이 오래 내 쪽을 보고 있었다.']],e:{prep:1,pf:{back:1}}}},
+   {l:'대사형의 빚 서른 냥을 갚아 준다',ic:'錢',cost:30,ok:{n:[['','빚쟁이에게 서른 냥을 건넸다. 대사형이 한참 말이 없었다.'],['대사형','…갚을 길은 하나뿐이겠지. 문파로 돌아가마.']],e:{prep:3,pf:{back:2}}}},
+   {l:'"한 판 붙읍시다. 지면 돌아오는 겁니다."',ic:'鬪',duel:{lv:'gy',n:'떠난 대사형',hz:'兄'},win:{n:[['','대사형이 흙바닥에 대자로 누워 웃었다.'],['대사형','많이 컸구나. …약속은 약속이지.']],e:{prep:3,pf:{back:2},f:3}},lose:{n:[['대사형','아직 멀었다. …그래도 그 눈빛은 좋구나.'],['','다음 날 아침, 대사형이 청운문 마당에 나타났다. 말없이 비질을 하고 있었다.']],e:{prep:2,pf:{back:1}}}}]},
+  {n:[['','대사형이 돌아왔다는 소식에, 흩어졌던 사제 둘도 짐을 싸 들고 왔다.'],['장문인','…허허. 마당이 다시 시끄러워졌구나.']]},
+  {e:{sp:1,prep:2,pf:{back:2}}}]},
+ su2b:{t:'청운문의 땅',img:'road',beats:[
+  {n:[['','청운문 아랫마을 밭에 낯선 사내들이 말뚝을 박고 있었다.'],['왈패 두목','이 땅? 청운문이 빚 대신 넘긴 거라던데. 여기 문서도 있수다.'],['','지난 생에도 청운문은 이렇게 땅부터 잃고, 사람이 떠나고, 무너졌다.']]},
+  {c:'청운문의 땅을 어떻게 지킬까?',o:[
+   {l:'말뚝을 뽑고 칼을 뽑는다',ic:'鬪',duel:{lv:'gy',n:'땅 뺏는 왈패 두목',hz:'地'},win:{n:[['','두목이 무릎을 꿇었다. 품에서 떨어진 돈주머니에 검은 불꽃 수가 놓여 있었다.'],['','마교다. 그 밤보다 훨씬 먼저, 놈들은 이미 문파 밑동을 갉고 있었다.']],e:{prep:5,f:4,pf:{land:1}}},lose:{n:[['','흙바닥에 나뒹굴었다. 그 사이 사형제들이 달려와 말뚝을 뽑았다.'],['대사형','혼자 다 짊어지지 마라. 이젠 우리가 있다.']],e:{prep:3,pf:{land:1}}}},
+   {l:'문서를 들고 관아로 간다',ic:'官',need:{wis:6},ok:{n:[['','도장이 가짜였다. 사또가 문서를 찢었다.'],['사또','청운문 땅은 청운문 것이다. 또 말뚝 박는 놈은 옥에 넣겠다.']],e:{prep:4,f:3,sus:-3,pf:{land:1}}},ng:{n:[['','사또는 문서를 오래 들여다보더니 고개를 저었다.'],['','결국 땅을 되사는 데 예순 냥이 들었다.']],e:{m:-60,prep:2,pf:{land:1}}}},
+   {l:'사형제들과 밤새 울타리를 친다',ic:'守',if:r=>((r.pf||{}).back||0)>=3,ok:{n:[['','다섯이서 밤새 울타리를 쳤다. 새벽에 온 왈패들은 울타리 뒤에 선 청운문 사람들을 보고 그냥 돌아갔다.'],['','칼 한 번 안 뽑고 지켰다. 곁에 사람이 있다는 건 이런 것이다.']],e:{prep:6,f:2,pf:{land:1}}}}]},
+  {n:[['','청운문의 터는 지켰다. 하지만 낡은 전각과 무너진 담은 그대로다.'],['','이제 장문인께 문파를 다시 세우자고 청할 때다.']]},
+  {e:{sp:1}}]},
+ su2c:{t:'다시 세우는 날',img:'hall',beats:[
+  {n:[['','장문인 앞에 모은 돈을 내려놓았다. 그 뒤로 돌아온 사형제들이 나란히 섰다.'],['장문인','…돈만 들고 왔으면 받지 않았을 게다.'],['장문인','사람을 데려왔구나. 그럼 됐다.']]},
+  {if:r=>((r.pf||{}).back||0)>=4,n:[['','대사형이 앞으로 나와 무릎을 꿇었다.'],['대사형','장문인. 그 밤엔 제가 맨 앞에 서겠습니다.']]},
+  {n:[['','그날 청운문 정문에 새 간판이 걸렸다.'],['','이제 남은 일은 하나. 그 밤을 준비하는 것.']]},
+  {e:{m:-250,stage:4,prep:12,f:10,sp:1}}]}
+});
+/* 장면 효과에 '문파 단계' 추가 */
+epEff=(o=>function(e){const x=o.apply(this,arguments);try{if(e&&e.stage&&run)run.stage=Math.max(run.stage||1,e.stage)}catch(_){}return x})(epEff);
 
 /* 클로드 링크(파일 511개 한도)용 그림 묶음: 새 그림 여러 장을 한 파일(base64)로 받아 IMG 주소를 바꿔 끼운다.
    휴대폰 주소(github.io)엔 낱장 jpg가 다 있어서 받지 않는다. */
