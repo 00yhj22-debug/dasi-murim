@@ -601,6 +601,10 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .mt-fav.on{color:#ffd36a;text-shadow:0 1px 3px #000,0 0 8px rgba(255,200,90,.6)}
 .mt-fav:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .dcats button[data-v="fav"] i{color:#ffd36a}
+.unlfoldbox{padding:0!important}.unl-fold{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 10px;width:100%;text-align:left!important;justify-content:flex-start!important;padding:14px 16px!important;background:none!important;border:0!important;min-height:56px}
+.unl-fold b{font-size:17px;flex:1 1 auto}.unl-fold small{order:3;flex-basis:100%;font-size:14px;opacity:.75;text-align:left!important}.unl-fold em{color:var(--gold);font-style:normal;font-weight:700}.unl-fold i{font-style:normal;font-size:14px;color:var(--gold);flex:0 0 auto}
+.unlbox .unl-fold{padding:0 0 10px!important;min-height:0}
+.endhint{display:block;color:var(--faint);font-size:12.5px;line-height:1.35;word-break:keep-all}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1525,7 +1529,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 22:42';
+const BUILD='12/05 23:15';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4985,6 +4989,16 @@ const SP_PER_GY=6;
 startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.spBoost){const g=r.gy0!=null?r.gy0:(r.gy||0);r.sp=(r.sp||0)+SP_PER_GY*g;r.spBoost=1;save()}}catch(_){}return x})(startRun);
 render=(o=>function(){try{const r=run;if(r&&!r.over&&!r.spBoost&&r.gy0!=null){r.spBoost=1;const n=SP_PER_GY*r.gy0;if(n>0){r.sp=(r.sp||0)+n;r.toast=`${RANK[r.gy0]}로 시작한 몫 — 수련점 +${n}. 무공창에서 배우고 올린다.`}save()}}catch(_){}return o.apply(this,arguments)})(render);
 
+/* ── 12/5 '이거 왜 알림 계속 떠' ──
+   '배울 수 있게 열린 무공' 상자가 무공창 맨 위에 늘 펼쳐져 있어 알림처럼 보였다.
+   평소엔 한 줄로 접어 두고(개수 · 지금 배울 수 있는 것 · 새 것), 누르면 펼친다. 펼침은 이번 판 동안 기억. */
+unlBox=(o=>function(){const h=o.apply(this,arguments);if(!h)return h;try{const r=run,ks=Object.keys(r.unl||{}).filter(k=>ARTS[k]&&!knowArt(k)&&!artGone(k)),
+    can=ks.filter(k=>!whyNotBuy(k)).length,nw=(r.artNews||[]).filter(k=>ks.includes(k)).length,op=!!r._unlOpen;
+  const head=`<button class="unl-fold" data-a="unlfold" data-v="1"><b>배울 수 있게 열린 무공 ${ks.length}</b><small>${can?`지금 배울 수 있는 것 ${can}`:'아직 조건이 모자라다'}${nw?` · <em>새 ${nw}</em>`:''}</small><i>${op?'접기 ▴':'펼치기 ▾'}</i></button>`;
+  if(!op)return `<div class="box unlfoldbox">${head}</div>`;
+  return h.replace(/<div class="ma-h"><b>배울 수 있게 열린 무공<\/b><span>\d+<\/span><\/div>/,head)}catch(_){return h}})(unlBox);
+askGate=(o=>function(a,v){if(a==='unlfold'){try{run._unlOpen=!run._unlOpen;holdY=1}catch(_){}render();return true}return o.apply(this,arguments)})(askGate);
+
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
 const sndBtn=()=>`<button class="tiny ${meta.snd?'on':''}" data-a="snd">${meta.snd?'소리 ♪':'소리 끔'}</button>`;
@@ -5102,8 +5116,21 @@ function tabView(){const r=run;if(tab==='arts')return artSel?artInfo(artSel):tre
     <p class="sub">이 고을 어딘가에 아직 못 만난 사람이 <b style="color:var(--gold)">${here}명</b> 더 있다.</p></div>
     <div class="box"><div class="lbl">인연 도감 ${Object.keys(meta.codex.lover).length}/${Object.keys(LOVERS).length}</div><div class="roster">${Object.entries(LOVERS).map(([k,L])=>meta.codex.lover[k]?`<div class="rc">${IMG['lover_'+k]?`<img class="face" alt="" src="${IMG['lover_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px;background:#4a2a2a;color:#ffd9d0">${L.n[0]}</i>`}<b>${L.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>
     <div class="box"><div class="lbl">인물 도감 ${Object.keys(meta.codex.npc).length}/${NPCN}</div><div class="roster">${Object.entries(NPC).map(([k,n])=>meta.codex.npc[k]?`<div class="rc">${IMG['npc_'+k]?`<img class="face" alt="" src="${IMG['npc_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px">${n.n[0]}</i>`}<b>${n.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>`}
+/* 12/5 '이름 엔딩이 다 같은건 뭐야' — 못 본 엔딩마다 서로 다른 귀띔 */
+const ENDHINT={fall:'청운문이 무너지면',tragic:'연인을 두고 지키지 못하면',survive:'동료와 함께 버텨 내면',glory:'침공을 크게 막아 내면',leader:'크게 이기고 이름·경지가 높으면',merchant:'버텨 내고 돈이 넘치면',
+ hermit:'연인과 함께, 이름이 덜 알려졌을 때',lone:'아무도 곁에 두지 않고 버티면',demon:'의심을 산 채 끝나면',assassin:'미래를 아는 티를 너무 내면',
+ rev_done:'복수 · 곁에 사람을 두고 끝내면',rev_empty:'복수 · 혼자서 끝내면',rev_dark:'복수 · 분노에 휩쓸리면',rev_fail:'복수 · 원수에게 닿지 못하면',
+ mu_top:'무도 · 정상에 서면',mu_second:'무도 · 정상 한 걸음 앞에서',mu_hermit:'무도 · 정상 뒤 산으로 가면',mu_fail:'무도 · 대회에 이름을 못 올리면',
+ bu_top:'거상 · 열쇠를 나눠 쥐면',bu_alone:'거상 · 아무도 믿지 않으면',bu_broke:'거상 · 큰 장사에서 다 잃으면',bu_fail:'거상 · 끝까지 못 가면',
+ pung_wed:'풍류 · 한 사람과 맺어지면',pung_travel:'풍류 · 혼례 대신 길을 고르면',pung_jeal:'풍류 · 두 사람을 다 잡으려 하면',pung_fail:'풍류 · 곁에 아무도 안 남으면',
+ heal_saint:'구세 · 역병을 미리 막으면',heal_fail:'구세 · 역병을 막지 못하면',
+ mado_lord:'마도 · 옥좌에 앉으면',mado_free:'마도 · 교의 문을 열면',mado_fail:'마도 · 교주를 넘지 못하면',
+ dok_king:'독 · 독으로 다스리면',dok_saint:'독 · 독을 약으로 바꾸면',dok_fail:'독 · 만독노조를 넘지 못하면',
+ heuk_lord:'흑도 · 토벌대장을 꺾으면',heuk_demon:'흑도 · 마교와 손잡으면',heuk_fall:'흑도 · 토벌대에 지면',heuk_fail:'흑도 · 건달로 머물면'};
+function endHint(k){if(k.startsWith('wedding_')){const lk=k.slice(8),L=LOVERS[lk];return L&&meta.codex.lover[lk]?`${jo(L.n,'과','와')} 혼례`:L&&L.who?`${jo(L.who,'과','와')} 혼례`:'아직 못 만난 인연과 혼례'}
+  if(ENDHINT[k])return ENDHINT[k];const P=PATHS[k.split('_')[0]];return P?`${P.n.replace(/의 길$/,'')} · 다른 끝`:'또 다른 끝'}
 function codexEndBox(){const ks=ENDKEYS(),got=ks.filter(k=>meta.codex.end[k]);
-  return `<div class="box"><div class="lbl">엔딩 도감 ${got.length}/${ks.length}</div><div class="roster">${ks.map(k=>{if(!meta.codex.end[k]){const pk=k.split('_')[0],P=PATHS[pk],g=k.startsWith('wedding_')?'인연과 혼례':k==='assassin'?'의심이 쌓이면':P?`${P.n}${/길$/.test(P.n)?'':'의 길'}`:'수호의 길';return `<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b><small style="color:var(--faint);font-size:11px">${g}</small></div>`}
+  return `<div class="box"><div class="lbl">엔딩 도감 ${got.length}/${ks.length}</div><div class="roster">${ks.map(k=>{if(!meta.codex.end[k]){const g=endHint(k);return `<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b><small class="endhint">${g}</small></div>`}
     const w=k.startsWith('wedding_'),L=w?LOVERS[k.slice(8)]:null;return `<div class="rc"><i class="seal npc" style="width:34px;height:34px;font-size:16px">${w?L.n[0]:'끝'}</i><b>${w?'혼례 · '+L.n:ENDINGS[k].t}</b></div>`}).join('')}</div></div>`}
 function renderIntro(){app.innerHTML=`<section class="intro"><div class="il" style="animation-delay:.1s">지난 생,<br>너는 <b>후회</b>만 남기고 죽었다.</div><div class="il" style="animation-delay:1.3s">배신당했고, 지키지 못했고, 끝까지 가지 못했다.</div><div class="il hit" style="animation-delay:2.5s">눈을 떴다.<br>백이십 일 전 봄이다.</div><div class="il red" style="animation-delay:3.7s">누구의 몸으로 깨어났을까.<br>이번 생은 어떻게 살까.</div><div class="il" style="animation-delay:4.6s">${B('to-draft','','회귀한다','','go')}</div></section>`}
 function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.look==null)meta.look=Math.floor(rnd()*8);if(!meta.sarts)meta.sarts=rollStartArts();save();
