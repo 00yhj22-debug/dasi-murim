@@ -1315,7 +1315,8 @@ Object.assign(ARTS,{
  mn2:{n:'금창술',hz:'金瘡',t:'heal',rq:0,mp:6,ef:{heal:.2},c:'#ffd0d0',d:'칼에 베인 상처를 동여매고 피를 멎게 한다.',how:'기본 무공',base:1}
 });
 /* 기존 청운검법은 이제 수련점으로 배운다 (앞 초식 소성 이상) */
-Object.assign(ARTS.qy2,{base:1,pre:'qy1'});Object.assign(ARTS.qy3,{base:1,pre:'qy2'});Object.assign(ARTS.qy4,{base:1,pre:'qy3'});Object.assign(ARTS.qy5,{base:1,pre:'qy4'});Object.assign(ARTS.qy6,{base:1,pre:'qy5'});
+/* 12/5 '흑도도 이거 검 배울 수 있는거지?' — 시작 무공이 하나로 줄면서 1식을 얻을 길이 없어져 2~6식까지 막혀 있었다 → 1식도 누구나 수련점으로 배운다 */
+Object.assign(ARTS.qy1,{base:1,how:'기본 무공'});Object.assign(ARTS.qy2,{base:1,pre:'qy1'});Object.assign(ARTS.qy3,{base:1,pre:'qy2'});Object.assign(ARTS.qy4,{base:1,pre:'qy3'});Object.assign(ARTS.qy5,{base:1,pre:'qy4'});Object.assign(ARTS.qy6,{base:1,pre:'qy5'});
 Object.assign(ARTS.qy_palm,{base:1});Object.assign(ARTS.qy_step,{base:1});Object.assign(ARTS.bk_willow,{base:1});
 const ART_CAT={};
 [['sword','qy1 qy2 qy3 qy4 qy5 qy6 qy7 qy_secret aw_sword aw_gang aw_mind wd_twin wd_secret nk_lotus nk_storm sj_house el_flash bb_shadow jn_cloud jn_fall gy_formless bk_nameless cv_mural fx_test fx_chal fx_rival fx_grudge fx_g1 hr_dance ht_wind mt_falls mt_moon my_own sm_iron'],
@@ -1529,7 +1530,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 23:15';
+const BUILD='12/05 23:21';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
