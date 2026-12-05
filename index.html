@@ -587,6 +587,14 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .qch::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
 .qch.now{color:var(--gold)!important}.qch.soon{color:#ffb3c0!important}
 .crow.fuserow{margin:2px 0 6px;width:100%}.fuserow .crow-t{flex:1 1 auto;min-width:0}.fuserow .crow-t small{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.mt.off .mt-box{filter:grayscale(.85) brightness(.6);border-style:dashed}.mt.off b{color:#8f8170}
+.ma-note{font-style:normal;font-size:11.5px;letter-spacing:0;color:#8f8170;margin-left:8px}
+.mtinfo{flex-wrap:wrap}.mtinfo .grow{flex:1 1 140px}.mtinfo button small{display:block;font-size:11px;opacity:.8}
+.mtinfo button.go{background:var(--gold);color:#1a1208;font-weight:700}
+.eqsw{position:sticky;top:64px;z-index:3;display:flex;align-items:center;gap:8px;margin:8px 0 2px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;background:rgba(30,22,12,.96);font-size:14px;color:#f3e6c8}
+.eqsw span{flex:1 1 auto;min-width:0;word-break:keep-all}.eqsw button{flex:0 0 auto;width:auto!important;margin:0!important;min-height:36px;padding:0 12px}
+.mabox.swapping .mt:not(.off) .mt-box{border-color:var(--gold);animation:eqPulse 1.4s ease-in-out infinite}.mabox.swapping .mt.off{opacity:.5}
+@keyframes eqPulse{50%{box-shadow:0 0 0 2px rgba(232,180,86,.55)}}@media (prefers-reduced-motion:reduce){.mabox.swapping .mt:not(.off) .mt-box{animation:none;box-shadow:0 0 0 2px rgba(232,180,86,.55)}}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1511,7 +1519,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/05 21:39';
+const BUILD='12/05 21:48';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4354,16 +4362,14 @@ startRun=(o=>function(){const x=o.apply(this,arguments);try{run.v120=1}catch(_){
       넘치게 배우면 '서책'에 적어 두고, 무공창에서 하나를 비우고 바꿔 담는다. 숙련은 서책에서도 그대로 남는다.
    2) 수련점은 '세 배'에서 뺐다(murim_short.js GROW_SP). 늘 조금 모자라게. */
 const grainCap=()=>((run&&run.gbase)||6)+2*((run&&run.gy)||0);
-const grainKeys=()=>Object.keys((run&&run.arts)||{}).filter(k=>ARTS[k]&&ARTS[k].t!=='mind');
+const grainKeys=()=>Object.keys((run&&run.arts)||{}).filter(k=>ARTS[k]&&ARTS[k].t!=='mind'&&!(run.off&&run.off[k])&&!(run.fusedAway&&run.fusedAway[k]));
 const grainN=()=>grainKeys().length;
 const grainFull=()=>grainN()>=grainCap();
 const grainFree=(k,w)=>!ARTS[k]||ARTS[k].t==='mind'||k==='my_own'||/합성|내가 만들/.test(w||'');
-learnArt=(o=>function(k,w){const r=run;try{if(r&&ARTS[k]&&!knowArt(k)&&!grainFree(k,w)&&!(r.fusedAway&&r.fusedAway[k])&&grainFull()){
-    r.shelf=r.shelf||{};if(r.shelf[k])return false;r.shelf[k]={w:w||ARTS[k].how||'',d:r.day,m:0};meta.codex.art=meta.codex.art||{};meta.codex.art[k]=1;
-    r.toast=`「${ARTS[k].n}」 — 무공 그릇이 찼다(${grainN()}/${grainCap()}). 서책에 적어 두었다. 무공창에서 하나를 비우면 담을 수 있다.`;return false}}catch(_){}
-  return o.apply(this,arguments)})(learnArt);
-whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);try{const r=run;if(r.shelf&&r.shelf[k])return '서책에 적어 두었다 · 위에서 그릇에 담는다';
-  if(!knowArt(k)&&ARTS[k].base&&ARTS[k].t!=='mind'&&grainFull()&&x!=='이미 익혔다')return `무공 그릇이 찼다 (${grainN()}/${grainCap()}) · 경지가 오르면 두 칸 늘어난다`}catch(_){}return x})(whyNotBuy);
+/* 12/5 '장착·해제': 배우는 건 막지 않는다. 그릇이 차 있으면 배운 무공은 '내려 둔 무공'으로 들어가고, 무공창에서 바꿔 장착한다 */
+learnArt=(o=>function(k,w){const r=run,had=r&&knowArt(k);const x=o.apply(this,arguments);
+  try{if(x!==false&&r&&!had&&knowArt(k)&&ARTS[k].t!=='mind'&&!grainFree(k,w)&&grainN()>grainCap()){(r.off=r.off||{})[k]=1;
+    r.toast=`「${ARTS[k].n}」${joP(ARTS[k].n,'을','를')} 익혔다. 그릇이 차서(${grainCap()}칸) 내려 두었다 — 무공창에서 장착을 바꿀 수 있다.`}}catch(_){}return x})(learnArt);
 /* 경지를 넘으면 그릇이 넓어졌다고 알려 준다 */
 tryBreak=(o=>function(){const g0=run?run.gy:0;const x=o.apply(this,arguments);try{if(run.gy>g0)run.toast=`경지가 올랐다 — 무공 그릇이 ${grainCap()}칸으로 넓어졌다.`}catch(_){}return x})(tryBreak);
 /* 서책 ↔ 그릇 */
@@ -4860,6 +4866,57 @@ celebFx=(o=>function(list){if(!list||!list.length)return o.apply(this,arguments)
 function fuseRow(){const r=run,mx=fuseMax(),us=fuseUsed(),can=mx>us&&fuseCand().length>=2&&r.sp>=FUSE_SP;
   return `<button class="crow fuserow" data-a="tcat" data-v="my" style="--c:#ffd76a"><img alt="" src="${art('cat_my','我')}"><span class="crow-t"><b>무공 합성</b><small>${mx?`익힌 무공 둘을 섞어 나만의 초식을 만든다 · 만든 초식 ${us}/${mx}`:'일류에 오르면 익힌 무공 둘을 섞어 나만의 초식을 만든다'}</small></span>${can?'<em class="crow-n">할 수 있다</em>':''}<i class="crow-go">›</i></button>`}
 treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&typeof x==='string'&&!x.includes('fuserow')){const m=myArtsBox();if(m&&x.includes(m))return x.replace(m,m+fuseRow());return fuseRow()+x}}catch(_){}return x})(treeView);
+
+/* ── 12/5 '그릇이 정해져 있어서 다른 걸 못 쓴다 · 장착하고 해제하게' ──
+   배운 무공은 모두 내 것으로 남는다(숙련·다음 무공 조건도 그대로). 그릇 칸 수만큼만 '장착'해서 싸움에 쓴다.
+   무공창 '내 무공'에서 칸을 누르면 장착 / 해제. 그릇이 차 있으면 하나를 먼저 해제한다.
+   싸움에 들어갈 때 해제한 무공은 잠시 치워 두었다가 싸움이 끝나면 돌려놓는다. 예전 판 '서책'은 해제된 무공으로 옮긴다. */
+const isOff=k=>!!(run&&run.off&&run.off[k]);
+const lastAtk=k=>{try{return ['atk','ult'].includes(ARTS[k].t)&&grainKeys().filter(q=>['atk','ult'].includes(ARTS[q].t)).length<=1}catch(_){return false}};
+function eqFix(){const r=run;if(!r||!r.arts)return;
+  if(r.shelf&&Object.keys(r.shelf).length){Object.keys(r.shelf).forEach(k=>{if(ARTS[k]&&!knowArt(k)){r.arts[k]=r.shelf[k].m||0;(r.off=r.off||{})[k]=1;(r.artWhy=r.artWhy||{})[k]=r.artWhy[k]||{w:r.shelf[k].w,d:r.shelf[k].d}}});r.shelf={};r.swapIn=null}
+  if(r._stash&&!r.duel){Object.keys(r._stash).forEach(k=>{if(r.arts[k]==null)r.arts[k]=r._stash[k]});delete r._stash}
+  if(r.off)Object.keys(r.off).forEach(k=>{if(!ARTS[k]||r.arts[k]==null||ARTS[k].t==='mind')delete r.off[k]})}
+render=(o=>function(){try{eqFix()}catch(_){}return o.apply(this,arguments)})(render);
+startDuel=(o=>function(){try{const r=run;eqFix();if(r.off){const st={};Object.keys(r.off).forEach(k=>{if(r.arts[k]!=null){st[k]=r.arts[k];delete r.arts[k]}});if(Object.keys(st).length)r._stash=st}}catch(_){}return o.apply(this,arguments)})(startDuel);
+endDuel=(o=>function(){try{const r=run;if(r._stash){Object.keys(r._stash).forEach(k=>{if(r.arts[k]==null)r.arts[k]=r._stash[k]});delete r._stash}}catch(_){}return o.apply(this,arguments)})(endDuel);
+function eqSet(k,on){const r=run;if(!r||!knowArt(k)||ARTS[k].t==='mind')return;
+  if(on){if(!isOff(k))return;if(grainFull()){r.toast=`그릇이 찼다(${grainN()}/${grainCap()}). 먼저 다른 무공 하나를 해제한다.`;return}
+    delete r.off[k];r.toast=`「${ARTS[k].n}」${joP(ARTS[k].n,'을','를')} 장착했다.`;try{sfx.level()}catch(_){}}
+  else{if(isOff(k))return;if(lastAtk(k)){r.toast='공격 무공이 하나는 장착되어 있어야 한다.';return}
+    (r.off=r.off||{})[k]=1;r.toast=`「${ARTS[k].n}」${joP(ARTS[k].n,'을','를')} 해제했다. 숙련은 그대로 남는다.`}}
+let eqSwap=null;
+function eqSwapDo(inK,outK){const r=run;if(!isOff(inK)||isOff(outK)||ARTS[outK].t==='mind')return;
+  const atk=t=>['atk','ult'].includes(t);if(atk(ARTS[outK].t)&&!atk(ARTS[inK].t)&&lastAtk(outK)){r.toast='공격 무공이 하나는 장착되어 있어야 한다.';return}
+  r.off[outK]=1;delete r.off[inK];r.toast=`「${ARTS[inK].n}」${joP(ARTS[inK].n,'을','를')} 장착하고 「${ARTS[outK].n}」${joP(ARTS[outK].n,'은','는')} 해제했다.`;try{sfx.level()}catch(_){}}
+askGate=(o=>function(a,v){const hy=()=>{try{holdY=1}catch(_){}};
+  if(a==='eqon'||a==='eqoff'){eqSwap=null;eqSet(v,a==='eqon');save();hy();render();return true}
+  if(a==='eqswap'){eqSwap=eqSwap===v?null:v;mtSel=null;hy();render();return true}
+  if(a==='eqno'){eqSwap=null;hy();render();return true}
+  if(a==='mtsel'&&eqSwap){const k=eqSwap;eqSwap=null;if(v!==k&&!isOff(v)&&ARTS[v]&&ARTS[v].t!=='mind'){eqSwapDo(k,v);mtSel=k;save()}hy();render();return true}
+  return o.apply(this,arguments)})(askGate);
+myArtsBox=function(){const r=run,ks=Object.keys(r.arts||{}).filter(k=>ARTS[k]&&!artGone(k)),n=grainN(),cap=grainCap(),full=n>=cap;
+  if(mtSel&&!ks.includes(mtSel))mtSel=null;
+  const tile=k=>{const a=ARTS[k],L=artLv(k),c=CATM[catOf(k)]||{},pic=artPic(k)||`<img alt="" src="${art('cat_'+catOf(k),a.hz)}">`,off=isOff(k);
+    return `<button class="mt ${mtSel===k?'sel':''} ${off?'off':''}" data-a="mtsel" data-v="${k}" style="--c:${a.c||c.c||'#e8b456'}" aria-label="${a.n}${off?' (해제됨)':''}"><span class="mt-box">${pic}${a.t==='mind'?'':`<i class="mt-lv">${L}</i>`}${r.focus===k?'<em class="mt-f">연마</em>':''}</span><b>${a.n}</b></button>`};
+  const info=k=>{const a=ARTS[k],L=artLv(k),c=CATM[catOf(k)]||{},off=isOff(k),mind=a.t==='mind';
+    const eq=mind?'':off?(full?B('eqswap',k,'바꿔 장착','','go'):B('eqon',k,'장착','','go')):(lastAtk(k)?B('eqoff',k,'해제','마지막 공격','',1):B('eqoff',k,'해제','',''));
+    return `<div class="mtinfo" style="--c:${a.c||c.c||'#e8b456'}"><div class="grow"><b>${a.n}</b><small>${c.n||''} · ${MT_T[a.t]||''}${a.pw?` · 위력 ${a.pw}`:''}${mind?' · 늘 적용':MASTERY[L-1]?` · ${MASTERY[L-1][1]} ${stars(L)}`:''}${r.gy<a.rq?` · ${RANK[a.rq]}부터`:''}${off&&full?' · 그릇이 찼다':''}</small></div>${eq}${B('artinfo',k,'자세히','','ghost')}</div>`};
+  const grp=(nm,L,note)=>{const g=L.sort((a,b)=>(r.focus===b)-(r.focus===a)||artLv(b)-artLv(a)||(ARTS[b].pw||0)-(ARTS[a].pw||0));if(!g.length)return '';
+    return `<div class="ma-gh">${nm} <span>${g.length}</span>${note?`<em class="ma-note">${note}</em>`:''}</div><div class="mtgrid">${g.map(tile).join('')}</div>${mtSel&&g.includes(mtSel)?info(mtSel):''}`};
+  if(eqSwap&&(!isOff(eqSwap)||!ks.includes(eqSwap)))eqSwap=null;
+  const on=ks.filter(k=>!isOff(k)),off=ks.filter(isOff);
+  const sw=eqSwap?`<div class="eqsw"><span>「${ARTS[eqSwap].n}」${joP(ARTS[eqSwap].n,'과','와')} 바꿀 무공을 위에서 누른다</span>${B('eqno','','그만','','ghost')}</div>`:'';
+  return `<div class="box mabox ${eqSwap?'swapping':''}"><div class="ma-h"><b>내 무공</b><span class="${full?'full':''}">장착 ${n} / ${cap}</span></div>${sw}
+   ${grp('공격',on.filter(k=>['atk','ult'].includes(ARTS[k].t)))}${grp('그 밖',on.filter(k=>['def','step','heal','mind'].includes(ARTS[k].t)))}
+   ${grp('해제한 무공',off,'싸울 때 안 쓴다 · 숙련은 남는다')}
+   <small class="ma-d">칸을 누르면 장착·해제 · 싸울 때는 장착한 무공만 쓴다 · 그릇은 경지가 오를 때마다 두 칸 늘어난다</small></div>`};
+
+/* ── 12/5 '스킬을 얼마나 가지고 있는지 한눈에 안 보여 · 많이 찍힌 순으로' ──
+   무공창의 '무공 갈래' 목록을 익힌 무공이 많은 갈래부터 늘 위로. 같으면 숙련 합이 높은 쪽, 그다음 원래 순서. */
+treeView=(o=>function(){let keep=null;try{if(!treeCat&&run&&run.arts){keep=CATS.slice();const got=c=>{let n=0,m=0;Object.keys(run.arts).forEach(k=>{if(ARTS[k]&&catOf(k)===c.k&&!artGone(k)){n++;m+=artLv(k)}});return [n,m]};
+    const sc=new Map(keep.map((c,i)=>[c,[...got(c),i]]));CATS.sort((a,b)=>{const x=sc.get(a),y=sc.get(b);return y[0]-x[0]||y[1]-x[1]||x[2]-y[2]})}}catch(_){keep=null}
+  try{return o.apply(this,arguments)}finally{if(keep){CATS.length=0;keep.forEach(c=>CATS.push(c))}}})(treeView);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
