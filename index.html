@@ -606,6 +606,18 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .unlbox .unl-fold{padding:0 0 10px!important;min-height:0}
 .endhint{display:block;color:var(--faint);font-size:12.5px;line-height:1.35;word-break:keep-all}
 .cb.evil{border-color:rgba(224,48,63,.55)!important;background:linear-gradient(180deg,rgba(90,16,22,.55),rgba(40,10,12,.6))!important}.cb.evil small{color:#ff9a9a!important}
+.tut{position:fixed;left:12px;right:12px;max-width:440px;margin-inline:auto;z-index:60;background:linear-gradient(180deg,#2a2116,#1c1610);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;box-shadow:0 12px 32px rgba(0,0,0,.65);animation:enter .25s both}
+.tut::after{content:'';position:absolute;left:var(--ax,50%);width:12px;height:12px;background:#2a2116;border:1px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.tut[data-side=down]::after{top:-7px;border-right:0;border-bottom:0}.tut[data-side=up]::after{bottom:-7px;border-left:0;border-top:0;background:#1c1610}.tut:not([data-side=up]):not([data-side=down])::after{display:none}
+.tut.late{animation:enter .3s 1.15s both}
+.tut small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em}
+.tut p{margin:3px 0 8px;font-size:15px;line-height:1.55;color:#f0e2c4;text-align:left}
+.tut span{display:flex;gap:8px;justify-content:flex-end}
+.tut span button{width:auto!important;min-height:0!important;font-size:13px!important;padding:6px 12px!important;border-radius:8px;background:transparent!important;border:1px solid rgba(255,255,255,.18)!important;color:#b9ab90!important;box-shadow:none!important}
+.tut span button.go{background:var(--gold)!important;color:#1a140c!important;border-color:var(--gold)!important;font-weight:700}
+.tut-hi{position:relative;z-index:5;outline:2px solid var(--gold)!important;outline-offset:3px;animation:tutp 1.4s ease-in-out infinite!important}
+@keyframes tutp{0%,100%{outline-color:rgba(232,180,86,1);box-shadow:0 0 18px rgba(232,180,86,.45)}50%{outline-color:rgba(232,180,86,.35);box-shadow:0 0 30px rgba(232,180,86,.7)}}
+@media (prefers-reduced-motion:reduce){.tut-hi{animation:none!important}.tut{animation:none}}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1531,7 +1543,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/06 06:43';
+const BUILD='12/09 02:00';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5037,6 +5049,75 @@ unlBox=(o=>function(){const h=o.apply(this,arguments);if(!h)return h;try{const r
   if(!op)return `<div class="box unlfoldbox">${head}</div>`;
   return h.replace(/<div class="ma-h"><b>배울 수 있게 열린 무공<\/b><span>\d+<\/span><\/div>/,head)}catch(_){return h}})(unlBox);
 askGate=(o=>function(a,v){if(a==='unlfold'){try{run._unlOpen=!run._unlOpen;holdY=1}catch(_){}render();return true}return o.apply(this,arguments)})(askGate);
+
+/* ═════════ 12/9 길잡이: 첫 판에 '지금 눌러야 할 곳'을 한 줄씩 짚어 준다 ═════════
+   글 상자 대신, 해야 할 때 그 단추를 금빛으로 반짝이고 옆에 짧은 말풍선을 띄운다.
+   meta.tut = 지금 단계(끝나면 99) · meta.tutDuel = 첫 싸움 귀띔을 봤는지
+   메뉴 ☰ 에서 '길잡이 처음부터 다시 보기'로 언제든 다시 볼 수 있다. */
+function tutPlace(){try{const st=curStep();return st&&st.p&&PL[st.p]&&!(st.cond&&st.cond(run))?st.p:null}catch(_){return null}}
+const TUT=[
+ {show:r=>r.view==='home'&&!tab,el:()=>'[data-a=tab][data-v=note]',
+  t:()=>'먼저 수첩을 열어 보자. 이번 생에 이룰 뜻과 다음 할 일이 적혀 있다.',
+  done:(r,S)=>tab==='note'||r.view!=='home'||r.day>S.day},
+ {show:r=>(tab==='note'&&!!document.querySelector('#app [data-a=pgo]'))||(r.view==='map'&&!tab),
+  el:r=>tab==='note'?'[data-a=pgo]':(tutPlace()?`[data-a=go][data-v=${tutPlace()}]`:'[data-a=go]'),
+  t:r=>{const p=tutPlace();if(tab==='note')return '여기 \'다음 할 일\'이 나온다. 이 단추를 누르면 그곳으로 바로 간다.';
+    return p?`이번 생의 뜻을 잇는 일은 ${PL[p].n}에 있다. 눌러서 가 보자.`:'갈 곳을 하나 고른다. 가서 일하고, 사람을 만나고, 사건을 겪는다.'},
+  done:(r,S)=>r.view==='place'||r.sta<S.sta||r.day>S.day},
+ {show:r=>r.view==='place'&&!tab,
+  el:()=>document.querySelector('#app .cb.hi[data-a=act]')?'.cb.hi[data-a=act]':'[data-a=act]',
+  t:()=>(document.querySelector('#app .cb.hi[data-a=act]')?'반짝이는 일이 이번 생의 뜻을 잇는 일이다. 누르면 이야기가 이어진다. ':'여기서 할 일을 하나 고른다. ')+'무엇이든 하나 하면 위의 초록 기력이 1칸 준다.',
+  done:(r,S)=>r.sta<S.sta||r.day>S.day},
+ {show:r=>r.sta<1&&['home','place','map'].includes(r.view)&&!tab,el:()=>'[data-a=sleep]',
+  t:()=>'기력을 다 썼다. 하루를 마치면 다음 날 기력이 다시 찬다.',
+  done:(r,S)=>r.day>S.day},
+ {show:r=>r.view==='home'&&!tab&&r.sp>=1,el:()=>'[data-a=tab][data-v=arts]',
+  t:r=>`수련점이 ${r.sp} 모였다. 무공 탭에서 새 무공을 배운다. 수련점은 운기조식이나 수련으로 쌓인다.`,
+  done:()=>tab==='arts'},
+ {show:()=>tab==='arts'&&!artSel&&!!document.querySelector('#app [data-a=tcat].crow:not(.shut):not(.fuserow)'),el:()=>'[data-a=tcat].crow:not(.shut):not(.fuserow)',ok:1,
+  t:()=>'열린 갈래를 눌러 배울 무공을 고른다. 수련점은 위의 스탯(+)을 올리는 데도 쓴다. 배운 초식은 싸울 때 골라 쓴다. 길잡이는 여기까지다.',
+  done:()=>tab!=='arts'}];
+const TUT_DUEL='초식을 골라 맞선다. 상대가 무엇을 노리는지 보고 고르고, 기운이 모자라면 숨을 고른다. 어렵다면 \'흐름에 맡긴다\'를 누르면 알아서 싸운다.';
+let tutS=null,tutEl=null,tutBub=null,tutScr=-1;
+function tutInit(){if(meta.tut==null){const old=(meta.runs||0)>0||!!meta.guided;meta.tut=old?99:0;meta.tutDuel=old?1:0}}
+function tutPos(){const b=tutBub;if(!b||!b.isConnected)return;const e=tutEl,H=innerHeight;
+  if(!e||!e.isConnected){if(b.dataset.top){b.style.top='72px';b.style.bottom='auto'}else{b.style.top='auto';b.style.bottom='16px'}b.dataset.side='';return}
+  const R=e.getBoundingClientRect(),mid=R.top+R.height/2;
+  if(mid>H*.55){b.style.top='auto';b.style.bottom=Math.max(8,Math.min(H-120,H-R.top+14))+'px';b.dataset.side='up'}
+  else{b.style.bottom='auto';b.style.top=Math.max(8,Math.min(H-140,R.bottom+14))+'px';b.dataset.side='down'}
+  const x=Math.max(24,Math.min(innerWidth-24,R.left+R.width/2))-b.getBoundingClientRect().left;b.style.setProperty('--ax',Math.max(18,Math.min(b.offsetWidth-18,x))+'px')}
+function tutPaint(){tutBub=null;tutEl=null;
+  try{if(meta)tutInit();if(showTitle||!run||run.over||!meta.guided||menuOpen||(typeof askBox!=='undefined'&&askBox))return;const r=run;
+    /* 첫 싸움 귀띔 (단계와 따로) */
+    if(!meta.tutDuel&&r.view==='duel'&&document.querySelector('#app [data-a=dauto]')){tutBubble(TUT_DUEL,null,'첫 싸움','tutduel');return}
+    let moved=false;
+    while(meta.tut<TUT.length){if(!tutS||tutS.i!==meta.tut)tutS={i:meta.tut,sta:r.sta,day:r.day};
+      if(TUT[meta.tut].done(r,tutS)&&tutS.seen){meta.tut++;tutS=null;moved=true;continue}
+      if(TUT[meta.tut].done(r,tutS)&&!TUT[meta.tut].show(r)){meta.tut++;tutS=null;moved=true;continue}break}
+    if(moved){if(meta.tut>=TUT.length)meta.tut=99;save()}
+    const s=TUT[meta.tut];if(!s||!s.show(r))return;tutS.seen=1;
+    const sel=s.el(r),el=sel?[...document.querySelectorAll('#app '+sel)].find(x=>x.offsetParent!==null):null;
+    if(sel&&!el)return;
+    tutBubble(s.t(r),el,`길잡이 ${meta.tut+1}/${TUT.length}`,s.ok?'tutok':'')}catch(_){}}
+function tutBubble(t,el,lb,ok){if(el){el.classList.add('tut-hi');tutEl=el;
+    const R=el.getBoundingClientRect();if(tutScr!==meta.tut+(lb==='첫 싸움'?100:0)&&(R.top<70||R.bottom>innerHeight-150)){tutScr=meta.tut;try{el.scrollIntoView({block:'center',inline:'center'})}catch(_){}}}
+  const late=!!document.querySelector('#app .arrive,#app .dayfx');app.insertAdjacentHTML('beforeend',`<div class="tut${late?' late':''}"${lb==='첫 싸움'?' data-top="1"':''} role="status"><small>${lb}</small><p>${t}</p><span><button data-a="tutskip">길잡이 끄기</button>${ok?`<button class="go" data-a="${ok}">알겠다</button>`:''}</span></div>`);
+  tutBub=app.querySelector('.tut');tutPos();requestAnimationFrame(tutPos);setTimeout(tutPos,120);setTimeout(tutPos,450)}
+try{addEventListener('scroll',()=>{if(tutBub)requestAnimationFrame(tutPos)},{passive:true});
+addEventListener('resize',()=>{if(tutBub)tutPos()});
+document.addEventListener('scroll',e=>{if(tutBub&&e.target&&e.target.classList&&e.target.classList.contains('car'))requestAnimationFrame(tutPos)},{passive:true,capture:true})}catch(_){}
+render=(o=>function(){const x=o.apply(this,arguments);tutPaint();return x})(render);
+askGate=(o=>function(a,v){
+  if(a==='tutskip'){meta.tut=99;meta.tutDuel=1;save();holdY=1;render();return true}
+  if(a==='tutok'){meta.tut=99;save();holdY=1;render();return true}
+  if(a==='tutduel'){meta.tutDuel=1;save();holdY=1;render();return true}
+  if(a==='tcat'&&meta.tut===5&&tab==='arts'){meta.tut=99;save()}
+  if(a==='tutre'){meta.tut=0;meta.tutDuel=0;tutS=null;tutScr=-1;menuOpen=false;save();render();return true}
+  return o.apply(this,arguments)})(askGate);
+/* 첫 화면 '처음 하는 법'은 목표 한 가지만. 나머지는 길잡이가 그때그때 짚는다 */
+guideBox=function(){const g=guideGoal();return `<div class="box guide"><div class="lbl">처음 하는 법</div><div class="gl"><div><b>${g[1]}</b><p>${g[2]}</p></div></div><div class="gl"><div><b>나머지는 하면서</b><p>할 일은 그때그때 금빛으로 반짝이며 짚어 준다. 반짝이는 곳을 눌러 보자.</p></div></div>${B('guideok','','알겠다','','go')}</div>`};
+menuBox=(o=>function(){const h=o.apply(this,arguments),k='<details class="box fold"><summary class="lbl">처음 하는 법';
+  return h.includes(k)?h.replace(k,B('tutre','','길잡이 처음부터 다시 보기','첫 판에 나오던 안내를 다시 띄운다','ghost')+k):h})(menuBox);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
