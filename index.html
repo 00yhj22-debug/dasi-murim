@@ -1543,7 +1543,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/09 02:00';
+const BUILD='12/09 02:02';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5057,27 +5057,19 @@ askGate=(o=>function(a,v){if(a==='unlfold'){try{run._unlOpen=!run._unlOpen;holdY
 function tutPlace(){try{const st=curStep();return st&&st.p&&PL[st.p]&&!(st.cond&&st.cond(run))?st.p:null}catch(_){return null}}
 const TUT=[
  {show:r=>r.view==='home'&&!tab,el:()=>'[data-a=tab][data-v=note]',
-  t:()=>'먼저 수첩을 열어 보자. 이번 생에 이룰 뜻과 다음 할 일이 적혀 있다.',
+  t:()=>'수첩에 다음 할 일이 적혀 있다.',
   done:(r,S)=>tab==='note'||r.view!=='home'||r.day>S.day},
  {show:r=>(tab==='note'&&!!document.querySelector('#app [data-a=pgo]'))||(r.view==='map'&&!tab),
   el:r=>tab==='note'?'[data-a=pgo]':(tutPlace()?`[data-a=go][data-v=${tutPlace()}]`:'[data-a=go]'),
-  t:r=>{const p=tutPlace();if(tab==='note')return '여기 \'다음 할 일\'이 나온다. 이 단추를 누르면 그곳으로 바로 간다.';
-    return p?`이번 생의 뜻을 잇는 일은 ${PL[p].n}에 있다. 눌러서 가 보자.`:'갈 곳을 하나 고른다. 가서 일하고, 사람을 만나고, 사건을 겪는다.'},
+  t:r=>{const p=tutPlace();if(tab==='note')return '누르면 바로 간다.';return p?`${jo(PL[p].n,'으로','로')} 가자.`:'갈 곳을 고른다.'},
   done:(r,S)=>r.view==='place'||r.sta<S.sta||r.day>S.day},
- {show:r=>r.view==='place'&&!tab,
-  el:()=>document.querySelector('#app .cb.hi[data-a=act]')?'.cb.hi[data-a=act]':'[data-a=act]',
-  t:()=>(document.querySelector('#app .cb.hi[data-a=act]')?'반짝이는 일이 이번 생의 뜻을 잇는 일이다. 누르면 이야기가 이어진다. ':'여기서 할 일을 하나 고른다. ')+'무엇이든 하나 하면 위의 초록 기력이 1칸 준다.',
-  done:(r,S)=>r.sta<S.sta||r.day>S.day},
  {show:r=>r.sta<1&&['home','place','map'].includes(r.view)&&!tab,el:()=>'[data-a=sleep]',
-  t:()=>'기력을 다 썼다. 하루를 마치면 다음 날 기력이 다시 찬다.',
+  t:()=>'기력을 다 썼다. 하루를 마치면 다시 찬다.',
   done:(r,S)=>r.day>S.day},
  {show:r=>r.view==='home'&&!tab&&r.sp>=1,el:()=>'[data-a=tab][data-v=arts]',
-  t:r=>`수련점이 ${r.sp} 모였다. 무공 탭에서 새 무공을 배운다. 수련점은 운기조식이나 수련으로 쌓인다.`,
-  done:()=>tab==='arts'},
- {show:()=>tab==='arts'&&!artSel&&!!document.querySelector('#app [data-a=tcat].crow:not(.shut):not(.fuserow)'),el:()=>'[data-a=tcat].crow:not(.shut):not(.fuserow)',ok:1,
-  t:()=>'열린 갈래를 눌러 배울 무공을 고른다. 수련점은 위의 스탯(+)을 올리는 데도 쓴다. 배운 초식은 싸울 때 골라 쓴다. 길잡이는 여기까지다.',
-  done:()=>tab!=='arts'}];
-const TUT_DUEL='초식을 골라 맞선다. 상대가 무엇을 노리는지 보고 고르고, 기운이 모자라면 숨을 고른다. 어렵다면 \'흐름에 맡긴다\'를 누르면 알아서 싸운다.';
+  t:()=>'수련점으로 무공을 배운다.',
+  done:()=>tab==='arts'}];
+const TUT_DUEL='초식을 골라 싸운다. 어려우면 “흐름에 맡긴다”.';
 let tutS=null,tutEl=null,tutBub=null,tutScr=-1;
 function tutInit(){if(meta.tut==null){const old=(meta.runs||0)>0||!!meta.guided;meta.tut=old?99:0;meta.tutDuel=old?1:0}}
 function tutPos(){const b=tutBub;if(!b||!b.isConnected)return;const e=tutEl,H=innerHeight;
@@ -5111,11 +5103,10 @@ askGate=(o=>function(a,v){
   if(a==='tutskip'){meta.tut=99;meta.tutDuel=1;save();holdY=1;render();return true}
   if(a==='tutok'){meta.tut=99;save();holdY=1;render();return true}
   if(a==='tutduel'){meta.tutDuel=1;save();holdY=1;render();return true}
-  if(a==='tcat'&&meta.tut===5&&tab==='arts'){meta.tut=99;save()}
   if(a==='tutre'){meta.tut=0;meta.tutDuel=0;tutS=null;tutScr=-1;menuOpen=false;save();render();return true}
   return o.apply(this,arguments)})(askGate);
 /* 첫 화면 '처음 하는 법'은 목표 한 가지만. 나머지는 길잡이가 그때그때 짚는다 */
-guideBox=function(){const g=guideGoal();return `<div class="box guide"><div class="lbl">처음 하는 법</div><div class="gl"><div><b>${g[1]}</b><p>${g[2]}</p></div></div><div class="gl"><div><b>나머지는 하면서</b><p>할 일은 그때그때 금빛으로 반짝이며 짚어 준다. 반짝이는 곳을 눌러 보자.</p></div></div>${B('guideok','','알겠다','','go')}</div>`};
+guideBox=function(){const g=guideGoal();return `<div class="box guide"><div class="lbl">처음 하는 법</div><div class="gl"><div><b>${g[1]}</b><p>${g[2]}</p></div></div><div class="gl"><div><b>나머지는 하면서</b><p>반짝이는 곳을 눌러 보자.</p></div></div>${B('guideok','','알겠다','','go')}</div>`};
 menuBox=(o=>function(){const h=o.apply(this,arguments),k='<details class="box fold"><summary class="lbl">처음 하는 법';
   return h.includes(k)?h.replace(k,B('tutre','','길잡이 처음부터 다시 보기','첫 판에 나오던 안내를 다시 띄운다','ghost')+k):h})(menuBox);
 
