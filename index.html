@@ -666,6 +666,12 @@ button,a,[data-a]{touch-action:manipulation}
 #app[data-view=duel] .dsk .sk.good{border-left-color:var(--jade)}
 .vsbar .dpop{z-index:2}
 @media (prefers-reduced-motion:reduce){.vhp.hit{animation:none}}
+/* 12/10 돈 쓸 곳 */
+.house summary .hsum{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:2px;letter-spacing:0}
+.house .row.built b{color:var(--jade)}.house .row.built small{opacity:.75}
+.house .row button,.money-box .row button{flex:none;min-width:84px;color:var(--gold)}
+.hmsg{margin:6px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(232,180,86,.12);border:1px solid rgba(232,180,86,.35);font-size:13.5px;color:#f3d79a;animation:enter .3s both}
+.money-box .seg3 button small{font-size:11px;color:var(--jade)}
 .tut.late{animation:enter .3s 1.15s both}
 .tut small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em}
 .tut p{margin:3px 0 8px;font-size:15px;line-height:1.55;color:#f0e2c4;text-align:left}
@@ -1600,7 +1606,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 00:46';
+const BUILD='12/10 01:00';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5324,6 +5330,62 @@ bgmTick=(old=>function(){const c=SND.c;if(!c||!meta.snd||!meta.bgm)return;const 
       if(s===8)bgPluck(c,t,ch[2],.045,0,.3);if(s===0&&bar===0)bgDrum(c,t,'cym',.02);
       if(cyc===0||bar>=4)ENDM.mel[bar].forEach(([st,n,d])=>{if(st!==s)return;if(cyc%2)bgHae(c,t,n-12,d*s16*.97,.04,.1);else{bgFlute(c,t,n,d*s16*.97,.045,BGM.lastFl!=null&&Math.abs(BGM.lastFl-n)<=5?BGM.lastFl:null);BGM.lastFl=n}})}
     BGM.next+=s16;BGM.step++}})(bgmTick);
+
+/* ═════════ 12/10 '돈 쓸 일이 별로 없대' ═════════
+   한 판 끝날 때 800~2,400냥이 남았다. 큰돈을 쓸 곳 셋을 만든다(셋 다 하루가 지나가지 않는다).
+   ① 거처 키우기(거처 화면) — 한 번 지으면 그 판 내내 효과
+   ② 영약 주문(장터) — 약방에 맡기면 다음 닷새에 받는다. 주문할수록 값이 오른다
+   ③ 베풀기(다리 밑) — 하루 한 번. 명성이 오르고 거지와 가까워진다. 자주 할수록 효과가 준다 */
+const HOUSE={
+ train:{n:'수련실',p:400,d:'수련·운기조식 때 내공이 30% 더 쌓인다'},
+ herb:{n:'약초밭',p:250,d:'닷새마다 소환단 하나가 영근다'},
+ lib:{n:'서고',p:600,d:'닷새마다 깨달음 — 수련점 +1'},
+ guest:{n:'손님방',p:350,d:'드나드는 손님이 이름을 퍼뜨린다 — 닷새마다 명성 +3'},
+ dojo:{n:'연무장',p:1200,d:'싸울 때 몸과 힘이 10% 오른다'}};
+const ELIX_N='공청석유',ELIX_Q=20;
+function elixPrice(){const r=run;return Math.round(300*Math.pow(1.6,r.elixN||0)/10)*10}
+const GIVE=[[20,2],[100,7],[300,18]];
+function giveGain(base){return Math.max(1,Math.round(base*Math.pow(.88,run.giveN||0)))}
+function hasH(k){try{return !!(run&&run.house&&run.house[k])}catch(_){return false}}
+
+/* 효과 */
+twSync=(o=>function(){const x=o.apply(this,arguments);try{if(hasH('train')){const w=WHO[run.who];w.mod=Object.assign({},w.mod,{train:((w.mod||{}).train||1)*1.3})}}catch(_){}return x})(twSync);
+pStats=(o=>function(){const p=o.apply(this,arguments);try{if(p&&hasH('dojo')){p.hp=Math.round(p.hp*1.1);p.atk=Math.round(p.atk*1.1)}}catch(_){}return p})(pStats);
+monthEnd=(o=>function(){const r=run,add=[];try{
+  if(hasH('herb')){getItem('hwan');add.push('약초밭 — 소환단 하나가 영글었다')}
+  if(hasH('lib')){r.sp=(r.sp||0)+1;add.push('서고 — 책장을 넘기다 깨달았다. 수련점 +1')}
+  if(hasH('guest')){r.fame+=3;add.push('손님방 — 다녀간 손님들이 이름을 퍼뜨렸다. 명성 +3')}
+  if(r.elixPend){r.elixPend=0;r.qi+=ELIX_Q;add.push(`<b style="color:var(--gold)">약방에서 ${jo(ELIX_N,'이','가')} 왔다.</b> 단숨에 삼켰다 — 내공 +${ELIX_Q}년`)}}catch(_){}
+  const x=o.apply(this,arguments);if(add.length){try{r.monthLog=(r.monthLog||[]).concat(add);save();render()}catch(_){}}return x})(monthEnd);
+
+/* 화면 */
+function houseBox(){const r=run,h=r.house||{},ks=Object.keys(HOUSE),built=ks.filter(k=>h[k]).length;
+  return `<details class="box fold house"${r.hOpen?' open':''}><summary class="lbl">거처 키우기 · ${built}/${ks.length} 지음 <span class="hsum">돈을 들여 거처를 넓힌다</span></summary>
+  ${r.hmsg?`<p class="hmsg">${r.hmsg}</p>`:''}
+  ${ks.map(k=>{const H=HOUSE[k];return `<div class="row${h[k]?' built':''}"><div class="grow"><b>${H.n}${h[k]?' <span class="okc">지었다</span>':''}</b><small>${H.d}</small></div>${h[k]?'':B('hbuild',k,`${won(H.p)}냥`,'','',r.money<H.p)}</div>`}).join('')}</details>`}
+function elixBox(){const r=run,p=elixPrice();
+  return `<div class="box money-box"><div class="lbl">약방에 영약 주문 · 다음 닷새에 받는다</div>${r.hmsg?`<p class="hmsg">${r.hmsg}</p>`:''}
+  <div class="row"><div class="grow"><b>${ELIX_N}</b><small>내공 +${ELIX_Q}년 · 귀한 약이라 주문할수록 값이 오른다${r.elixN?` (지금까지 ${r.elixN}번)`:''}</small></div>${r.elixPend?'<span class="okc" style="font-size:13px">지어지는 중</span>':B('elix','',`${won(p)}냥`,'','',r.money<p)}</div></div>`}
+function giveBox(){const r=run,done=r.giveDay===r.day;
+  return `<div class="box money-box"><div class="lbl">베풀기 · 하루 한 번${r.giveN?` · 지금까지 ${r.giveN}번`:''}</div>${r.hmsg?`<p class="hmsg">${r.hmsg}</p>`:''}
+  ${done?'<p class="sub" style="color:var(--dim)">오늘은 이미 베풀었다.</p>':`<p class="sub" style="color:var(--dim)">굶주린 이들이 다리 밑에 모여 있다.</p><div class="seg3">${GIVE.map(([m,f])=>B('alms',m,`${m}냥`,`명성 +${giveGain(f)}`,'',r.money<m)).join('')}</div>`}</div>`}
+function moneyTidy(){const r=run;if(!r||r.over||tab)return;
+  if(r.view==='home'){const rows=[...app.querySelectorAll('main .row, .foot .row')],med=rows.find(x=>/운기조식/.test((x.querySelector('b')||{}).textContent||''));
+    const html=houseBox();if(med)med.insertAdjacentHTML('afterend',html);else{const f=app.querySelector('.foot')||app.querySelector('main');if(f)f.insertAdjacentHTML('beforeend',html)}}
+  else if(r.view==='place'&&r.enc==null&&!r.cur){const f=app.querySelector('.foot'),out=f&&f.querySelector('button[data-a=out]');if(!out)return;
+    if(r.place==='market')out.insertAdjacentHTML('beforebegin',elixBox());else if(r.place==='bridge')out.insertAdjacentHTML('beforebegin',giveBox())}
+  r.hmsg=''}
+render=(o=>function(){const x=o.apply(this,arguments);try{moneyTidy()}catch(_){}return x})(render);
+try{document.addEventListener('toggle',e=>{try{if(e.target.classList&&e.target.classList.contains('house')&&run)run.hOpen=e.target.open}catch(_){}},true);}catch(_){}
+
+/* 누름 */
+askGate=(o=>function(a,v){const r=run;
+  if(a==='hbuild'){const H=HOUSE[v];if(!H||(r.house||{})[v]||r.money<H.p)return true;r.money-=H.p;r.house=Object.assign({},r.house,{[v]:1});r.hOpen=true;r.hmsg=`${jo(H.n,'을','를')} 지었다. ${H.d}.`;try{sfx.buy()}catch(_){}try{twSync()}catch(_){}save();holdY=1;render();return true}
+  if(a==='elix'){const p=elixPrice();if(r.elixPend||r.money<p)return true;r.money-=p;r.elixN=(r.elixN||0)+1;r.elixPend=1;r.hmsg=`약방에 ${jo(ELIX_N,'을','를')} 맡겼다. 닷새가 지나면 받는다.`;try{sfx.buy()}catch(_){}save();holdY=1;render();return true}
+  if(a==='alms'){const m=+v,g=GIVE.find(x=>x[0]===m);if(!g||r.giveDay===r.day||r.money<m)return true;const f=giveGain(g[1]);r.money-=m;r.fame+=f;r.giveN=(r.giveN||0)+1;r.giveDay=r.day;r.giveSum=(r.giveSum||0)+m;
+    let s=`${m}냥을 나눠 주었다. 명성 +${f}.`;try{if(r.found&&r.found.beggar){const b=r.npc.beggar||0,want=r.giveSum>=400?2:r.giveSum>=100?1:0;if(want>b&&b<3){r.npc.beggar=Math.min(3,b+1);s+=' 거지들이 나를 알아보기 시작했다.'}}}catch(_){}
+    r.hmsg=s;try{sfx.buy()}catch(_){}save();holdY=1;render();return true}
+  return o.apply(this,arguments)})(askGate);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
