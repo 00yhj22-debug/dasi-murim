@@ -609,6 +609,7 @@ button.stk>span{text-align:left}button.stk>small{margin-left:0!important;text-al
 .tut{position:fixed;left:12px;right:12px;max-width:440px;margin-inline:auto;z-index:60;background:linear-gradient(180deg,#2a2116,#1c1610);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;box-shadow:0 12px 32px rgba(0,0,0,.65);animation:enter .25s both}
 .tut::after{content:'';position:absolute;left:var(--ax,50%);width:12px;height:12px;background:#2a2116;border:1px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
 .tut[data-side=down]::after{top:-7px;border-right:0;border-bottom:0}.tut[data-side=up]::after{bottom:-7px;border-left:0;border-top:0;background:#1c1610}.tut:not([data-side=up]):not([data-side=down])::after{display:none}
+.lifebox .score b{font-size:15px}.lifebox p.sub{margin-top:8px;line-height:1.7}
 .tut.late{animation:enter .3s 1.15s both}
 .tut small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em}
 .tut p{margin:3px 0 8px;font-size:15px;line-height:1.55;color:#f0e2c4;text-align:left}
@@ -1543,7 +1544,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/09 02:15';
+const BUILD='12/09 23:54';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1878,6 +1879,7 @@ function endRun(reason,tier,lines,score){const r=run;BGM.battle=0;r.over=true;r.
   meta.draft=null;meta.rerolled=false;meta.lastEnd={t:r.end.endTitle,who:r.who,path:r.path||null};meta.npcSeen=meta.npcSeen||{};Object.keys(r.npc||{}).forEach(k=>{if(r.npc[k])meta.npcSeen[k]=(meta.npcSeen[k]||0)+1});meta.lovSeen=meta.lovSeen||{};Object.keys(r.lfound||{}).forEach(k=>meta.lovSeen[k]=(meta.lovSeen[k]||0)+1);
   const EL=E.l.slice();if(reason==='path'&&E.lv&&Lv&&!EL.join('').includes('{L'))EL.push(`그리고 곁에는 ${jo(Lv.n,'이','가')} 있었다.`);
   const ln=EL.map(t=>['',pf(t).replace(/\{L\}이/g,Lv?jo(Lv.n,'이','가'):'').replace(/\{L\}을/g,Lv?jo(Lv.n,'을','를'):'').replace(/\{L\}과/g,Lv?jo(Lv.n,'과','와'):'').replace(/\{L\}/g,Lv?Lv.n:'').replace('{E}',Lv?Lv.end:'')]);
+  try{ln.push(...endAfter(en.k))}catch(_){}
   setTimeout(()=>sfx.end(r.end.tier),reason==='climax'?600:0);
   playScene({t:'엔딩 · '+r.end.endTitle,s:IMG['end_'+(en.base||en.k)]?'end_'+(en.base||en.k):E.s,lines:ln,big:isNew?'새 엔딩':''},'final')}
 
@@ -5115,6 +5117,42 @@ guideBox=function(){const g=guideGoal();return `<div class="box guide"><div clas
 menuBox=(o=>function(){const h=o.apply(this,arguments),k='<details class="box fold"><summary class="lbl">처음 하는 법';
   return h.includes(k)?h.replace(k,B('tutre','','길잡이 처음부터 다시 보기','첫 판에 나오던 안내를 다시 띄운다','ghost')+k):h})(menuBox);
 
+/* ═════════ 12/9 엔딩 보강: '허무하다'는 평 → 그 뒤 이야기 + 회귀로 닫는 한 줄 + 이번 생의 기록 ═════════ */
+const NPC_AFTER={
+ elder:'술 노인은 그 뒤로도 객잔 구석에서 술잔을 비웠다. 가끔은 내 잔도 채워 주었다.',
+ kid:'다리 밑 아이는 내 자세를 흉내 내며 자랐다. 언젠가 제 이름으로 칼을 들 것이다.',
+ smith:'대장장이는 내 칼을 볼 때마다 혀를 찼다. 그러고는 몰래 날을 다시 세워 주었다.',
+ herbwoman:'약초꾼 노파는 겨울마다 약초 한 다발을 문 앞에 두고 갔다.',
+ beggar:'개방 거지는 고을 소문을 가장 먼저 들고 찾아왔다. 공짜는 아니었다.',
+ teahost:'찻집 주인 월향은 창가 볕 드는 자리를 늘 내 몫으로 비워 두었다.',
+ gambler:'노름꾼 장삼은 끝내 노름을 끊지 못했다. 그래도 빚은 다 갚았다.',
+ senior:'사형은 여전히 잔소리가 많았다. 이번 생엔 그 잔소리가 반가웠다.',
+ ronin:'떠돌이 낭인은 어느 날 말없이 떠났다. 문 앞에 칼 한 자루를 두고.',
+ constable:'포두 강철은 나를 볼 때마다 눈을 가늘게 떴다. 그래도 술은 같이 마셨다.',
+ monk:'소림 탁발승은 고을을 떠나며 염주 하나를 내 손에 쥐여 주었다.',
+ heir:'세가 공자는 가문을 이은 뒤에도 내게 먼저 고개를 숙였다.',
+ escort:'표국주는 큰 짐이 생길 때마다 나부터 찾았다.',
+ clerk:'아전 최씨는 내 이름이 적힌 장부를 슬쩍 덮어 주곤 했다.',
+ cook:'숙수 왕씨는 내 그릇에만 고기를 한 점 더 얹었다.',
+ doctor:'떠돌이 의원은 고을에 눌러앉아 약방을 열었다.',
+ taoist:'무당 도사는 떠나며 말했다. "다음 생에도 보세." 무슨 뜻인지는 묻지 않았다.',
+ merchant:'소금 행수는 새 뱃길이 열릴 때마다 내게 먼저 귀띔해 주었다.',
+ blackblade:'흑의 검객은 끝내 이름을 말하지 않았다. 그래도 등을 맡길 수 있었다.',
+ armorer:'갑주장 노씨는 마지막 갑옷을 내 몸에 맞춰 지었다.',
+ hermit:'백발 검객은 산으로 돌아갔다. 남긴 것은 검 한 수였다.',
+ defector:'마교 탈주자는 처음으로 이름을 숨기지 않고 살았다.'};
+const endFailK=k=>/_fail$/.test(k||'')||['fall','tragic','assassin'].includes(k);
+function closeFriends(r){return Object.keys(r.npc||{}).filter(k=>NPC[k]&&r.npc[k]>=3)}
+function endAfter(k){const r=run,L=[];
+  try{const fr=closeFriends(r);if(fr.length){L.push(['','— 그 뒤 —']);fr.slice(0,3).forEach(n=>L.push(['',NPC_AFTER[n]||`${jo(NPC[n].n,'은','는')} 그 뒤로도 곁에 있었다.`]))}}catch(_){}
+  L.push(['',endFailK(k)?'눈을 감았다. 그리고… 다시 눈을 떴다. 백이십 일 전 봄이다.':'눈을 감았다. 이번 생은, 지난 생보다 후회가 적었다.']);
+  return L}
+function lifeBox(){const r=run;if(!r)return '';const fr=closeFriends(r).map(k=>NPC[k].n),lv=Object.keys(r.lovers||{}).filter(k=>LOVERS[k]).map(k=>LOVERS[k].n);
+  const g0=r.gy0!=null&&r.gy0!==r.gy?`${RANK[r.gy0]} → ${RANK[r.gy]}`:RANK[r.gy];
+  const row=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="box lifebox"><div class="lbl">이번 생의 기록</div><div class="score">${row('살아 낸 날',`${Math.min(r.day,LASTDAY)}일`)}${row('경지',g0)}${row('익힌 무공',`${Object.keys(r.arts||{}).length}가지`)}${row('이긴 싸움',`${r.wins||0}번`)}${row('모은 돈',`${won(r.money)}냥`)}${row('명성',r.fame)}</div>
+   <p class="sub">${lv.length?`함께한 사람 · <b style="color:#ff8f9f">${lv.join(', ')}</b>`:''}${lv.length&&fr.length?'<br>':''}${fr.length?`마음을 연 사람 · ${fr.join(', ')}`:lv.length?'':'이번 생엔 마음을 연 사람이 없었다.'}</p></div>`}
+
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
 const sndBtn=()=>`<button class="tiny ${meta.snd?'on':''}" data-a="snd">${meta.snd?'소리 ♪':'소리 끔'}</button>`;
@@ -5263,7 +5301,7 @@ function renderDraft(){if(!meta.draft)meta.draft=drawWho(meta.lastWho);if(meta.l
    ${codexEndBox()}</div>`}
 function renderEnd(){const r=run,e=r.end,w=W();
   app.innerHTML=`<div class="page"><div class="lbl">제 ${meta.runs} 회차 · ${w.n} · 회귀 ${Math.min(r.day,LASTDAY)}일</div>
-   <div class="big">${e.endTitle}</div>${e.isNew?'<p class="sub" style="color:var(--gold)">처음 본 엔딩이다.</p>':''}
+   <div class="big">${e.endTitle}</div>${e.isNew?'<p class="sub" style="color:var(--gold)">처음 본 엔딩이다.</p>':''}${(()=>{try{return lifeBox()}catch(_){return ''}})()}
    ${e.reason==='path'&&PATHS[r.path]?`<div class="box"><div class="lbl">이번 생의 뜻</div><p><b>${PATHS[r.path].n}</b> · ${PATHS[r.path].vow}</p><p class="sub">제${r.pch}장 ${(curCh()||{}).t||''}까지 걸었다</p>${(()=>{const st=curStep(),lk=st?stepLack(st):'';return /_fail$/.test(e.ending||'')&&(lk||st)?`<p class="sub" style="color:var(--gold)">${lk?`다음 생엔 이것부터: ${lk}`:st?`다음 걸음이었던 일: ${pf(st.a)}`:''}</p>`:''})()}</div>`:''}${e.lines.length?`<div class="box"><div class="lbl">대침공</div><div class="score">${e.lines.map(([t,v])=>`<div><span>${t}</span><b>${v>0?'+':''}${v}</b></div>`).join('')}<div class="tot"><span>합계</span><b>${e.score}</b></div></div></div>`:''}
    ${e.unl.length?`<div class="box"><div class="lbl">새 회귀자가 깨어났다</div>${e.unl.map(k=>`<p><b>${WHO[k].n}</b> <span class="sub">${WHO[k].trait}</span></p>`).join('')}</div>`:''}
    <div class="box"><div class="lbl">이번 생에 새로 안 것 ${r.learned.length}</div><p class="sub">다음 생엔 수첩에 언제, 어디서인지 적힌다. 기억 ${memCount()}/${TOTAL}</p></div>
