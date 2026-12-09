@@ -674,6 +674,9 @@ button,a,[data-a]{touch-action:manipulation}
 .money-box .seg3 button small{font-size:11px;color:var(--jade)}
 .pips i.horse{background:#e8b456;border-color:#e8b456}
 .karma{margin:6px 2px 0;font-size:12.5px;color:#f08a78;letter-spacing:-.01em}
+.svbox textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:8px;background:#120f0c;border:1px solid var(--line);color:var(--fg);font:12px/1.4 ui-monospace,Consolas,monospace;resize:vertical;word-break:break-all}
+.svbox textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.svbox button{margin-top:6px}
 .tut.late{animation:enter .3s 1.15s both}
 .tut small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em}
 .tut p{margin:3px 0 8px;font-size:15px;line-height:1.55;color:#f0e2c4;text-align:left}
@@ -1608,7 +1611,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 01:16';
+const BUILD='12/10 01:21';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5492,7 +5495,7 @@ const TREASURE={
  oldbook:{fx:'읽으면 옛 무공 하나 · 수련점 +3'},
  jade:{fx:'팔면 300냥'}};
 (function(){for(const k in TREASURE){const it=ITEMS[k],T=TREASURE[k];if(!it)continue;if(T.g)it.g=Object.assign({},it.g||{},T.g);it.tfx=T.fx;
-  it.d=/^(먹으면|읽으면|팔면)/.test(String(it.d||''))?`【보물】 ${T.fx}`:String(it.d||'').replace(/ · 【보물】.*$/,'')+` · 【보물】 ${T.fx}`}})();
+  it.d=/^(먹으면|읽으면|팔면)/.test(String(it.d||''))?`【보물】 ${T.fx}`:/^지니면/.test(String(it.d||''))?`【보물】 지니면 ${T.fx}`:String(it.d||'').replace(/ · 【보물】.*$/,'')+` · 【보물】 ${T.fx}`}})();
 function rustBonus(){const w=(run&&run.wins)||0;return {atk:Math.min(16,Math.floor(w/2)),crit:Math.min(6,Math.floor(w/5))}}
 gearSum=(o=>function(){const s=o.apply(this,arguments);try{if(!run)return s;if(has('talisman'))s.eva=(s.eva||0)+4;if(has('dice'))s.crit=(s.crit||0)+6}catch(_){}return s})(gearSum);
 pStats=(o=>function(){const p=o.apply(this,arguments);try{if(!p||!run)return p;const eq=run.eq||{};
@@ -5510,6 +5513,39 @@ useItem=(o=>function(k){const r=run,had=has(k);const x=o.apply(this,arguments);t
 /* 녹슨 고검: 이긴 횟수만큼 칼 자체가 좋아진다(장비 자동 고르기도 이걸 본다) */
 function rustSync(){try{const b=rustBonus();ITEMS.rusty.g={s:'wp',atk:6+b.atk,crit:b.crit};ITEMS.rusty.d=`녹이 슬었지만 쇠가 좋다${b.atk?` (녹이 벗겨져 공격 +${b.atk}${b.crit?`·급소 +${b.crit}`:''})`:''} · 【보물】 ${TREASURE.rusty.fx}`}catch(_){}}
 twSync=(o=>function(){const x=o.apply(this,arguments);rustSync();return x})(twSync);
+
+/* ═════════ 12/10 '저장이 폰마다 되는거야?' → 저장 코드 ═════════
+   저장은 그 폰의 그 브라우저 안에만 남는다. 메뉴에서 '저장 코드'를 만들어 복사해 두고,
+   다른 폰·브라우저의 메뉴에 붙여 넣으면 그대로 이어 한다(서버·로그인 없음).
+   코드 = 'DASI1:' + gzip + base64 (압축을 못 하는 브라우저면 'DASI0:' + base64) */
+let svCode='',svMsg='',svPend=null;
+const svB64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const svU8=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function svPipe(u8,T){const st=new Blob([u8]).stream().pipeThrough(new T('gzip'));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function svMake(){try{save()}catch(_){}const pack=JSON.stringify({v:1,main:localStorage.getItem(KEY),slots:localStorage.getItem(SLOTKEY)}),raw=new TextEncoder().encode(pack);
+  if(typeof CompressionStream!=='undefined'){try{return 'DASI1:'+svB64(await svPipe(raw,CompressionStream))}catch(_){}}return 'DASI0:'+svB64(raw)}
+async function svRead(code){code=String(code||'').replace(/\s+/g,'');const m=code.match(/^DASI([01]):(.+)$/);if(!m)throw new Error('코드 모양이 아니다');
+  let u=svU8(m[2]);if(m[1]==='1'){if(typeof DecompressionStream==='undefined')throw new Error('이 브라우저는 압축 코드를 못 연다');u=await svPipe(u,DecompressionStream)}
+  const p=JSON.parse(new TextDecoder().decode(u));const d=JSON.parse(p.main||'null');if(!p.main||!d||!d.meta)throw new Error('저장 내용이 비어 있다');return {p,d}}
+function svBox(){const info=svPend?`${svPend.d.run&&!svPend.d.run.over?`진행 중인 판 · ${dayName?dayName(Math.min(svPend.d.run.day||1,120)):''}`:'진행 중인 판 없음'} · 회귀 ${svPend.d.meta.runs||0}번`:'';
+  return `<details class="box fold svbox"${svCode||svMsg||svPend?' open':''}><summary class="lbl">저장 옮기기 · 다른 폰에서 이어 하기</summary>
+  <p class="sub" style="color:var(--dim)">저장은 이 폰의 이 브라우저에만 남는다. 다른 곳에서 이어 하려면 코드를 만들어 옮긴다.</p>
+  ${svMsg?`<p class="hmsg">${svMsg}</p>`:''}
+  ${svCode?`<textarea id="svout" readonly rows="3">${svCode}</textarea>${B('svcopy','','코드 복사하기',`${svCode.length.toLocaleString()}글자 · 메모장이나 카톡 나에게 보내기에 붙여 둔다`,'go')}`:B('svexp','','저장 코드 만들기','지금까지의 저장을 글자 코드로 바꾼다')}
+  <div class="lbl" style="margin-top:12px">코드로 불러오기</div>
+  ${svPend?`<p class="warn" style="font-size:14px">${info}<br>지금 이 폰의 저장이 이 코드의 저장으로 <b>바뀐다</b>. 되돌릴 수 없다.</p>${B('svdo','','바꾼다','','go')}${B('svno','','그만둔다','','ghost')}`
+   :`<textarea id="svin" rows="3" placeholder="여기에 저장 코드를 붙여 넣는다"></textarea>${B('svimp','','불러오기','')}`}</details>`}
+menuBox=(o=>function(){const h=o.apply(this,arguments);try{const k='<details class="box fold"><summary class="lbl">처음 하는 법';if(h.includes(k))return h.replace(k,svBox()+k);const i=h.lastIndexOf('</div>');return i>0?h.slice(0,i)+svBox()+h.slice(i):h}catch(_){return h}})(menuBox);
+askGate=(o=>function(a,v){
+  if(a==='svexp'){svMsg='';svMake().then(c=>{svCode=c;holdY=1;render()}).catch(()=>{svMsg='코드를 만들지 못했다.';render()});return true}
+  if(a==='svcopy'){const t=document.getElementById('svout');const done=()=>{svMsg='복사했다. 다른 폰의 메뉴 → 저장 옮기기에 붙여 넣는다.';holdY=1;render()};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(svCode).then(done).catch(()=>{try{t.select();document.execCommand('copy');done()}catch(_){svMsg='복사가 막혔다. 코드 칸을 길게 눌러 직접 복사한다.';render()}});return true}}catch(_){}
+    try{t.select();document.execCommand('copy');done()}catch(_){svMsg='복사가 막혔다. 코드 칸을 길게 눌러 직접 복사한다.';render()}return true}
+  if(a==='svimp'){const t=document.getElementById('svin'),c=t&&t.value;if(!c||!c.trim()){svMsg='코드를 먼저 붙여 넣는다.';holdY=1;render();return true}
+    svRead(c).then(x=>{svPend=x;svMsg='';holdY=1;render()}).catch(e=>{svPend=null;svMsg='불러오지 못했다 — '+(e&&e.message||'코드가 틀렸다')+'. 코드를 끝까지 다 복사했는지 본다.';holdY=1;render()});return true}
+  if(a==='svno'){svPend=null;svMsg='';holdY=1;render();return true}
+  if(a==='svdo'){if(!svPend)return true;try{localStorage.setItem(KEY,svPend.p.main);if(svPend.p.slots)localStorage.setItem(SLOTKEY,svPend.p.slots);save=function(){};location.reload()}catch(_){svMsg='저장하지 못했다. 브라우저 저장 공간을 확인한다.';svPend=null;render()}return true}
+  return o.apply(this,arguments)})(askGate);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
