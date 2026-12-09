@@ -672,6 +672,7 @@ button,a,[data-a]{touch-action:manipulation}
 .house .row button,.money-box .row button{flex:none;min-width:84px;color:var(--gold)}
 .hmsg{margin:6px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(232,180,86,.12);border:1px solid rgba(232,180,86,.35);font-size:13.5px;color:#f3d79a;animation:enter .3s both}
 .money-box .seg3 button small{font-size:11px;color:var(--jade)}
+.pips i.horse{background:#e8b456;border-color:#e8b456}
 .tut.late{animation:enter .3s 1.15s both}
 .tut small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em}
 .tut p{margin:3px 0 8px;font-size:15px;line-height:1.55;color:#f0e2c4;text-align:left}
@@ -1606,7 +1607,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 01:00';
+const BUILD='12/10 01:04';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5385,6 +5386,58 @@ askGate=(o=>function(a,v){const r=run;
   if(a==='alms'){const m=+v,g=GIVE.find(x=>x[0]===m);if(!g||r.giveDay===r.day||r.money<m)return true;const f=giveGain(g[1]);r.money-=m;r.fame+=f;r.giveN=(r.giveN||0)+1;r.giveDay=r.day;r.giveSum=(r.giveSum||0)+m;
     let s=`${m}냥을 나눠 주었다. 명성 +${f}.`;try{if(r.found&&r.found.beggar){const b=r.npc.beggar||0,want=r.giveSum>=400?2:r.giveSum>=100?1:0;if(want>b&&b<3){r.npc.beggar=Math.min(3,b+1);s+=' 거지들이 나를 알아보기 시작했다.'}}}catch(_){}
     r.hmsg=s;try{sfx.buy()}catch(_){}save();holdY=1;render();return true}
+  return o.apply(this,arguments)})(askGate);
+
+/* ═════════ 12/10 '더 쓸 만한 곳 · 돈을 좀 자유롭게' ═════════
+   ④ 대장간 벼리기 — 끼고 있는 무기·옷·장신구를 +1~+5까지(값이 갈수록 오른다)
+   ⑤ 마구간과 말(거처) — 하루 기력 +1
+   ⑥ 사범 지도(거처) — 하루 한 번 수련점 +2, 모실수록 값이 오른다
+   ⑦ 객잔 한턱내기 — 하루 한 번, 명성 + 소문 하나
+   ⑧ 소문 사기(다리 밑) — 하루 한 번, 앞일 둘을 수첩에
+   ⑨ 귀한 선물(인연에게 선물 화면) — 사람마다 하루 한 번, 정 +12, 기력 안 씀 */
+HOUSE.stable={n:'마구간과 말',p:700,d:'말을 타고 다니니 하루 기력 +1'};
+const FORGE_P=[120,240,450,800,1300],FORGE_G={wp:{atk:2,crit:1},ar:{hp:10,def:2},ac:{hp:6,mp:6}};
+const FORGE_T={atk:'공격',crit:'급소',hp:'체력',def:'막기',mp:'기운'};
+function forgeLv(k){return ((run&&run.forge)||{})[k]||0}
+gearSum=(o=>function(){const s=o.apply(this,arguments);try{if(run&&run.eq)for(const sl in GSLOT){const k=run.eq[sl],lv=k&&forgeLv(k);if(lv){const g=FORGE_G[sl];for(const t in g)s[t]=(s[t]||0)+g[t]*lv}}}catch(_){}return s})(gearSum);
+/* 말: 하루가 지나 기력이 찰 때 +1 */
+addDays=(o=>function(n){const x=o.apply(this,arguments);try{if(n>0&&hasH('stable'))run.sta=staMax()+1}catch(_){}return x})(addDays);
+sleepDay=(o=>function(){const x=o.apply(this,arguments);try{if(hasH('stable')&&run.sta>=staMax())run.sta=staMax()+1}catch(_){}return x})(sleepDay);
+function tutorPrice(){return Math.round(150*Math.pow(1.35,run.tutorN||0)/10)*10}
+const TREAT_P=80,RUMOR_P=50,LGIFT_P=180;
+
+function forgeBox(){const r=run,rows=Object.keys(GSLOT).map(sl=>{const k=r.eq&&r.eq[sl];if(!k)return '';const lv=forgeLv(k),g=FORGE_G[sl],p=FORGE_P[lv];
+    const now=Object.entries(g).map(([t,v])=>`${FORGE_T[t]} +${v*lv}`).join(' · '),nx=Object.entries(g).map(([t,v])=>`${FORGE_T[t]} +${v}`).join(' · ');
+    return `<div class="row"><div class="grow"><b>${ITEMS[k].n}${lv?` <span class="okc">+${lv}</span>`:''}</b><small>${GSLOT[sl]}${lv?` · 지금 ${now}`:''}${lv<5?` · 벼리면 ${nx} 더`:' · 더 벼릴 수 없다'}</small></div>${lv<5?B('forge',sl,`${won(p)}냥`,'','',r.money<p):''}</div>`}).join('');
+  return `<div class="box money-box"><div class="lbl">벼리기 · 끼고 있는 것을 다듬는다 (+5까지)</div>${r.hmsg?`<p class="hmsg">${r.hmsg}</p>`:''}${rows||'<p class="sub" style="color:var(--dim)">끼고 있는 장비가 없다. 가방에서 먼저 낀다.</p>'}</div>`}
+function treatBox(){const r=run,done=r.treatDay===r.day;
+  return `<div class="box money-box"><div class="lbl">한턱내기 · 하루 한 번</div>${r.hmsg?`<p class="hmsg">${r.hmsg}</p>`:''}<div class="row"><div class="grow"><b>객잔 손님 모두에게 술을 돌린다</b><small>명성이 오르고, 취한 입에서 소문 하나를 듣는다</small></div>${done?'<span class="okc" style="font-size:13px">오늘은 했다</span>':B('treat','',`${TREAT_P}냥`,'','',r.money<TREAT_P)}</div></div>`}
+function rumorRow(){const r=run,done=r.rumorDay===r.day;
+  return `<div class="row" style="margin-top:8px"><div class="grow"><b>거지 두목에게 소문을 산다</b><small>앞으로 일어날 일 둘을 수첩에 적는다 · 하루 한 번</small></div>${done?'<span class="okc" style="font-size:13px">오늘은 샀다</span>':B('rumor','',`${RUMOR_P}냥`,'','',r.money<RUMOR_P)}</div>`}
+function lgiftBox(){const r=run,k=r.lv,L=LOVERS[k];if(!L)return '';const done=(r.lgDay||{})[k]===r.day;
+  return `<div class="box money-box"><div class="lbl">귀한 선물 · 사람마다 하루 한 번 · 기력을 쓰지 않는다</div>${r.hmsg?`<p class="hmsg">${r.hmsg}</p>`:''}<div class="row"><div class="grow"><b>장터에서 가장 좋은 것을 사 온다</b><small>비단 머리끈, 향낭, 옥가락지… 정 +12</small></div>${done?'<span class="okc" style="font-size:13px">오늘은 줬다</span>':B('lgift','',`${LGIFT_P}냥`,'','',r.money<LGIFT_P)}</div></div>`}
+houseBox=(o=>function(){let h=o.apply(this,arguments);const r=run,done=r.tutorDay===r.day,p=tutorPrice();
+  const row=`<div class="lbl" style="margin-top:12px">사람을 들인다</div><div class="row"><div class="grow"><b>사범을 모셔 지도받는다</b><small>수련점 +2 · 하루 한 번 · 모실수록 사범 값이 오른다${r.tutorN?` (지금까지 ${r.tutorN}번)`:''}</small></div>${done?'<span class="okc" style="font-size:13px">오늘은 배웠다</span>':B('tutor','',`${won(p)}냥`,'','',r.money<p)}</div>`;
+  return h.replace(/<\/details>$/,row+'</details>')})(houseBox);
+const moneyTidy0=moneyTidy;
+moneyTidy=function(){const r=run;if(!r||r.over||tab)return moneyTidy0();
+  try{if(r.view==='place'&&r.enc==null&&!r.cur){const f=app.querySelector('.foot'),out=f&&f.querySelector('button[data-a=out]');
+      if(out){if(r.place==='smithy')out.insertAdjacentHTML('beforebegin',forgeBox());else if(r.place==='inn')out.insertAdjacentHTML('beforebegin',treatBox())}}
+    if(r.view==='gift'){const m=app.querySelector('main');if(m)m.insertAdjacentHTML('beforeend',lgiftBox())}
+    if(hasH('stable')){const p=app.querySelector('.pips');if(p&&r.sta>staMax())p.insertAdjacentHTML('beforeend','<i class="on horse" title="말"></i>')}}catch(_){}
+  /* 다리 밑: 베풀기 상자 안에 소문 사기 줄 */
+  const x=moneyTidy0();try{if(r.view==='place'&&r.place==='bridge'){const bx=[...app.querySelectorAll('.money-box')].pop();if(bx)bx.insertAdjacentHTML('beforeend',rumorRow())}}catch(_){}return x};
+askGate=(o=>function(a,v){const r=run,ok=m=>{try{sfx.buy()}catch(_){}r.hmsg=m;save();holdY=1;render();return true};
+  if(a==='forge'){const k=r.eq&&r.eq[v];if(!k)return true;const lv=forgeLv(k),p=FORGE_P[lv];if(lv>=5||r.money<p)return true;r.money-=p;r.forge=Object.assign({},r.forge,{[k]:lv+1});
+    return ok(`망치 소리가 한참 울렸다. ${ITEMS[k].n} +${lv+1}.`)}
+  if(a==='tutor'){const p=tutorPrice();if(r.tutorDay===r.day||r.money<p)return true;r.money-=p;r.tutorN=(r.tutorN||0)+1;r.tutorDay=r.day;r.sp=(r.sp||0)+2;r.hOpen=true;
+    return ok(`사범이 한나절 내 동작을 바로잡아 주었다. 수련점 +2 (지금 ${r.sp})`)}
+  if(a==='treat'){if(r.treatDay===r.day||r.money<TREAT_P)return true;r.money-=TREAT_P;r.treatDay=r.day;const f=Math.max(1,Math.round(5*Math.pow(.9,r.treatN||0)));r.treatN=(r.treatN||0)+1;r.fame+=f;
+    let s=`"오늘은 내가 산다!" 객잔이 떠들썩해졌다. 명성 +${f}.`;try{const pk=peekAhead(1);if(pk)s+=' '+pk}catch(_){}return ok(s)}
+  if(a==='rumor'){if(r.rumorDay===r.day||r.money<RUMOR_P)return true;let pk='';try{pk=peekAhead(2)}catch(_){}
+    if(!pk)return ok('거지 두목이 고개를 젓는다. "지금은 팔 만한 소문이 없수." 돈은 받지 않았다.');r.money-=RUMOR_P;r.rumorDay=r.day;return ok(pk)}
+  if(a==='lgift'){const k=r.lv,L=LOVERS[k];if(!L||r.money<LGIFT_P)return true;r.lgDay=Object.assign({},r.lgDay);if(r.lgDay[k]===r.day)return true;r.money-=LGIFT_P;r.lgDay[k]=r.day;
+    r.love[k]=clamp((r.love[k]||0)+12,0,100);r.lmet[k]=1;r.fxHeart=1;return ok(`${jo(L.n,'이','가')} 선물을 받아 들고 한참을 들여다보았다. 정 +12`)}
   return o.apply(this,arguments)})(askGate);
 
 /* ═════════ 그리기 ═════════ */
