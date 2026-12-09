@@ -1611,7 +1611,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 01:21';
+const BUILD='12/10 01:30';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5483,33 +5483,70 @@ render=(o=>function(){const x=o.apply(this,arguments);try{const K=karma();if(K&&
    숨은 보물(hid)이 가게 물건과 별 차이가 없었다(청운검 공격 18 ↔ 가게 귀두대도 16, 벼리기 +5면 가게 것이 더 셈).
    보물마다 '보물 효과'를 하나씩 붙이고 기본 수치도 올린다. 가방·장비 설명에 금색으로 보인다. */
 const TREASURE={
- cheongun:{g:{s:'wp',atk:26,crit:8,mp:20},fx:'싸움을 시작할 때 기운이 가득 찬다'},
- armor:{g:{s:'ar',hp:90,def:22},fx:'몸 +15% 더'},
- rusty:{g:{s:'wp',atk:6},fx:'싸워 이길 때마다 녹이 벗겨진다 — 두 번 이길 때마다 공격 +1 (최대 +16), 다섯 번마다 급소 +1'},
- talisman:{fx:'의심이 절반만 쌓인다 · 싸울 때 피하기 +4%'},
- dice:{fx:'노름에서 잘 이긴다 · 싸울 때 급소 +6%'},
- seal:{fx:'투자 수익 +20% · 가게 수입 +25%'},
- recipe:{fx:'독에 안 당한다 · 몸 +10%'},
- ginseng:{fx:'먹으면 내공 +30년, 수련점 +2'},
- sutra:{fx:'읽으면 내공 +15년, 역근경을 깨친다'},
- oldbook:{fx:'읽으면 옛 무공 하나 · 수련점 +3'},
- jade:{fx:'팔면 300냥'}};
+ cheongun:{g:{s:'wp',atk:38,crit:12,mp:30},fx:'싸움을 시작할 때 기운이 가득 찬다 · 칼이 들어가면 넷에 한 번 두 번 벤다'},
+ armor:{g:{s:'ar',hp:135,def:33},fx:'몸 +20% 더 · 쓰러질 일격을 싸움마다 한 번 버틴다'},
+ rusty:{g:{s:'wp',atk:6},fx:'이길 때마다 녹이 벗겨진다 — 한 번 이길 때마다 공격 +1 (최대 +24), 네 번마다 급소 +1'},
+ talisman:{fx:'의심이 절반만 쌓인다 · 싸울 때 피하기 +6%'},
+ dice:{fx:'노름에서 잘 이긴다 · 싸울 때 급소 +9%'},
+ seal:{fx:'투자 수익 +20% · 가게 수입 +40%'},
+ recipe:{fx:'독에 안 당한다 · 몸 +15%'},
+ ginseng:{fx:'먹으면 내공 +40년, 수련점 +3'},
+ sutra:{fx:'읽으면 내공 +20년, 역근경을 깨친다'},
+ oldbook:{fx:'읽으면 옛 무공 하나 · 수련점 +5'},
+ jade:{fx:'팔면 450냥'}};
 (function(){for(const k in TREASURE){const it=ITEMS[k],T=TREASURE[k];if(!it)continue;if(T.g)it.g=Object.assign({},it.g||{},T.g);it.tfx=T.fx;
   it.d=/^(먹으면|읽으면|팔면)/.test(String(it.d||''))?`【보물】 ${T.fx}`:/^지니면/.test(String(it.d||''))?`【보물】 지니면 ${T.fx}`:String(it.d||'').replace(/ · 【보물】.*$/,'')+` · 【보물】 ${T.fx}`}})();
-function rustBonus(){const w=(run&&run.wins)||0;return {atk:Math.min(16,Math.floor(w/2)),crit:Math.min(6,Math.floor(w/5))}}
-gearSum=(o=>function(){const s=o.apply(this,arguments);try{if(!run)return s;if(has('talisman'))s.eva=(s.eva||0)+4;if(has('dice'))s.crit=(s.crit||0)+6}catch(_){}return s})(gearSum);
+function rustBonus(){const w=(run&&run.wins)||0;return {atk:Math.min(24,w),crit:Math.min(8,Math.floor(w/4))}}
+gearSum=(o=>function(){const s=o.apply(this,arguments);try{if(!run)return s;if(has('talisman'))s.eva=(s.eva||0)+6;if(has('dice'))s.crit=(s.crit||0)+9}catch(_){}return s})(gearSum);
 pStats=(o=>function(){const p=o.apply(this,arguments);try{if(!p||!run)return p;const eq=run.eq||{};
-  if(eq.ar==='armor')p.hp=Math.round(p.hp*1.15);
-  if(has('recipe'))p.hp=Math.round(p.hp*1.1);
+  if(eq.ar==='armor')p.hp=Math.round(p.hp*1.2);
+  if(has('recipe'))p.hp=Math.round(p.hp*1.15);
 }catch(_){}return p})(pStats);
 startDuel=(o=>function(){const x=o.apply(this,arguments);try{const d=run.duel;if(d&&d.me&&run.eq&&run.eq.wp==='cheongun'&&!d.cgFill){d.cgFill=1;d.me.mp=d.me.mm}}catch(_){}return x})(startDuel);
-income=(o=>function(){const v=o.apply(this,arguments);try{if(v>0&&has('seal'))return Math.round(v*1.25)}catch(_){}return v})(income);
+income=(o=>function(){const v=o.apply(this,arguments);try{if(v>0&&has('seal'))return Math.round(v*1.4)}catch(_){}return v})(income);
 useItem=(o=>function(k){const r=run,had=has(k);const x=o.apply(this,arguments);try{if(!had)return x;let s='';
-  if(k==='ginseng'){r.qi+=10;r.sp=(r.sp||0)+2;s='백 년 묵은 기운이 온몸을 돌았다. 내공 +30년 · 수련점 +2'}
-  if(k==='sutra'){r.qi+=5;s='역근경 조각을 소리 내어 읽었다. 내공 +15년'}
-  if(k==='oldbook'){r.sp=(r.sp||0)+3;s='낡은 책 귀퉁이 메모에서 깨달음을 얻었다. 수련점 +3'}
-  if(k==='jade'){r.money+=220;s='옛 옥패를 알아보는 상인이 있었다. 300냥에 팔았다'}
+  if(k==='ginseng'){r.qi+=20;r.sp=(r.sp||0)+3;s='백 년 묵은 기운이 온몸을 돌았다. 내공 +40년 · 수련점 +3'}
+  if(k==='sutra'){r.qi+=10;s='역근경 조각을 소리 내어 읽었다. 내공 +20년'}
+  if(k==='oldbook'){r.sp=(r.sp||0)+5;s='낡은 책 귀퉁이 메모에서 깨달음을 얻었다. 수련점 +5'}
+  if(k==='jade'){r.money+=370;s='옛 옥패를 알아보는 상인이 있었다. 450냥에 팔았다'}
   if(s){r.toast=s;save();render()}}catch(_){}return x})(useItem);
+/* 청운검 두 번 베기 · 금강 호신갑 한 번 버티기 */
+duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over||!d.f)return o.apply(this,arguments);const f=d.f,h0=f.hp;const x=o.apply(this,arguments);
+  try{if(r.duel!==d)return x;const eq=r.eq||{},last=d.story[d.story.length-1];let ch=0;
+    if(!d.over&&eq.wp==='cheongun'&&f.hp<h0&&f.hp>0&&rnd()<.25){const dm=Math.max(1,Math.round(pStats().atk*.5));f.hp=Math.max(1,f.hp-dm);if(last)last.lines.push(`<b class="crit">청운검이 한 번 더 울었다</b> — 두 번째 칼이 들어갔다 (-${dm})`);ch=1}
+    if(d.over==='lose'&&eq.ar==='armor'&&!d.armorSave){d.armorSave=1;d.over=null;d.me.hp=Math.max(1,Math.round(d.me.mh*.3));BGM.battle=1;if(last){last.lines.pop();last.lines.push('<b style="color:#ffd27a">금강 호신갑이 마지막 일격을 받아 냈다!</b> 다시 일어섰다.')}ch=1}
+    if(ch&&!quiet){save();render()}}catch(_){}return x})(duelAct);
+/* ═════════ 12/10 '보물을 받기 힘들게, 대신 세게' ═════════
+   ① 보물 주는 인물은 세 번째 만남에 바로 안 준다 → '○○의 시험' 대결을 이겨야 준다. 지면 닷새 뒤 다시.
+   ② 검은 장터 보물 넷은 아주 비싸게. ③ 싸움 전리품에서 행운 주사위는 빠진다. */
+const TRIAL={
+ hermit:{item:'cheongun',min:3,add:1,hp:1.15,atk:1.1,nm:'백발 검객',hz:'白',ask:'"이 검은 원래 청운문 것이다. 가져가고 싶으면 내 검을 받아 내라."',win:'노인이 검을 거두고 웃었다. "청운문이 아직 살아 있구나." 청운검을 내준다.',lose:'"아직 멀었다." 노인이 등을 돌렸다.'},
+ armorer:{item:'armor',min:2,add:1,hp:1.25,atk:1,nm:'갑주장의 제자',hz:'甲',ask:'"갑옷은 아무나 못 입어. 내 제자를 쓰러뜨리면 내주지."',win:'"됐다. 이 몸이면 금강 호신갑이 아깝지 않아." 노씨가 갑옷을 내준다.',lose:'"그 몸으로는 갑옷이 무겁다." 노씨가 망치를 다시 든다.'},
+ monk:{item:'sutra',min:2,add:0,hp:1.4,atk:1.1,nm:'소림 나한승',hz:'僧',ask:'"이 책은 소림의 것. 나한승과 겨뤄 그대 마음을 보이시오."',win:'나한승이 합장했다. 탁발승이 역근경 조각을 건넨다.',lose:'"마음이 아직 급하오." 탁발승이 합장하고 떠났다.'},
+ taoist:{item:'talisman',min:2,add:0,hp:1.3,atk:1.15,nm:'무당 도사',hz:'道',ask:'"부적은 기운이 맑은 자만 지닐 수 있다. 검으로 보여 다오."',win:'"맑구나." 도사가 태극 부적을 쥐여 준다.',lose:'"서두르는구나." 도사가 다시 눈을 감았다.'},
+ merchant:{item:'seal',min:1,add:0,hp:1.3,atk:1.1,nm:'소금 길 수적 두목',hz:'賊',ask:'"인장을 맡기려면 믿음이 있어야지. 내 소금 배를 노리는 수적 두목을 쫓아 주게."',win:'수적이 달아났다. 행수가 상단 인장을 맡긴다. "이제 자네는 우리 사람이야."',lose:'수적에게 밀렸다. 행수가 한숨을 쉰다.'},
+ doctor:{item:'recipe',min:1,add:0,hp:1.3,atk:1.1,nm:'독을 쓰는 약도둑',hz:'毒',ask:'"내 약방을 턴 놈이 독을 쓴다네. 잡아 오면 비방을 적어 주지."',win:'약도둑을 붙잡았다. 의원이 해독 비방을 적어 준다.',lose:'약도둑의 독침에 물러났다. 의원이 상처를 싸매 준다.'},
+ gambler:{item:'dice',min:1,add:0,hp:1.25,atk:1.1,nm:'장삼의 빚쟁이',hz:'賭',ask:'"주사위가 탐나? 나한테 빚 받으러 오는 놈을 쫓아 주면 주지."',win:'빚쟁이가 도망쳤다. 장삼이 낄낄대며 주사위를 건넨다.',lose:'빚쟁이에게 얻어맞았다. 장삼이 혀를 찬다.'},
+ herbwoman:{item:'ginseng',min:1,add:0,hp:1.3,atk:1.1,nm:'골짜기의 큰 뱀',hz:'蛇',ask:'"귀한 뿌리는 큰 뱀이 지키는 골짜기에 있어. 뱀을 쫓을 수 있겠니?"',win:'큰 뱀을 쫓아냈다. 노파가 백년 하수오를 캐서 내준다.',lose:'뱀에게 쫓겨 내려왔다. 노파가 웃는다. "다음에 다시 가 보렴."'}};
+const trialLv=k=>{const T=TRIAL[k];return clamp(Math.max(T.min,(run.gy||0)+T.add),0,5)};
+const trialOf=k=>{const r=run;r.trial=r.trial||{};return r.trial[k]};
+(function(){for(const k in TRIAL){const n=NPC[k];if(!n)continue;n.lines[3]=TRIAL[k].ask;ACTNAME['trial:'+k]=`${n.n}의 시험`}
+  const HOLD=['dice','talisman','recipe','seal','armor','cheongun','sutra','ginseng'];try{for(const f in FOES){const P=FOES[f];if(P&&P.loot){const L=P.loot.filter(x=>!HOLD.includes(x));P.loot=L.length?L:['gift']}}}catch(_){}
+  ITEMS.recipe.price=1000;ITEMS.talisman.price=1000;ITEMS.ginseng.price=800;ITEMS.oldbook.price=700})();
+actOnce=(o=>function(id){const r=run;
+  if(id.startsWith('meet:')&&TRIAL[id.slice(5)]){const k=id.slice(5),T=TRIAL[k],w=(NPC[k].rw||{})[3],it=w&&w.item;if(it)delete w.item;let res;try{res=o.apply(this,arguments)}finally{if(it)w.item=it}
+    try{if((r.npc[k]||0)>=3&&!trialOf(k)){r.trial[k]={cd:0};res.sub=(res.sub?res.sub+' · ':'')+`<b>${NPC[k].n}의 시험</b>이 생겼다. 이기면 ${ITEMS[T.item].n}`}}catch(_){}return res}
+  if(id.startsWith('trial:')){const k=id.slice(6),T=TRIAL[k],t=trialOf(k)||(r.trial[k]={cd:0}),res=r.duelRes;
+    if(res==='win'){t.done=1;getItem(T.item);return {x:T.win,sub:`<b class="tfx">${ITEMS[T.item].n}</b> 얻었다! · ${TREASURE[T.item]?TREASURE[T.item].fx:''}`,stop:true}}
+    t.cd=r.day+(res==='lose'?5:1);return {x:T.lose,warn:res==='lose'?'졌다 · 닷새 뒤 다시 도전할 수 있다':'물러났다 · 내일 다시',stop:true}}
+  return o.apply(this,arguments)})(actOnce);
+extraActs=(o=>function(p){const L=o.apply(this,arguments);try{const r=run;for(const k in TRIAL){const n=NPC[k],t=r.trial&&r.trial[k];if(!n||n.p!==p||!t||t.done)continue;const T=TRIAL[k],lv=trialLv(k),wait=(t.cd||0)>r.day;
+    L.unshift({id:'trial:'+k,n:`${n.n}의 시험`,m:`이기면 <b>${ITEMS[T.item].n}</b> · 상대 ${RANK[lv]}${lv>(r.gy||0)?` (나보다 ${lv-(r.gy||0)}단계 위)`:''}${wait?` · ${t.cd-r.day}일 뒤 다시 도전`:''}`,dis:wait,cls:'known'})}}catch(_){}return L})(extraActs);
+doAct=(o=>function(id,n){const r=run;if(typeof id==='string'&&id.startsWith('trial:')&&r.duelRes==null){const k=id.slice(6),T=TRIAL[k],t=trialOf(k);if(!T||!t||t.done||(t.cd||0)>r.day)return;
+    if(r.sta<staOf(id)){r.toast='기력이 모자라다.';save();render();return}const p=r.place;
+    startDuel({lv:trialLv(k),n:T.nm,hz:T.hz,s:PL[p]?PL[p].s:'road',hpMul:T.hp,atkMul:T.atk,b:T.ask,ctx:{type:'trial',id}});return}
+  return o.apply(this,arguments)})(doAct);
+resolveDuel=(o=>function(res,c){if(c&&c.type==='trial'){doAct(c.id,1);return}return o.apply(this,arguments)})(resolveDuel);
 /* 녹슨 고검: 이긴 횟수만큼 칼 자체가 좋아진다(장비 자동 고르기도 이걸 본다) */
 function rustSync(){try{const b=rustBonus();ITEMS.rusty.g={s:'wp',atk:6+b.atk,crit:b.crit};ITEMS.rusty.d=`녹이 슬었지만 쇠가 좋다${b.atk?` (녹이 벗겨져 공격 +${b.atk}${b.crit?`·급소 +${b.crit}`:''})`:''} · 【보물】 ${TREASURE.rusty.fx}`}catch(_){}}
 twSync=(o=>function(){const x=o.apply(this,arguments);rustSync();return x})(twSync);
