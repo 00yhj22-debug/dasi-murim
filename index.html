@@ -673,6 +673,7 @@ button,a,[data-a]{touch-action:manipulation}
 .hmsg{margin:6px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(232,180,86,.12);border:1px solid rgba(232,180,86,.35);font-size:13.5px;color:#f3d79a;animation:enter .3s both}
 .money-box .seg3 button small{font-size:11px;color:var(--jade)}
 .pips i.horse{background:#e8b456;border-color:#e8b456}
+.karma{margin:6px 2px 0;font-size:12.5px;color:#f08a78;letter-spacing:-.01em}
 .tut.late{animation:enter .3s 1.15s both}
 .tut small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em}
 .tut p{margin:3px 0 8px;font-size:15px;line-height:1.55;color:#f0e2c4;text-align:left}
@@ -1607,7 +1608,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 01:04';
+const BUILD='12/10 01:12';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5439,6 +5440,41 @@ askGate=(o=>function(a,v){const r=run,ok=m=>{try{sfx.buy()}catch(_){}r.hmsg=m;sa
   if(a==='lgift'){const k=r.lv,L=LOVERS[k];if(!L||r.money<LGIFT_P)return true;r.lgDay=Object.assign({},r.lgDay);if(r.lgDay[k]===r.day)return true;r.money-=LGIFT_P;r.lgDay[k]=r.day;
     r.love[k]=clamp((r.love[k]||0)+12,0,100);r.lmet[k]=1;r.fxHeart=1;return ok(`${jo(L.n,'이','가')} 선물을 받아 들고 한참을 들여다보았다. 정 +12`)}
   return o.apply(this,arguments)})(askGate);
+
+/* ═════════ 12/10 '난이도 좀 올려도 될 것 같대' ═════════
+   ① 마지막 장 강하게(모두에게)
+      - 마지막 장이 가을 첫날(61일) → 늦가을(76일)부터 열린다. 일찍 끝내고 남는 날이 줄어든다
+      - 마지막 상대가 내 경지보다 한 경지 위(화경이면 그대로). 대신 몸은 조금 덜(×0.85) — 처음 하는 사람도 준비하면 넘는다
+      - 시험: 같은 경지 마지막 상대 승률 90% → 한 경지 위 약 50%
+   ② 회귀할수록 어려워짐 — 업보(0~5)
+      - 뜻을 이루면(엔딩) 업보 +1. 첫 판은 0이라 지금과 같다
+      - 업보 한 단계마다: 적 몸·힘 +8% · 내공 쌓이는 속도 −5% · 가게 수입 −6% · 마지막 장 4일 늦게 열림 */
+const KARMA_MAX=5;
+function karma(){try{return clamp(run&&run.karma!=null?run.karma:0,0,KARMA_MAX)}catch(_){return 0}}
+function finalEp(){try{const ch=PATHS[run.path].ch[2],st=ch.st[ch.st.length-1];return st&&st.ep}catch(_){return null}}
+function inFinal(){try{return !!(run&&run.ep&&run.ep.id==='path'&&run.ep.k===finalEp())}catch(_){return false}}
+function finalGate(){return 76+4*karma()}
+
+/* 판 시작 때 업보를 새긴다(판 도중엔 바뀌지 않음) */
+startRun=(o=>function(){const x=o.apply(this,arguments);try{if(run)run.karma=clamp(meta.karma||0,0,KARMA_MAX)}catch(_){}return x})(startRun);
+/* 뜻을 이루면 업보 +1 */
+pathEnding=(o=>function(){try{const k=meta.karma||0;if(k<KARMA_MAX){meta.karma=k+1;run.karmaUp=meta.karma}}catch(_){}return o.apply(this,arguments)})(pathEnding);
+endAfter=(o=>function(k){const L=o.apply(this,arguments);try{if(run&&run.karmaUp)L.push(['',`<b style="color:#e0614f">업보가 한 겹 쌓였다.</b> 다음 생의 세상은 더 거칠어진다. (업보 ${run.karmaUp}단계)`])}catch(_){}return L})(endAfter);
+
+/* 마지막 장 문 */
+stepLack=(o=>function(st){try{PGATE[3]=finalGate()}catch(_){}return o.apply(this,arguments)})(stepLack);
+/* 마지막 상대: 한 경지 위 */
+epLv=(o=>function(x){const v=o.apply(this,arguments);try{if(inFinal()&&typeof x==='string')return clamp(v+1,0,5)}catch(_){}return v})(epLv);
+/* 적 세기: 업보 */
+foe=(o=>function(){const f=o.apply(this,arguments);try{const K=karma();if(K){const m=1+.08*K;f.hp=f.mh=Math.round(f.mh*m);f.atk=Math.round(f.atk*m)}}catch(_){}return f})(foe);
+startDuel=(o=>function(opt){const x=o.apply(this,arguments);try{const d=run.duel;if(d&&d.f&&inFinal()&&!d.finalSoft){d.finalSoft=1;d.f.hp=d.f.mh=Math.round(d.f.mh*.85)}}catch(_){}return x})(startDuel);
+/* 내공·수입: 업보 */
+twSync=(o=>function(){const x=o.apply(this,arguments);try{if(run&&run.karma==null)run.karma=clamp(meta.karma||0,0,KARMA_MAX);PGATE[3]=finalGate()}catch(_){}try{const K=karma();if(K){const w=WHO[run.who];w.mod=Object.assign({},w.mod,{train:((w.mod||{}).train||1)*(1-.05*K)})}}catch(_){}return x})(twSync);
+income=(o=>function(){const v=o.apply(this,arguments);try{const K=karma();if(K&&v>0)return Math.round(v*(1-.06*K))}catch(_){}return v})(income);
+
+/* 거처에 업보 표시 */
+render=(o=>function(){const x=o.apply(this,arguments);try{const K=karma();if(K&&run&&!run.over&&run.view==='home'&&!tab){const ld=app.querySelector('.ladder');
+  if(ld&&!app.querySelector('.karma'))ld.insertAdjacentHTML('afterend',`<p class="karma">업보 ${K}단계 · 적 +${8*K}% · 내공 −${5*K}% · 마지막 장 ${dayName(finalGate())}부터</p>`)}}catch(_){}return x})(render);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
