@@ -1544,7 +1544,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/09 23:54';
+const BUILD='12/10 00:08';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1683,8 +1683,10 @@ function chooseEv(key){const r=run,cd=r.cur,ev=ALL[cd.id],b=snap(),isCr=!!r.cris
 /* 돌발 사건 */
 function rollEnc(p){const r=run;if(rnd()>.15)return null;const pool=ENC.map((e,i)=>[e,i]).filter(([e])=>(e.p==='any'||e.p===p)&&stg()>=(e.st||1));return pool.length?pick(pool)[1]:null}
 function encOdds(e){return duelOdds(e.lv)}
+/* 12/10 '갑자기 고수가 됐다' → 길에서 만나는 상대는 나보다 한 경지 아래까지만 약해진다(경지 하나 돌파하면 모든 싸움이 거저먹기였음) */
+function encOf(i){const e=ENC[i];if(!e||e.lv==null)return e;return Object.assign({},e,{lv:clamp(Math.max(e.lv,run.gy-1),0,5)})}
 const encPay=e=>Math.round(e.pay*(honorLv()===0?1.5:1));
-function chooseEnc(k){const r=run,e=ENC[r.enc],b=snap(),s=PL[r.place]?PL[r.place].s:'road';let x='',warn='',sub='',days=1;
+function chooseEnc(k){const r=run,e=encOf(r.enc),b=snap(),s=PL[r.place]?PL[r.place].s:'road';let x='',warn='',sub='',days=1;
   if(e.kind==='deal'){const c=e[k];r.money=Math.max(0,r.money-(c.c||0));if(c.ok){const good=rnd()<(c.odds==null?.5:c.odds);const o=good?c.ok:(c.ng||c.ok);x=o.x;sub=apply(o.e,0);if(o.item){getItem(o.item);sub=`${ul(ITEMS[o.item].n)} 얻었다.`}}else{x=c.x;sub=apply(c.e,0)}}
   else if(k==='fight'&&r.duelRes==null){startDuel({lv:e.lv,n:(FOES[e.t]||{}).who||e.t,t:e.t,key:e.t,s,b:e.b,hz:'鬪',ctx:{type:'enc'}});return}
   else if(k==='let'){x=pick(['칼을 내리고 길을 비켜 줬다. 상대가 허리를 숙이고 달아났다.','"가라." 한마디에 상대가 넘어지듯 도망쳤다.']);r.fame+=1}
@@ -5170,7 +5172,7 @@ function evView(cd){const r=run,ev=ALL[cd.id],kn=known(ev.id);const danger=ev.k=
     if(!open)foot+=CB('ev','pass','觀','지켜본다','돈이 없다','','');
     foot='<div class="cbgrid">'+foot+'</div>';if(!r.crisis)foot+=B('skipev','','이 일은 두고 다른 일을 본다','','ghost')}
   return [main,foot]}
-function encView(){const r=run,e=ENC[r.enc],s=PL[r.place]?PL[r.place].s:'road';let main=(e.kind==='deal'?artBox(s,'돌발',e.t):artBox(fightArt(e.t),'돌발 · 싸움',e.t,'鬪','danger'))+`<p class="line">${e.b}</p>`,foot='';
+function encView(){const r=run,e=encOf(r.enc),s=PL[r.place]?PL[r.place].s:'road';let main=(e.kind==='deal'?artBox(s,'돌발',e.t):artBox(fightArt(e.t),'돌발 · 싸움',e.t,'鬪','danger'))+`<p class="line">${e.b}</p>`,foot='';
   if(e.kind==='deal'){['y','n'].forEach(k=>{const c=e[k];if(!c)return;const lack=(c.c||0)>r.money;foot+=CB('enc',k,k==='y'?'應':'拒',c.l,lack?'돈 부족':'',c.c?Ls(`-${c.c}냥`):'',k==='y'?'hi':'',lack)});foot='<div class="cbgrid">'+foot+'</div>'}
   else if(fearOf(e.lv)>=2){main+=`<div class="memo" style="border-color:#9ad0ff;background:rgba(154,208,255,.1)"><i style="color:#9ad0ff">怯</i><div><p>${jo(e.t,'이','가')} 나를 알아봤다. 칼끝이 떨린다.</p><small>상대는 ${RANK[e.lv]}, 나는 ${RANK[r.gy]}. 내 이름(${honTitle()})에 겁먹은 상대는 힘을 제대로 못 쓰고, 지면 달아나거나 목숨을 빈다</small></div></div>`;
     foot='<div class="cbgrid">'+CB('enc','catch','擒','쫓아가 붙잡는다','잡아서 혼쭐낸다',Gn('전리품'),'go')+CB('enc','let','放','보내 준다','허리를 숙이고 달아난다',Gn('명성 +1'),'')+(honorLv()>=e.lv+2?CB('enc','awe','威','기세로 무릎 꿇린다','눈빛만으로',Gn(`위명 · ${honTitle()}`),'hi'):'')+'</div>'}
