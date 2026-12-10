@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 22:32';
+const BUILD='12/10 22:43';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5645,30 +5645,31 @@ foeTurnSetup=(o=>function(d,L){const dc=d.dcat,x=o.apply(this,arguments);try{if(
 function readGrade(it,k){const t=k==='counter'?'counter':k==='endure'?'endure':ARTS[k]?ARTS[k].t:'';
   if(it==='heavy')return t==='def'?1:t==='counter'?-1:0;if(it==='quick')return t==='step'?1:t==='counter'?-1:0;
   if(it==='charge')return t==='def'||t==='step'?1:-1;if(it==='feint')return t==='counter'?1:t==='def'||t==='step'?-1:0;if(it==='open')return t==='counter'?1:0;return 0}
+const TAC_HP=1.15,TAC_ATK=1.1;
 const kNeed=()=>run&&run.gy>=4?2:3;
 const moPips=(n,c)=>`<i class="pips ${c}">${[0,1,2].map(i=>`<u class="${i<(n||0)?'on':''}"></u>`).join('')}</i>`;
 duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over||d.f.beg)return o.apply(this,arguments);
   const ph=d.phase||'atk',it=d.intent,f=d.f,sl=d.story.length,t=ttOf(d),T=TT[t],show=hintOn(d);
   /* 결정타 */
   if(k==='kiai'){if(ph!=='atk'||(d.mo||0)<kNeed())return;const p=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq).sort((a,b)=>ARTS[b].pw-ARTS[a].pw)[0];
-    const pw=p?ARTS[p].pw*(1+(r.arts[p]||0)*.005):85;d.mo=0;d.h0=[f.hp,d.me.hp];d.bonus=pwMul(pw)/pwMul(85)*(r.gy>=4?2.2:1.8);f.stun=1;const x=o.call(this,'basic',true);const d2=run.duel;
+    const pw=p?ARTS[p].pw*(1+(r.arts[p]||0)*.005):85;d.mo=0;d.h0=[f.hp,d.me.hp];d.bonus=pwMul(pw)/pwMul(85)*(r.gy>=4?1.8:1.5);if(r.gy>=4)f.stun=1;const x=o.call(this,'basic',true);const d2=run.duel;
     try{const b=d2.story[d2.story.length-1];if(b&&b.lines.length)b.lines[0]=String(b.lines[0]).replace(/^[^.]*\./,'<b class="crit">쌓아 둔 기세를 한 칼에 실었다. 결정타!</b>');d2.cast={hz:'',n:'결정타',c:'#ffcf70',st:'기세',ult:1}}catch(_){}
     if(!quiet){save();render()}return x}
   let b0=null,wk=0,used0=d.used[k]||0;
-  if(ph==='atk'&&ARTS[k]&&['atk','ult'].includes(ARTS[k].t)&&T){wk=tokHit(k,T.weak)?1:tokHit(k,T.res)?-1:0;if(wk){b0=d.bonus;d.bonus=(d.bonus||1)*(wk>0?(r.gy>=2?1.8:1.5):.7)}}
+  if(ph==='atk'&&ARTS[k]&&['atk','ult'].includes(ARTS[k].t)&&T){wk=tokHit(k,T.weak)?1:tokHit(k,T.res)?-1:0;if(wk){b0=d.bonus;d.bonus=(d.bonus||1)*(wk>0?(r.gy>=2?1.5:1.3):.7)}}
   let a0=null;if(ph==='def'&&d.fmo){a0=f.atk;f.atk=Math.round(f.atk*(1+.15*d.fmo))}
   /* 수를 맞게 읽고 막기·피하기 → 막기 80%·피하기 75% 이상 */
-  let ef0=null,bst=0,A=ARTS[k];if(ph==='def'&&it&&A&&['def','step'].includes(A.t)&&readGrade(it,k)>0){bst=1;ef0=A.ef;const e=Object.assign({},ef0||{});if(A.t==='def')e.guard=Math.max((e.guard||.5)*1.3,.62);else e.dodge=Math.max((e.dodge||.4)*1.3,.55);A.ef=e}
+  let ef0=null,bst=0,A=ARTS[k];if(ph==='def'&&it&&A&&['def','step'].includes(A.t)&&readGrade(it,k)>0){bst=1;ef0=A.ef;const e=Object.assign({},ef0||{});if(A.t==='def')e.guard=Math.max((e.guard||.5)*1.15,.5);else e.dodge=Math.max((e.dodge||.4)*1.15,.42);A.ef=e}
   let x;try{x=o.apply(this,arguments)}finally{if(a0!=null)f.atk=a0;if(bst)A.ef=ef0}
   const d2=run.duel;if(!d2||d2!==d)return x;
   if(d.story.length===sl){if(b0!==null)d.bonus=b0;return x}
   try{const blk=d.story[d.story.length-1],Ls=blk.lines,ins=(s,at)=>{Ls.splice(at==null?Ls.length:at,0,s)},beforeTail=()=>{let i=Ls.length;while(i>0&&/class="intent/.test(Ls[i-1]))i--;return i};
     if(ph==='atk'&&wk&&!b0&&Ls.length)Ls[0]=String(Ls[0]).replace('<b class="crit">반격!</b> ','');
     if(ph==='atk'&&wk&&(d.used[k]||0)>used0){const WB=wkBook(t),sn=TT[t].n;
-      if(wk>0){const nw=!WB.w;WB.w=1;d.mo=Math.min(3,(d.mo||0)+1);ins(nw?`<b class="moup">약점을 찾았다!</b> ${jo(sn,'은','는')} ${TOKN[T.weak]}에 약하다. 기세 ${d.mo}/3`:`<b class="moup">약점을 찔렀다.</b> 기세 ${d.mo}/3`,1)}
+      if(wk>0){const nw=!WB.w;WB.w=1;ins(nw?`<b class="moup">약점을 찾았다!</b> ${jo(sn,'은','는')} ${TOKN[T.weak]}에 약하다.`:'<b class="moup">약점을 찔렀다.</b>',1)}
       else{const nw=!WB.r;WB.r=1;ins(nw?`<i class="inner"><u>속마음</u>${sn}에겐 ${jo(TOKN[T.res],'이','가')} 잘 안 듣는다.</i>`:'<i class="inner"><u>속마음</u>잘 안 듣는 수다.</i>',1)}}
     if(ph==='def'&&it){(d.hist=d.hist||[]).push(it);const g=readGrade(it,k);let s=show?'':`놈의 수는 <b>${INAME[it]}</b>${it==='open'?'이었':'였'}다. `;
-      if(g>0){d.mo=Math.min(3,(d.mo||0)+1);if(d.fmo)d.fmo--;s+=`<b class="moup">수를 읽었다${ARTS[k]?' — 몸이 먼저 움직였다':''}. 기세 ${d.mo}/3</b>`;if(r.gy>=3&&!d.over&&d.me.hp>0){const h=Math.round(d.me.mh*.06);d.me.hp=Math.min(d.me.mh,d.me.hp+h);s+=` <span class="mo0">대주천 — 기혈이 돈다 (+${h})</span>`}}
+      if(g>0){d.mo=Math.min(3,(d.mo||0)+1);if(d.fmo)d.fmo--;s+=`<b class="moup">수를 읽었다${ARTS[k]?' — 몸이 먼저 움직였다':''}. 기세 ${d.mo}/3</b>`;if(r.gy>=3&&!d.over&&d.me.hp>0){const h=Math.round(d.me.mh*.04);d.me.hp=Math.min(d.me.mh,d.me.hp+h);s+=` <span class="mo0">대주천 — 기혈이 돈다 (+${h})</span>`}}
       else if(g<0){if(d.mo)d.mo--;if(r.gy<5)d.fmo=Math.min(3,(d.fmo||0)+1);s+=`<b class="modn">잘못 읽었다. ${IANS[it]}였어야 했다.${r.gy<5?` 놈의 기세 ${d.fmo}/3`:''}</b>`}
       else if(!show)s+=`<span class="mo0">${IANS[it]}였다면 더 좋았다.</span>`;
       if(s)ins(s,d.over?Math.max(0,Ls.length-1):beforeTail());if(d.mo>=kNeed()&&!d.over)ins('<b class="crit">기세가 가득 찼다. 결정타를 날릴 수 있다!</b>',beforeTail())}
@@ -5697,19 +5698,21 @@ duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel;if(
     R[1]=f.replace('<div class="intentbox">',bar+ph+'<div class="intentbox">');if(R[1]===f)R[1]=bar+ph+f}
   else{const wS=wkSee(t,'w'),rS=wkSee(t,'r'),tS=wkSee(t,'t');
     const info=`<div class="foeinfo"><b>${T.n}</b> · 약점 ${wS?`<em class="wk">${TOKN[T.weak]}</em>`:'?'} · 잘 안 듣는 것 ${rS?TOKN[T.res]:'?'}${tS?`<small>${T.tend}</small>`:(!wS?'<small>여러 초식으로 쳐 보면 약점이 드러난다</small>':'')}</div>`;
-    const kiai=(d.mo||0)>=kNeed()&&!d.f.run?B('dk','kiai','결정타 — 기세를 터뜨린다',`기운이 안 든다 · 가장 센 초식의 ${run.gy>=4?'두 배 넘게':'두 배 가까이'} · 놈이 휘청인다`,'go'):'';
+    const kiai=(d.mo||0)>=kNeed()&&!d.f.run?B('dk','kiai','결정타 — 기세를 터뜨린다',`기운이 안 든다 · 가장 센 초식의 ${run.gy>=4?'1.8배 · 놈이 휘청인다':'1.5배'}`,'go'):'';
     R[1]=String(R[1]).replace(/(<div class="intentbox me">[\s\S]*?<\/small><\/div><\/div>)/,`$1${info}${kiai}`);if(R[1].indexOf('class="foeinfo"')<0)R[1]=info+kiai+R[1];R[1]=R[1].replace('<div class="intentbox me">',bar+'<div class="intentbox me">');if(R[1].indexOf('class="mobar"')<0)R[1]=bar+R[1]}}catch(_){}return R})(duelView);
 /* 수첩 탭: 상대 도감 */
 render=(o=>function(){const x=o.apply(this,arguments);try{if(typeof tab!=='undefined'&&tab==='note'&&run&&!app.querySelector('.foecodex')){const m=app.querySelector('main');if(m){const W=meta.codex.weak||{},ks=Object.keys(TT);
   m.insertAdjacentHTML('beforeend',`<details class="box fold foecodex"><summary class="lbl">상대 도감 ${ks.filter(k=>W[k]&&(W[k].w||W[k].t)).length}/${ks.length} · 눌러서 보기</summary><div class="fcrows">${ks.map(k=>{const w=W[k]||{},T=TT[k];return `<p><b>${w.t||w.w?T.n:'???'}</b><span>약점 ${w.w?TOKN[T.weak]:'?'} · 잘 안 듣는 것 ${w.r?TOKN[T.res]:'?'}${w.t?` · ${T.tend}`:''}</span></p>`}).join('')}</div></details>`)}}}catch(_){}return x})(render);
 /* ═════════ 경지마다 고유 능력 ═════════ */
-const GYPERK=[null,{n:'기 감지',d:'싸움을 내 기세 1칸 안고 시작한다'},{n:'검기',d:'처음 보는 상대도 약점이 보이고, 약점을 치면 1.8배'},
- {n:'대주천',d:'싸우는 동안 기운이 두 배로 차오르고, 수를 맞게 읽으면 기혈이 조금 돈다'},{n:'검강',d:'기세 2칸이면 결정타가 나가고, 결정타가 두 배 넘게 들어간다'},
+const GYPERK=[null,{n:'기 감지',d:'싸움을 내 기세 1칸 안고 시작한다'},{n:'검기',d:'처음 보는 상대도 약점이 보이고, 약점을 치면 1.5배(원래 1.3배)'},
+ {n:'대주천',d:'싸우는 동안 기운이 두 배로 차오르고, 수를 맞게 읽으면 기혈이 조금 돈다'},{n:'검강',d:'기세 2칸이면 결정타가 나가고, 결정타가 더 세지며 놈이 휘청인다'},
  {n:'물아일체',d:'놈의 수가 늘 보이고, 잘못 읽어도 놈의 기세가 차지 않는다'}];
 tryBreak=(o=>function(){const g0=run?run.gy:0;const x=o.apply(this,arguments);try{if(run.gy>g0&&GYPERK[run.gy]){const P=GYPERK[run.gy];run.toast=(run.toast?run.toast+' ':'')+`새 힘 「${P.n}」 — ${P.d}.`;save()}}catch(_){}return x})(tryBreak);
 render=(o=>function(){const x=o.apply(this,arguments);try{if(run&&!run.over){
   if(run.view==='wall'&&!tab&&!app.querySelector('.gyperk')){const P=GYPERK[Math.min(5,run.gy+1)],m=app.querySelector('main .memo');if(P&&m)m.insertAdjacentHTML('afterend',`<div class="gyperk"><b>오르면 얻는 힘 · 「${P.n}」</b><small>${P.d}</small></div>`)}
   if(typeof tab!=='undefined'&&tab==='arts'&&!app.querySelector('.gyperks')){const m=app.querySelector('main');if(m)m.insertAdjacentHTML('beforeend',`<details class="box fold gyperks"><summary class="lbl">경지의 힘 · 눌러서 보기</summary><div class="fcrows">${GYPERK.map((P,i)=>P?`<p class="${run.gy>=i?'on':'off'}"><b>${RANK[i]} · 「${P.n}」${run.gy>=i?'':' (아직)'}</b><span>${P.d}</span></p>`:'').join('')}</div></details>`)}}}catch(_){}return x})(render);
+/* 수 읽기·기세가 들어간 만큼 상대도 조금 튼튼하게 (너무 쉬워지지 않게) */
+foe=(o=>function(){const f=o.apply(this,arguments);try{f.hp=f.mh=Math.round(f.mh*TAC_HP);f.atk=Math.round(f.atk*TAC_ATK)}catch(_){}return f})(foe);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
