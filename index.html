@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 00:36';
+const BUILD='12/11 00:46';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5836,21 +5836,35 @@ function qzRoll(d){try{if(!d||d.over||d.f.beg||d.f.run||d.qz)return;if(typeof is
   if(d.qzT!=null&&d.turn-d.qzT<2&&!(d.phase==='def'&&d.intent==='charge'))return;
   const ch=d.phase==='def'?(d.intent==='charge'?1:.4):.25;if(d.phase==='atk'&&d.turn<2)return;if(rnd()>=ch)return;
   const q=qzMake(d);if(q){d.qz=q;d.qzT=d.turn}}catch(_){}}
+/* 간파 연속: 한 판(회차) 안에서 이어진다. 3연속마다 기세 +1, 5연속마다 놈이 휘청 */
+function qzCombo(d,ok){const r=run;try{if(!ok){const n=r.qzStreak||0;r.qzStreak=0;return n>=3?`<span class="qzbreak">간파 ${n}연속이 끊겼다</span>`:''}
+  const n=r.qzStreak=(r.qzStreak||0)+1;meta.qzN=(meta.qzN||0)+1;if(n>(meta.qzBest||0))meta.qzBest=n;if(n<2)return '';let s=`<b class="qzcombo">간파 ${n}연속!</b>`;
+  if(n%3===0&&!d.over){d.mo=Math.min(3,(d.mo||0)+1);s+=` <b class="moup">기세 +1</b>`}
+  if(n%5===0&&!d.over&&d.f.hp>0){d.f.stun=1;s+=` <b class="crit">${jo(foeShort(d.f.n),'이','가')} 기가 꺾여 휘청인다!</b>`;try{gong(0,.22,98)}catch(_){}}
+  try{if(n>=3)drum(0,.5)}catch(_){}return s}catch(_){return ''}}
+/* 제한 시간: 처음 세 번은 12초, 그다음은 8초. 넘기면 몸이 굳어 틀린 셈 */
+let qzTm=null,qzTmQ=null;
+function qzArm(d){const q=d.qz;if(!q)return 0;const lim=(meta.qzN||0)<3?12000:8000;if(!q.t0)q.t0=Date.now();q.lim=lim;const el=Date.now()-q.t0;if(qzTmQ===q)return el;
+  clearTimeout(qzTm);qzTmQ=q;const left=Math.max(1500,lim-el);
+  const fire=()=>{try{const d2=run&&run.duel;if(!(d2&&d2.qz===q&&!d2.over))return;const busy=document.hidden||(typeof menuOpen!=='undefined'&&menuOpen)||(typeof showTitle!=='undefined'&&showTitle)||(typeof tab!=='undefined'&&tab);if(busy){q.wait=1;qzTm=setTimeout(fire,1000);return}if(q.wait){q.wait=0;q.t0=Date.now()-(q.lim-3000);qzTmQ=null;try{render()}catch(_){}return}{q.timeout=1;let i=q.opts.findIndex(o=>!o.ok&&o.act==='endure');if(i<0)i=q.opts.findIndex(o=>!o.ok);duelAct('qz:'+i)}}catch(_){}};qzTm=setTimeout(fire,left);return el}
 readGrade=(o=>function(it,k){try{const d=run&&run.duel;if(d&&d.qzG!=null)return d.qzG}catch(_){}return o.apply(this,arguments)})(readGrade);
 duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over)return o.apply(this,arguments);
-  if(typeof k==='string'&&k.indexOf('qz:')===0){const q=d.qz,op=q&&q.opts[+k.slice(3)];if(!op)return;d.qz=null;
-    const me=d.me,f=d.f,tag=op.ok?`<b class="qzok">읽었다!</b> ${op.t}.`:`<b class="qzng">틀렸다.</b> ${op.t}… <span class="qzwhy">${q.why}</span>`;
+  if(typeof k==='string'&&k.indexOf('qz:')===0){const q=d.qz,op=q&&q.opts[+k.slice(3)];if(!op)return;d.qz=null;const it0=d.intent;
+    const cmb=qzCombo(d,op.ok);try{if(op.ok&&typeof achBump==='function')achBump('qz')}catch(_){}
+    const me=d.me,f=d.f,tag=q.timeout?`<b class="qzng">시간이 없었다.</b> 몸이 굳었다… <span class="qzwhy">${q.why}</span>`:op.ok?`<b class="qzok">읽었다!</b> ${op.t}.`:`<b class="qzng">틀렸다.</b> ${op.t}… <span class="qzwhy">${q.why}</span>`;
     if(q.kind==='atk'){const blk=d.story[d.story.length-1];
       if(op.ok){d.bonus=(d.bonus||1)*1.3;d.wcrit=(d.wcrit||0)+.25;try{sfx.gain()}catch(_){}}else{if(r.gy<5)d.fmo=Math.min(3,(d.fmo||0)+1);try{sfx.loss()}catch(_){}}
-      const s=op.ok?`${tag} <span class="qzwhy">${q.why}</span> <b class="crit">다음 공격 1.3배 · 급소를 노린다</b>`:`${tag}${r.gy<5?` <b class="modn">놈의 기세 ${d.fmo}/3</b>`:''}`;
+      const s=(op.ok?`${tag} <span class="qzwhy">${q.why}</span> <b class="crit">다음 공격 1.3배 · 급소를 노린다</b>`:`${tag}${r.gy<5?` <b class="modn">놈의 기세 ${d.fmo}/3</b>`:''}`)+(cmb?' '+cmb:'');
       if(blk){const Ls=blk.lines;let i=Ls.length;while(i>0&&/class="intent/.test(Ls[i-1]))i--;Ls.splice(i,0,s)}else d.story.push({h:'',lines:[s]});
       if(!quiet){save();render()}return}
     /* 놈의 차례 */
     if(!quiet)d.h0=[f.hp,me.hp];const hp0=me.hp,dodgeOK=op.ok&&op.act==='dodge';if(dodgeOK)me.dodge=d.intent==='charge'?.7:.75;d.qzG=op.ok?1:-1;
-    const n0=d.story.length;let x;try{x=o.call(this,op.act==='counter'?'counter':'endure',true)}finally{d.qzG=null}
+    const n0=d.story.length,atk0=f.atk;if(dodgeOK)f.atk=Math.round(f.atk*.5);let x;try{x=o.call(this,op.act==='counter'?'counter':'endure',true)}finally{d.qzG=null;f.atk=atk0}
     const d2=run.duel;if(d2===d&&d.story.length>n0){const Ls=d.story[d.story.length-1].lines;
       if(op.act!=='counter'&&/이를 악물고 버틴다/.test(String(Ls[0])))Ls[0]=tag;else Ls.unshift(tag);
-      if(dodgeOK&&me.hp>=hp0&&!d.over){d.bonus=Math.max(d.bonus||0,1.25);Ls.splice(1,0,'<b class="crit">반격 기회!</b> 다음 수가 강해진다.')}
+      if(dodgeOK&&me.hp>=hp0&&!d.over){d.bonus=Math.max(d.bonus||0,1.25);Ls.splice(1,0,'<b class="crit">반격 기회!</b> 다음 수가 강해진다.');try{if(it0==='charge'&&typeof achBump==='function')achBump('ult')}catch(_){}}
+      if(cmb)Ls.splice(1,0,cmb);
+      if(dodgeOK&&me.hp<hp0)Ls.splice(1,0,'<span class="qzwhy">수는 읽었다 — 다 피하진 못했지만 반만 스쳤다.</span>');
       if(op.ok&&op.act!=='counter')Ls.splice(1,0,`<span class="qzwhy">${q.why}</span>`)}
     try{op.ok?sfx.gain():0}catch(_){}
     if(run.duel===d&&!d.over)qzRoll(d);if(!quiet){save();render()}return x}
@@ -5860,7 +5874,8 @@ duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over)return o.app
 duelView=(o=>function(){const res=o.apply(this,arguments);try{const d=run.duel;if(!d||!d.qz||d.over||!Array.isArray(res))return res;const q=d.qz;
   const head=q.kind==='def'?'<small>놈의 차례 · 수 싸움</small><b>어떻게 받을까?</b>':'<small>나의 차례 · 빈틈 찾기</small><b>어디가 비었을까?</b>';
   const odds=q.kind==='def'?'맞히면 피하거나 먼저 칠 확률이 크게 오른다(약 75%) · 틀리면 그대로 맞고 놈의 기세 +1':'맞히면 다음 공격 1.3배 · 급소 확률 +25% · 틀리면 놈의 기세 +1';
-  const box=`<div class="qzbox ${q.kind}"><div class="qzhead">${head}</div><p class="qzsit">${q.sit}</p><p class="qzodds">${odds}</p></div>`;
+  const el=Math.min(qzArm(d),(q.lim||8000)-1500),st=run.qzStreak||0;
+  const box=`<div class="qzbox ${q.kind}"><div class="qzhead">${head}${st>=2?`<em class="qzst">간파 ${st}연속 중</em>`:''}</div><div class="qztime"><i style="animation-duration:${q.lim||8000}ms;animation-delay:-${Math.max(0,el)}ms"></i></div><p class="qzsit">${q.sit}</p><p class="qzodds">${odds}</p></div>`;
   const opts=q.opts.map((op,i)=>`<button data-a="dk" data-v="qz:${i}" class="qzopt"><span>${op.t}</span></button>`).join('');
   return [res[0]+box,opts+B('dauto','','흐름에 맡긴다','수 싸움 없이 알아서 싸운다','ghost')]}catch(_){return res}})(duelView);
 autoPick=(o=>function(){try{const d=run.duel;if(d&&d.qz)d.qz=null}catch(_){}return o.apply(this,arguments)})(autoPick);
@@ -5874,7 +5889,78 @@ autoPick=(o=>function(){try{const d=run.duel;if(d&&d.qz)d.qz=null}catch(_){}retu
 .qzodds{margin:0;font-size:12px;color:#b9a888;line-height:1.45}
 button.qzopt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f3e6cf;font-size:15px;line-height:1.45}
 button.qzopt:active{transform:scale(.985);background:rgba(232,196,120,.12)}
+.qztime{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:8px 0 2px;overflow:hidden}
+.qztime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff7a5a,#ffcf70);transform-origin:left;animation:qzt linear forwards}
+@keyframes qzt{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.qzhead{position:relative}.qzst{position:absolute;right:0;top:0;font-style:normal;font-size:12px;font-weight:700;color:#ffd36b;border:1px solid rgba(255,211,107,.5);border-radius:999px;padding:2px 8px}
+.qzcombo{color:#ffd36b;font-size:1.12em;letter-spacing:.02em;display:inline-block;animation:qzpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes qzpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.qzbreak{color:#a99a85;font-size:.92em}
 .qzok{color:#8fe0a6}.qzng{color:#ff9a7a}.qzwhy{color:#c9b89a;font-size:.92em}
+`;document.head.appendChild(s)}catch(_){}})();
+
+/* ═════════ 12/11 무림 비록(업적) — 회차를 넘어 남는 기록 ═════════
+   이루면 화면 위에 큰 알림 + 다음 생부터 시작할 때 수련점·돈이 영영 붙는다. 수첩 맨 아래 '무림 비록'에서 진행을 본다. */
+const ACH=[
+ {id:'win1',n:'첫 승리',d:'대결에서 처음 이긴다',cnt:['win',1],m:5},
+ {id:'win30',n:'백전노장',d:'대결에서 30번 이긴다(모든 생 합계)',cnt:['win',30],sp:1},
+ {id:'win100',n:'천 번의 칼',d:'대결에서 100번 이긴다(모든 생 합계)',cnt:['win',100],sp:1},
+ {id:'qz10',n:'수 읽는 눈',d:'수 싸움·빈틈 찾기를 10번 맞힌다',cnt:['qz',10],sp:1},
+ {id:'st5',n:'간파 5연속',d:'수 싸움을 다섯 번 잇달아 맞힌다',fn:()=>(meta.qzBest||0)>=5,sp:1},
+ {id:'st10',n:'간파 10연속',d:'수 싸움을 열 번 잇달아 맞힌다',fn:()=>(meta.qzBest||0)>=10,sp:1},
+ {id:'ult3',n:'필살기 간파',d:'놈의 필살기를 읽고 피하기 3번',cnt:['ult',3],m:10},
+ {id:'kiai10',n:'결정타',d:'기세를 모아 결정타를 10번 날린다',cnt:['kiai',10],sp:1},
+ {id:'flaw',n:'옷깃 하나 안 스치고',d:'나와 같거나 센 상대를 한 대도 안 맞고 이긴다',cnt:['flaw',1],m:10},
+ {id:'giant',n:'하극상',d:'나보다 두 단계 위 상대를 이긴다',cnt:['giant',1],sp:1},
+ {id:'rich',n:'거부',d:'한 생에 500냥을 모은다',fn:()=>run&&run.money>=500,m:20},
+ {id:'gy3',n:'절정',d:'절정의 벽을 넘는다',fn:()=>run&&run.gy>=3,sp:1},
+ {id:'gy4',n:'초절정',d:'초절정의 벽을 넘는다',fn:()=>run&&run.gy>=4,sp:1},
+ {id:'hon3',n:'이름난 협객',d:'위명이 셋째 단계에 오른다',fn:()=>run&&typeof honorLv==='function'&&honorLv()>=3,m:10},
+ {id:'even10',n:'고른 하루',d:'하루에 다른 일 세 가지를 10번 해낸다',cnt:['even',10],sp:1},
+ {id:'luck20',n:'길일을 아는 자',d:'오늘 길한 일을 20번 한다',cnt:['luck',20],m:10},
+ {id:'end3',n:'세 갈래 끝',d:'엔딩을 3가지 본다',fn:()=>Object.keys((meta.codex||{}).end||{}).length>=3,sp:1},
+ {id:'end6',n:'여섯 갈래 끝',d:'엔딩을 6가지 본다',fn:()=>Object.keys((meta.codex||{}).end||{}).length>=6,sp:1},
+ {id:'run5',n:'다섯 번째 회귀',d:'다섯 번째 생을 산다',fn:()=>(meta.runs||0)>=4&&run&&!run.over,m:10},
+ {id:'one',n:'일격',d:'나와 같거나 센 상대를 첫 합에 끝낸다',cnt:['one',1],m:5}];
+const achC=()=>(meta.achC=meta.achC||{}),achD=()=>(meta.ach=meta.ach||{});
+let achQ=[];
+function achGive(a){const D=achD();if(D[a.id])return;D[a.id]=1;achQ.push(a);try{save()}catch(_){}}
+function achCheck(){try{ACH.forEach(a=>{if(achD()[a.id])return;if(a.cnt?(achC()[a.cnt[0]]||0)>=a.cnt[1]:a.fn&&a.fn())achGive(a)})}catch(_){}}
+function achBump(k,n){const C=achC();C[k]=(C[k]||0)+(n||1);achCheck()}
+const achRw=a=>[a.sp?`수련점 +${a.sp}`:'',a.m?`${a.m}냥`:''].filter(Boolean).join(' · ');
+const achSum=()=>{let sp=0,m=0;ACH.forEach(a=>{if(achD()[a.id]){sp+=a.sp||0;m+=a.m||0}});return {sp,m}};
+
+/* 훅 */
+duelAct=(o=>function(k){const d=run&&run.duel,mo=d?(d.mo||0):0;const x=o.apply(this,arguments);try{if(k==='kiai'&&d&&mo>0&&(d.mo||0)===0)achBump('kiai')}catch(_){}return x})(duelAct);
+endDuel=(o=>function(res){try{const r=run,d=r.duel;if(res==='win'&&d&&d.f){const C=achC();C.win=(C.win||0)+1;const lv=d.f.lv||0,g=r.gy||0;
+  if(lv>=g&&d.me&&d.me.hp>=d.me.mh&&(d.turn||1)>=2)C.flaw=(C.flaw||0)+1;if(lv-g>=2)C.giant=(C.giant||0)+1;if(lv>=g&&(d.turn||1)<=1&&!(typeof isSmallFry==='function'&&isSmallFry(d)))C.one=(C.one||0)+1}}catch(_){}
+  const x=o.apply(this,arguments);achCheck();return x})(endDuel);
+sleepDay=(o=>function(){try{if(typeof dayKinds==='function'&&dayKinds()>=3)achBump('even')}catch(_){}return o.apply(this,arguments)})(sleepDay);
+actOnce=(o=>function(id){try{if(typeof isLucky==='function'&&isLucky(id))achBump('luck')}catch(_){}return o.apply(this,arguments)})(actOnce);
+startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run,S=achSum();if(r&&!r.achGiven&&(S.sp||S.m)){r.sp=(r.sp||0)+S.sp;r.money=(r.money||0)+S.m;r.achGiven=1;r.qzStreak=0;save()}}catch(_){}return x})(startRun);
+
+/* 알림 + 수첩 */
+let achShowing=0;
+function achToast(){if(achShowing||!achQ.length)return;const a=achQ.shift();achShowing=1;
+  try{const el=document.createElement('div');el.className='achtoast';el.innerHTML=`<small>무림 비록 · 새 기록</small><b>${a.n}</b><span>${a.d}</span><em>다음 생부터 시작할 때 ${achRw(a)}</em>`;document.body.appendChild(el);
+    try{sfx.level()}catch(_){}setTimeout(()=>{el.classList.add('out')},2600);setTimeout(()=>{el.remove();achShowing=0;achToast()},3000)}catch(_){achShowing=0}}
+function achBox(){const D=achD(),C=achC(),n=ACH.filter(a=>D[a.id]).length,S=achSum();
+  return `<details class="box fold achbox"><summary class="lbl">무림 비록 ${n}/${ACH.length} · 시작할 때 수련점 +${S.sp} · ${S.m}냥</summary><div class="achrows">${ACH.map(a=>{const ok=D[a.id];const pr=a.cnt&&!ok?` <i>${Math.min(C[a.cnt[0]]||0,a.cnt[1])}/${a.cnt[1]}</i>`:'';
+    return `<p class="${ok?'on':''}"><b>${ok?'✓ ':''}${a.n}${pr}</b><span>${a.d} · ${achRw(a)}</span></p>`}).join('')}</div></details>`}
+render=(o=>function(){const x=o.apply(this,arguments);try{achCheck();if(typeof tab!=='undefined'&&tab==='note'&&run&&!app.querySelector('.achbox')){const m=app.querySelector('main');if(m)m.insertAdjacentHTML('beforeend',achBox())}achToast()}catch(_){}return x})(render);
+renderTitle=(o=>function(){const x=o.apply(this,arguments);try{const p=document.querySelector('.title .sub');if(p&&!/비록/.test(p.textContent))p.insertAdjacentHTML('beforeend',` · 비록 ${ACH.filter(a=>achD()[a.id]).length}/${ACH.length}`)}catch(_){}return x})(renderTitle);
+(function(){try{const s=document.createElement('style');s.textContent=`
+.achtoast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;width:min(340px,calc(100vw - 28px));padding:14px 16px 12px;border-radius:16px;border:1px solid rgba(255,211,107,.6);background:linear-gradient(180deg,#3a2a14,#1d150c);box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4) inset;text-align:center;animation:achin .55s cubic-bezier(.2,1.5,.4,1)}
+.achtoast.out{transition:opacity .4s,transform .4s;opacity:0;transform:translate(-50%,-12px)}
+.achtoast small{display:block;font-size:11px;letter-spacing:.12em;color:#d8b77a}
+.achtoast b{display:block;font-size:21px;color:#ffe3a3;margin:3px 0 2px}
+.achtoast span{display:block;font-size:13px;color:#e9dcc3}
+.achtoast em{display:block;font-style:normal;font-size:12px;color:#9fe0b0;margin-top:6px}
+@keyframes achin{from{opacity:0;transform:translate(-50%,-30px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.achrows p{display:flex;flex-direction:column;margin:0;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);opacity:.55}
+.achrows p.on{opacity:1}.achrows p.on b{color:#ffd36b}
+.achrows b{font-size:14px}.achrows b i{font-style:normal;font-size:12px;color:#b9a888;margin-left:4px}
+.achrows span{font-size:12px;color:#b9a888}
 `;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
