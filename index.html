@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 02:20';
+const BUILD='12/11 08:26';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6182,8 +6182,8 @@ const GATE={
  1:[['대결에서 3번 이긴다',r=>[r.wins||0,3]]],
  2:[['무공 하나를 화후(★4)까지 올린다',r=>[artTopLv(),4]],['전투 의뢰 2건을 해낸다',r=>[r.cqDone||0,2]]],
  3:[['무공 하나를 극의(★5)까지 올린다',r=>[apexN(),1]],['나와 같거나 높은 경지를 5번 이긴다',r=>[r.winsEq||0,5]]],
- 4:[['극의에 이른 무공 2개',r=>[apexN(),2]],['문파전에서 한 번 이긴다',r=>[r.swWin||0,1]]],
- 5:[['극의에 이른 무공 4개',r=>[apexN(),4]],['익힌 무공 12개',r=>[artCount(),12]],['문파전에서 세 번 이긴다',r=>[r.swWin||0,3]]]};
+ 4:[['극의에 이른 무공 2개',r=>[apexN(),2]],['전투 의뢰 5건을 해낸다',r=>[r.cqDone||0,5]]],
+ 5:[['극의에 이른 무공 4개',r=>[apexN(),4]],['익힌 무공 12개',r=>[artCount(),12]],['전투 의뢰 10건을 해낸다',r=>[r.cqDone||0,10]]]};
 function gateList(n){const r=run;return (GATE[n]||[]).map(([t,f])=>{let v=[0,1];try{v=f(r)}catch(_){}return {t,now:Math.min(v[0],v[1]),need:v[1],ok:v[0]>=v[1]}})}
 function gateOk(){try{const r=run;if(!r||r.gy>=5)return true;if(gyRecall())return true;return gateList(r.gy+1).every(g=>g.ok)}catch(_){return true}}
 function gateBox(wall){const r=run;if(!r||r.gy>=5)return '';const n=r.gy+1;
@@ -6207,7 +6207,7 @@ statPanel=function(){const r=run;tpInit();const tp=r.tp||0;
   <p class="sub sp-h">수련점은 무공을 배우고 올리는 데 쓴다.</p></div>
   <div class="box statbox tpbox"><div class="sphead tph"><span>특성점 <b class="spn tpn">${tp}</b></span><span class="spbar tpb"><i style="width:${Math.round((r.tpx||0)/TPX_NEED*100)}%"></i></span><small>실전 경험</small></div>
   <div class="stats">${STATK.map(s=>`<div class="st"><i>${STATN[s][1]}</i><b>${r.stat[s]}</b><small>${STATN[s][0]}</small><em>${STAT_USE[s]}</em>${B('statup',s,`+${statCost(s)>1?' '+statCost(s)+'점':''}`,'',tp>=statCost(s)?'known':'',tp<statCost(s))}</div>`).join('')}</div>
-  <details class="help"><summary>? 도움말</summary><p><b>특성점</b>으로 근력·민첩·오성·음기·양기를 올린다. 수련점과는 따로 모인다.</p><p>특성점은 <b>벽을 넘어 경지가 오를 때 +${TP_BREAK}</b>, 그리고 <b>싸워 이길 때마다 실전 경험</b>이 쌓여 막대가 차면 +1. 센 상대를 이길수록 빨리 찬다. 회귀자의 고유 이야기와 문파전에서도 얻는다.</p><p><b>공격 수련점</b>은 수련·대련·싸움에서 공격할 때, <b>막기 수련점</b>은 운기조식·폐관·싸움에서 막고 피할 때 쌓인다.</p><p>무공마다 필요한 특성이 있다. 특성이 6을 넘으면 1 올리는 데 2점, 10을 넘으면 3점.</p></details></div>`};
+  <details class="help"><summary>? 도움말</summary><p><b>특성점</b>으로 근력·민첩·오성·음기·양기를 올린다. 수련점과는 따로 모인다.</p><p>특성점은 <b>벽을 넘어 경지가 오를 때 +${TP_BREAK}</b>, 그리고 <b>싸워 이길 때마다 실전 경험</b>이 쌓여 막대가 차면 +1. 센 상대를 이길수록 빨리 찬다. 회귀자의 고유 이야기에서도 얻는다.</p><p><b>공격 수련점</b>은 수련·대련·싸움에서 공격할 때, <b>막기 수련점</b>은 운기조식·폐관·싸움에서 막고 피할 때 쌓인다.</p><p>무공마다 필요한 특성이 있다. 특성이 6을 넘으면 1 올리는 데 2점, 10을 넘으면 3점.</p></details></div>`};
 /* 실전 경험 · 관문 세기 */
 endDuel=(o=>function(res){let lv=0,gy=0,boss=0;try{lv=run.duel.f.lv;gy=run.gy;boss=!!run.duel.boss}catch(_){}
   const w0=run?run.wins||0:0;const x=o.apply(this,arguments);
@@ -6357,19 +6357,20 @@ const sName=k=>k==='me'?'내 패거리':SECTS[k].n;
 function rpAdd(k,v){const s=run.sect;if(!SECTS[k]||sectGone(k))return;s.rp[k]=clamp((s.rp[k]||0)+v,-20,20)}
 /* 문파전 일정: [날, 한쪽, 맞은쪽, 곳, 까닭] */
 const SW_RIV=[['cw','nr','road','산길 통행세'],['pg','nr','ferry','털린 표물'],['bh','hs','hill','약초밭 다툼'],['cw','bh','sect','오랜 맞수의 비무'],['hs','nr','bridge','구역 다툼'],['pg','hs','market','장터 보호세'],['cw','hs','market','끌려간 아이들'],['bh','nr','road','끊긴 산길']];
+const SW_ON=false; /* 12/11 "없애 문파대 문파" — 문파전을 껐다. 세력·전투 의뢰·길막은 그대로. */
 const SW_DAYS=[12,26,40,58,72,86,102];
 const SW_WHY={'산길 통행세':'흑랑채가 청운문 제자들에게까지 통행세를 뜯었다. 청운문이 칼을 뽑았다.','털린 표물':'표국의 짐수레가 산길에서 털렸다. 표국이 흑랑채에 결판을 청했다.','약초밭 다툼':'혈수방이 백학문 약초밭에 손을 댔다. 백학문이 산을 내려왔다.',
  '오랜 맞수의 비무':'청운문과 백학문이 해마다 여는 비무다. 지는 쪽은 한 해 동안 고개를 숙인다.','구역 다툼':'혈수방과 흑랑채가 다리 밑 장사 몫을 두고 붙었다.','장터 보호세':'혈수방이 표국이 지키는 장터 상인들에게 보호세를 걷었다.',
  '끌려간 아이들':'혈수방이 뒷골목 아이들을 끌고 갔다. 청운문이 찾으러 나섰다.','끊긴 산길':'흑랑채가 백학문으로 가는 산길을 막았다.','마교의 야습':'지난 생, 이 밤에 백학문이 사라졌다. 벽마다 검은 불꽃 무늬가 남았었다. 오늘 밤이 그 밤이다.','마교 선발대':'마교의 선발대가 고을 어귀까지 왔다. 고을에서 가장 센 문파가 막아섰다.'};
 function sectInit(){const r=run;if(!r||r.over)return;if(r.sect&&r.sect.v===1)return;const rp={cw:0,bh:0,pg:0,nr:-2,hs:-2,mk:-5},pow={};SK.forEach(k=>pow[k]=SECTS[k].pow);
   if(['gy','mg'].includes(r.who))rp.cw=8;if(r.who==='dw')rp.hs=1;if(r.who==='gs')rp.pg=3;if(r.who==='mg')rp.mk=-8;
-  const riv=shuffle(SW_RIV.slice()),wars=SW_DAYS.filter(d=>d>=(r.day||1)+3).map((d,i)=>{if(d===58)return {d,a:'mk',b:'bh',p:'hill',why:'마교의 야습'};if(d===102)return {d,a:'mk',b:'cw',p:'road',why:'마교 선발대'};const x=riv[i%riv.length];return {d,a:x[0],b:x[1],p:x[2],why:x[3]}});
+  const riv=shuffle(SW_RIV.slice()),wars=(SW_ON?SW_DAYS:[]).filter(d=>d>=(r.day||1)+3).map((d,i)=>{if(d===58)return {d,a:'mk',b:'bh',p:'hill',why:'마교의 야습'};if(d===102)return {d,a:'mk',b:'cw',p:'road',why:'마교 선발대'};const x=riv[i%riv.length];return {d,a:x[0],b:x[1],p:x[2],why:x[3]}});
   r.sect={v:1,rp,pow,wars,gone:{},sub:{},news:[],amb:{}};sectSync()}
 /* 길을 고른 뒤 한 번: 수호 길은 청운문과 우호, 흑도는 정파와 등지고 사파와 가깝다 */
 function sectSync(){const r=run,S=r&&r.sect;if(!S)return;if(isHeuk()&&!S.hk){S.hk=1;Object.assign(S.rp,{cw:-3,bh:-3,pg:-1,nr:1,hs:0,mk:1})}else if(r.path==='su'&&!S.su){S.su=1;S.rp.cw=Math.max(S.rp.cw||0,8)}}
-const curWar=()=>{const r=run;return (r.sect.wars||[]).find(w=>!w.done&&r.day>=w.d-4&&r.day<=w.d+2)||null};
+const curWar=()=>{const r=run;if(!SW_ON)return null;return (r.sect.wars||[]).find(w=>!w.done&&r.day>=w.d-4&&r.day<=w.d+2)||null};
 /* 사흘이 지나도록 내가 안 간 문파전은 알아서 끝난다 */
-function sectTick(){const r=run;if(!r||!r.sect||r.swar||r.duel)return;(r.sect.wars||[]).forEach(w=>{if(!w.done&&r.day>w.d+2){const t=swAuto(w);if(['home','place'].includes(r.view)&&!r.toast)r.toast=t}})}
+function sectTick(){const r=run;if(!r||!r.sect)return;if(!SW_ON){if((r.sect.wars||[]).length)r.sect.wars=[];if(r.swar&&!r.duel){r.swar=null;if(r.view==='swar')r.view='home'}return}if(r.swar||r.duel)return;(r.sect.wars||[]).forEach(w=>{if(!w.done&&r.day>w.d+2){const t=swAuto(w);if(['home','place'].includes(r.view)&&!r.toast)r.toast=t}})}
 const warOpen=w=>w&&run.day>=w.d&&run.day<=w.d+2;
 
 /* ── 전투 의뢰 ── */
@@ -6497,19 +6498,20 @@ monthEnd=(o=>function(){const add=[];try{const r=run;sectInit();if(r&&r.sect){
   (r.sect.wars||[]).forEach(w=>{if(!w.done&&r.day>w.d+2&&!r.swar)add.push(swAuto(w))});
   SK.forEach(k=>{if(sectGone(k))return;const sub=r.sect.sub[k],rl=relOf(k);if(sub&&!isHeuk())return;if(sub){const m=20+12*r.gy;r.money+=m;add.push(`${SECTS[k].n}의 상납금 · +${m}냥`)}else if(rl>=2){let t=SECT_GIFT[k](r);if(rl>=3){SECT_GIFT[k](r);t+=' (동맹이라 두 배)'}add.push(t)}})}}catch(_){}
   const x=o.apply(this,arguments);try{const r=run,S=r&&r.sect;if(S&&r.view==='monthend'){const eng=l=>/^소문 · 이웃 고을 문파 백학문/.test(l);let L=(r.monthLog||[]).slice(),ch=add.length>0;
+    if(L.some(eng)&&!SW_ON&&!S.gone.bh){S.gone.bh=1;S.pow.bh=0;ch=true}
     if(L.some(eng)){ch=true;L=S.bhSaved?L.map(l=>eng(l)?'소문 · 백학문이 마교의 야습을 막아 냈다. 그 밤 낯선 무인 하나가 함께 싸웠다고 한다.':l):S.bhTold?L.filter(l=>!eng(l)):L}
     if(add.some(a=>/백학문/.test(a)))S.bhTold=1;if(ch){r.monthLog=L.concat(add);save();render()}}}catch(_){}return x})(monthEnd);
 /* 수호 길 이야기: 백학문을 구했으면 3장 글이 달라진다 */
 storyAt=(o=>function(m){const s=o.apply(this,arguments);try{if(s&&m===13&&run.sect&&run.sect.bhSaved){s.lines=[['','지난 생, 이맘때 이웃 고을 백학문이 하룻밤 사이에 사라졌다.'],['','이번 생엔 달랐다. 그 밤, 내가 거기 있었다.'],['','하지만 마교는 물러났을 뿐이다. 다음은 청운문이다.'],['','시간이 얼마 안 남았다.']]}}catch(_){}return s})(storyAt);
 
 /* ── 화면 ── */
-function swNoteBox(){const r=run,w=curWar(),nw=(r.sect.news||[]).slice(0,3);let h='<div class="box swbox"><div class="lbl">문파전</div>';
+function swNoteBox(){if(!SW_ON)return '';const r=run,w=curWar(),nw=(r.sect.news||[]).slice(0,3);let h='<div class="box swbox"><div class="lbl">문파전</div>';
   if(w){const op=warOpen(w);h+=`<div class="row qrow"><span class="qch ${op?'now':'soon'}">${op?'지금':(w.d-r.day)+'일 뒤'}</span><div class="grow"><b>${sName(w.a)} 대 ${sName(w.b)}</b><small>${PL[w.p].n} · ${w.why}${op?` · ${Math.max(1,w.d+2-r.day+1)}일 안에`:''} · 끼어 싸우거나 내기를 걸 수 있다</small></div>${op?B('swgo','','간다','','go',r.sta<1):''}</div>`}
   else{const nx=(r.sect.wars||[]).find(z=>!z.done);h+=`<p class="sub">${nx?`다음 문파전은 ${dayName(nx.d)}쯤. 나흘 전에 소문이 돈다.`:'올해 문파전은 다 끝났다.'}</p>`}
   if(nw.length)h+=nw.map(t=>`<p class="sub" style="color:var(--dim);font-size:13px">${t}</p>`).join('');return h+'</div>'}
 function sectBox(){const r=run;return `<div class="box sectbox"><div class="lbl">세력 판도 · 힘과 나와의 사이</div>${SK.map(k=>{const S=SECTS[k],g=sectGone(k),p=r.sect.pow[k]||0,rl=relOf(k),sub=r.sect.sub[k];
   return `<div class="row sect${g?' gone':''}" style="--c:${S.c}"><div class="grow"><b>${S.n} <i class="sd s${S.side}">${SIDE_N[S.side]}</i></b><small>${g?'사라졌다. 벽마다 검은 불꽃 무늬만 남았다.':`${S.d} ${PL[S.p].n} · 우두머리 ${S.head}`}</small></div>${g?'':`<span class="spow"><u>${'●'.repeat(p)}${'○'.repeat(5-p)}</u><em class="r${rl+3}${sub?' sub':''}">${relN(k)}</em></span>`}</div>`}).join('')}
-  <p class="sub" style="font-size:12.5px;color:var(--faint)">우호 이상이면 닷새마다 선물이 온다. 적대가 되면 그 세력 사람이 길을 막는다. 문파전에서 이긴 쪽은 힘이 세지고 진 쪽은 약해진다.</p></div>`}
+  <p class="sub" style="font-size:12.5px;color:var(--faint)">우호 이상이면 닷새마다 선물이 온다. 적대가 되면 그 세력 사람이 길을 막는다.</p></div>`}
 tabView=(o=>function(){const h=o.apply(this,arguments);try{if(tab==='note'&&run&&run.sect&&typeof h==='string')return cqBox()+swNoteBox()+h+sectBox()}catch(_){}return h})(tabView);
 goalBar=(o=>function(){let h=o.apply(this,arguments);try{const r=run;if(!r||!r.sect)return h;const rows=[],w=curWar(),q=cqOpen().sort((a,b)=>[1,0,2,3][a.tier]-[1,0,2,3][b.tier]).sort((a,b)=>(a.tier===1?0:a.tier===0?1:2)-(b.tier===1?0:b.tier===0?1:2))[0];
   if(w){const op=warOpen(w);rows.push(`<div class="gb-row"><span class="gb-k ${op?'hot':''}">${op?'문파전':'D-'+(w.d-r.day)}</span><div class="gb-t"><b>${sName(w.a)} 대 ${sName(w.b)}</b><small>${op?'지금 붙었다 · ':'문파전 · '}${PL[w.p].n} · ${w.why}</small></div>${op?B('swgo','','간다','','go',r.sta<1):''}</div>`)}
