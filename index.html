@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 22:45';
+const BUILD='12/11 00:10';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4050,6 +4050,9 @@ function heukGo(){if(run&&!run.over&&!slotStash()){alertSlot();return}showTitle=
 renderDraft=(o=>function(){const x=o.apply(this,arguments);try{if(meta.heukNext){const w=document.querySelector('button[data-a="wake"] span');if(w)w.textContent=w.textContent.replace(/(으로|로) 깨어난다$/,' · 흑도로 깨어난다');const ap=document.getElementById('app');if(ap&&!ap.querySelector('.hkban'))ap.insertAdjacentHTML('afterbegin','<div class="hkban">흑도 회귀 · 이번 생은 악인으로 산다</div>')}}catch(_){}return x})(renderDraft);
 
 ACTNAME.hk_collect='수금';MGFIXED.hk_collect=1;/* 수금은 적힌 만큼 그대로 받는다 */ACTNAME.hk_shake='보호비';ACTNAME.hk_plant='패거리 심기';ACTNAME.hk_hire='수하 들이기';
+/* 흑도 예약이 남아 다음 새 판이 흑도로 시작되던 버그: 흑도 버튼 뒤 불러오기로 판을 열면 예약을 지운다 */
+slotAct=(o=>function(v){const x=o.apply(this,arguments);try{if(run&&String(v||'').startsWith('load:')&&meta.heukNext){meta.heukNext=0;save()}}catch(_){}return x})(slotAct);
+render=(o=>function(){try{if(run&&!run.over&&meta.heukNext&&(run.day||1)>1)meta.heukNext=0}catch(_){}return o.apply(this,arguments)})(render);
 
 /* ═════════ 흑도 모드 글 바꾸기(12/4) — 흑도로 하면 일거리·소문·사건·인사·사람 말이 전부 악당 쪽으로 바뀐다 ═════════
    일반 모드 글은 그대로 두고, 흑도일 때만 바꿔 끼운다(hkApply). */
