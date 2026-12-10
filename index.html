@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 22:43';
+const BUILD='12/10 22:45';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5646,6 +5646,8 @@ function readGrade(it,k){const t=k==='counter'?'counter':k==='endure'?'endure':A
   if(it==='heavy')return t==='def'?1:t==='counter'?-1:0;if(it==='quick')return t==='step'?1:t==='counter'?-1:0;
   if(it==='charge')return t==='def'||t==='step'?1:-1;if(it==='feint')return t==='counter'?1:t==='def'||t==='step'?-1:0;if(it==='open')return t==='counter'?1:0;return 0}
 const TAC_HP=1.15,TAC_ATK=1.1;
+/* 자동이 수를 못 읽는 상대: 힌트가 없고, 나보다 약하지 않고, '한 번에 끝낼' 만큼 쉬운 상대도 아닐 때 */
+function autoBlind(d){try{if(hintOn(d)||d.f.lv<run.gy)return false;if(typeof isSmallFry==='function'&&isSmallFry(d))return false}catch(_){}return true}
 const kNeed=()=>run&&run.gy>=4?2:3;
 const moPips=(n,c)=>`<i class="pips ${c}">${[0,1,2].map(i=>`<u class="${i<(n||0)?'on':''}"></u>`).join('')}</i>`;
 duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over||d.f.beg)return o.apply(this,arguments);
@@ -5678,7 +5680,9 @@ duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over||d.f.beg)ret
   if(!quiet){save();render()}return x})(duelAct);
 /* 자동: 기세가 차면 결정타, 수가 안 보이면 가끔 잘못 받는다 */
 autoPick=(o=>function(){const d=run.duel;try{if(d&&d.phase!=='def'&&!d.f.beg&&!d.f.run&&(d.mo||0)>=kNeed())return 'kiai'}catch(_){}let k=o.apply(this,arguments);
-  try{if(d&&d.phase==='def'&&!hintOn(d)&&rnd()<.35)k=pick(['endure','counter'])}catch(_){}return k})(autoPick);
+  /* 수가 안 보이는 상대: 자동은 놈의 수를 모른다 — 감으로 막기·피하기·버티기·맞받아치기 중 하나 */
+  try{if(d&&d.phase==='def'&&autoBlind(d)){const A=Object.keys(run.arts).filter(q=>ARTS[q]&&run.gy>=(ARTS[q].rq||0)&&d.me.mp>=artCost(q)&&cdReady(q)),df=A.find(q=>ARTS[q].t==='def'),st=A.find(q=>ARTS[q].t==='step');
+    const L=[[df,35],[st,35],['endure',15],['counter',15]].filter(x=>x[0]);let t=L.reduce((a,x)=>a+x[1],0)*rnd();for(const [q,v] of L){if((t-=v)<0){k=q;break}}}}catch(_){}return k})(autoPick);
 startDuel=(o=>function(){const x=o.apply(this,arguments);try{if(run.duel){meta.duelN=(meta.duelN||0)+1;run.duel.mo=run.gy>=1?1:0;run.duel.fmo=0;save()}}catch(_){}return x})(startDuel);
 endDuel=(o=>function(res){try{const d=run.duel;if(d&&d.f){wkBook(ttOf(d)).t=1}}catch(_){}return o.apply(this,arguments)})(endDuel);
 /* 초식 단추에 약점 표시 */
@@ -5695,7 +5699,7 @@ duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel;if(
     if(d.pat&&(d.pi||0)>d.pat.length&&!d.forced){const cur=(d.pi-1)%d.pat.length;ph=`<div class="pathist m"><b>놈의 순서를 읽었다</b> ${d.pat.map((q,i)=>i===cur?`<u>${INAME[q]}</u>`:INAME[q]).join(' → ')}</div>`}
     else if(H.length)ph=`<div class="pathist">놈의 지난 수 · ${H.map(q=>INAME[q]).join(' → ')} → ?${d.pat?'<small>고수는 같은 순서를 되풀이한다. 한 바퀴 지켜보면 순서가 보인다</small>':''}</div>`;
     else if(d.pat)ph='<div class="pathist"><small>고수는 같은 순서를 되풀이한다. 한 바퀴 지켜보면 순서가 보인다</small></div>';
-    R[1]=f.replace('<div class="intentbox">',bar+ph+'<div class="intentbox">');if(R[1]===f)R[1]=bar+ph+f}
+    if(autoBlind(d))f=f.replace(/(data-a="dauto"[^>]*>[\s\S]*?<small>)[^<]*/,'$1수를 읽지 않고 감으로 싸운다 · 지기 쉽다');R[1]=f.replace('<div class="intentbox">',bar+ph+'<div class="intentbox">');if(R[1]===f)R[1]=bar+ph+f}
   else{const wS=wkSee(t,'w'),rS=wkSee(t,'r'),tS=wkSee(t,'t');
     const info=`<div class="foeinfo"><b>${T.n}</b> · 약점 ${wS?`<em class="wk">${TOKN[T.weak]}</em>`:'?'} · 잘 안 듣는 것 ${rS?TOKN[T.res]:'?'}${tS?`<small>${T.tend}</small>`:(!wS?'<small>여러 초식으로 쳐 보면 약점이 드러난다</small>':'')}</div>`;
     const kiai=(d.mo||0)>=kNeed()&&!d.f.run?B('dk','kiai','결정타 — 기세를 터뜨린다',`기운이 안 든다 · 가장 센 초식의 ${run.gy>=4?'1.8배 · 놈이 휘청인다':'1.5배'}`,'go'):'';
