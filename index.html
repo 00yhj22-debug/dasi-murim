@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 00:10';
+const BUILD='12/11 00:27';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5720,6 +5720,74 @@ render=(o=>function(){const x=o.apply(this,arguments);try{if(run&&!run.over){
   if(typeof tab!=='undefined'&&tab==='arts'&&!app.querySelector('.gyperks')){const m=app.querySelector('main');if(m)m.insertAdjacentHTML('beforeend',`<details class="box fold gyperks"><summary class="lbl">경지의 힘 · 눌러서 보기</summary><div class="fcrows">${GYPERK.map((P,i)=>P?`<p class="${run.gy>=i?'on':'off'}"><b>${RANK[i]} · 「${P.n}」${run.gy>=i?'':' (아직)'}</b><span>${P.d}</span></p>`:'').join('')}</div></details>`)}}}catch(_){}return x})(render);
 /* 수 읽기·기세가 들어간 만큼 상대도 조금 튼튼하게 (너무 쉬워지지 않게) */
 foe=(o=>function(){const f=o.apply(this,arguments);try{f.hp=f.mh=Math.round(f.mh*TAC_HP);f.atk=Math.round(f.atk*TAC_ATK)}catch(_){}return f})(foe);
+
+/* ═════════ 12/11 "게임하다 보면 잠 온다" — 템포 손보기 ═════════
+   ① 글: 이야기는 한 번 누르면 두 줄씩, '끝까지 ▸▸' 단추로 고르는 자리까지 바로
+   ② 싸움: 합마다 붙던 구경꾼·상대 상태 같은 군말을 기록에서 뺀다(상태는 위 막대에 이미 있다)
+   ③ 반복: 날마다 '오늘 길한 일' 하나(효과 1.5배) + 하루에 세 가지 다른 일을 하면 '고른 하루' 수련점 +1
+   ④ 목표: 거처 맨 위에 '다음 할 일 · 곧 올 일 · 오늘 길한 일' 한 줄 띠 */
+
+/* ── ① 이야기 빨리 ── */
+askGate=(o=>function(a,v){try{const r=run;
+  if(a==='epn'&&r&&r.ep&&r.ep.lines&&r.ep.li<r.ep.lines.length-1){const ep=r.ep;ep.li=Math.min(ep.lines.length-1,ep.li+2);try{pluck(PENT[3+(ep.li%4)],0,.07,1)}catch(_){}save();render();return true}
+  if(a==='skipln'&&r){if(r.view==='ep'&&r.ep&&r.ep.lines){r.ep.li=r.ep.lines.length-1}else if(r.view==='scene'&&r.scene){r.scene.i=r.scene.lines.length-1}try{sfx.tap()}catch(_){}save();render();return true}
+}catch(_){}return o.apply(this,arguments)})(askGate);
+const skipBtn=()=>`<button class="skipln" data-a="skipln"><span>끝까지 ▸▸</span></button>`;
+render=(o=>function(){const x=o.apply(this,arguments);try{document.querySelectorAll('button.skipln').forEach(e=>e.remove());const r=run;if(r&&!showTitle){
+  let left=0;if(r.view==='ep'&&r.ep&&r.ep.lines)left=r.ep.lines.length-1-r.ep.li;else if(r.view==='scene'&&r.scene)left=r.scene.lines.length-1-r.scene.i;
+  if(left>=2){const b=document.querySelector('button[data-a="epn"],button[data-a="snext"]');if(b)b.insertAdjacentHTML('afterend',skipBtn())}}}catch(_){}return x})(render);
+
+/* ── ② 싸움 기록 군말 빼기 ── */
+const FLUFF=t=>{const s=String(t).replace(/<[^>]+>/g,'').trim();return (typeof CROWD!=='undefined'&&CROWD.includes(s))||/(아직 여유롭다|눈빛이 달라졌다|숨을 몰아쉰다|다리가 풀렸다)/.test(s)&&s.length<40};
+duelView=(o=>function(){const d=run&&run.duel;if(!d||!d.story)return o.apply(this,arguments);const S=d.story;
+  try{d.story=S.map(b=>Object.assign({},b,{lines:(b.lines||[]).filter(l=>!FLUFF(l))}));return o.apply(this,arguments)}finally{d.story=S}})(duelView);
+
+/* ── ③ 오늘 길한 일 · 고른 하루 ── */
+function luckPool(){const r=run,L=[{id:'meditate',n:'운기조식',p:null}];
+  try{(typeof PORDER!=='undefined'?PORDER:[]).forEach(p=>{let A=[];try{A=placeActs(p)||[]}catch(_){}A.forEach(a=>{if(a&&a.rep&&!a.dis&&a.id&&!L.some(x=>x.id===a.id))L.push({id:a.id,n:a.n,p})})})}catch(_){}return L}
+let luckBusy=0;
+function luckToday(){const r=run;if(!r)return null;if(r.luck&&r.luck.day===r.day)return r.luck;if(luckBusy)return null;
+  let P;luckBusy=1;try{P=luckPool()}finally{luckBusy=0}P=P.filter(x=>!r.luck||x.id!==r.luck.id);if(!P.length)return null;
+  const h=((r.day*7919)+(r.seedL||(r.seedL=1+Math.floor(Math.random()*9973))))%P.length;r.luck=Object.assign({day:r.day},P[h]);return r.luck}
+const isLucky=id=>{try{const l=luckToday();return !!l&&l.id===id}catch(_){return false}};
+placeActs=(o=>function(p){const L=o.apply(this,arguments);try{L.forEach(a=>{if(a&&isLucky(a.id)&&!/오늘 길한 일/.test(a.m||'')){a.m=`★ 오늘 길한 일 — 효과 1.5배 · ${a.m||''}`;a.cls=((a.cls||'')+' known').trim()}})}catch(_){}return L})(placeActs);
+actOnce=(o=>function(id){const r=run;if(!r)return o.apply(this,arguments);
+  const lucky=isLucky(id),b=lucky?{qi:r.qi,m:r.money,f:r.fame,a:Object.assign({},r.arts)}:null;
+  const x=o.apply(this,arguments);
+  try{if(r.dayD!==r.day){r.dayD=r.day;r.dayActs={}}if(id&&id!=='path')r.dayActs[id]=1;
+    if(lucky){const k=.5;if(r.qi>b.qi)r.qi+=(r.qi-b.qi)*k;if(r.money>b.m)r.money+=Math.round((r.money-b.m)*k);if(r.fame>b.f)r.fame+=Math.round((r.fame-b.f)*k);
+      const cap=typeof mCap==='function'?mCap():99;for(const a in r.arts)if(a in b.a&&r.arts[a]>b.a[a])r.arts[a]=Math.min(cap,r.arts[a]+(r.arts[a]-b.a[a])*k);
+      if(x&&typeof x==='object')x.sub=(x.sub?x.sub+'<br>':'')+'<b class="okc">★ 오늘 길한 일 · 1.5배</b>'}}catch(_){}
+  return x})(actOnce);
+const dayKinds=()=>{const r=run;return r&&r.dayD===r.day&&r.dayActs?Object.keys(r.dayActs).length:0};
+sleepDay=(o=>function(){const r=run;let bonus=0;try{if(dayKinds()>=3){bonus=1}}catch(_){}
+  const x=o.apply(this,arguments);try{if(bonus&&run){run.sp=(run.sp||0)+1;run.spGain=(run.spGain||0)+1;run.toast=(run.toast?run.toast+' · ':'')+'고르게 보낸 하루 — 수련점 +1'}}catch(_){}return x})(sleepDay);
+
+/* ── ④ 거처 맨 위 목표 띠 ── */
+function goalBar(){const r=run;if(!r||r.over)return '';const rows=[];
+  try{const st=typeof curStep==='function'?curStep():null;if(st){const lk=typeof stepLack==='function'?stepLack(st):'';const can=st.p&&PL[st.p]&&!(st.cond&&st.cond(r));
+    rows.push(`<div class="gb-row"><span class="gb-k">다음</span><div class="gb-t"><b>${pf(st.a)}</b>${lk?`<small>${/열린다/.test(lk)?'아직 때가 아니다':'아직 모자라다'} · ${lk}</small>`:st.prog&&!(st.cond&&st.cond(r))?`<small>지금 · ${st.prog(r)}</small>`:''}</div>${can&&!lk?B('pgo',st.p,'간다','','go',r.sta<1):''}</div>`)}}catch(_){}
+  try{const q=qLists();const nx=q.open[0]||q.soon.find(x=>qDays(x).s==='soon');if(nx){const t=qDays(nx),ev=ALL[nx.id];
+    rows.push(`<div class="gb-row"><span class="gb-k ${q.open.includes(nx)?'hot':''}">${q.open.includes(nx)?'지금':'D-'+t.d}</span><div class="gb-t"><b>${ev.t}</b><small>${PL[nx.p].n}${q.open.includes(nx)?` · ${t.d}일 안에`:''}</small></div>${q.open.includes(nx)?B('go',nx.p,'간다','','go',r.sta<1):''}</div>`)}}catch(_){}
+  try{const l=luckToday();if(l){const k=dayKinds();
+    rows.push(`<div class="gb-row"><span class="gb-k luck">길일</span><div class="gb-t"><b>${l.n}${l.p?` <small style="display:inline">· ${PL[l.p].n}</small>`:''}</b><small>오늘 하면 효과 1.5배 · 다른 일 세 가지 하면 수련점 +1 (${Math.min(3,k)}/3)</small></div>${l.p?B('go',l.p,'간다','','',r.sta<1):''}</div>`)}}catch(_){}
+  return rows.length?`<div class="goalbar">${rows.join('')}</div>`:''}
+homeView=(o=>function(){const h=o.apply(this,arguments);try{if(!meta.guided||!run||tab)return h;return goalBar()+h}catch(_){return h}})(homeView);
+
+(function(){try{const s=document.createElement('style');s.textContent=`
+.goalbar{margin:0 0 12px;border:1px solid rgba(232,196,120,.28);border-radius:14px;background:linear-gradient(180deg,rgba(40,30,20,.82),rgba(22,17,13,.82));padding:4px 10px}
+.goalbar .gb-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.goalbar .gb-row:first-child{border-top:0}
+.goalbar .gb-k{flex:none;min-width:42px;text-align:center;font-size:12px;font-weight:700;color:#e8c478;border:1px solid rgba(232,196,120,.4);border-radius:999px;padding:3px 6px}
+.goalbar .gb-k.hot{color:#ffb39a;border-color:rgba(255,140,110,.5)}
+.goalbar .gb-k.luck{color:#9fe0b0;border-color:rgba(140,220,160,.45)}
+.goalbar .gb-t{flex:1;min-width:0}
+.goalbar .gb-t b{display:block;font-size:14.5px;line-height:1.35;color:#f3e6cf}
+.goalbar .gb-t small{display:block;font-size:12px;color:#b9a888;margin-top:2px;line-height:1.35}
+.goalbar button{flex:none;width:auto!important;min-width:0;margin:0!important;padding:7px 12px!important;font-size:13px}
+.goalbar button small,.goalbar button span+span{display:none}
+button.skipln{display:block;margin:8px auto 0;background:transparent;border:0;color:#b9a888;font-size:13px;padding:8px 14px;letter-spacing:.04em}
+`;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
