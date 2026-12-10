@@ -1273,7 +1273,7 @@ const VISITORS=[
  {id:'patient',t:'환자 가족',why:'죽어 가던 사람을 살려 냈다는 소문',b:'"다 죽어 가던 사람을 살리셨다고 들었습니다!" 아낙이 열에 들뜬 아이를 안고 왔다.',when:r=>!!r.flags.healed,y:{l:'맥을 짚는다',x:'아이의 열이 내렸다. 아낙이 쌀 한 말을 두고 갔다.',e:{f:8,m:10}},n:{l:'의원을 소개한다',x:'아낙이 고개를 숙이고 갔다.'}},
  {id:'envoy',t:'무림맹 사자',why:'강호에 이름이 났다는 소문',b:'"그대 이름이 맹까지 들렸소." 맹의 사자가 서신을 내밀었다.',when:r=>r.fame>=50&&!r.places.maeng,y:{l:'서신을 받는다',x:'무림맹 분타의 위치가 적혀 있었다.',place:'maeng',e:{f:5}}},
  {id:'thief',t:'밤도둑',why:'금고가 두둑하다는 소문',b:'한밤중, 금고 쪽에서 소리가 났다. 복면 셋이다.',when:r=>r.money>=200,duel:{lvAdd:-1,win:{x:'도둑 셋을 묶어 관아에 넘겼다.',e:{f:5}},lose:{x:'도둑들이 금고를 털어 달아났다.',e:{mp:-.25}}},n:{l:'숨죽인다',x:'아침에 금고가 비어 있었다.',e:{mp:-.2}}},
- {id:'fan',t:'꼬마 팬',why:'싸움마다 이긴다는 소문',b:r=>`"${r.gender==='m'?'형':'언니'}이 그 싸움 잘하는 사람이죠?!" 꼬마들이 나뭇가지를 들고 몰려왔다.`,when:r=>(r.wins||0)>=5,y:{l:'한 수 보여 준다',x:'꼬마들이 입을 벌렸다. 내일 고을 아이들이 다 따라 할 것이다.',e:{f:4}}},
+ {id:'fan',t:'꼬마 팬',why:'싸움마다 이긴다는 소문',b:r=>`"${r.gender==='m'?'형이':'언니가'} 그 싸움 잘하는 사람이죠?!" 꼬마들이 나뭇가지를 들고 몰려왔다.`,when:r=>(r.wins||0)>=5,y:{l:'한 수 보여 준다',x:'꼬마들이 입을 벌렸다. 내일 고을 아이들이 다 따라 할 것이다.',e:{f:4}}},
  {id:'teller',t:'점쟁이',why:'일이 기억과 어긋나기 시작했다',b:'"그대… 두 번 사는 얼굴이로군." 지팡이 짚은 노파가 문 앞에 섰다.',when:r=>r.chg>=20,y:{l:'점을 본다',c:5,x:'노파가 앞일 하나를 짚어 줬다.',e:{peek:1,s:3}},n:{l:'문을 닫는다',x:'노파의 웃음소리가 오래 남았다.'}},
  {id:'oldfoe',t:'지난 생의 원수',why:'지난 생의 원수가 내 이름을 들었다',b:'지난 생에 나를 죽인 자의 하수인이 이번 생에도 나타났다.',when:r=>r.month>=10&&r.gy>=2,duel:{lvAdd:1,win:{x:'하수인을 베었다. 지난 생의 빚 하나를 갚았다.',e:{f:8,qi:.5}},lose:{x:'겨우 살아남았다. 그자는 아직 살아 있다.',e:{m:-15}}},n:{l:'몸을 숨긴다',x:'하수인은 다른 데로 갔다. 아직은.'}}
 ];
@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 01:02';
+const BUILD='12/11 01:13';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1965,7 +1965,7 @@ function endRun(reason,tier,lines,score){const r=run;BGM.battle=0;r.over=true;r.
   const en=pickEnding(reason,r.end.tier),E=ENDINGS[en.base||en.k],Lv=en.lv?LOVERS[en.lv]:null,isNew=!meta.codex.end[en.k];meta.codex.end[en.k]=1;r.end.ending=en.k;r.end.endTitle=E.t+(Lv&&en.base?` · ${Lv.n}`:'');r.end.isNew=isNew;
   meta.draft=null;meta.rerolled=false;meta.lastEnd={t:r.end.endTitle,who:r.who,path:r.path||null};meta.npcSeen=meta.npcSeen||{};Object.keys(r.npc||{}).forEach(k=>{if(r.npc[k])meta.npcSeen[k]=(meta.npcSeen[k]||0)+1});meta.lovSeen=meta.lovSeen||{};Object.keys(r.lfound||{}).forEach(k=>meta.lovSeen[k]=(meta.lovSeen[k]||0)+1);
   const EL=E.l.slice();if(reason==='path'&&E.lv&&Lv&&!EL.join('').includes('{L'))EL.push(`그리고 곁에는 ${jo(Lv.n,'이','가')} 있었다.`);
-  const ln=EL.map(t=>['',pf(t).replace(/\{L\}이/g,Lv?jo(Lv.n,'이','가'):'').replace(/\{L\}을/g,Lv?jo(Lv.n,'을','를'):'').replace(/\{L\}과/g,Lv?jo(Lv.n,'과','와'):'').replace(/\{L\}/g,Lv?Lv.n:'').replace('{E}',Lv?Lv.end:'')]);
+  const ln=EL.map(t=>['',pf(t.replace(/\{L\}이/g,Lv?jo(Lv.n,'이','가'):'').replace(/\{L\}을/g,Lv?jo(Lv.n,'을','를'):'').replace(/\{L\}과/g,Lv?jo(Lv.n,'과','와'):'').replace(/\{L\}/g,Lv?Lv.n:'').replace('{E}',Lv?Lv.end:''))]);
   try{ln.push(...endAfter(en.k))}catch(_){}
   setTimeout(()=>sfx.end(r.end.tier),reason==='climax'?600:0);
   playScene({t:'엔딩 · '+r.end.endTitle,s:IMG['end_'+(en.base||en.k)]?'end_'+(en.base||en.k):E.s,lines:ln,big:isNew?'새 엔딩':''},'final')}
@@ -2052,7 +2052,7 @@ const foeKind=d=>d.boss?'demon':((FIGHT_ART[d.key]||'').replace('fight_','')||'g
 const foeSt=x=>x>.75?'아직 여유롭다':x>.5?'눈빛이 달라졌다':x>.25?'숨을 몰아쉰다':'다리가 풀렸다. 한 수면 끝난다';
 const meSt=x=>x>.75?'아직 버틸 만하다':x>.5?'숨이 가빠진다':x>.25?'시야가 흔들린다':'다리에 힘이 빠진다. 한 번 더 맞으면 끝이다';
 const qiSt=(v,m)=>v/m>.6?'넉넉하다':v/m>.3?'절반쯤 남았다':v/m>.12?'바닥이 보인다':'다 말랐다';
-const hitW=(x,crit)=>(crit?'<b class="crit">급소였다!</b> ':'')+pick(x<.1?['칼끝이 옷자락만 스쳤다.','살짝 빗나갔다.','소매가 찢겼을 뿐이다.']:x<.2?['어깨를 베었다.','허벅지를 스치고 지나갔다.','손등을 쳐 냈다.']:x<.32?['정통으로 들어갔다.','옆구리에 꽂혔다.','가슴팍을 제대로 쳤다.']:['상대가 나가떨어졌다.','놈이 세 걸음이나 밀려났다.','둔탁한 소리와 함께 놈이 고꾸라졌다.']);
+const hitW=(x,crit)=>(crit?'<b class="crit">급소였다!</b> ':'')+pick(x<.1?['옷자락만 스치고 지나갔다.','살짝 빗나갔다.','소매가 찢겼을 뿐이다.']:x<.2?['어깨에 들어갔다.','허벅지를 스치고 지나갔다.','손등을 쳐 냈다.']:x<.32?['정통으로 들어갔다.','옆구리에 꽂혔다.','가슴팍을 제대로 쳤다.']:['상대가 나가떨어졌다.','놈이 세 걸음이나 밀려났다.','둔탁한 소리와 함께 놈이 고꾸라졌다.']);
 /* 긴 이름은 처음에만 다 부르고 그다음은 끝말로(조 부장의 졸개 → 졸개) */
 const foeShort=n=>{n=String(n||'');const m=n.split(' ');if(m.length<2)return n;const l=m[m.length-1];return /^(둘|셋|넷|다섯|여럿|무리|패거리)$/.test(l)?n:l};
 /* 예고한 동작과 실제 공격을 상대 종류에 맞춘다 */
@@ -2060,7 +2060,7 @@ const FOE_TELL={heavy:{beast:'앞발을 높이 쳐든다',street:'몽둥이를 �
 const FOE_HIT={heavy:{street:'몽둥이를 힘껏 내리찍었다',bandit:'도끼를 내리찍었다',inn:'의자를 내리쳤다',river:'갈고리를 내리꽂았다',beast:'온몸으로 덮쳐 왔다',shadow:'칼을 위에서 내리꽂았다',duel:'검을 크게 내리그었다',demon:'붉은 손바닥을 내리쳤다',gen:'온 힘을 실어 내리쳤다'},quick:{street:'단검으로 재빨리 찔렀다',bandit:'칼끝을 쑥 내질렀다',inn:'깨진 술병으로 찔러 왔다',river:'단검으로 옆구리를 노렸다',beast:'번개처럼 물어뜯으려 했다',shadow:'그림자처럼 파고들어 찔렀다',duel:'정면으로 검을 찔러 왔다',demon:'핏빛 손톱이 목을 노렸다',gen:'재빨리 찔러 왔다'}};
 const foeLine=f=>{const x=f.hp/f.mh,fn=jo(foeShort(f.n),'이','가');return x>.75?`${fn} 아직 여유롭다.`:x>.5?`${foeShort(f.n)}의 눈빛이 달라졌다.`:x>.25?`${fn} 숨을 몰아쉰다.`:`${foeShort(f.n)}의 다리가 풀렸다. 한 번만 더 치면 끝난다.`};
 const firstS=t=>(t.match(/^[^.!?]*[.!?]/)||[t])[0];
-const hurtW=x=>x<.1?'살짝 스쳤다.':x<.2?'팔뚝이 찢겼다.':x<.32?'옆구리에 제대로 박혔다.':'가슴을 정통으로 맞았다. 숨이 멎는다.';
+const hurtW=x=>x<.1?'살짝 스쳤다.':x<.2?'팔뚝이 찢겼다.':x<.32?'옆구리에 제대로 박혔다.':'가슴을 정통으로 맞았다. 뼈가 울린다.';
 const qn=n=>`「${n}」`, qro=n=>`「${n}」${ro(n).slice(n.length)}`, qul=n=>`「${n}」${ul(n).slice(n.length)}`;
 function duelOpen(o,f){const r=run,h=honorLv(),L=[o.chase?`${jo(f.n,'이','가')} 등을 보이고 달아난다. 쫓아가 붙잡아야 한다!`:(o.b||`${jo(f.n,'이','가')} 앞을 막았다.`)];
   if(f.fear&&!o.chase)L.push(`<b style="color:#9ad0ff">${foeShort(f.n)}의 칼끝이 떨린다. 겁을 먹었다.</b>`);
@@ -2095,7 +2095,7 @@ function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.ph
   /* ── 적의 차례: 대응 ── */
   if(d.phase==='def'){const I=INTENT[d.intent],it=d.intent;let dmgMul=I.mul,head='',perfect=false;
     if(k==='counter'){const best=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq&&me.mp>=artCost(q)&&cdReady(q)).sort((x,y)=>ARTS[y].pw-ARTS[x].pw)[0];
-      const cm=it==='open'?1.3:it==='feint'?1:.45;let line;if(best){const a=useArt(best);line=`${nmOf(a)}으로 맞받아쳤다! ${strike(a,best,cm)}`}else{sfx.slash(false,1);line=`맨손으로 맞받아쳤다. ${strike({pw:85},null,cm)}`}
+      const cm=it==='open'?1.3:it==='feint'?1:.45;let line;if(best){const a=useArt(best);line=`${nmOf(a)}${ro(a.n).slice(a.n.length)} 맞받아쳤다! ${strike(a,best,cm)}`}else{sfx.slash(false,1);line=`맨손으로 맞받아쳤다. ${strike({pw:85},null,cm)}`}
       L.push(line);perfect=it==='open'||it==='feint';if(it==='open')dmgMul=0;else if(it==='feint')dmgMul=.3;else{dmgMul*=1.25;L.push('<b style="color:#ff9a7a">무리한 맞받아치기였다. 놈의 칼이 그대로 들어온다.</b>')}}
     else if(k==='endure'){me.mp=Math.min(me.mm,me.mp+Math.round(me.mm*.08));L.push('이를 악물고 버틴다.');me.guard=.15}
     else{const a=ARTS[k];if(!a||!['def','step'].includes(a.t)||!useArt(k))return;const ef=a.ef||{};
@@ -2213,7 +2213,7 @@ function duelView(){const r=run,d=r.duel,f=d.f,me=d.me;d.phase=d.phase||'atk';
      const good=k=>read&&((I.best==='def'&&ARTS[k].t==='def')||(I.best==='step'&&ARTS[k].t==='step'));
      if(cs.length>1)foot+=`<div class="dcats">${cs.map(c=>{const M=c==='fav'?FAV_M:CATM[c]||{h:'?',n:c};return `<button data-a="ddcat" data-v="${c}" class="${d.dcat===c?'sel':''}"><i>${M.h}</i><span>${M.n}</span><small>${G[c].length}</small></button>`}).join('')}</div>`;
      if(d.dcat&&G[d.dcat]){const mx=Math.max(...cs.map(c=>G[c].length));foot+=`<div class="dsk" style="min-height:${cs.length>1?mx*82:0}px">${G[d.dcat].map(k=>skBtn(k,'',good(k))).join('')}</div>`}}
-    foot+='<div class="seg3 dcol" style="grid-template-columns:1fr 1fr">'+B('dk','counter','맞받아친다',(cb?`「${ARTS[cb].n}」로 · `:'맨손으로 · ')+(d.intent==='open'||d.intent==='feint'?(read?'지금이 기회':'모험'):'한 대 맞더라도 같이 친다'),read&&I.best==='counter'?'go':'')+B('dk','endure','버틴다','기운이 조금 돌아온다','')+'</div>'+B('dauto','','흐름에 맡긴다','끝날 때까지 알아서 싸운다','ghost');
+    foot+='<div class="seg3 dcol" style="grid-template-columns:1fr 1fr">'+B('dk','counter','맞받아친다',(cb?`${qro(ARTS[cb].n)} · `:'맨손으로 · ')+(d.intent==='open'||d.intent==='feint'?(read?'지금이 기회':'모험'):'한 대 맞더라도 같이 친다'),read&&I.best==='counter'?'go':'')+B('dk','endure','버틴다','기운이 조금 돌아온다','')+'</div>'+B('dauto','','흐름에 맡긴다','끝날 때까지 알아서 싸운다','ghost');
     return [main,foot]}
   foot=`<div class="intentbox me"><i>我</i><div><b>나의 차례 — 공격</b><small>${d.bonus?'반격 기회다. 이번 공격이 더 세다':'어떤 초식으로 칠까'}</small></div></div>`+(f.run?B('dk','catch','쫓아가 붙잡는다','놓치면 그대로 도망친다','known'):'');
   {const ALL=[...top,...rest].sort((a,b)=>isFav(b)-isFav(a)),G={};ALL.forEach(k=>{const c=isFav(k)?'fav':ARTS[k].t==='heal'?'heal':catOf(k);(G[c]=G[c]||[]).push(k)});const cs=Object.keys(G);
@@ -2267,7 +2267,7 @@ function spoilAct(k){const r=run,S=r.spoil;if(!S)return;const lv=S.lv,h=honorLv(
     else{const O=[];const lf=Object.keys(r.lspawn||{}).filter(q=>!r.lfound[q]),nf=Object.keys(r.spawn||{}).filter(q=>!r.found[q]&&NPC[q].p!=='sect'&&q!=='senior'),lk=Object.keys(r.lfound).filter(q=>LOVERS[q].likes.some(i=>!r.likeKnown[q+'_'+i]));
       if(S.demon&&r.month>=8&&!r.flags.intel)O.push(()=>{if(rnd()<.4){r.flags.intel=1;return '<b>마교가 쳐들어오는 날을 불었다!</b> 대침공 대비가 한결 쉬워진다'}return '"교의 일은 위에서만 안다." 졸개는 더 아는 게 없었다'});
       O.push(()=>{const p=peekAhead(1);return p?`"다음 닷새에 이런 일이 있을 거요." ${p}`:'"요즘 고을은 조용하오."'});
-      if(lf.length)O.push(()=>{const q=pick(lf),L=LOVERS[q];r.lspawn[q]=Math.min(r.lspawn[q],r.month);return `"${PL[L.p].n}에 ${L.who}가 드나든다더군." 가 보면 만날 수 있다`});
+      if(lf.length)O.push(()=>{const q=pick(lf),L=LOVERS[q];r.lspawn[q]=Math.min(r.lspawn[q],r.month);return `"${PL[L.p].n}에 ${jo(L.who,'이','가')} 드나든다더군." 가 보면 만날 수 있다`});
       if(nf.length)O.push(()=>{const q=pick(nf),M=NPC[q];r.spawn[q]=Math.min(r.spawn[q],r.month);return `"${PL[M.p].n}에 가 보시오. ${M.n}이라고, 한번 만나 볼 만한 사람이 있소."`});
       if(!r.places.blackmkt&&r.month>=3)O.push(()=>{const t=findPlace('blackmkt');return `"다리 밑 셋째 기둥을 두드리면 문이 열리오." ${t}`});
       if(!r.places.cave2)O.push(()=>{if(rnd()<.5){const t=findPlace('cave2');return `"뒷산 폭포 뒤에 동굴이 있소." ${t}`}return '"뒷산에 뭐가 숨어 있다는 소문은 들었는데…" 거기까지였다'});
@@ -2313,7 +2313,7 @@ function artInfo(k){const r=run,a=ARTS[k];if(!a)return artsTab();const own=knowA
     h+=`<div class="facts"><div><small>쓰는 기운</small><b>${own?artCost(k):a.mp}</b></div><div><small>지금 기운으로</small><b>${Math.floor(p.mp/Math.max(1,own?artCost(k):a.mp))}번</b></div></div>`;
     const ef=efWords(a);if(ef.length)h+=`<div class="lbl" style="margin-top:8px">효과</div>`+ef.map(t=>`<p class="sub" style="color:var(--fg)">· ${t}</p>`).join('');
     h+=`</div><div class="box"><div class="lbl">숙련 · 지금 ${own?MASTERY[st][1]:'못 익힘'}</div><div class="mtable">${MASTERY.map(([v,n],i)=>`<div class="${own&&i<=st?'on':''} ${own&&i===st?'now':''}"><b>${n}</b><small>위력 +${Math.round(v*.5)}%</small><small>소모 -${Math.round(v/2.5)}%</small><small>급소 ${Math.round(8+v/10)}%</small></div>`).join('')}</div>
-     ${own&&m>=mCap()&&m<100?`<p class="sub" style="color:var(--danger)">경지가 막고 있다. ${RANK[Math.min(5,r.gy+1)]}에 올라야 ${MASTERY[Math.min(4,st+1)][1]}로 갈 수 있다.</p>`:''}
+     ${own&&m>=mCap()&&m<100?`<p class="sub" style="color:var(--danger)">경지가 막고 있다. ${RANK[Math.min(5,r.gy+1)]}에 올라야 ${ro(MASTERY[Math.min(4,st+1)][1])} 갈 수 있다.</p>`:''}
      <p class="sub">수련점을 들여 한 단계씩 올린다. 단계마다 그 갈래 스탯이 1씩 더 필요하다.</p></div>`}
   h+=`<div class="box"><div class="lbl">익힌 사연</div><p class="sub" style="color:var(--fg)">${own&&why?`${dayName(why.d)}에 익혔다 — ${why.w}`:own?'이번 생의 시작부터 알고 있었다':`이번 생엔 아직 못 익혔다. 익히는 길: ${a.how}`}</p>${own&&a.t!=='mind'?`<p class="sub">대결에서 ${use}번 썼다.</p>`:''}</div>`;
   if(own&&a.t!=='mind'){const nl=whyNotLv(k);h+=B('alv',k,nl?(artLv(k)>=5?'극의':'올릴 수 없다'):`한 단계 올린다 · 수련점 ${lvCost(k)}`,nl&&artLv(k)<5?nl:'',nl?'':'go',!!nl)}else if(!own&&a.base){const nb=whyNotBuy(k);h+=B('abuy',k,nb?'배울 수 없다':`배운다 · 수련점 ${buyCost(k)}`,nb,nb?'':'go',!!nb)}
@@ -2454,7 +2454,7 @@ function artCard(k){const r=run,a=ARTS[k],L=artLv(k),own=L>0,c=CATM[catOf(k)],se
   if(!seen)return `<div class="acard hidden" style="--c:${c.c}"><b class="ahz-big">?</b><div class="an">숨은 무공</div><p class="sub">어딘가에서 만난다. 사람, 인연, 비급, 숨은 곳, 이긴 상대…</p></div>`;
   const T=TYPE_INFO[a.t],s=statOf(k),nb=whyNotBuy(k),nl=whyNotLv(k),ef=efWords(a).slice(0,3);
   let btn='';if(!own)btn=a.base?B('abuy',k,nb?'배울 수 없다':`배운다 (수련점 ${buyCost(k)}점)`,nb||'',nb?'':'go',!!nb):`<p class="sub">${a.how} — 숨은 무공은 만나야 익힌다</p>`;
-  else if(a.t!=='mind')btn=B('alv',k,nl?(L>=5?'극의':'올릴 수 없다'):`${L+1}단계 ${['','소성','대성','화후','극의'][L]}으로 올린다 (수련점 ${lvCost(k)}점)`,nl&&L<5?nl:'',nl?'':'go',!!nl);
+  else if(a.t!=='mind')btn=B('alv',k,nl?(L>=5?'극의':'올릴 수 없다'):`${L+1}단계 ${ro(['','소성','대성','화후','극의'][L])} 올린다 (수련점 ${lvCost(k)}점)`,nl&&L<5?nl:'',nl?'':'go',!!nl);
   const im=artImg(k);return `<div class="acard ${own?'own':''} ${im?'hasimg':''}" style="--c:${a.c||c.c}">${im?`<div class="aimg">${artPic(k)}</div>`:''}<b class="ahz-big">${a.hz}</b><div class="an">${a.n}</div><div class="as">${T[0]}${a.t!=='mind'?` · ${own?stars(L)+' '+L+'단계 '+MASTERY[L-1][1]:'아직 안 배움'}`:own?' · 익힘':''}</div>
    <p class="ad">${a.d}</p>${a.pw?`<div class="chips"><span>위력 ${a.pw}</span><span>기운 ${a.mp}</span></div>`:''}${ef.length?`<div class="efs">${ef.map(t=>`<p>${t}</p>`).join('')}</div>`:''}
    <div class="chips">${(()=>{const nx=own&&a.t!=='mind';if(nx&&L>=5)return '';const nd=artNeed(k)+(nx?L:0);return `<span class="${r.stat[s]>=nd?'ok':'no'}">${nx?`${L+1}단계에 `:''}${STATN[s][0]} ${nd} 필요</span>`})()}${a.rq?`<span class="${r.gy>=a.rq?'ok':'no'}">${RANK[a.rq]} 이상</span>`:''}${a.pre&&!artGone(a.pre)?`<span class="${preOk(k)?'ok':'no'}">${ARTS[a.pre].n.replace(/^청운검법 /,'')} 소성</span>`:''}</div>
@@ -2500,7 +2500,7 @@ function extraActs(p){const r=run,L=[];
   if(p==='smithy')L.push({id:'forge',n:'검을 직접 벼린다',m:'쇠값 25냥이 든다. 잘 치면 철검이 나오고, 철검이 있으면 명검으로 올린다',dis:r.money<25});
   return L}
 function playAct(id){const r=run,s=r.mgScore==null?1:r.mgScore;r.mgScore=null;let x='',sub='',warn='';
-  if(id==='fish'){const big=s===3&&rnd()<.25;let m=FISH[s][1];if(big){m=25;r.qi+=.6*qiMul();x='물살이 뒤집혔다. 금빛 비늘의 잉어! 사람들이 몰려와 구경했다. 한 점 맛보니 단전이 따뜻하다.'}else x=s?`${FISH[s][0]}를 낚았다. 장터에 넘겼다.`:'찌만 바라보다 해가 졌다.';r.money+=m;if(m)sub=`+${m}냥`}
+  if(id==='fish'){const big=s===3&&rnd()<.25;let m=FISH[s][1];if(big){m=25;r.qi+=.6*qiMul();x='물살이 뒤집혔다. 금빛 비늘의 잉어! 사람들이 몰려와 구경했다. 한 점 맛보니 단전이 따뜻하다.'}else x=s?`${ul(FISH[s][0])} 낚았다. 장터에 넘겼다.`:'찌만 바라보다 해가 졌다.';r.money+=m;if(m)sub=`+${m}냥`}
   else if(id==='card'){r.money-=10;const pay=[0,8,20,40][s];r.money+=pay;x=['첫 패부터 빗나갔다. 판돈을 잃었다.','한 번 맞히고 손을 털었다.','두 번 연달아 맞혔다. 노름꾼들이 웅성댄다.','세 번 연달아! 판이 뒤집혔다. "저놈 손 좀 봐라!"'][s];if(s===3)r.fame+=1}
   else if(id==='alch'){r.bag.herb-=3;if(s===0)x='불이 너무 셌다. 솥 안에 재만 남았다.';else{const n=s===3?2:1;for(let i=0;i<n;i++)getItem('hwan');if(s>=2)r.qi+=.2*qiMul();x=s===3?'단약 두 알이 영롱하게 빛난다. 솥에서 나는 향에 기운이 돈다.':'까만 단약 한 알을 빚었다.';sub=`소환단 +${n}`}}
   else if(id==='forge'){r.money-=25;if(s===0){x='쇠가 갈라졌다. 쇠값만 날렸다.';warn='망쳤다'}else if(s===1)x='모양은 나왔는데 쓸 만하지 않다. 손목만 얻었다.';
@@ -4277,7 +4277,7 @@ const HK_VIS={
  matchmaker:{b:'"좋은 혼처가 있습니다요… 두, 두목님." 매파가 떨리는 손으로 보따리를 풀었다.'},
  envoy:{why:'악명이 맹까지 들렸다는 소문',b:'"그대 이름이 맹의 명부에 올랐소." 맹의 사자가 서신을 던졌다.'},
  thief:{duel:{win:{x:'도둑 셋을 묶어 놓고 손가락을 하나씩 꺾었다. 다시는 안 온다.'}}},
- fan:{b:r=>`"${r.gender==='m'?'형':'언니'}이 그 무서운 두목이죠?!" 뒷골목 꼬마들이 몰려왔다.`}};
+ fan:{b:r=>`"${r.gender==='m'?'형이':'언니가'} 그 무서운 두목이죠?!" 뒷골목 꼬마들이 몰려왔다.`}};
 
 /* ── 고을 사람 (만날수록 하는 말) ── */
 const HK_NPC={
@@ -4439,7 +4439,7 @@ const FOE_FACE=[[/뱀|골짜기 독사/,'fight_snake'],[/멧돼지/,'fight_beast
 const foeFace=n=>{for(const [re,k] of FOE_FACE)if(re.test(n))return IMG[k]?k:null;return null};
 vsBar=(o=>function(d){let h=o.apply(this,arguments);try{if(!d.boss&&!(spkImg(d.f.n)||spkImg(foeShort(d.f.n)))){const f=foeFace(d.f.n);if(f)h=h.replace(/(<div class="vs foe">[\s\S]*<img alt="" src=")[^"]*(")/,'$1'+IMG[f]+'$2')}}catch(_){}return h})(vsBar);
 /* 맨손·짐승 상대는 '칼을 뽑았다' 대신 */
-const foeDraw=n=>/철권|장사|씨름|무승/.test(n)?'주먹을 말아 쥐었다.':/멧돼지|독사$|뱀|짐승/.test(n)&&!/외눈/.test(n)?'달려들었다.':'칼을 뽑았다.';
+const foeDraw=n=>/푸줏간/.test(n)?'식칼을 꺼내 들었다.':/창왕|창술|창수/.test(n)?'창을 고쳐 쥐었다.':/여협|검왕|검마|검수|청류검/.test(n)?'검을 뽑았다.':/철권|장사|씨름|무승|권사|권왕|독수/.test(n)?'주먹을 말아 쥐었다.':/멧돼지|독사$|뱀|짐승/.test(n)&&!/외눈/.test(n)?'달려들었다.':'칼을 뽑았다.';
 
 /* ── 12/4 '이틀 하니 질린다' 개편 ──
    1) 짧고 굵게: 한 해 120일(PER=5, murim_src.html). 하루 행동 하나의 효과는 세 배(GROW).
@@ -5135,7 +5135,7 @@ askGate=(o=>function(a,v){
    이미 하고 있는 판도 한 번 채워 준다. */
 const SP_PER_GY=6;
 startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.spBoost){const g=r.gy0!=null?r.gy0:(r.gy||0);r.sp=(r.sp||0)+SP_PER_GY*g;r.spBoost=1;save()}}catch(_){}return x})(startRun);
-render=(o=>function(){try{const r=run;if(r&&!r.over&&!r.spBoost&&r.gy0!=null){r.spBoost=1;const n=SP_PER_GY*r.gy0;if(n>0){r.sp=(r.sp||0)+n;r.toast=`${RANK[r.gy0]}로 시작한 몫 — 수련점 +${n}. 무공창에서 배우고 올린다.`}save()}}catch(_){}return o.apply(this,arguments)})(render);
+render=(o=>function(){try{const r=run;if(r&&!r.over&&!r.spBoost&&r.gy0!=null){r.spBoost=1;const n=SP_PER_GY*r.gy0;if(n>0){r.sp=(r.sp||0)+n;r.toast=`${ro(RANK[r.gy0])} 시작한 몫 — 수련점 +${n}. 무공창에서 배우고 올린다.`}save()}}catch(_){}return o.apply(this,arguments)})(render);
 
 /* ── 12/5 '이거 왜 알림 계속 떠' ──
    '배울 수 있게 열린 무공' 상자가 무공창 맨 위에 늘 펼쳐져 있어 알림처럼 보였다.
@@ -5800,7 +5800,7 @@ button.skipln{display:block;margin:8px auto 0;background:transparent;border:0;co
    · 단서끼리 부딪치지 않게(“숨을 멈춘다 … 숨소리가 고르다” 같은 것) 낱말로 걸러 낸다 */
 const qzHb=w=>{const c=String(w).charCodeAt(String(w).length-1)-0xAC00;return c>=0&&c<=11171?c%28:0};
 const qzP=(w,t)=>{const b=qzHb(w);if(t==='을')return w+(b?'을':'를');if(t==='이')return w+(b?'이':'가');if(t==='은')return w+(b?'은':'는');if(t==='로')return w+(b&&b!==8?'으로':'로');return w};
-const QZ_TIP={칼:'칼끝',검:'검끝',창:'창끝',몽둥이:'몽둥이 끝',주먹:'주먹',손바닥:'손끝',도끼:'도끼날',단검:'단검 끝',의자:'의자 다리','깨진 술병':'깨진 병 끝',갈고리:'갈고리 끝'};
+const QZ_TIP={칼:'칼끝',검:'검끝',창:'창끝',몽둥이:'몽둥이 끝',주먹:'주먹',손바닥:'손끝',도끼:'도끼날',단검:'단검 끝',의자:'의자 다리','깨진 술병':'깨진 병 끝',갈고리:'갈고리 끝',식칼:'식칼 끝'};
 const QZ_FIST=['주먹','손바닥'];
 /* 싸움 장면(FOE_HIT)이 쓰는 무기와 맞춘다: h 내리찍기 · q 찌르기 · b 그 밖 */
 const QZ_KW={street:{h:'몽둥이',q:'단검',b:'몽둥이'},bandit:{h:'도끼',q:'칼',b:'칼'},inn:{h:'의자',q:'깨진 술병',b:'의자'},river:{h:'갈고리',q:'단검',b:'갈고리'},demon:{h:'손바닥',q:'손바닥',b:'손바닥'},shadow:{h:'칼',q:'칼',b:'칼'},duel:{h:'검',q:'검',b:'검'}};
@@ -6048,6 +6048,59 @@ renderTitle=(o=>function(){const x=o.apply(this,arguments);try{const p=document.
 .achrows span{font-size:12px;color:#b9a888}
 `;document.head.appendChild(s)}catch(_){}})();
 
+/* ═════════ 12/11 놈의 무기를 한 가지로 — 이름과 싸움 글이 어긋나지 않게 ═════════
+   창왕이 "검을 내리그었다", 소림 무승이 객잔 의자를 휘두르던 것 같은 어긋남을 잡는다.
+   · 이름에 무기가 드러나면 그 무기로(창왕=창, 무승·철권=주먹, 푸줏간=식칼, 여협=검, 표사·호위=칼…)
+   · 예고(…를 치켜든다)·맞는 줄(…를 내리찍었다)·겁먹은 줄·무릎 꿇는 줄·동료가 막아 주는 줄·퀴즈까지 같은 무기 */
+const WPN_NAME=[[/창왕|창술|창수/,'창'],[/무승|철권|씨름|권사|권왕|독수/,'주먹'],[/푸줏간/,'식칼'],[/여협|검왕|검마|검수|청류검/,'검'],[/표두|표사|호위|부장|떠돌이 무사/,'칼']];
+const WPN_KIND={street:{h:'몽둥이',q:'단검',b:'몽둥이'},bandit:{h:'도끼',q:'칼',b:'칼'},inn:{h:'의자',q:'깨진 술병',b:'의자'},river:{h:'갈고리',q:'단검',b:'갈고리'},demon:{h:'손바닥',q:'손바닥',b:'손바닥'},shadow:{h:'칼',q:'칼',b:'칼'},duel:{h:'검',q:'검',b:'검'}};
+const WPN_TIP={칼:'칼끝',검:'검끝',창:'창끝',몽둥이:'몽둥이 끝',주먹:'주먹',손바닥:'손끝',도끼:'도끼날',단검:'단검 끝',의자:'의자 다리','깨진 술병':'깨진 병 끝',갈고리:'갈고리 끝',식칼:'식칼 끝'};
+const WPN_LINE={
+ 칼:{th:'칼을 높이 치켜든다',tq:'칼끝을 낮게 겨눈다',tf:'칼끝을 이리저리 흔든다',hh:'칼을 내리찍었다',hq:'칼끝을 쑥 내질렀다',atk:['칼을 크게 휘둘렀다','칼끝으로 손목을 노렸다','칼을 세 번 이어 찔러 왔다']},
+ 검:{th:'검을 높이 치켜든다',tq:'검끝을 낮게 겨눈다',tf:'검끝을 이리저리 흔든다',hh:'검을 크게 내리그었다',hq:'정면으로 검을 찔러 왔다',atk:['정면으로 검을 찔러 왔다','검을 비틀어 손목을 노렸다','검을 세 번 이어 찔러 왔다']},
+ 창:{th:'창을 머리 위로 크게 치켜든다',tq:'창끝을 낮게 겨눈다',tf:'창끝을 이리저리 흔든다',hh:'창대를 힘껏 내리쳤다',hq:'창끝을 쑥 내질렀다',atk:['창을 크게 휘둘러 다리를 쓸었다','창끝을 세 번 이어 찔러 왔다','창대로 옆구리를 후려쳤다']},
+ 주먹:{th:'주먹을 귀 옆까지 끌어당긴다',tq:'주먹을 허리에 붙이고 몸을 낮춘다',tf:'손끝을 이리저리 흔든다',hh:'주먹을 내리꽂았다',hq:'주먹을 곧게 내질렀다',atk:['주먹을 연달아 날려 왔다','팔꿈치로 옆구리를 찍었다','발을 걸어 넘어뜨리려 했다']},
+ 식칼:{th:'식칼을 높이 치켜든다',tq:'식칼을 거꾸로 쥐고 몸을 낮춘다',tf:'식칼 끝을 이리저리 흔든다',hh:'식칼을 내리찍었다',hq:'식칼로 찔러 왔다',atk:['식칼을 크게 휘둘렀다','식칼로 옆구리를 노렸다','앞치마를 던지고 파고들었다']}};
+function foeWpn(d){const f=d&&d.f;if(!f)return null;if(f.wpn)return f.wpn;const kd=typeof foeKind==='function'?foeKind(d):'gen',n=String(f.n||'');
+  if(kd==='beast'||kd==='snake')return f.wpn={beast:1,h:'',q:'',b:''};
+  for(const [re,w] of WPN_NAME)if(re.test(n))return f.wpn={h:w,q:w,b:w,nm:1};
+  if(WPN_KIND[kd])return f.wpn=Object.assign({},WPN_KIND[kd]);
+  let w=/창/.test(n)?'창':/검/.test(n)?'검':/권|주먹/.test(n)?'주먹':/도객|칼|자객|살수/.test(n)?'칼':null;
+  if(!w){let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;const P=/산적|도적|졸개|패거리|무리|건달|왈패/.test(n)?['칼','몽둥이']:['칼','검','창','몽둥이','주먹'];w=P[h%P.length]}
+  return f.wpn={h:w,q:w,b:w,gen:1}}
+/* 퀴즈도 같은 무기를 쓴다 */
+qzWeapons=function(d){const W=foeWpn(d)||{};return d.f.qzw={h:W.h||'칼',q:W.q||'칼',b:W.b||'칼'}};
+/* 비무 상대(검)의 예고가 '칼을 높이 치켜든다'로 나오던 것 */
+try{FOE_TELL.heavy.duel='검을 높이 치켜든다';FOE_TELL.quick.duel='검끝을 낮게 겨눈다';(FOE_TELL.feint=FOE_TELL.feint||{}).duel='검끝을 이리저리 흔든다';FOE_ATK.duel=WPN_LINE.검.atk.slice()}catch(_){}
+/* 이름으로 무기가 정해진 놈은 싸우는 동안만 그 종류의 글을 무기에 맞게 바꿔 끼운다 */
+function wpnSwap(d){const W=foeWpn(d);if(!W||!W.nm)return null;const kd=foeKind(d),L=WPN_LINE[W.b];if(!L)return null;
+  const S=[[FOE_TELL.heavy,kd,L.th],[FOE_TELL.quick,kd,L.tq],[FOE_TELL.feint=FOE_TELL.feint||{},kd,L.tf],[FOE_HIT.heavy,kd,L.hh],[FOE_HIT.quick,kd,L.hq],[FOE_ATK,kd,L.atk]];
+  const old=S.map(([o,k])=>[o,k,Object.prototype.hasOwnProperty.call(o,k),o[k]]);S.forEach(([o,k,v])=>{o[k]=v});return old}
+function wpnBack(old){if(old)old.forEach(([o,k,had,v])=>{if(had)o[k]=v;else delete o[k]})}
+/* 칼로 박혀 있던 글을 놈의 무기로 */
+function wpnPairs(d){const W=foeWpn(d);if(!W)return [];const fs=foeShort(d.f.n),b=W.b,tip=WPN_TIP[b]||'',fist=['주먹','손바닥'].includes(b);
+  return W.beast?[['놈의 칼이 그대로 들어온다','놈의 이빨이 그대로 들어온다'],['놈의 칼을','놈의 앞발을'],[`${fs}의 칼끝이 떨린다`,`${jo(fs,'이','가')} 꼬리를 내린다`],[`${jo(fs,'이','가')} 칼을 뽑았다.`,`${jo(fs,'이','가')} 달려들었다.`]]
+   :b==='칼'?[]:[['놈의 칼이 그대로 들어온다',`놈의 ${jo(b,'이','가')} 그대로 들어온다`],['놈의 칼을',`놈의 ${jo(b,'을','를')}`],[`${fs}의 칼끝이 떨린다`,`${fs}의 ${jo(tip,'이','가')} 떨린다`],
+     [`${jo(fs,'이','가')} 칼을 내던지고`,fist?`${jo(fs,'이','가')} 두 손을 번쩍 들고`:`${jo(fs,'이','가')} ${jo(b,'을','를')} 내던지고`],
+     [`${jo(fs,'이','가')} 칼을 뽑았다.`,fist?`${jo(fs,'이','가')} 주먹을 말아 쥐었다.`:b==='검'?`${jo(fs,'이','가')} 검을 뽑았다.`:`${jo(fs,'이','가')} ${jo(b,'을','를')} 고쳐 쥐었다.`],
+     [`${jo(fs,'이','가')} 칼을 뽑기도 전에`,`${jo(fs,'이','가')} 손을 쓰기도 전에`]]}
+const wpnRep=(t,R)=>{t=String(t);R.forEach(([a,c])=>{t=t.split(a).join(c)});return t};
+function wpnFix(d){try{const R=wpnPairs(d);if(!R.length)return;d.story.slice(-3).forEach(blk=>{blk.lines=blk.lines.map(l=>wpnRep(l,R))})}catch(_){}}
+duelAct=(o=>function(){const d=run&&run.duel;let old=null;try{old=d?wpnSwap(d):null}catch(_){}
+  let x;try{x=o.apply(this,arguments)}finally{wpnBack(old)}const d2=run&&run.duel;if(d2)wpnFix(d2);return x})(duelAct);
+startDuel=(o=>function(){const x=o.apply(this,arguments);try{const d=run.duel;if(d){const W=foeWpn(d),L=W&&W.nm&&WPN_LINE[W.b],it=d.phase==='def'&&d.intent,kd=foeKind(d);
+  if(L&&it){const T={heavy:L.th,quick:L.tq,feint:L.tf}[it],orig=((FOE_TELL[it]||{})[kd])||(INTENT[it]||{}).tell;if(T&&orig){const blk=d.story[d.story.length-1];blk.lines=blk.lines.map(l=>String(l).split(orig).join(T))}}
+  wpnFix(d)}}catch(_){}return x})(startDuel);
+/* 짐승에게 '빠르게 찔러 온다·내리찍으려 한다' 이름표가 붙던 것 */
+const WPN_BEAST=[['빠르게 찔러 온다','재빠르게 덤벼든다'],['내리찍으려 한다','덮치려 한다']];
+const wpnBeastTxt=t=>{WPN_BEAST.forEach(([a,b])=>{t=t.split(a).join(b)});return t};
+duelAct=(o=>function(){const x=o.apply(this,arguments);try{const d=run&&run.duel,W=d&&foeWpn(d);if(W&&W.beast){
+  /* 짐승은 목숨을 구걸하지 않는다 — 꼬리를 내리고 달아나려 한다 */
+  if(d.f.beg&&!d.over){d.f.beg=0;d.f.fear=0;d.f.run=1}
+  d.story.slice(-3).forEach(b=>{b.lines=b.lines.map(l=>wpnBeastTxt(String(l)).replace(/칼을 내던지고 무릎을 꿇었다\.(<\/b>)? "[^"]*"/,'꼬리를 내리고 슬금슬금 뒷걸음질 친다.$1 달아날 틈을 본다.'))})}}catch(_){}return x})(duelAct);
+startDuel=(o=>function(){const x=o.apply(this,arguments);try{const d=run.duel,W=d&&foeWpn(d);if(W&&W.beast)d.story.forEach(b=>{b.lines=b.lines.map(l=>wpnBeastTxt(String(l)))})}catch(_){}return x})(startDuel);
+duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel,W=d&&foeWpn(d);if(W&&Array.isArray(R)){const P=wpnPairs(d);return R.map(x=>typeof x==='string'?(W.beast?wpnBeastTxt(wpnRep(x,P)):wpnRep(x,P)):x)}}catch(_){}return R})(duelView);
+
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
 const sndBtn=()=>`<button class="tiny ${meta.snd?'on':''}" data-a="snd">${meta.snd?'소리 ♪':'소리 끔'}</button>`;
@@ -6067,7 +6120,7 @@ function evView(cd){const r=run,ev=ALL[cd.id],kn=known(ev.id);const danger=ev.k=
   return [main,foot]}
 function encView(){const r=run,e=encOf(r.enc),s=PL[r.place]?PL[r.place].s:'road';let main=(e.kind==='deal'?artBox(s,'돌발',e.t):artBox(fightArt(e.t),'돌발 · 싸움',e.t,'鬪','danger'))+`<p class="line">${e.b}</p>`,foot='';
   if(e.kind==='deal'){['y','n'].forEach(k=>{const c=e[k];if(!c)return;const lack=(c.c||0)>r.money;foot+=CB('enc',k,k==='y'?'應':'拒',c.l,lack?'돈 부족':'',c.c?Ls(`-${c.c}냥`):'',k==='y'?'hi':'',lack)});foot='<div class="cbgrid">'+foot+'</div>'}
-  else if(fearOf(e.lv)>=2){main+=`<div class="memo" style="border-color:#9ad0ff;background:rgba(154,208,255,.1)"><i style="color:#9ad0ff">怯</i><div><p>${jo(e.t,'이','가')} 나를 알아봤다. 칼끝이 떨린다.</p><small>상대는 ${RANK[e.lv]}, 나는 ${RANK[r.gy]}. 내 이름(${honTitle()})에 겁먹은 상대는 힘을 제대로 못 쓰고, 지면 달아나거나 목숨을 빈다</small></div></div>`;
+  else if(fearOf(e.lv)>=2){main+=`<div class="memo" style="border-color:#9ad0ff;background:rgba(154,208,255,.1)"><i style="color:#9ad0ff">怯</i><div><p>${jo(e.t,'이','가')} 나를 알아봤다. 눈빛이 흔들린다.</p><small>상대는 ${RANK[e.lv]}, 나는 ${RANK[r.gy]}. 내 이름(${honTitle()})에 겁먹은 상대는 힘을 제대로 못 쓰고, 지면 달아나거나 목숨을 빈다</small></div></div>`;
     foot='<div class="cbgrid">'+CB('enc','catch','擒','쫓아가 붙잡는다','잡아서 혼쭐낸다',Gn('전리품'),'go')+CB('enc','let','放','보내 준다','허리를 숙이고 달아난다',Gn('명성 +1'),'')+(honorLv()>=e.lv+2?CB('enc','awe','威','기세로 무릎 꿇린다','눈빛만으로',Gn(`위명 · ${honTitle()}`),'hi'):'')+'</div>'}
   else{const o=Math.round(encOdds(e)*100);main+=`<div class="memo"><i>武</i><div><p>상대는 ${RANK[e.lv]}, 나는 ${RANK[r.gy]} · 익힌 무공 ${Object.keys(r.arts).length}개</p><small>${oddsWord(o/100)}. 싸우면 초식을 골라 직접 겨룬다</small></div></div>`;
     foot='<div class="cbgrid">'+(honorLv()>=e.lv+2?CB('enc','awe','威','기세로 누른다','칼을 뽑기도 전에',Gn(`위명 · ${honTitle()}`),'hi'):'')+CB('enc','fight','鬪','맞서 싸운다',`상대 ${RANK[e.lv]}`,o>=50?Gn(oddsWord(o/100)):Ls(oddsWord(o/100)),'go')+(e.pay?CB('enc','pay','錢','돈으로 끝낸다',honorLv()===0?'애송이라 더 뜯긴다':'',Ls(`-${encPay(e)}냥`),'',r.money<encPay(e)):'')+CB('enc','flee','走','피한다','가끔 붙잡혀 싸우게 된다',Nt(e.ff?'명성 깎임':'대개 무사'),'')+'</div>'}
