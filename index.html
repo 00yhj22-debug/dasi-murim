@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 00:27';
+const BUILD='12/11 00:36';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5787,6 +5787,94 @@ homeView=(o=>function(){const h=o.apply(this,arguments);try{if(!meta.guided||!ru
 .goalbar button{flex:none;width:auto!important;min-width:0;margin:0!important;padding:7px 12px!important;font-size:13px}
 .goalbar button small,.goalbar button span+span{display:none}
 button.skipln{display:block;margin:8px auto 0;background:transparent;border:0;color:#b9a888;font-size:13px;padding:8px 14px;letter-spacing:.04em}
+`;document.head.appendChild(s)}catch(_){}})();
+
+/* ═════════ 12/11 싸움 속 수 싸움 퀴즈 ═════════
+   초식만 고르는 게 아니라, 결정적인 순간에 "놈이 이렇게 나온다 — 당신의 선택은?" 세 가지 중 하나를 고른다.
+   · 놈의 차례(필살기는 늘, 다른 수는 10번에 4번): 맞히면 피할 확률 90%(또는 먼저 친다) + 반격 기회 + 기세 / 틀리면 그대로 맞고 놈의 기세 +1
+   · 나의 차례(4번에 1번): 놈의 자세에서 빈틈 찾기 — 맞히면 다음 공격 1.5배·급소 확률 크게 / 틀리면 놈의 기세 +1
+   단서는 상황 글에 다 들어 있다. 고른 뒤엔 왜 그게 답인지 한 줄로 알려 준다. */
+const QZ_DEF={
+ heavy:{sit:['{f} 무기를 머리 위로 높이 치켜든다. 두 발이 땅에 박혀 있다.','{f} 어깨를 크게 뒤로 젖힌다. 온몸의 힘이 한 팔에 실린다.','{f} 두 손으로 무기를 움켜쥐고 숨을 멈춘다.'],
+  ok:[['옆으로 반 걸음 비켜 힘을 흘려보낸다','dodge'],['칼을 비스듬히 대어 내리치는 힘을 미끄러뜨린다','dodge']],
+  ng:[['정면에서 칼을 들어 그대로 받아 낸다','endure'],['품으로 뛰어들어 먼저 친다','counter']],
+  why:'내리찍기는 무겁지만 곧다. 받으면 밀리고, 뛰어들면 정통으로 맞는다. 비켜서 흘리는 게 답이다.'},
+ quick:{sit:['{f} 몸을 낮추고 칼끝을 곧게 겨눈다.','{fp} 발끝이 들썩인다. 소매 속에서 짧은 칼이 번쩍인다.','{f} 한쪽 어깨를 앞으로 내밀고 칼을 허리에 붙인다.'],
+  ok:[['몸을 틀어 칼끝이 지나갈 줄 밖으로 빠진다','dodge'],['한 발 비스듬히 물러나 찌르는 선을 비킨다','dodge']],
+  ng:[['제자리에서 이를 악물고 버틴다','endure'],['같이 칼을 내질러 맞찌른다','counter']],
+  why:'찌르기는 빠르지만 한 줄이다. 그 줄에서 비켜나면 닿지 않는다.'},
+ charge:{sit:['{f} 숨을 깊이 들이쉰다. 어깨로 기운이 몰리고 주변 공기가 무거워진다.','{fp} 무기 끝이 떨린다. 모은 기운이 터지기 직전이다.','{fp} 눈빛이 하얗게 변한다. 발밑의 흙이 들썩인다.'],
+  ok:[['멀리 몸을 날려 기운이 닿는 자리를 벗어난다','dodge'],['땅을 굴러 기운이 터지는 정면을 피한다','dodge']],
+  ng:[['기운이 다 모이기 전에 달려들어 끊는다','counter'],['한 번은 견딜 수 있다. 버틴다','endure']],
+  why:'다 모인 기운은 끊을 수도 견딜 수도 없다. 자리를 비우는 게 답이다.'},
+ feint:{sit:['{fp} 칼끝이 이리저리 흔들린다. 그런데 눈은 칼이 아니라 내 발을 본다.','{f} 왼쪽을 치는 척 어깨를 튼다. 그런데 무게는 오른발에 남아 있다.','{f} 무기를 크게 휘두르는 시늉만 하고 손목에 힘이 없다.'],
+  ok:[['흔들리는 칼은 무시하고 몸통을 곧장 친다','counter'],['미끼는 버려 두고 빈 쪽으로 파고든다','counter']],
+  ng:[['흔들리는 칼끝을 따라가며 막는다','endure'],['크게 물러나 거리를 둔다','endure']],
+  why:'속임수는 흔들림이 미끼다. 미끼를 따라가면 진짜 수에 맞는다. 몸통을 치면 된다.'},
+ open:{sit:['{f} 한 발 물러나 숨을 몰아쉰다. 무기 끝이 땅으로 처졌다.','{f} 비틀거리며 자세를 고쳐 잡는다. 시선이 흔들린다.','{f} 이마의 땀을 훔친다. 무기를 든 팔이 내려가 있다.'],
+  ok:[['망설이지 않고 지금 파고들어 친다','counter'],['처진 무기 쪽으로 들어가 몸통을 친다','counter']],
+  ng:[['혹시 모르니 단단히 막고 기다린다','endure'],['나도 물러나 숨을 고른다','endure']],
+  why:'숨을 고르는 놈은 칠 수 없다. 망설이면 빈틈이 닫힌다.'}};
+const QZ_ATK=[
+ {sit:'{f} 오른발에 무게를 싣고 무기를 오른쪽으로 끌어당긴다.',ok:'무기가 없는 왼쪽 옆구리를 친다',ng:['무기를 쥔 오른팔을 친다','정면으로 밀고 들어간다'],why:'무기가 오른쪽에 몰렸으니 왼쪽이 비었다.'},
+ {sit:'{f} 무기를 높이 든 채 숨을 고른다.',ok:'비어 있는 가슴팍을 찌른다',ng:['높이 든 무기를 쳐서 떨어뜨린다','머리 위를 노린다'],why:'팔을 들면 가슴이 빈다.'},
+ {sit:'{f} 몸을 잔뜩 웅크리고 두 팔로 얼굴을 가린다.',ok:'낮게 들어가 발목을 쓸어 넘긴다',ng:['가린 얼굴을 그대로 친다','팔을 내리쳐 벌린다'],why:'위를 다 막으면 아래가 빈다.'},
+ {sit:'{f} 뒷걸음질 치며 등 뒤 담벼락을 흘끔 본다.',ok:'담 쪽으로 몰아붙인다',ng:['옆으로 비켜 물러날 길을 열어 준다','멈춰 서서 기다린다'],why:'등 뒤가 막힌 놈은 더 물러날 데가 없다.'},
+ {sit:'{f} 왼쪽 다리를 절뚝인다. 아까 맞은 자리다.',ok:'다친 왼다리를 다시 노린다',ng:['성한 오른쪽을 친다','머리를 노린다'],why:'다친 곳은 막지도 버티지도 못한다.'},
+ {sit:'{fp} 크게 휘두른 무기가 땅에 깊이 박혔다.',ok:'무기를 밟고 그대로 들어간다',ng:['놈이 무기를 뽑을 때까지 기다린다','뒤로 물러나 거리를 둔다'],why:'무기가 묶인 지금이 가장 비었다.'},
+ {sit:'{f} 해를 등지고 섰다. 눈이 부셔 놈이 잘 안 보인다.',ok:'옆으로 돌아 해를 비껴 선 뒤 친다',ng:['눈을 가늘게 뜨고 그대로 친다','해를 보며 정면으로 달려든다'],why:'눈이 부시면 수가 안 보인다. 자리부터 바꾼다.'},
+ {sit:'{f} 숨을 크게 들이쉰다. 그 순간 어깨가 올라간다.',ok:'숨을 들이쉬는 틈에 파고든다',ng:['숨을 다 쉴 때까지 기다린다','거리를 벌린다'],why:'들이쉬는 동안은 몸이 굳는다. 그때가 틈이다.'},
+ {sit:'{f} 무기를 고쳐 쥐느라 손을 바꾼다.',ok:'손을 바꾸는 그 찰나에 친다',ng:['다 쥘 때까지 지켜본다','내 무기도 고쳐 쥔다'],why:'손을 바꾸는 사이엔 막을 손이 없다.'}];
+const qzSub=(s,f)=>s.replace('{fp}',foeShort(f.n)+'의').replace('{f}',jo(foeShort(f.n),'이','가'));
+const qzShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function qzMake(d){const f=d.f;
+  if(d.phase==='def'){const Q=QZ_DEF[d.intent];if(!Q)return null;const o=pick(Q.ok),ng=qzShuf(Q.ng.slice()).slice(0,2);
+    return {kind:'def',sit:qzSub(pick(Q.sit),f),why:Q.why,opts:qzShuf([{t:o[0],act:o[1],ok:1},...ng.map(x=>({t:x[0],act:x[1],ok:0}))])}}
+  const L=QZ_ATK.filter((q,i)=>i!==d.qzA&&!(i===4&&f.hp>f.mh*.8)&&!(i===5&&d.turn<2));const i0=QZ_ATK.indexOf(pick(L)),Q=QZ_ATK[i0];d.qzA=i0;
+  return {kind:'atk',sit:qzSub(Q.sit,f),why:Q.why,opts:qzShuf([{t:Q.ok,ok:1},...Q.ng.map(t=>({t,ok:0}))])}}
+function qzRoll(d){try{if(!d||d.over||d.f.beg||d.f.run||d.qz)return;if(typeof isSmallFry==='function'&&isSmallFry(d))return;
+  if(d.qzT!=null&&d.turn-d.qzT<2&&!(d.phase==='def'&&d.intent==='charge'))return;
+  const ch=d.phase==='def'?(d.intent==='charge'?1:.4):.25;if(d.phase==='atk'&&d.turn<2)return;if(rnd()>=ch)return;
+  const q=qzMake(d);if(q){d.qz=q;d.qzT=d.turn}}catch(_){}}
+readGrade=(o=>function(it,k){try{const d=run&&run.duel;if(d&&d.qzG!=null)return d.qzG}catch(_){}return o.apply(this,arguments)})(readGrade);
+duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over)return o.apply(this,arguments);
+  if(typeof k==='string'&&k.indexOf('qz:')===0){const q=d.qz,op=q&&q.opts[+k.slice(3)];if(!op)return;d.qz=null;
+    const me=d.me,f=d.f,tag=op.ok?`<b class="qzok">읽었다!</b> ${op.t}.`:`<b class="qzng">틀렸다.</b> ${op.t}… <span class="qzwhy">${q.why}</span>`;
+    if(q.kind==='atk'){const blk=d.story[d.story.length-1];
+      if(op.ok){d.bonus=(d.bonus||1)*1.3;d.wcrit=(d.wcrit||0)+.25;try{sfx.gain()}catch(_){}}else{if(r.gy<5)d.fmo=Math.min(3,(d.fmo||0)+1);try{sfx.loss()}catch(_){}}
+      const s=op.ok?`${tag} <span class="qzwhy">${q.why}</span> <b class="crit">다음 공격 1.3배 · 급소를 노린다</b>`:`${tag}${r.gy<5?` <b class="modn">놈의 기세 ${d.fmo}/3</b>`:''}`;
+      if(blk){const Ls=blk.lines;let i=Ls.length;while(i>0&&/class="intent/.test(Ls[i-1]))i--;Ls.splice(i,0,s)}else d.story.push({h:'',lines:[s]});
+      if(!quiet){save();render()}return}
+    /* 놈의 차례 */
+    if(!quiet)d.h0=[f.hp,me.hp];const hp0=me.hp,dodgeOK=op.ok&&op.act==='dodge';if(dodgeOK)me.dodge=d.intent==='charge'?.7:.75;d.qzG=op.ok?1:-1;
+    const n0=d.story.length;let x;try{x=o.call(this,op.act==='counter'?'counter':'endure',true)}finally{d.qzG=null}
+    const d2=run.duel;if(d2===d&&d.story.length>n0){const Ls=d.story[d.story.length-1].lines;
+      if(op.act!=='counter'&&/이를 악물고 버틴다/.test(String(Ls[0])))Ls[0]=tag;else Ls.unshift(tag);
+      if(dodgeOK&&me.hp>=hp0&&!d.over){d.bonus=Math.max(d.bonus||0,1.25);Ls.splice(1,0,'<b class="crit">반격 기회!</b> 다음 수가 강해진다.')}
+      if(op.ok&&op.act!=='counter')Ls.splice(1,0,`<span class="qzwhy">${q.why}</span>`)}
+    try{op.ok?sfx.gain():0}catch(_){}
+    if(run.duel===d&&!d.over)qzRoll(d);if(!quiet){save();render()}return x}
+  if(d.qz)d.qz=null;
+  const x=o.apply(this,arguments);
+  try{const d2=run.duel;if(!quiet&&d2===d&&!d.over){qzRoll(d);if(d.qz){save();render()}}}catch(_){}return x})(duelAct);
+duelView=(o=>function(){const res=o.apply(this,arguments);try{const d=run.duel;if(!d||!d.qz||d.over||!Array.isArray(res))return res;const q=d.qz;
+  const head=q.kind==='def'?'<small>놈의 차례 · 수 싸움</small><b>어떻게 받을까?</b>':'<small>나의 차례 · 빈틈 찾기</small><b>어디가 비었을까?</b>';
+  const odds=q.kind==='def'?'맞히면 피하거나 먼저 칠 확률이 크게 오른다(약 75%) · 틀리면 그대로 맞고 놈의 기세 +1':'맞히면 다음 공격 1.3배 · 급소 확률 +25% · 틀리면 놈의 기세 +1';
+  const box=`<div class="qzbox ${q.kind}"><div class="qzhead">${head}</div><p class="qzsit">${q.sit}</p><p class="qzodds">${odds}</p></div>`;
+  const opts=q.opts.map((op,i)=>`<button data-a="dk" data-v="qz:${i}" class="qzopt"><span>${op.t}</span></button>`).join('');
+  return [res[0]+box,opts+B('dauto','','흐름에 맡긴다','수 싸움 없이 알아서 싸운다','ghost')]}catch(_){return res}})(duelView);
+autoPick=(o=>function(){try{const d=run.duel;if(d&&d.qz)d.qz=null}catch(_){}return o.apply(this,arguments)})(autoPick);
+(function(){try{const s=document.createElement('style');s.textContent=`
+.qzbox{margin:12px 0 4px;padding:14px 14px 12px;border-radius:14px;border:1px solid rgba(255,154,122,.45);background:linear-gradient(180deg,rgba(70,28,20,.55),rgba(28,16,12,.75))}
+.qzbox.atk{border-color:rgba(232,196,120,.5);background:linear-gradient(180deg,rgba(60,44,20,.55),rgba(26,20,12,.75))}
+.qzhead small{display:block;font-size:12px;color:#c9a98a;letter-spacing:.05em}
+.qzhead b{display:block;font-size:18px;color:#ffe2cc;margin-top:2px}
+.qzbox.atk .qzhead b{color:#ffe7b0}
+.qzsit{margin:8px 0 6px;font-size:15px;line-height:1.55;color:#f3e6cf}
+.qzodds{margin:0;font-size:12px;color:#b9a888;line-height:1.45}
+button.qzopt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f3e6cf;font-size:15px;line-height:1.45}
+button.qzopt:active{transform:scale(.985);background:rgba(232,196,120,.12)}
+.qzok{color:#8fe0a6}.qzng{color:#ff9a7a}.qzwhy{color:#c9b89a;font-size:.92em}
 `;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
