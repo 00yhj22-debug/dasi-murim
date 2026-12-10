@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 02:05';
+const BUILD='12/11 02:20';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2314,7 +2314,7 @@ function artInfo(k){const r=run,a=ARTS[k];if(!a)return artsTab();const own=knowA
     if(a.pw){const lo=Math.max(1,Math.round(p.atk*pwMul(a.pw)*mul*.85)),hi=Math.round(p.atk*pwMul(a.pw)*mul*1.15);h+=`<div class="facts"><div><small>위력</small><b>${a.pw}</b></div><div><small>평타의</small><b>${(pwMul(a.pw)/pwMul(85)).toFixed(2)}배</b></div><div><small>지금 피해</small><b>${lo}~${hi}</b></div><div><small>급소 확률</small><b>${Math.round(8+m/10)}%</b></div></div>`}
     h+=`<div class="facts"><div><small>쓰는 기운</small><b>${own?artCost(k):a.mp}</b></div><div><small>지금 기운으로</small><b>${Math.floor(p.mp/Math.max(1,own?artCost(k):a.mp))}번</b></div></div>`;
     const ef=efWords(a);if(ef.length)h+=`<div class="lbl" style="margin-top:8px">효과</div>`+ef.map(t=>`<p class="sub" style="color:var(--fg)">· ${t}</p>`).join('');
-    h+=`</div><div class="box"><div class="lbl">숙련 · 지금 ${own?MASTERY[st][1]:'못 익힘'}</div><div class="mtable">${MASTERY.map(([v,n],i)=>`<div class="${own&&i<=st?'on':''} ${own&&i===st?'now':''}"><b>${n}</b><small>위력 +${Math.round(v*.5)}%</small><small>소모 -${Math.round(v/2.5)}%</small><small>급소 ${Math.round(8+v/10)}%</small></div>`).join('')}</div>
+    h+=`</div><div class="box"><div class="lbl">숙련 · 지금 ${own?MASTERY[st][1]:'못 익힘'}</div><div class="mtable">${MASTERY.map(([v,n],i)=>`<div class="${own&&i<=st?'on':''} ${own&&i===st?'now':''}"><b>${n}</b><small>위력 +${typeof stgPw==='function'?stgPw(i,v):Math.round(v*.5)}%</small><small>소모 -${Math.round(v/2.5)}%</small><small>급소 ${Math.round(8+v/10)}%</small>${typeof stgPerk==='function'&&stgPerk(i)?`<small class="pk">${stgPerk(i)}</small>`:''}</div>`).join('')}</div>
      ${own&&m>=mCap()&&m<100?`<p class="sub" style="color:var(--danger)">경지가 막고 있다. ${RANK[Math.min(5,r.gy+1)]}에 올라야 ${ro(MASTERY[Math.min(4,st+1)][1])} 갈 수 있다.</p>`:''}
      <p class="sub">수련점을 들여 한 단계씩 올린다. 단계마다 그 갈래 스탯이 1씩 더 필요하다.</p></div>`}
   h+=`<div class="box"><div class="lbl">익힌 사연</div><p class="sub" style="color:var(--fg)">${own&&why?`${dayName(why.d)}에 익혔다 — ${why.w}`:own?'이번 생의 시작부터 알고 있었다':`이번 생엔 아직 못 익혔다. 익히는 길: ${a.how}`}</p>${own&&a.t!=='mind'?`<p class="sub">대결에서 ${use}번 썼다.</p>`:''}</div>`;
@@ -6513,6 +6513,7 @@ function sectBox(){const r=run;return `<div class="box sectbox"><div class="lbl"
 tabView=(o=>function(){const h=o.apply(this,arguments);try{if(tab==='note'&&run&&run.sect&&typeof h==='string')return cqBox()+swNoteBox()+h+sectBox()}catch(_){}return h})(tabView);
 goalBar=(o=>function(){let h=o.apply(this,arguments);try{const r=run;if(!r||!r.sect)return h;const rows=[],w=curWar(),q=cqOpen().sort((a,b)=>[1,0,2,3][a.tier]-[1,0,2,3][b.tier]).sort((a,b)=>(a.tier===1?0:a.tier===0?1:2)-(b.tier===1?0:b.tier===0?1:2))[0];
   if(w){const op=warOpen(w);rows.push(`<div class="gb-row"><span class="gb-k ${op?'hot':''}">${op?'문파전':'D-'+(w.d-r.day)}</span><div class="gb-t"><b>${sName(w.a)} 대 ${sName(w.b)}</b><small>${op?'지금 붙었다 · ':'문파전 · '}${PL[w.p].n} · ${w.why}</small></div>${op?B('swgo','','간다','','go',r.sta<1):''}</div>`)}
+  if(!w){const nx=(r.sect.wars||[]).find(z=>!z.done&&z.d>r.day);if(nx)rows.push(`<div class="gb-row far"><span class="gb-k">D-${nx.d-r.day}</span><div class="gb-t"><b>다음 문파전 <small style="display:inline">· ${sName(nx.a)} 대 ${sName(nx.b)}</small></b><small>${dayName(nx.d)} · ${PL[nx.p].n} · 그날부터 사흘 동안 여기에 「간다」가 뜬다</small></div></div>`)}
   if(q)rows.push(`<div class="gb-row"><span class="gb-k">의뢰</span><div class="gb-t"><b>${q.t} <small style="display:inline">· ${q.boss?'결판':CQ_TIER[q.tier]}</small></b><small>상대 ${q.n}(${RANK[q.lv]}) · ${cqPay(q)}냥 · 전투 의뢰 ${cqOpen().length}건은 수첩에</small></div>${B('cqgo',q.id,'간다','','',r.sta<1)}</div>`);
   if(!rows.length)return h;return h?h.replace(/<\/div>$/,rows.join('')+'</div>'):`<div class="goalbar">${rows.join('')}</div>`}catch(_){return h}})(goalBar);
 render=(o=>function(){try{if(run&&!run.over){sectInit();sectSync();sectTick();cqRoll()}}catch(_){}return o.apply(this,arguments)})(render);
@@ -6522,6 +6523,7 @@ endAfter=(o=>function(k){const L=o.apply(this,arguments);try{const r=run,S=r.sec
   L.push(['',`그해 고을에서 가장 힘센 세력은 ${SECTS[top].n}였다.${S.bhSaved?' 백학문은 사라지지 않았다. 지난 생과 달라진 것 하나.':S.gone.bh?' 백학문은 지난 생처럼 사라졌다.':''}${al.length?` ${al.join('·')}${jo(al[al.length-1],'은','는').slice(al[al.length-1].length)} 끝까지 내 편이었다.`:''}`])}}catch(_){}return L})(endAfter);
 
 (function(){try{const s=document.createElement('style');s.textContent=`
+.goalbar .gb-row.far{opacity:.72}
 .cqbox .lbl i,.swbox .lbl i{font-style:normal;color:var(--faint);font-size:12px;margin-left:6px}
 .cqbox .row.fin{opacity:.55}.cqbox .row.cq3 b{color:#ffb39a}
 .sectbox .row.sect{border-left:3px solid var(--c);padding-left:10px}.sectbox .row.gone{opacity:.45}
@@ -6689,6 +6691,131 @@ askGate=(o=>function(a,v){if(a==='wq2go'){try{wq2Go()}catch(_){}return true}retu
 .wq2box .lbl i,.legbox .lbl i{font-style:normal;color:var(--faint);font-size:12px;margin-left:6px}.wq2box .row.fin{opacity:.6}
 .roster .rcb .wqn{display:block;font-size:10.5px;color:var(--faint);margin-top:2px;line-height:1.2}.roster .rcb .wqn.full{color:var(--gold)}
 .legbox{margin-top:10px}.legbox .sub b{color:var(--gold);font-weight:700}
+`;document.head.appendChild(s)}catch(_){}})();
+
+/* ═════════ 12/11 집중의 보람 · 의심 경고 · 지면 잃는 것 · 조합법 도감 (murim_merit.js) ═════════
+   "하나를 집중해서 찍는 메리트가 부족 · 스킬 업그레이드가 빡센 만큼 메리트 · 의심 경고 · 실패/패배 손해 · 스킬 조합법 도감"
+   ① 숙련 단계 보람: 단계마다 위력이 더 붙고(소성 +3% · 대성 +6% · 화후 +10% · 극의 +15% 더),
+      대성부터 '몸에 뱄다'(무공 하나당 기혈 +2%, 최대 +20%), 화후부터 '기선'(싸움에서 그 초식 첫 수 위력 +25%).
+   ② 주력 무공: 숙련이 가장 높은 공격 무공 하나. 단계마다 위력 +3% (극의 +15%).
+   ③ 특성 고지: 특성 하나가 8 / 12 / 16을 넘으면 그 특성을 쓰는 갈래 위력 +5 / +10 / +18%.
+   ④ 의심 40·60·80·90을 넘을 때마다 화면 가운데에 경고. 60부터 거처 맨 위에 붉은 띠.
+   ⑤ 지면: 명성이 깎이고, 돈을 털리고, 닷새 동안 부상(기력 -1칸 · 대결 기혈 -12%). 물러나도 명성 -1.
+      전투 의뢰 실패 = 위약금+명성. 수첩에 적어 둔 일을 놓치면 명성 -2. 이야기에서 실패하면 명성 -1.
+   ⑥ 조합법 도감(가방 탭): 갈래 둘을 섞는 비전 조합 12가지. 맞게 섞으면 이름과 덤 효과가 붙는다. */
+const STG_MUL=[1,1.03,1.06,1.10,1.15];
+const stgPw=(i,v)=>Math.round(((1+v*.005)*STG_MUL[i]-1)*100);
+const stgPerk=i=>['','','기혈<br>+2%','첫 수<br>+25%','각성'][i]||'';
+function mainArt(){try{const r=run,L=Object.keys(r.arts||{}).filter(k=>ARTS[k]&&!artGone(k)&&['atk','ult'].includes(ARTS[k].t)&&artLv(k)>=2);if(!L.length)return null;
+  L.sort((a,b)=>(artLv(b)-artLv(a))||((r.focus===b?1:0)-(r.focus===a?1:0))||((r.arts[b]||0)-(r.arts[a]||0))||(a<b?-1:1));return L[0]}catch(_){return null}}
+const mainPct=k=>{const m=mainArt();return m&&m===k?artLv(k)*3:0};
+const WELL=[[16,18],[12,10],[8,5]];
+const wellPct=s=>{try{const v=run.stat[s]||0;for(const [n,p] of WELL)if(v>=n)return p}catch(_){}return 0};
+const wellNext=s=>{const v=run.stat[s]||0;return [8,12,16].find(n=>v<n)||null};
+const bodyN=()=>{try{return Math.min(10,Object.keys(run.arts||{}).filter(k=>ARTS[k]&&!artGone(k)&&artLv(k)>=3).length)}catch(_){return 0}};
+artBoost=(o=>function(k){let m=o.apply(this,arguments);try{const r=run,lv=artLv(k);m*=STG_MUL[clamp(lv-1,0,4)]*(1+mainPct(k)/100)*(1+wellPct(statOf(k))/100);
+  const d=r.duel;if(d&&!d.over&&lv>=4&&d.used&&d.used[k]===1&&['atk','ult'].includes(ARTS[k].t))m*=1.25}catch(_){}return m})(artBoost);
+pStats=(o=>function(){const p=o.apply(this,arguments);try{const b=bodyN();if(b)p.hp=Math.round(p.hp*(1+.02*b));if(run&&(run.hurt||0)>0)p.hp=Math.round(p.hp*.88)}catch(_){}return p})(pStats);
+function focusBox(){const r=run,m=mainArt(),b=bodyN();
+  const st=STATK.map(s=>{const p=wellPct(s),n=wellNext(s);return p||((r.stat[s]||0)>=6)?`<p class="${p?'on':''}"><b>${STATN[s][0]} ${r.stat[s]}</b> ${p?`${STAT_USE[s]} 위력 +${p}%`:''}${n?` <i>${p?'· ':''}다음 고지 ${n}</i>`:' <i>· 끝까지 올랐다</i>'}</p>`:''}).join('');
+  return `<div class="box fcbox"><div class="lbl">한 우물 · 하나를 깊이 팔수록</div>
+   <p class="${m?'on':''}"><b>주력 무공</b> ${m?`${ARTS[m].n} ${'★'.repeat(artLv(m))} · 위력 +${mainPct(m)}%`:'아직 없다'} <i>· 숙련이 가장 높은 공격 무공 하나. 단계마다 +3%</i></p>
+   <p class="${b?'on':''}"><b>몸에 뱄다</b> ${b?`대성 이상 ${b}개 · 기혈 +${b*2}%`:'대성(★3)부터'} <i>· 하나당 기혈 +2%</i></p>
+   ${st||'<p><b>특성 고지</b> <i>특성 하나가 8 · 12 · 16을 넘으면 그 갈래 위력 +5 · +10 · +18%</i></p>'}
+   <p class="sub" style="font-size:12.5px;color:var(--faint)">숙련 단계: 소성 +3% · 대성 +6% · 화후 +10%(첫 수 +25%) · 극의 +15%(각성)가 더 붙는다.</p></div>`}
+
+/* ── 의심 경고 ── */
+const SUS_T=[40,60,80,90];
+const SUS_MSG={40:['수상하다는 소문이 돈다','"저 사람은 앞일을 너무 잘 맞혀." 장터에서 그런 말이 나오기 시작했다.'],60:['누군가 뒤를 밟는다','골목을 돌 때마다 같은 발소리가 따라온다. 누가 나를 캐고 있다.'],
+ 80:['내 목에 값이 붙었다','자객이 돈을 받았다는 소문이다. 이대로면 오래 못 간다.'],90:['오늘 밤일지도 모른다','지붕 위에 그림자가 있었다. 한 번만 더 눈에 띄면 끝이다.']};
+let susAlert=0;
+function susDraw(){const r=run;if(!susAlert||!r)return;const M=SUS_MSG[susAlert],cls=susAlert>=80?'d2':susAlert>=60?'d1':'';
+  const h=`<div class="ask susask ${cls}"><div class="ask-in"><small class="sk">의심 ${r.sus} / 100</small><b>${M[0]}</b><p>${M[1]}</p><i class="susbar"><u style="width:${Math.min(100,r.sus)}%"></u></i>
+   <p class="how"><b>의심이 100이 되면 자객에게 죽는다. 이번 생이 거기서 끝난다.</b><br>오르는 때 — 앞일을 아는 티가 나는 선택을 할 때.<br>내리는 법 — 관아에서 창고 정리(-3) · 순찰(-1) · 세금 내기(-8, 20냥). 가면을 쓰면 -15.</p>
+   ${PL.office&&r.sta>=1&&!r.duel&&!r.ep&&['home','place','res'].includes(r.view)?B('susgo','','관아로 간다','의심을 낮추러','go'):''}${B('susok','','알았다','','ghost')}</div></div>`;try{app.insertAdjacentHTML('beforeend',h)}catch(_){}}
+function susCheck(){const r=run;if(!r||r.over||(typeof isHeuk==='function'&&isHeuk()))return;const T=SUS_T.filter(t=>r.sus>=t).pop()||0;if(T<(r.susW||0)){r.susW=T;return}
+  if(T>(r.susW||0)&&!r.duel&&!['scene','duel','ep','swar','spoils'].includes(r.view)&&!showTitle){r.susW=T;susAlert=T;try{sfx.warn()}catch(_){}try{save()}catch(_){}}}
+
+/* ── 지면 잃는 것 ── */
+endDuel=(o=>function(res){const r=run,d=r&&r.duel,c=d&&d.ctx||{},lv=d?d.f.lv:0,m0=r?r.money:0;let pen=null;
+  try{if(d&&!(c.type==='act'&&(c.id==='today'||c.id==='spar'))&&c.type!=='boss'){
+    if(res==='lose')pen={f:Math.min(r.fame,1+lv),hurt:5,more:['trial','raid'].includes(c.type)};
+    else if(res==='flee'&&c.type!=='enc')pen={f:Math.min(r.fame,1),flee:1}}}catch(_){}
+  if(pen&&!pen.flee&&r.swar&&c.type==='swar')pen.more=false;
+  if(pen){try{r.fame-=pen.f;if(pen.flee){r.lossNote=pen.f?`등을 보였다는 말이 돈다 · ${fameN()} -${pen.f}`:''}
+    else{let lost=0;if(pen.more&&c.type!=='ep'){lost=Math.min(r.money,Math.max(3,Math.round(r.money*.1)));r.money-=lost}
+      r.lossNote=`<b class="ngc">진 값</b> · ${pen.f?`${fameN()} -${pen.f} · `:''}${lost?`돈 -${lost}냥 · `:''}부상 닷새(기력 -1칸 · 대결 기혈 -12%)`;r.lossHurt=pen.hurt}}catch(_){}}
+  const x=o.apply(this,arguments);return x})(endDuel);
+const fameN=()=>typeof isHeuk==='function'&&isHeuk()?'악명':'명성';
+/* endDuel 안에서 부상이 4로 덮이므로, 결과 화면을 만들 때 닷새로 맞추고 한 줄을 붙인다 */
+done=(o=>function(){const A=Array.prototype.slice.call(arguments);while(A.length<6)A.push(undefined);try{const r=run;if(r&&r.lossHurt){r.hurt=Math.max(r.hurt||0,r.lossHurt);r.lossHurt=0}
+  if(r&&r.lossNote){if(r.begNote)r.begNote=r.begNote.replace(/\. 몸을 다쳐 사흘 동안 기력이 한 칸 적다/,'');A[5]=[r.lossNote,A[5]].filter(Boolean).join('<br>');r.lossNote=''}}catch(_){}return o.apply(this,A)})(done);
+/* 전투 의뢰 실패 · 문파전 패배 */
+cqEnd=(o=>function(res,c){try{const r=run,q=((r.cq&&r.cq.list)||[]).find(x=>x.id===c.id);if(q&&res!=='win'){const fee=Math.min(r.money,Math.max(8,Math.round(cqPay(q)*.4))),f=Math.min(r.fame,q.tier+1);r.money-=fee;r.fame-=f;if(q.from)rpAdd(q.from,-1);
+  r.lossNote=[r.lossNote,`<b class="ngc">의뢰 실패</b> · 위약금 -${fee}냥 · ${fameN()} -${f}${q.from?` · ${SECTS[q.from].n}의 믿음이 줄었다`:''}`].filter(Boolean).join('<br>')}}catch(_){}return o.apply(this,arguments)})(cqEnd);
+swFinish=(o=>function(){try{const r=run,W=r.swar;if(W&&W.side){const aWin=W.ib>=3,mine=(W.side==='a')===aWin;if(!mine){const f=Math.min(r.fame,3);r.fame-=f;r.lossNote=[r.lossNote,`<b class="ngc">진 편에 섰다</b> · ${fameN()} -${f}`].filter(Boolean).join('<br>')}}}catch(_){}return o.apply(this,arguments)})(swFinish);
+/* 이야기에서 실패 */
+epChoose=(o=>function(i){const r=run,ep=r&&r.ep,bi=ep?ep.bi:-1;const x=o.apply(this,arguments);try{const e2=run&&run.ep;if(e2&&e2===ep&&e2.chosen&&e2.bi===bi){const bt=EPS[e2.k].beats[bi],op=bt&&bt.o&&bt.o[+i];if(op&&op.need&&!op.duel&&e2.ok===false&&!e2['pn'+bi]){e2['pn'+bi]=1;if(r.fame>0){r.fame-=1;e2.gain.push(`실패의 값 · ${fameN()} -1`)}}}}catch(_){}return x})(epChoose);
+/* 수첩에 적어 둔 일을 놓쳤다 */
+monthEnd=(o=>function(){const add=[];try{const r=run;let n=0;(r.sched||[]).forEach(x=>{if(n>=2||x.done||x.missP||!known(x.id)||r.month<=x.m+1)return;x.missP=1;if(r.month-x.m>3)return;const f=Math.min(r.fame,2);if(!f)return;r.fame-=f;n++;add.push(`놓쳤다 · 수첩에 적어 둔 「${ALL[x.id].t}」 — ${fameN()} -${f}`)})}catch(_){}
+  const x=o.apply(this,arguments);try{const r=run;if(add.length&&r&&r.view==='monthend'){r.monthLog=(r.monthLog||[]).concat(add);save();render()}}catch(_){}return x})(monthEnd);
+
+/* ── 조합법 도감 ── */
+const COMBO={
+ 'step+sword':{n:'신검합일',d:'검과 발이 하나가 된다',pw:10,mp:-1,fx:'위력 +10 · 기운 -1'},
+ 'blade+fist':{n:'패도',d:'칼등으로 치고 주먹으로 잇는다',pw:15,ef:{stun:.2},fx:'위력 +15 · 휘청'},
+ 'fire+ice':{n:'음양 조화',d:'찬 기운과 뜨거운 기운을 한 손에 쥔다',pw:20,ef:{drain:.15},fx:'위력 +20 · 흡수'},
+ 'ice+sword':{n:'빙백검',d:'칼날에 서리가 선다',pw:8,ef:{stun:.18},fx:'위력 +8 · 휘청(얼어붙음)'},
+ 'blade+fire':{n:'염도',d:'달군 칼이 살을 지진다',pw:8,ef:{bleed:6},fx:'위력 +8 · 출혈'},
+ 'fist+poison':{n:'독수',d:'손바닥에 독을 실어 친다',pw:6,ef:{poison:7},fx:'위력 +6 · 중독'},
+ 'ice+poison':{n:'한독',d:'언 살 속으로 독이 스민다',ef:{poison:6,stun:.12},fx:'중독 · 휘청'},
+ 'fist+guard':{n:'금강권',d:'막는 팔이 그대로 때린다',pw:12,guard:.08,fx:'위력 +12 (막기면 막기 +8%)'},
+ 'mind+sword':{n:'심검',d:'마음이 먼저 벤다',pw:5,ef:{pierce:1},fx:'위력 +5 · 방어 무시'},
+ 'poison+step':{n:'암향',d:'스치고 지나간 자리에 독이 남는다',mp:-2,ef:{poison:5},dodge:.06,fx:'기운 -2 · 중독 (피하기면 +6%)'},
+ 'guard+mind':{n:'철포삼',d:'숨을 가라앉혀 몸을 쇠로 만든다',guard:.1,heal:.05,fx:'막기 +10% (회복이면 +5%)'},
+ 'fire+mind':{n:'순양공',d:'뜨거운 기운으로 몸을 데운다',pw:8,heal:.1,fx:'위력 +8 (회복이면 +10%)'}};
+const comboKey=(a,b)=>{try{const x=catOf(a),y=catOf(b);return [x,y].sort().join('+')}catch(_){return ''}};
+const FUSE_RULE=[['공격 + 공격','더 센 공격','센 쪽 위력 ×1.1에 약한 쪽의 15%를 더한다'],['공격 + 막기','무거운 공격','위력 +12'],['공격 + 보법','가벼운 공격','기운이 2 덜 든다'],['공격 + 심법','흡수 공격','때린 만큼 몸이 낫는다'],
+ ['막기 + 막기','더 단단한 막기','막기 +10%'],['막기 + 보법','막으며 피하기','막기에 피하기 20%가 붙는다'],['보법 + 보법','더 잘 피하기','피하기 +10%'],['심법 + 심법','회복 기술','기운을 돌려 몸을 고친다'],['승부수 + 무엇이든','새 승부수','승부수의 위력을 잇는다']];
+fusePlan=(o=>function(a,b){const P=o.apply(this,arguments);try{if(!P)return P;const key=comboKey(a,b),C=COMBO[key];if(!C)return P;const D=P.def,atk=['atk','ult'].includes(D.t);P.combo=key;D.combo=key;
+  if(atk){if(C.pw)D.pw+=C.pw;if(C.ef)for(const q in C.ef)D.ef[q]=Math.max(D.ef[q]||0,C.ef[q])}else if(D.t==='def'&&C.guard)D.ef.guard=Math.min(.9,(D.ef.guard||.5)+C.guard);else if(D.t==='step'&&C.dodge)D.ef.dodge=Math.min(.9,(D.ef.dodge||.4)+C.dodge);else if(D.t==='heal'&&C.heal)D.ef.heal=(D.ef.heal||.25)+C.heal;
+  if(C.mp)D.mp=Math.max(1,D.mp+C.mp);D.n=C.n+' · '+D.n;D.d=D.d+` 비전 조합 「${C.n}」 — ${C.d}.`}catch(_){}return P})(fusePlan);
+fuseDo=(o=>function(){let key='',rk='',nm='';try{if(fuseSel.length===2){const P=fusePlan(fuseSel[0],fuseSel[1]);if(P&&!knowArt(P.id)){key=P.combo||'';nm=P.def.n;const T=[ARTS[fuseSel[0]].t,ARTS[fuseSel[1]].t].sort().join('+');rk=T;var pid=P.id}}}catch(_){}
+  const x=o.apply(this,arguments);try{if(pid&&knowArt(pid)){meta.codex.fuse=meta.codex.fuse||{};meta.codex.fuse[rk]=1;if(key){meta.codex.combo=meta.codex.combo||{};const nw=!meta.codex.combo[key];meta.codex.combo[key]=1;if(nw&&run)run.toast=(run.toast?run.toast+' ':'')+`비전 조합 「${COMBO[key].n}」을 찾았다! 도감에 적었다.`}save();render()}}catch(_){}return x})(fuseDo);
+function comboBox(){const K=meta.codex.combo||{},ks=Object.keys(COMBO),got=ks.filter(k=>K[k]).length,cn=c=>(CATM[c]||{n:c}).n;
+  return `<div class="box cmbbox"><div class="lbl">조합법 도감 · 비전 ${got}/${ks.length}</div>
+   <p class="sub">무공 탭 맨 아래 「무공 합성」에서 익힌 무공 둘을 섞는다. 아래 갈래끼리 섞으면 이름과 덤 효과가 붙는다. 찾은 조합은 다음 생에도 남는다.</p>
+   <div class="cmbrows">${ks.map(k=>{const [x,y]=k.split('+'),C=COMBO[k],on=K[k];return `<p class="${on?'on':''}"><span>${cn(x)} + ${on?cn(y):'???'}</span><b>${on?C.n:'???'}</b><small>${on?`${C.d} · ${C.fx}`:`${cn(x)}에 무언가를 섞는다`}</small></p>`}).join('')}</div>
+   <details class="fold cmbrule"><summary class="lbl">섞는 법칙 · 눌러서 보기</summary>${FUSE_RULE.map(r=>`<p><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></p>`).join('')}<p class="sub" style="font-size:12.5px;color:var(--faint)">두 무공의 특수 효과(휘청·출혈·중독·흡수)는 모두 이어받는다. 섞은 두 무공은 사라진다. 일류부터, 경지마다 하나씩.</p></details></div>`}
+tabView=(o=>function(){const h=o.apply(this,arguments);try{if(tab==='bag'&&run&&typeof h==='string')return h+comboBox()}catch(_){}return h})(tabView);
+
+/* ── 화면 ── */
+askGate=(o=>function(a,v){if(a==='susok'){susAlert=0;holdY=1;render();return true}if(a==='susgo'){susAlert=0;try{tab=null;goPlace('office')}catch(_){render()}return true}return o.apply(this,arguments)})(askGate);
+render=(o=>function(){try{susCheck()}catch(_){}const x=o.apply(this,arguments);try{const r=run;if(r&&!r.over&&!showTitle){
+  const sp=app.querySelector('.pill.sus');if(sp&&r.sus>=60){sp.classList.add(r.sus>=80?'d2':'d1');if(r.sus>=80&&!sp.querySelector('em'))sp.insertAdjacentHTML('beforeend','<em>위험</em>')}
+  if((r.hurt||0)>0){const ps=app.querySelector('.hud .pills');if(ps&&!ps.querySelector('.hurtp'))ps.insertAdjacentHTML('beforeend',`<span class="pill hurtp">부상 <b>${r.hurt}</b>일</span>`)}
+  if(r.view==='home'&&!tab&&r.sus>=60&&!(typeof isHeuk==='function'&&isHeuk())){const m=app.querySelector('main');if(m&&!m.querySelector('.susband'))m.insertAdjacentHTML('afterbegin',`<div class="susband ${r.sus>=80?'d2':''}"><b>의심 ${r.sus} / 100</b><span>${r.sus>=90?'한 번만 더 눈에 띄면 자객이 온다.':r.sus>=80?'내 목에 값이 붙었다. 100이 되면 죽는다.':'누가 뒤를 밟는다. 100이 되면 자객이 온다.'} 관아 일·세금으로 낮출 수 있다.</span>${r.sta>=1?B('susgo','','관아로','','go'):''}</div>`)}
+  if(tab==='arts'&&!artSel){const sb=app.querySelector('.brbox')||app.querySelector('.statbox');if(sb&&!app.querySelector('.fcbox'))sb.insertAdjacentHTML('beforebegin',focusBox());const m=mainArt();if(m){const c=app.querySelector(`.mt[data-v="${m}"]`);if(c&&!c.querySelector('.mainb')){c.classList.add('mainart');c.insertAdjacentHTML('beforeend','<em class="mainb">주력</em>')}}}
+  if(tab==='arts'&&artSel){const k=artSel,ai=app.querySelector('.ainfo')||app.querySelector('main');const p=mainPct(k),w=wellPct(statOf(k));if(ai&&!app.querySelector('.fcline')&&knowArt(k)&&(p||w||artLv(k)>=3)){const mt=app.querySelector('.mtable');if(mt)mt.insertAdjacentHTML('afterend',`<p class="fcline">${[p?`<b>주력 무공</b> 위력 +${p}%`:'',w?`<b>특성 고지</b> ${STATN[statOf(k)][0]} ${run.stat[statOf(k)]} · 위력 +${w}%`:'',artLv(k)>=3?'<b>몸에 뱄다</b> 기혈 +2%':'',artLv(k)>=4&&['atk','ult'].includes(ARTS[k].t)?'<b>기선</b> 싸움에서 첫 수 위력 +25%':''].filter(Boolean).join(' · ')}</p>`)}}
+  susDraw()}}catch(_){}return x})(render);
+(function(){try{const s=document.createElement('style');s.textContent=`
+.fcbox p{margin:5px 0;font-size:13.5px;line-height:1.45;color:var(--dim)}.fcbox p b{color:var(--fg);margin-right:4px}.fcbox p.on{color:var(--gold)}.fcbox p.on b{color:var(--gold)}.fcbox p i{font-style:normal;color:var(--faint);font-size:12px}
+.mt.mainart{position:relative;border-radius:14px;box-shadow:0 0 0 2px rgba(232,180,86,.7),0 0 14px rgba(232,180,86,.35)}.mt .mainb{position:absolute;left:5px;bottom:34px;z-index:2;font-style:normal;font-size:10.5px;font-weight:700;color:#1a1410;background:var(--gold);border-radius:6px;padding:1px 5px}
+.mtable small.pk{color:var(--gold);margin-top:3px;font-size:10.5px;line-height:1.25}
+.fcline{margin:8px 0 0;font-size:13px;color:var(--gold);line-height:1.5}.fcline b{color:var(--fg)}
+.susask .ask-in{border-color:rgba(240,124,99,.6)}.susask .sk{display:block;color:var(--danger);font-weight:700;font-size:13px;margin-bottom:4px}.susask.d2 .ask-in{box-shadow:0 0 0 2px rgba(240,90,70,.55),0 0 40px rgba(240,60,40,.35)}
+.susask .how{font-size:13.5px;line-height:1.6;color:var(--dim);text-align:left;margin-top:10px}.susask .how b{color:#ff9a8a}
+.susbar{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 2px}.susbar u{display:block;height:100%;background:linear-gradient(90deg,#e8b456,#f07c63 60%,#ff3b2b);border-radius:99px}
+.pill.sus.d1{animation:susp 1.6s ease-in-out infinite}.pill.sus.d2{animation:susp .8s ease-in-out infinite;background:rgba(240,70,50,.22)}.pill.sus em{font-style:normal;font-weight:700;color:#ff6b57;margin-left:3px}
+@keyframes susp{0%,100%{box-shadow:0 0 0 0 rgba(240,90,70,0)}50%{box-shadow:0 0 0 4px rgba(240,90,70,.35)}}
+.pill.hurtp{border-color:rgba(240,124,99,.5);color:#ffb39a}.pill.hurtp b{color:#ff8a7a}
+.susband{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(240,124,99,.55);background:linear-gradient(180deg,rgba(90,28,20,.55),rgba(40,16,12,.6))}
+.susband b{flex:none;color:#ff8a7a;font-size:14px}.susband span{flex:1;min-width:0;font-size:12.5px;line-height:1.4;color:#f0d2c8}.susband button{flex:none;width:auto!important;min-width:0;margin:0!important;padding:7px 12px!important;font-size:13px}
+.susband.d2{animation:susp .9s ease-in-out infinite}
+.cmbrows p,.cmbrule p{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:0;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.cmbrows p span,.cmbrule p span{color:var(--dim)}.cmbrows p b,.cmbrule p b{color:var(--faint);text-align:right}.cmbrows p.on b{color:var(--gold)}.cmbrule p b{color:var(--fg)}
+.cmbrows p small,.cmbrule p small{grid-column:1/-1;color:var(--faint);font-size:12px;line-height:1.4}.cmbrows p.on small{color:var(--dim)}.cmbrule{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.pill.sus.d1,.pill.sus.d2,.susband.d2{animation:none}}
 `;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
