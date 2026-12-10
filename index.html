@@ -374,6 +374,19 @@ body{background:transparent}
 .hud{background:transparent}
 body::before{background:rgba(15,13,11,.92)}
 
+/* 12/10 전투 생각하기: 기세 · 약점 · 수 읽기 · 고수 순서 */
+.mobar{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;color:var(--dim)}.mobar .f{margin-left:auto}
+.pips{display:inline-flex;gap:4px;font-style:normal}.pips u{width:16px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.pips.me u.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px rgba(232,180,86,.6)}.pips.foe u.on{background:var(--danger);border-color:var(--danger);box-shadow:0 0 8px rgba(240,124,99,.6)}
+.foeinfo{margin:8px 0;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:13.5px;color:var(--dim);line-height:1.5}.foeinfo b{color:var(--fg)}.foeinfo small{display:block;font-size:12px;color:var(--faint)}
+em.wk{font-style:normal;color:var(--gold);font-weight:700}.sk b em.wk,.sk b em.rs{font-size:11px;font-style:normal;margin-left:6px;padding:1px 6px;border-radius:999px;vertical-align:2px}
+.sk b em.wk{background:rgba(232,180,86,.2);color:var(--gold)}.sk b em.rs{background:rgba(255,255,255,.08);color:var(--faint);font-weight:400}
+.rdguide{margin:6px 0 8px;font-size:12px;color:var(--faint);line-height:1.5}
+.pathist{margin:0 0 8px;padding:7px 12px;border-radius:10px;border:1px dashed var(--line);font-size:13px;color:var(--dim)}.pathist small{display:block;font-size:11.5px;color:var(--faint)}
+.pathist.m{border-style:solid;border-color:rgba(232,180,86,.5)}.pathist.m b{color:var(--gold);margin-right:6px}.pathist u{text-decoration:none;color:#1a1208;background:var(--gold);padding:0 6px;border-radius:6px;font-weight:700}
+.story .moup{color:var(--gold)}.story .modn{color:var(--danger)}.story .mo0{color:var(--faint)}
+.fcrows p{display:flex;flex-direction:column;gap:2px;margin:0;padding:8px 0;border-bottom:1px solid var(--line)}.fcrows p:last-child{border-bottom:0}.fcrows span{font-size:13px;color:var(--dim)}
+
 /* 브라우저가 그리는 것도 우리 색으로 */
 ::selection{background:rgba(204,68,49,.55);color:#fff8ee}
 html{scrollbar-color:#4a3d30 transparent;scrollbar-width:thin;caret-color:var(--gold);-webkit-tap-highlight-color:transparent}
@@ -1615,7 +1628,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/10 13:01';
+const BUILD='12/10 22:28';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5587,6 +5600,103 @@ askGate=(o=>function(a,v){
   if(a==='svno'){svPend=null;svMsg='';holdY=1;render();return true}
   if(a==='svdo'){if(!svPend)return true;try{localStorage.setItem(KEY,svPend.p.main);if(svPend.p.slots)localStorage.setItem(SLOTKEY,svPend.p.slots);save=function(){};location.reload()}catch(_){svMsg='저장하지 못했다. 브라우저 저장 공간을 확인한다.';svPend=null;render()}return true}
   return o.apply(this,arguments)})(askGate);
+
+/* ═════════ 12/10 전투를 생각하면서: 기세 · 상대 약점 · 수 읽기 · 고수의 순서 ═════════
+   ① 기세: 놈의 수를 맞게 받으면 내 기세 +1(최대 3), 잘못 받으면 놈의 기세 +1.
+      내 기세 3 → 결정타(기운 없이, 가장 센 초식의 1.8배 + 휘청). 놈의 기세 3 → 다음 수는 반드시 필살기. 놈의 기세 한 칸마다 놈 공격 +15%.
+   ② 상대 갈래마다 약점(1.5배)·잘 안 듣는 것(0.7배)·버릇. 처음엔 모른다. 맞혀 보면 도감(meta.codex.weak)에 적힌다.
+   ③ 정답 표시 줄이기: "막는 게 좋겠다"·초록 단추를 빼고 놈의 몸짓만 보여 준다. 처음 세 판·경지가 두 단계 위·대협 이상·겁먹은 상대면 다시 보인다.
+   ④ 고수(이야기 상대·보스·시험 대결·얼굴 있는 사람)는 정해진 순서로 친다. 한 바퀴 지켜보면 순서가 보인다. */
+const TT={
+ street:{n:'왈패·건달',weak:'stun',res:'poison',w:{quick:1.5,feint:1.3},tend:'잔재주가 많다. 찌르기와 속임수를 자주 쓴다'},
+ bandit:{n:'산적',weak:'bleed',res:'fist',w:{heavy:1.8},tend:'힘으로 밀어붙인다. 내리찍기를 자주 쓴다'},
+ inn:{n:'객잔 싸움꾼',weak:'fist',res:'sword',w:{feint:1.8},tend:'손에 잡히는 대로 던진다. 속임수가 많다'},
+ river:{n:'수적',weak:'ice',res:'fire',w:{quick:1.6},tend:'물 위에서 단련돼 날쌔다. 찌르기가 많다'},
+ beast:{n:'짐승',weak:'fire',res:'stun',w:{heavy:1.5,charge:1.5,feint:0},tend:'속임수는 모른다. 덮치기와 돌진을 한다'},
+ shadow:{n:'자객',weak:'poison',res:'blade',w:{quick:1.5,feint:1.6,heavy:.5},tend:'그림자처럼 빠르다. 찌르기와 속임수를 섞는다'},
+ duel:{n:'무인',weak:'pierce',res:'stun',w:{open:.5},tend:'빈틈을 잘 안 보인다. 수가 고르다'},
+ demon:{n:'마교',weak:'sword',res:'poison',w:{charge:1.6},tend:'사악한 기운을 모아 필살기를 자주 쓴다'}};
+const TOKN={stun:'휘청 초식',bleed:'출혈 초식',pierce:'방어 무시 초식',poison:'독·암기',sword:'검법',blade:'도법',fist:'권장',ice:'빙공',fire:'화공'};
+const INAME={heavy:'내리찍기',quick:'찌르기',charge:'필살기',feint:'속임수',open:'빈틈'};
+const IANS={heavy:'막기',quick:'피하기',charge:'막기나 피하기',feint:'맞받아치기',open:'맞받아치기'};
+function ttOf(d){if(d.tt)return d.tt;let t='duel';try{if(d.boss)t='demon';else{const F=FOES[d.key]||{};if(F.demon)t='demon';else if(F.beast)t='beast';else{let a='';try{a=fightArt(d.key)}catch(_){}if(!a||a==='fight')try{a=fightArt(d.f.n)}catch(_){}
+  a=String(a||'');if(a==='demon')t='demon';else{a=a.replace('fight_','');if(TT[a])t=a}}}}catch(_){}d.tt=t;return t}
+const tokHit=(k,tok)=>{const a=ARTS[k];if(!a||!tok)return false;const e=a.ef||{};if(tok==='stun'||tok==='bleed'||tok==='pierce')return !!e[tok];if(tok==='poison')return !!e.poison||catOf(k)==='poison';return catOf(k)===tok};
+const wkBook=t=>{const c=meta.codex;c.weak=c.weak||{};return c.weak[t]=c.weak[t]||{}};
+const wkSee=(t,w)=>{try{if(honorLv()>=3)return true}catch(_){}return !!wkBook(t)[w]};
+function hintOn(d){try{const r=run;return (meta.duelN||0)<=3||r.gy-d.f.lv>=2||honorLv()>=4||!!d.f.fear||(r.who==='gb'&&r.wspOn)}catch(_){return true}}
+function isMaster(d){if(d.boss)return true;const t=(d.ctx||{}).type;if(['ep','boss','raid','trial'].includes(t))return true;try{if(spkImg(d.f.n)||spkImg(foeShort(d.f.n)))return true}catch(_){}return false}
+function makePat(d){const f=d.f,T=TT[ttOf(d)]||{},w=T.w||{};let h=7;for(const ch of String(f.n))h=(h*31+ch.charCodeAt(0))>>>0;const R=()=>{h=(h*1103515245+12345)>>>0;return (h>>>8)/16777216};
+  const pool=['heavy','quick','feint'].filter(k=>(w[k]==null?1:w[k])>0),pk=()=>{const tot=pool.reduce((a,k)=>a+(w[k]||1),0);let x=R()*tot;for(const k of pool){if((x-=(w[k]||1))<0)return k}return pool[0]};
+  const n=2+Math.min(2,Math.floor((f.lv||0)/2)),P=[];for(let i=0;i<n;i++){let k=pk();for(let j=0;j<6&&i&&k===P[i-1];j++)k=pk();P.push(k)}if(pool.length>1&&P.every(q=>q===P[0]))P[1]=pool.find(q=>q!==P[0]);if((f.lv||0)>=1||d.boss)P.push('charge');P.push('open');return P}
+/* 놈의 수 고르기: 놈의 기세 3 → 필살기 · 고수 → 순서대로 · 나머지 → 갈래 버릇대로 */
+pickIntent=(o=>function(d){try{const f=d.f;
+  if((d.fmo||0)>=3){d.fmo=0;d.forced=1;return 'charge'}d.forced=0;
+  if(isMaster(d)){if(!d.pat)d.pat=makePat(d);const i=d.pi||0;d.pi=i+1;return d.pat[i%d.pat.length]}
+  const w=(TT[ttOf(d)]||{}).w||{},L=[['heavy',30],['quick',30],['feint',f.lv>=1?14:6],['charge',f.lv>=1?(d.boss?18:12):0],['open',f.fear?20:7]].map(([k,v])=>[k,v*(w[k]==null?1:w[k])]);
+  let t=L.reduce((a,x)=>a+x[1],0)*rnd();for(const [k,v] of L){if((t-=v)<0)return k}}catch(_){}return o.apply(this,arguments)})(pickIntent);
+/* 놈의 차례 글: 힌트가 꺼져 있으면 '— 내리찍으려 한다'를 떼고 몸짓만 */
+foeTurnSetup=(o=>function(d,L){const dc=d.dcat,x=o.apply(this,arguments);try{if(d.phase==='def'&&d.intent){const i=L.length-1;
+  if(d.forced)L.splice(i,0,'<b class="modn">놈의 기세가 가득 찼다. 모아 둔 힘이 한꺼번에 몰려온다!</b>');
+  const j=L.length-1;d.tell=String(L[j]).replace(/^<b class="intent">[^<]*<\/b>\s*/,'').replace(/ — <b style="color:#ff9a7a">[^<]*<\/b>$/,'');
+  if(!hintOn(d)){L[j]=String(L[j]).replace(/ — <b style="color:#ff9a7a">[^<]*<\/b>$/,'');d.dcat=dc||'guard'}}}catch(_){}return x})(foeTurnSetup);
+/* 받은 수 채점: 1 맞게 · 0 그럭저럭 · -1 잘못 */
+function readGrade(it,k){const t=k==='counter'?'counter':k==='endure'?'endure':ARTS[k]?ARTS[k].t:'';
+  if(it==='heavy')return t==='def'?1:t==='counter'?-1:0;if(it==='quick')return t==='step'?1:t==='counter'?-1:0;
+  if(it==='charge')return t==='def'||t==='step'?1:-1;if(it==='feint')return t==='counter'?1:t==='def'||t==='step'?-1:0;if(it==='open')return t==='counter'?1:0;return 0}
+const moPips=(n,c)=>`<i class="pips ${c}">${[0,1,2].map(i=>`<u class="${i<(n||0)?'on':''}"></u>`).join('')}</i>`;
+duelAct=(o=>function(k,quiet){const r=run,d=r&&r.duel;if(!d||d.over||d.f.beg)return o.apply(this,arguments);
+  const ph=d.phase||'atk',it=d.intent,f=d.f,sl=d.story.length,t=ttOf(d),T=TT[t],show=hintOn(d);
+  /* 결정타 */
+  if(k==='kiai'){if(ph!=='atk'||(d.mo||0)<3)return;const p=Object.keys(r.arts).filter(q=>['atk','ult'].includes(ARTS[q].t)&&r.gy>=ARTS[q].rq).sort((a,b)=>ARTS[b].pw-ARTS[a].pw)[0];
+    const pw=p?ARTS[p].pw*(1+(r.arts[p]||0)*.005):85;d.mo=0;d.h0=[f.hp,d.me.hp];d.bonus=pwMul(pw)/pwMul(85)*1.8;f.stun=1;const x=o.call(this,'basic',true);const d2=run.duel;
+    try{const b=d2.story[d2.story.length-1];if(b&&b.lines.length)b.lines[0]=String(b.lines[0]).replace(/^[^.]*\./,'<b class="crit">쌓아 둔 기세를 한 칼에 실었다. 결정타!</b>');d2.cast={hz:'',n:'결정타',c:'#ffcf70',st:'기세',ult:1}}catch(_){}
+    if(!quiet){save();render()}return x}
+  let b0=null,wk=0,used0=d.used[k]||0;
+  if(ph==='atk'&&ARTS[k]&&['atk','ult'].includes(ARTS[k].t)&&T){wk=tokHit(k,T.weak)?1:tokHit(k,T.res)?-1:0;if(wk){b0=d.bonus;d.bonus=(d.bonus||1)*(wk>0?1.5:.7)}}
+  let a0=null;if(ph==='def'&&d.fmo){a0=f.atk;f.atk=Math.round(f.atk*(1+.15*d.fmo))}
+  let x;try{x=o.apply(this,arguments)}finally{if(a0!=null)f.atk=a0}
+  const d2=run.duel;if(!d2||d2!==d)return x;
+  if(d.story.length===sl){if(b0!==null)d.bonus=b0;return x}
+  try{const blk=d.story[d.story.length-1],Ls=blk.lines,ins=(s,at)=>{Ls.splice(at==null?Ls.length:at,0,s)},beforeTail=()=>{let i=Ls.length;while(i>0&&/class="intent/.test(Ls[i-1]))i--;return i};
+    if(ph==='atk'&&wk&&!b0&&Ls.length)Ls[0]=String(Ls[0]).replace('<b class="crit">반격!</b> ','');
+    if(ph==='atk'&&wk&&(d.used[k]||0)>used0){const WB=wkBook(t),sn=TT[t].n;
+      if(wk>0){const nw=!WB.w;WB.w=1;d.mo=Math.min(3,(d.mo||0)+1);ins(nw?`<b class="moup">약점을 찾았다!</b> ${jo(sn,'은','는')} ${TOKN[T.weak]}에 약하다. 기세 ${d.mo}/3`:`<b class="moup">약점을 찔렀다.</b> 기세 ${d.mo}/3`,1)}
+      else{const nw=!WB.r;WB.r=1;ins(nw?`<i class="inner"><u>속마음</u>${sn}에겐 ${jo(TOKN[T.res],'이','가')} 잘 안 듣는다.</i>`:'<i class="inner"><u>속마음</u>잘 안 듣는 수다.</i>',1)}}
+    if(ph==='def'&&it){(d.hist=d.hist||[]).push(it);const g=readGrade(it,k);let s=show?'':`놈의 수는 <b>${INAME[it]}</b>${it==='open'?'이었':'였'}다. `;
+      if(g>0){d.mo=Math.min(3,(d.mo||0)+1);if(d.fmo)d.fmo--;s+=`<b class="moup">수를 읽었다. 기세 ${d.mo}/3</b>`}
+      else if(g<0){if(d.mo)d.mo--;d.fmo=Math.min(3,(d.fmo||0)+1);s+=`<b class="modn">잘못 읽었다. ${IANS[it]}였어야 했다. 놈의 기세 ${d.fmo}/3</b>`}
+      else if(!show)s+=`<span class="mo0">${IANS[it]}였다면 더 좋았다.</span>`;
+      if(s)ins(s,d.over?Math.max(0,Ls.length-1):beforeTail());if(d.mo>=3&&!d.over)ins('<b class="crit">기세가 가득 찼다. 결정타를 날릴 수 있다!</b>',beforeTail())}
+  }catch(_){}
+  if(!quiet){save();render()}return x})(duelAct);
+/* 자동: 기세가 차면 결정타, 수가 안 보이면 가끔 잘못 받는다 */
+autoPick=(o=>function(){const d=run.duel;try{if(d&&d.phase!=='def'&&!d.f.beg&&!d.f.run&&(d.mo||0)>=3)return 'kiai'}catch(_){}let k=o.apply(this,arguments);
+  try{if(d&&d.phase==='def'&&!hintOn(d)&&rnd()<.35)k=pick(['endure','counter'])}catch(_){}return k})(autoPick);
+startDuel=(o=>function(){const x=o.apply(this,arguments);try{if(run.duel){meta.duelN=(meta.duelN||0)+1;run.duel.mo=0;run.duel.fmo=0;save()}}catch(_){}return x})(startDuel);
+endDuel=(o=>function(res){try{const d=run.duel;if(d&&d.f){wkBook(ttOf(d)).t=1}}catch(_){}return o.apply(this,arguments)})(endDuel);
+/* 초식 단추에 약점 표시 */
+skBtn=(o=>function(k){let h=o.apply(this,arguments);try{const d=run.duel;if(d&&d.phase!=='def'){const t=ttOf(d),T=TT[t];
+  if(tokHit(k,T.weak)&&wkSee(t,'w'))h=(/class="sk [^"]*cool/.test(h)?h:h.replace('class="sk ','class="sk good ')).replace('</b>','<em class="wk">약점</em></b>');
+  else if(tokHit(k,T.res)&&wkSee(t,'r'))h=h.replace('</b>','<em class="rs">덜 듣는다</em></b>')}}catch(_){}return h})(skBtn);
+/* 화면 */
+duelView=(o=>function(){const R=o.apply(this,arguments);try{const d=run.duel;if(!Array.isArray(R)||!d||d.over||d.f.beg)return R;const t=ttOf(d),T=TT[t],sn=foeShort(d.f.n),show=hintOn(d);
+  const bar=`<div class="mobar"><span>내 기세</span>${moPips(d.mo,'me')}<span class="f">놈의 기세</span>${moPips(d.fmo,'foe')}</div>`;
+  if(d.phase==='def'){let f=R[1];
+    if(!show){f=f.replace(/<div class="intentbox">[\s\S]*?<\/small><\/div><\/div>/,`<div class="intentbox"><i></i><div><b>${sn}의 차례 — 어떻게 받을까?</b><small>${d.tell||''}</small></div></div><p class="rdguide">내리찍기는 막고 · 찌르기는 피하고 · 속임수와 빈틈은 맞받아치고 · 필살기는 꼭 막거나 피한다</p>`)
+      .replace(/class="sk (def|step) good /g,'class="sk $1 ').replace(/(data-v="counter" class=")go(")/,'$1$2').replace(/(data-v="counter"[^>]*>[\s\S]*?<small>)[^<]*/,'$1맞히면 크게 들어가고, 틀리면 크게 맞는다')}
+    const H=(d.hist||[]).slice(-4);let ph='';
+    if(d.pat&&(d.pi||0)>d.pat.length&&!d.forced){const cur=(d.pi-1)%d.pat.length;ph=`<div class="pathist m"><b>놈의 순서를 읽었다</b> ${d.pat.map((q,i)=>i===cur?`<u>${INAME[q]}</u>`:INAME[q]).join(' → ')}</div>`}
+    else if(H.length)ph=`<div class="pathist">놈의 지난 수 · ${H.map(q=>INAME[q]).join(' → ')} → ?${d.pat?'<small>고수는 같은 순서를 되풀이한다. 한 바퀴 지켜보면 순서가 보인다</small>':''}</div>`;
+    else if(d.pat)ph='<div class="pathist"><small>고수는 같은 순서를 되풀이한다. 한 바퀴 지켜보면 순서가 보인다</small></div>';
+    R[1]=f.replace('<div class="intentbox">',bar+ph+'<div class="intentbox">');if(R[1]===f)R[1]=bar+ph+f}
+  else{const wS=wkSee(t,'w'),rS=wkSee(t,'r'),tS=wkSee(t,'t');
+    const info=`<div class="foeinfo"><b>${T.n}</b> · 약점 ${wS?`<em class="wk">${TOKN[T.weak]}</em>`:'?'} · 잘 안 듣는 것 ${rS?TOKN[T.res]:'?'}${tS?`<small>${T.tend}</small>`:(!wS?'<small>여러 초식으로 쳐 보면 약점이 드러난다</small>':'')}</div>`;
+    const kiai=(d.mo||0)>=3&&!d.f.run?B('dk','kiai','결정타 — 기세를 터뜨린다','기운이 안 든다 · 가장 센 초식의 두 배 가까이 · 놈이 휘청인다','go'):'';
+    R[1]=String(R[1]).replace(/(<div class="intentbox me">[\s\S]*?<\/small><\/div><\/div>)/,`$1${info}${kiai}`);if(R[1].indexOf('class="foeinfo"')<0)R[1]=info+kiai+R[1];R[1]=R[1].replace('<div class="intentbox me">',bar+'<div class="intentbox me">');if(R[1].indexOf('class="mobar"')<0)R[1]=bar+R[1]}}catch(_){}return R})(duelView);
+/* 수첩 탭: 상대 도감 */
+render=(o=>function(){const x=o.apply(this,arguments);try{if(typeof tab!=='undefined'&&tab==='note'&&run&&!app.querySelector('.foecodex')){const m=app.querySelector('main');if(m){const W=meta.codex.weak||{},ks=Object.keys(TT);
+  m.insertAdjacentHTML('beforeend',`<details class="box fold foecodex"><summary class="lbl">상대 도감 ${ks.filter(k=>W[k]&&(W[k].w||W[k].t)).length}/${ks.length} · 눌러서 보기</summary><div class="fcrows">${ks.map(k=>{const w=W[k]||{},T=TT[k];return `<p><b>${w.t||w.w?T.n:'???'}</b><span>약점 ${w.w?TOKN[T.weak]:'?'} · 잘 안 듣는 것 ${w.r?TOKN[T.res]:'?'}${w.t?` · ${T.tend}`:''}</span></p>`}).join('')}</div></details>`)}}}catch(_){}return x})(render);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
