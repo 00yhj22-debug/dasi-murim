@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 00:09';
+const BUILD='12/12 00:29';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1795,7 +1795,7 @@ function placeActs(p){const r=run,L=[],tr={id:'train',n:'수련',m:`한 번에 �
   if(p==='smithy')L.push({id:'bellows',n:'풀무질',m:`한 번에 ${Math.max(1,Math.round(jp(3)*.55))}냥쯤 번다`,rep:1});
   if(p==='market'){L.push({id:'stall',n:'좌판 장사',m:'그날 운에 따라 버는 돈이 다르다',rep:1},{id:'wander',n:'장터를 돈다',m:'소문을 듣고, 물건값을 흥정한다'});
     if(r.stage===1)L.push({id:'up2',n:'가게를 연다',m:r.money>=NEED[2]?`${NEED[2]}냥을 들여 내 가게를 연다`:`${NEED[2]}냥이 있어야 한다`,dis:r.money<NEED[2],cls:r.money>=NEED[2]?'known':''})}
-  if(p==='office'){L.push({id:'bounty',n:'현상금 사냥',m:'이틀 걸린다. 수배범을 쫓아가 싸운다',d:2},{id:'patrol',n:'포졸 일 돕기',m:'한 번에 1냥쯤 벌고, 나를 향한 의심이 1 줄어든다',rep:1});if(r.stage>=2)L.push({id:'taxok',n:'세금을 깔끔히 낸다',m:'20냥을 내고, 의심이 8 줄어든다',dis:r.money<20})}
+  if(p==='office'){L.push({id:'bounty',n:'현상금 사냥',m:'이틀 걸린다. 수배범을 쫓아가 싸운다',d:2},{id:'patrol',n:'포졸 일 돕기',m:'한 번에 2냥쯤 벌고, 나를 향한 의심이 4 줄어든다',rep:1});L.push({id:'taxok',n:'세금을 깔끔히 낸다',m:r.taxDay===r.day?'오늘은 이미 냈다':'20냥을 내고, 의심이 8 줄어든다 · 하루 한 번',dis:r.money<20||r.taxDay===r.day})}
   if(p==='bridge')L.push({id:'mingle',n:'거지들 일 거들기',m:'한 번에 1냥쯤 번다. 가끔 소문도 듣는다',rep:1},{id:'rumor',n:'소문 사기',m:'8냥을 내고, 앞으로 일어날 일 두 가지를 듣는다',dis:r.money<8},{id:'dice',n:'노름 한 판',m:'10냥을 건다. 이기면 22냥을 받는다. 이길 확률은 반쯤',dis:r.money<10});
   if(p==='inn')L.push({id:'dish',n:'객잔 일 거들기',m:`한 번에 ${Math.max(1,Math.round(jp(2)*.55))}냥쯤 번다`,rep:1},{id:'listen',n:'구석에서 귀동냥',m:'소문 하나를 듣는다'});
   if(p==='ferry'){L.push({id:'jim',n:'짐꾼',m:`한 번에 ${Math.max(1,Math.round(jp(3)*.55))}냥쯤 번다`,rep:1});if(r.stage>=3)L.push({id:'invest',n:'상단에 100냥 투자',m:'닷새 걸린다. 운에 따라 크게 벌기도, 잃기도 한다',d:5,dis:r.money<100});
@@ -1823,7 +1823,7 @@ function actOnce(id){const r=run,pk=s=>pick(s.split('|'));let x='',warn='',sub='
    case 'jim':r.money+=jp(3);x=pk('소금 자루를 날랐다.|곡식 자루를 등에 졌다.|어깨가 빠질 것 같다.');break;
    case 'bellows':r.money+=jp(3);x='밤새 풀무를 밟아 불을 키웠다.';break;
    case 'mingle':r.money+=2;x=pk('거지들과 국을 끓여 먹었다.|다리 밑 지붕을 고쳐 줬다.|거지 아이들에게 글을 가르쳤다.');if(rnd()<.25)sub=peekAhead(1);if(r.month>=6&&rnd()<.06&&!r.places.blackmkt)sub=(sub?sub+' · ':'')+findPlace('blackmkt');break;
-   case 'patrol':r.money+=2;r.sus=Math.max(0,r.sus-1);x='관아 병사들과 마을을 돌며 지켰다.';break;
+   case 'patrol':r.money+=2;r.sus=Math.max(0,r.sus-4);x='관아 병사들과 마을을 돌며 지켰다.';break;
    case 'train':r.qi+=.22*(mod('train')||1)*qiMul();sub=practice(r.focus,1);x=pk('검을 천 번 휘둘렀다. 손바닥이 터졌다.|새벽부터 밤까지 같은 동작만 했다.|숨을 고를 때마다 아랫배가 뜨거워진다.');break;
    case 'meditate':r.qi+=.1*qiMul();sub=practice(r.focus,1);x=pk('다리를 꼬고 앉아 기운을 몸에 한 바퀴 돌렸다.|눈을 감고 기를 돌렸다. 흩어진 기운이 아랫배로 모인다.|고요한 밤, 숨이 길어졌다.');break;
    case 'falls':{const big=rnd()<.25;r.cnt.falls=(r.cnt.falls||0)+1;r.qi+=(.33+(big?.22:0))*(mod('train')||1)*qiMul();sub=practice(r.focus,.5);if(!r.flags.master&&rnd()<.06){r.qi=Math.max(QI[r.gy],r.qi-1);x='폭포에 맞다가 기운이 흐트러졌다. 기가 살짝 꼬였다.';warn='내공 1년이 흩어졌다';stop=true}else x=big?'폭포 소리가 멀어지더니, 물줄기 하나하나가 보였다.':'폭포가 어깨를 내리쳤다. 버텼다.';break}
@@ -1835,7 +1835,7 @@ function actOnce(id){const r=run,pk=s=>pick(s.split('|'));let x='',warn='',sub='
    case 'stall':{const v=2+Math.floor(rnd()*6)+Math.floor(r.fame/10);r.money+=v;x=v>6?'좌판에 사람이 몰렸다.':'그럭저럭 팔았다.';break}
    case 'wander':if(rnd()<.4){r.money+=6;x='싸게 사서 되팔았다.'}else{x='장터에서 소문을 들었다.';sub=peekAhead(1)}break;
    case 'bounty':if(r.duelRes==='win'){r.money+=15+r.gy*10;r.fame+=4;x='수배범을 잡아 관아에 넘겼다.'}else{x='수배범에게 오히려 당했다.';r.money=Math.max(0,r.money-5)}break;
-   case 'taxok':r.money-=20;r.sus=Math.max(0,r.sus-8);x='돈 기록이 깨끗하다는 말을 들었다.';break;
+   case 'taxok':r.money-=20;r.taxDay=r.day;r.sus=Math.max(0,r.sus-8);x='돈 기록이 깨끗하다는 말을 들었다.';break;
    case 'rumor':r.money-=8;x='거지가 귓속말을 했다.';sub=peekAhead(2);break;
    case 'dice':r.money-=10;if(rnd()<(has('dice')?.65:.48)){r.money+=22;x='이겼다.'}else x='잃었다.';break;
    case 'listen':x='옆자리 장사꾼들 이야기를 들었다.';sub=peekAhead(1);break;
@@ -4110,7 +4110,7 @@ const HK_ACT={
  up2:{n:'가게 하나를 빼앗는다',m:r=>r.money>=NEED[2]?`${NEED[2]}냥으로 빚진 가게를 헐값에 넘겨받는다`:`${NEED[2]}냥이 있어야 한다`},
  up3:{n:'큰 상인들 연회에 칼을 차고 간다',m:r=>r.money>=NEED[3]?'큰 상인들을 겁줘 판을 키운다':`${won(NEED[3])}냥이 있어야 한다`},
  bounty:{n:'현상범 빼돌리기',m:'이틀 걸린다. 관아보다 먼저 현상범을 찾아 내 수하로 삼는다'},
- patrol:{n:'포졸 매수',m:'한 번에 1냥쯤 뜯고, 토벌 위험이 1 줄어든다'},
+ patrol:{n:'포졸 매수',m:'한 번에 2냥쯤 뜯고, 토벌 위험이 4 줄어든다'},
  taxok:{n:'사또에게 뇌물',m:'20냥을 찔러주고, 토벌 위험이 8 줄어든다'},
  mingle:{n:'거지 아이들 부리기',m:'아이들을 시켜 소매치기를 한다. 한 번에 1냥쯤. 가끔 소문도 듣는다'},
  rumor:{n:'거지 목에 칼 대기',m:'8냥을 쥐여 주고 겁줘서, 앞으로 일어날 일 두 가지를 캐낸다'},
@@ -4133,7 +4133,7 @@ const HK_DO={
  jim:r=>{r.money+=jp(3);return {x:pick(['소금 자루 밑에 숨긴 밀수 짐을 날랐다.','관군 눈을 피해 밤배 짐을 옮겼다.','사공에게 입막음 값을 쥐여 주고 짐을 뺐다.'])}},
  bellows:r=>{r.money+=jp(3);return {x:pick(['대장간에서 칼 두 자루를 몰래 빼다 팔았다.','대장장이가 눈을 피하는 사이 쇳덩이를 챙겼다.'])}},
  mingle:r=>{r.money+=2;let sub='';if(rnd()<.25)sub=peekAhead(1);if(r.month>=6&&rnd()<.06&&!r.places.blackmkt)sub=(sub?sub+' · ':'')+findPlace('blackmkt');return {x:pick(['거지 아이들이 장터에서 털어 온 전낭을 내밀었다.','아이들에게 소매치기 손놀림을 가르쳤다.','다리 밑 아이들이 내 몫부터 챙겨 왔다.']),sub}},
- patrol:r=>{r.money+=2;r.heat=Math.max(0,(r.heat||0)-1);return {x:pick(['포졸에게 술 한 잔 사고 순찰길을 알아냈다.','포졸들 노름빚을 대신 갚아 주고 입을 막았다.']),sub:'토벌 위험 -1'}},
+ patrol:r=>{r.money+=2;r.heat=Math.max(0,(r.heat||0)-4);return {x:pick(['포졸에게 술 한 잔 사고 순찰길을 알아냈다.','포졸들 노름빚을 대신 갚아 주고 입을 막았다.']),sub:'토벌 위험 -4'}},
  taxok:r=>{r.money-=20;r.heat=Math.max(0,(r.heat||0)-8);return {x:'사또 소매에 전낭을 찔러 넣었다. 사또가 헛기침을 했다.',sub:'토벌 위험 -8'}},
  stall:r=>{const v=2+Math.floor(rnd()*6)+Math.floor(r.fame/10);r.money+=v;return {x:v>6?'야바위판에 호구가 줄을 섰다.':'호구 몇을 벗겨 먹었다.'}},
  wander:r=>{if(rnd()<.4){r.money+=6;return {x:'장터 인파 속에서 전낭 하나를 슬쩍했다.'}}return {x:'장사꾼 멱살을 잡고 소문을 캐냈다.',sub:peekAhead(1)}},
@@ -6844,6 +6844,26 @@ footer.foot:has(>.tabs){background:linear-gradient(180deg,rgba(17,13,10,0),rgba(
 /* 12/11 "안 한 거 해결해" — 누워 있는 동안 오는 위기에서 몸을 써야 하는 것(밤의 그림자 붙잡기·관아에 불려 가기)은 빼고 고른다 */
 nextMonth=(o=>function(){const r=run;let cut=null;try{if(r&&(r.rest||0)>0){cut=[];for(let i=CRISIS.length-1;i>=0;i--)if(CRISIS[i].id==='tail'||CRISIS[i].id==='summon')cut.push([i,CRISIS.splice(i,1)[0]])}}catch(_){cut=null}
   try{return o.apply(this,arguments)}finally{if(cut)cut.reverse().forEach(([i,c])=>CRISIS.splice(i,0,c))}})(nextMonth);
+
+/* 12/12 "이거 힌트 좀 줘야 할 듯" (닫힌 갈래 · 여는 법) — 어디로 가면 되는지 소문으로 알려 준다. 누구인지는 반쯤만 */
+const JQ_HINT={
+ blade:'대장간 구석에 팔 하나 없는 손님이 자주 앉아 있다는 소문이다. 쇠 두드리는 소리를 좋아한단다.',
+ fist:'다리 밑에 사는 늙은 거지가 술에 취하면 주먹으로 바위를 깬다는 소문이다.',
+ step:'나루의 뱃사공 하나가 장대 하나로 물 위를 걷듯 배를 몬다는 소문이다.',
+ guard:'청운문 뒷방에 하루 종일 돌처럼 앉아 있는 사숙이 있다는 소문이다.',
+ ice:'뒷산 얼음 굴에 한여름에도 서리를 입고 사는 노파가 있다는 소문이다.',
+ fire:'객잔 부엌의 숙수가 맨손으로 불을 다룬다는 소문이다.',
+ poison:'장터 약장수의 바늘에 찔린 사람은 사흘을 못 움직인다는 소문이다.'};
+const jqHintPl=k=>{try{return JQ[k]&&PL[JQ[k].p]?PL[JQ[k].p].n:''}catch(_){return ''}};
+shutPage=(o=>function(k){const h=o.apply(this,arguments);try{if(!JQ_HINT[k])return h;const pl=jqHintPl(k);
+  return h.replace(/<p class="sub">이 갈래를 가르쳐 줄 사람이 고을 어딘가에 있다\.[^<]*<\/p>/,`<p class="jq-hint"><b>소문</b> ${JQ_HINT[k]}</p><p class="sub">${pl?(PL[JQ[k].p].secret&&!(run.places||{})[JQ[k].p]?`<b>${pl}</b>은 아직 가 보지 못한 곳이다. 고을을 돌아다니다 보면 길이 열린다.`:`<b>${pl}</b>에 갈 때마다 가끔 마주친다. 기력이 남아 있을 때 들러 보자.`):'여기저기 다니다 보면 마주친다.'}</p>`)}catch(_){return h}})(shutPage);
+shutRow=(o=>function(c){const h=o.apply(this,arguments);try{const pl=jqHintPl(c.k);if(pl)return h.replace('아직 인연이 닿지 않았다',`소문 · ${pl}`)}catch(_){}return h})(shutRow);
+(function(){try{const s=document.createElement('style');s.textContent=`.jqtip .jq-hint{margin:6px 0 8px;font-size:15px;line-height:1.6;color:var(--fg)}.jqtip .jq-hint b{color:var(--gold);margin-right:6px}.jqtip .sub b{color:var(--gold)}`;document.head.appendChild(s)}catch(_){}})();
+
+/* 12/12 "의심 낮추기가 너무 힘든데" — 관아 일(기력 3칸)이 의심 -1뿐이고 세금 내기는 청운문 2단계 뒤에만 나왔다.
+   포졸 일 -4 · 세금 내기 언제나(하루 한 번 -8) · 닷새마다 소문이 저절로 조금 가라앉는다(-2) */
+monthEnd=(o=>function(){let d=0;try{const r=run;if(r&&!(typeof isHeuk==='function'&&isHeuk())&&(r.sus||0)>0){d=Math.min(r.sus,2);r.sus-=d}}catch(_){}
+  const x=o.apply(this,arguments);try{const r=run;if(d&&r&&r.view==='monthend'){r.monthLog=(r.monthLog||[]).concat(`닷새 동안 소문이 조금 가라앉았다 · 의심 -${d}`);save();render()}}catch(_){}return x})(monthEnd);
 
 /* ═════ 12/11 "퀴즈가 좀 쉽다" (murim_qz2.js) ═════
    쉬웠던 까닭: ① 보기 셋 중 틀린 답이 티가 났다(막는다·기다린다·물러난다뿐)
