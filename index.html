@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 09:01';
+const BUILD='12/11 15:46';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6738,7 +6738,7 @@ function susCheck(){const r=run;if(!r||r.over||(typeof isHeuk==='function'&&isHe
   if(T>(r.susW||0)&&!r.duel&&!['scene','duel','ep','swar','spoils'].includes(r.view)&&!showTitle){r.susW=T;susAlert=T;try{sfx.warn()}catch(_){}try{save()}catch(_){}}}
 
 /* ── 지면 잃는 것 ── */
-endDuel=(o=>function(res){const r=run,d=r&&r.duel,c=d&&d.ctx||{},lv=d?d.f.lv:0,m0=r?r.money:0;let pen=null;
+endDuel=(o=>function(res){const r=run,d=r&&r.duel,c=d&&d.ctx||{},lv=d?d.f.lv:0,m0=r?r.money:0;let pen=null;if(r)r.lossDay=r.day;
   try{if(d&&!(c.type==='act'&&(c.id==='today'||c.id==='spar'))&&c.type!=='boss'){
     if(res==='lose')pen={f:Math.min(r.fame,1+lv),hurt:5,more:['trial','raid'].includes(c.type)};
     else if(res==='flee'&&c.type!=='enc')pen={f:Math.min(r.fame,1),flee:1}}}catch(_){}
@@ -6749,13 +6749,22 @@ endDuel=(o=>function(res){const r=run,d=r&&r.duel,c=d&&d.ctx||{},lv=d?d.f.lv:0,m
   const x=o.apply(this,arguments);return x})(endDuel);
 /* 12/11 "지면 운기조식 10일" — 진 뒤 거처로 돌아오면 열흘이 지나간다. 닷새 끝(정산)은 건너뛰지 않고 하나씩 거친다. */
 const REST_DAYS=10;let restBusy=0;
-function restStep(){const r=run,left=r.month*PER-r.day+1,n=Math.min(r.rest,Math.max(1,left));r.rest-=n;tab=null;r.place=null;addDays(n);
+function restStep(){const r=run,left=r.month*PER-r.day+1,n=Math.min(r.rest,Math.max(1,left));
+  if(r.lossNote){r.restPre=[r.toast,r.lossNote].filter(Boolean).join('<br>');r.lossNote='';r.toast=''}/* 결과 화면 없이 거처로 온 패배(토벌 등)는 정산 글에 값을 적는다 */
+  r.rest-=n;tab=null;r.place=null;addDays(n);
   if(r.pendingMonth){r.restLog=`<b>운기조식</b> — ${n===1?'하루를':n+'일을'} 누워 보냈다.${r.rest>0?` 아직 ${r.rest}일 더 쉬어야 한다.`:' 몸이 다 나았다.'}`;monthEnd();return}
-  r.toast='운기조식을 마쳤다. 진 값으로 열흘이 지나갔다.';save();render()}
+  r.toast='운기조식을 마쳤다. 진 값으로 열흘이 지나갔다.';save();if(!sideFire())render()}
+/* 12/11 "이상한거 다 고쳐" — 누워 있는 동안에는 몸을 써야 하는 일이 안 나온다. 곁 이야기는 일어난 뒤로 미루고, 거처 손님·일상 사건은 건너뛴다. */
+function sideFire(){const r=run;while(r&&r.sideWait&&r.sideWait.length){const k=r.sideWait.shift();r.sideDone=r.sideDone||{};if(EPS[k]&&!r.sideDone[k]){r.sideDone[k]=1;try{drum(0,.35)}catch(_){}startEp(k,'side');return true}}return false}
+sideCheck=(o=>function(){const r=run;try{if(r&&(r.rest||0)>0){if(r.path&&r.path!=='su'&&SIDE[r.path]){const i=SIDEM.indexOf(r.month),k=i>=0?SIDE[r.path][i]:null;if(k&&EPS[k]&&!(r.sideDone||{})[k]){r.sideWait=r.sideWait||[];if(!r.sideWait.includes(k))r.sideWait.push(k)}}return false}}catch(_){}
+  const x=o.apply(this,arguments);if(x)return x;try{return sideFire()}catch(_){return false}})(sideCheck);
+maybeVisit=(o=>function(){if(run&&(run.rest||0)>0)return false;return o.apply(this,arguments)})(maybeVisit);
+const REST_GIFT={cw:r=>{r.sp=(r.sp||0)+1;return '청운문 사형이 머리맡에서 검 이야기를 해 주었다 · 공격 수련점 +1'},bh:r=>{r.spd=(r.spd||0)+1;return '백학문 노사가 머리맡에서 보법 이야기를 해 주었다 · 막기 수련점 +1'}};
 const fameN=()=>typeof isHeuk==='function'&&isHeuk()?'악명':'명성';
 /* endDuel 안에서 부상이 4로 덮이므로, 결과 화면을 만들 때 닷새로 맞추고 한 줄을 붙인다 */
 done=(o=>function(){const A=Array.prototype.slice.call(arguments);while(A.length<6)A.push(undefined);try{const r=run;
-  if(r&&r.lossNote){if(r.begNote)r.begNote=r.begNote.replace(/\. 몸을 다쳐 사흘 동안 기력이 한 칸 적다/,'');A[5]=[r.lossNote,A[5]].filter(Boolean).join('<br>');r.lossNote=''}}catch(_){}return o.apply(this,A)})(done);
+  if(r&&r.lossNote&&r.lossDay!=null&&r.lossDay!==r.day)r.lossNote='';
+  if(r&&r.lossNote){if(r.begNote)r.begNote=r.begNote.replace(/\. 몸을 다쳐 사흘 동안 기력이 한 칸 적다/,'');const ln=r.dsnap?r.lossNote.replace(/(<\/b> · )(?:명성|악명) -\d+ · /,'$1'):r.lossNote;/* 명성은 위 숫자 칸에 이미 나온다 — 두 번 적으면 두 번 깎인 것처럼 보인다 */A[5]=[ln,A[5]].filter(Boolean).join('<br>');r.lossNote=''}}catch(_){}return o.apply(this,A)})(done);
 /* 전투 의뢰 실패 · 문파전 패배 */
 cqEnd=(o=>function(res,c){try{const r=run,q=((r.cq&&r.cq.list)||[]).find(x=>x.id===c.id);if(q&&res!=='win'){const fee=Math.min(r.money,Math.max(8,Math.round(cqPay(q)*.4))),f=Math.min(r.fame,q.tier+1);r.money-=fee;r.fame-=f;if(q.from)rpAdd(q.from,-1);
   r.lossNote=[r.lossNote,`<b class="ngc">의뢰 실패</b> · 위약금 -${fee}냥 · ${fameN()} -${f}${q.from?` · ${SECTS[q.from].n}의 믿음이 줄었다`:''}`].filter(Boolean).join('<br>')}}catch(_){}return o.apply(this,arguments)})(cqEnd);
@@ -6763,8 +6772,11 @@ swFinish=(o=>function(){try{const r=run,W=r.swar;if(W&&W.side){const aWin=W.ib>=
 /* 이야기에서 실패 */
 epChoose=(o=>function(i){const r=run,ep=r&&r.ep,bi=ep?ep.bi:-1;const x=o.apply(this,arguments);try{const e2=run&&run.ep;if(e2&&e2===ep&&e2.chosen&&e2.bi===bi){const bt=EPS[e2.k].beats[bi],op=bt&&bt.o&&bt.o[+i];if(op&&op.need&&!op.duel&&e2.ok===false&&!e2['pn'+bi]){e2['pn'+bi]=1;if(r.fame>0){r.fame-=1;e2.gain.push(`실패의 값 · ${fameN()} -1`)}}}}catch(_){}return x})(epChoose);
 /* 수첩에 적어 둔 일을 놓쳤다 */
-monthEnd=(o=>function(){const add=[];try{const r=run;if(r&&r.restLog){add.push(r.restLog);r.restLog=''}let n=0;(r.sched||[]).forEach(x=>{if(n>=2||x.done||x.missP||!known(x.id)||r.month<=x.m+1)return;x.missP=1;if(r.month-x.m>3)return;const f=Math.min(r.fame,2);if(!f)return;r.fame-=f;n++;add.push(`놓쳤다 · 수첩에 적어 둔 「${ALL[x.id].t}」 — ${fameN()} -${f}`)})}catch(_){}
-  const x=o.apply(this,arguments);try{const r=run;if(add.length&&r&&r.view==='monthend'){r.monthLog=(r.monthLog||[]).concat(add);save();render()}}catch(_){}return x})(monthEnd);
+monthEnd=(o=>function(){const add=[];let resting=false,G0=null;try{const r=run;if(r&&r.restLog){resting=true;if(r.restPre){add.push(r.restPre);r.restPre=''}add.push(r.restLog);r.restLog='';
+    Object.keys(r.lovers||{}).forEach(k=>{if(!(r.lmet||{})[k]){r.lmet=r.lmet||{};r.lmet[k]=1;add.push(`${jo(LOVERS[k].n,'이','가')} 머리맡을 지켜 주었다.`)}});
+    if(typeof SECT_GIFT==='object'){G0={cw:SECT_GIFT.cw,bh:SECT_GIFT.bh};SECT_GIFT.cw=REST_GIFT.cw;SECT_GIFT.bh=REST_GIFT.bh}}let n=0;(r.sched||[]).forEach(x=>{if(n>=2||x.done||x.missP||!known(x.id)||r.month<=x.m+1)return;x.missP=1;if(r.month-x.m>3)return;const f=Math.min(r.fame,2);if(!f)return;r.fame-=f;n++;add.push(`놓쳤다 · 수첩에 적어 둔 「${ALL[x.id].t}」 — ${fameN()} -${f}`)})}catch(_){}
+  let x;try{x=o.apply(this,arguments)}finally{if(G0){SECT_GIFT.cw=G0.cw;SECT_GIFT.bh=G0.bh}}
+  try{const r=run;if(resting&&r)r.inter=null;if(add.length&&r&&r.view==='monthend'){r.monthLog=(r.monthLog||[]).concat(add);save();render()}}catch(_){}return x})(monthEnd);
 
 /* 조합법 도감 · 비전 조합은 12/11 "5번 없애"로 뺐다 (옛 것은 murim_merit_v260_backup.js). 무공 합성은 예전 그대로. */
 
@@ -6777,6 +6789,8 @@ render=(o=>function(){try{const r=run;if(r&&!r.over&&!showTitle&&(r.rest||0)>0&&
   if(r.view==='home'&&!tab&&r.sus>=60&&!(typeof isHeuk==='function'&&isHeuk())){const m=app.querySelector('main');if(m&&!m.querySelector('.susband'))m.insertAdjacentHTML('afterbegin',`<div class="susband ${r.sus>=80?'d2':''}"><b>의심 ${r.sus} / 100</b><span>${r.sus>=90?'한 번만 더 눈에 띄면 자객이 온다.':r.sus>=80?'내 목에 값이 붙었다. 100이 되면 죽는다.':'누가 뒤를 밟는다. 100이 되면 자객이 온다.'} 관아 일·세금으로 낮출 수 있다.</span>${r.sta>=1?B('susgo','','관아로','','go'):''}</div>`)}
   if(tab==='arts'&&!artSel){const sb=app.querySelector('.brbox')||app.querySelector('.statbox');if(sb&&!app.querySelector('.fcbox'))sb.insertAdjacentHTML('beforebegin',focusBox());const m=mainArt();if(m){const c=app.querySelector(`.mt[data-v="${m}"]`);if(c&&!c.querySelector('.mainb')){c.classList.add('mainart');c.insertAdjacentHTML('beforeend','<em class="mainb">주력</em>')}}}
   if(tab==='arts'&&artSel){const k=artSel,ai=app.querySelector('.ainfo')||app.querySelector('main');const p=mainPct(k),w=wellPct(statOf(k));if(ai&&!app.querySelector('.fcline')&&knowArt(k)&&(p||w||artLv(k)>=3)){const mt=app.querySelector('.mtable');if(mt)mt.insertAdjacentHTML('afterend',`<p class="fcline">${[p?`<b>주력 무공</b> 위력 +${p}%`:'',w?`<b>특성 고지</b> ${STATN[statOf(k)][0]} ${run.stat[statOf(k)]} · 위력 +${w}%`:'',artLv(k)>=3?'<b>몸에 뱄다</b> 기혈 +2%':'',artLv(k)>=4&&['atk','ult'].includes(ARTS[k].t)?'<b>기선</b> 싸움에서 첫 수 위력 +25%':''].filter(Boolean).join(' · ')}</p>`)}}
+  if((r.rest||0)>0&&!r.duel){app.querySelectorAll('button[data-a="sleep"]').forEach(b=>b.remove());
+    if(r.view==='res'){app.querySelectorAll('button[data-a="stay"],button[data-a="out"]').forEach(b=>b.remove());const bk=app.querySelector('footer button[data-a="back"]')||[...app.querySelectorAll('button[data-a="back"]')].pop();if(bk&&!r.pendingMonth){bk.className='go';const sp=bk.querySelector('span');if(sp)sp.textContent='운기조식에 든다 ▸'}}}
   susDraw()}}catch(_){}return x})(render);
 (function(){try{const s=document.createElement('style');s.textContent=`
 .fcbox p{margin:5px 0;font-size:13.5px;line-height:1.45;color:var(--dim)}.fcbox p b{color:var(--fg);margin-right:4px}.fcbox p.on{color:var(--gold)}.fcbox p.on b{color:var(--gold)}.fcbox p i{font-style:normal;color:var(--faint);font-size:12px}
