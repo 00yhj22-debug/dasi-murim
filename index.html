@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 15:46';
+const BUILD='12/11 23:00';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6807,6 +6807,28 @@ render=(o=>function(){try{const r=run;if(r&&!r.over&&!showTitle&&(r.rest||0)>0&&
 .susband b{flex:none;color:#ff8a7a;font-size:14px}.susband span{flex:1;min-width:0;font-size:12.5px;line-height:1.4;color:#f0d2c8}.susband button{flex:none;width:auto!important;min-width:0;margin:0!important;padding:7px 12px!important;font-size:13px}
 .susband.d2{animation:susp .9s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.pill.sus.d1,.pill.sus.d2,.susband.d2{animation:none}}
+`;document.head.appendChild(s)}catch(_){}})();
+
+/* ═════ 12/11 "이거 찍는거랑 스킬 찍는거랑 분리 하라니까" (murim_stat2.js) ═════
+   특성(근력·민첩·오성·음기·양기)은 아래 탭 '특성'에서만 찍는다.
+   '무공' 탭에는 공격·막기 수련점과 무공만 남는다. */
+const statPanelAll=statPanel;
+function statTabView(){const h=statPanelAll();const i=h.indexOf('<div class="box statbox tpbox">');let t=i>=0?h.slice(i):h;
+  try{t=t.replace('<details class="help">',`<div class="statgood"><div class="sg-h">1 올리면</div>${STATK.map(s=>`<p><b>${STATN[s][0]}</b><span>${STAT_GOOD[s]}</span></p>`).join('')}<small>그 갈래 무공을 배우고 올릴 때도 이 특성이 있어야 한다.</small></div><details class="help">`)}catch(_){}
+  return `<div class="lbl">특성 찍기</div>`+t+`<p class="sub st2-h">무공을 배우고 올리는 수련점은 <b>무공</b> 탭에 있다.</p>`}
+statPanel=function(){const h=statPanelAll();const i=h.indexOf('<div class="box statbox tpbox">');let t=i>=0?h.slice(0,i):h;
+  const tp=(run&&run.tp)||0;return t.replace('수련점은 무공을 배우고 올리는 데 쓴다.',`수련점은 무공을 배우고 올리는 데 쓴다.${tp>0?` · 특성점 ${tp}점은 <b>특성</b> 탭에서 찍는다.`:''}`)};
+tabView=(o=>function(){if(tab==='stat')return statTabView();return o.apply(this,arguments)})(tabView);
+render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.over&&!showTitle&&r.view==='home'&&!tab){
+  const g=app.querySelector('.foot .tabs');if(g&&!g.querySelector('button[data-v=stat]')){
+    const ab=g.querySelector('button[data-v=arts]');if(ab)ab.querySelectorAll('b').forEach(b=>{if(/c9a6ff/.test(b.getAttribute('style')||''))b.remove()});
+    const bb=g.querySelector('button[data-v=bag]');const tp=r.tp||0;
+    const nb=B('tab','stat',tp>0?`특성 <b style="color:#c9a6ff">●${tp}</b>`:'특성');
+    if(ab)ab.insertAdjacentHTML('afterend',nb);else g.insertAdjacentHTML('beforeend',nb);
+    g.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';g.classList.add('tabs5')}}}catch(_){}return x})(render);
+(function(){try{const s=document.createElement('style');s.textContent=`
+.foot .tabs.tabs5 button{padding-left:2px!important;padding-right:2px!important;font-size:14px;white-space:nowrap}
+.st2-h{margin:10px 2px 0;font-size:12.5px;color:var(--faint)}.st2-h b{color:var(--fg)}
 `;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
