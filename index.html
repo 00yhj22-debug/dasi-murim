@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 23:00';
+const BUILD='12/11 23:02';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2587,8 +2587,9 @@ const GLOSS=[['내공','몸 안에 쌓인 힘. 몇 년치가 쌓였는지로 센
  ['경지','무인의 등급. 삼류 → 이류 → 일류 → 절정 → 초절정 → 화경, 6단계. 높을수록 세다.'],
  ['무공 · 초식','싸울 때 쓰는 기술. 검법·도법·빙공·화공 등 9갈래가 있다.'],
  ['숙련','무공에 얼마나 익숙한지. 1단계(입문)부터 5단계(극의)까지. 높을수록 세고 기운이 덜 든다.'],
- ['수련점','수련하면 쌓이는 점수. 스탯을 올리거나 무공을 배우는 데 쓴다.'],
- ['스탯','내 몸의 다섯 가지 힘. 근력은 칼과 주먹, 민첩은 검과 발놀림, 오성은 깨달음(수련점이 빨리 쌓인다), 음기는 얼음과 독, 양기는 불과 회복에 쓴다.'],
+ ['수련점','무공을 배우고 올리는 점수. 공격 수련점과 막기 수련점 두 가지다. 무공 탭에서 쓴다.'],
+ ['특성점','근력·민첩·오성·음기·양기를 올리는 점수. 경지가 오르거나 싸워 이기면 생긴다. 특성 탭에서 쓴다.'],
+ ['스탯','내 몸의 다섯 가지 힘. 근력은 칼과 주먹, 민첩은 검과 발놀림, 오성은 깨달음(수련점이 빨리 쌓인다), 음기는 얼음과 독, 양기는 불과 회복에 쓴다. 특성 탭에서 특성점으로 올린다.'],
  ['이번 생의 뜻','이번 생을 어떻게 살지 정한 목표. 복수·천하제일·거상·풍류·수호 가운데 하나를 고른다. 수첩 맨 위 카드에 다음 할 일이 나온다.'],
  ['기력','하루에 쓸 수 있는 힘. 다 쓰면 하루를 마쳐야 한다.'],
  ['기운','싸움에서 무공을 쓰는 데 드는 힘. 숨을 고르면 다시 찬다.'],
@@ -6154,7 +6155,7 @@ function spdBox(){const r=run,ks=Object.keys(ARTS).filter(k=>spIsD(k)&&!artGone(
   const own=ks.filter(k=>knowArt(k)&&ARTS[k].t!=='mind'&&artLv(k)<5).sort((a,b)=>lvCost(a)-lvCost(b)),buy=ks.filter(k=>{if(knowArt(k)||!ARTS[k].base)return false;const nb=whyNotBuy(k);return !nb||SP_BASIC[k]||/수련점/.test(nb)}).sort((a,b)=>buyCost(a)-buyCost(b));
   const rows=[...buy.map(k=>{const nb=whyNotBuy(k);return `<div class="row"><div class="grow"><b>${ARTS[k].n}</b><small>${T(k)} · ${nb||ARTS[k].d}</small></div>${B('abuy',k,`배운다 · ${buyCost(k)}점`,'',nb?'':'go',!!nb)}</div>`}),
    ...own.map(k=>{const nl=whyNotLv(k),L=artLv(k);return `<div class="row"><div class="grow"><b>${ARTS[k].n}</b><small>${T(k)} · ${stars(L)}${nl?' · '+nl:''}</small></div>${B('alv',k,`올린다 · ${lvCost(k)}점`,'',nl?'':'go',!!nl)}</div>`})].slice(0,6);
-  return `<div class="box spdbox"><div class="lbl">막기 무공 · 막기 수련점 <b style="color:#9ad0ff">${r.spd||0}</b>점</div>${rows.join('')||'<p class="sub">지금 배우거나 올릴 막기 무공이 없다. 스탯을 올리는 데 써도 된다.</p>'}<p class="sub">운기조식을 하거나, 싸움에서 막고 피하면 막기 수련점이 쌓인다.</p></div>`}
+  return `<div class="box spdbox"><div class="lbl">막기 무공 · 막기 수련점 <b style="color:#9ad0ff">${r.spd||0}</b>점</div>${rows.join('')||'<p class="sub">지금 배우거나 올릴 막기 무공이 없다. 모아 두었다가 새 막기 무공을 만나면 쓴다.</p>'}<p class="sub">운기조식을 하거나, 싸움에서 막고 피하면 막기 수련점이 쌓인다.</p></div>`}
 treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&typeof x==='string'&&!x.includes('spdbox')){const m='<div class="lbl">무공 갈래</div>',i=x.indexOf(m);return i>=0?x.slice(0,i)+spdBox()+x.slice(i):x+spdBox()}}catch(_){}return x})(treeView);
 (function(){try{const s=document.createElement('style');s.textContent=`
 .sphead.sp2{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
@@ -6830,6 +6831,10 @@ render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.o
 .foot .tabs.tabs5 button{padding-left:2px!important;padding-right:2px!important;font-size:14px;white-space:nowrap}
 .st2-h{margin:10px 2px 0;font-size:12.5px;color:var(--faint)}.st2-h b{color:var(--fg)}
 `;document.head.appendChild(s)}catch(_){}})();
+
+/* 12/11 "안 한 거 해결해" — 누워 있는 동안 오는 위기에서 몸을 써야 하는 것(밤의 그림자 붙잡기·관아에 불려 가기)은 빼고 고른다 */
+nextMonth=(o=>function(){const r=run;let cut=null;try{if(r&&(r.rest||0)>0){cut=[];for(let i=CRISIS.length-1;i>=0;i--)if(CRISIS[i].id==='tail'||CRISIS[i].id==='summon')cut.push([i,CRISIS.splice(i,1)[0]])}}catch(_){cut=null}
+  try{return o.apply(this,arguments)}finally{if(cut)cut.reverse().forEach(([i,c])=>CRISIS.splice(i,0,c))}})(nextMonth);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
