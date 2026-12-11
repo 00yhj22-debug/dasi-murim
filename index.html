@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 00:46';
+const BUILD='12/12 00:57';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6973,6 +6973,21 @@ tabView=(o=>function(){const h=o.apply(this,arguments);try{if(tab==='arts'&&!art
 /* 지도: 퀘스트 장소에 작은 표시 */
 render=(o=>function(){const x=o.apply(this,arguments);try{const q=aqCur();if(q&&q.p){const b=document.querySelector(`#app button[data-a="go"][data-v="${q.p}"]`);if(b&&!b.querySelector('.aq-pin')){b.style.position='relative';b.insertAdjacentHTML('beforeend','<em class="aq-pin">퀘스트</em>')}}}catch(_){}return x})(render);
 (function(){try{const s=document.createElement('style');s.textContent=`.aq-pin{position:absolute;top:4px;right:4px;font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;background:#ffd76a;color:#2a1a08;z-index:2;pointer-events:none}`;document.head.appendChild(s)}catch(_){}})();
+
+/* ═════════ 12/12 회귀자 '이야기'가 "있는지도 몰랐어" ═════════
+   ① 회귀자 고르는 화면 표(얼굴·지난 생…)에 '이야기' 줄: 3장 제목과 다 보면 남는 전승
+   ② 거처 맨 위 목표 줄에 지금 이야기 장을 늘 보여 준다(진행 n/m) — 전엔 '때가 됐다'일 때만 떴다
+   ③ 판을 시작하면 한 번 알려 준다 */
+function wqRowNow(){const r=run;if(!r||r.over||!WQ2[r.who]||!WQ[r.who])return null;const st=wqStage();if(st>=3)return null;
+  if(st<1){const [c,g]=WQ[r.who].v(r);return {n:1,t:WQ[r.who].t,d:WQ[r.who].d.split(' — ')[0],c,g,rew:'고유 능력이 깨어난다'}}
+  const x=wq2Next();if(!x||x.ready)return null;return {n:x.n,t:x.q.t,d:x.q.d,c:x.c,g:x.g,rew:WQ2_REW[x.n],wait:x.wait}}
+goalBar=(o=>function(){let h=o.apply(this,arguments);try{const w=wqRowNow();if(!w)return h;
+  const row=`<div class="gb-row"><span class="gb-k">이야기</span><div class="gb-t"><b>${WHO[run.who].n} ${w.n}/3장 · ${w.t}</b><small>${w.d}${w.wait?' · 닷새 뒤에 다시':` · ${Math.min(w.c,w.g)}/${w.g}`} · 보상 ${w.rew}</small></div></div>`;
+  return h?h.replace(/<\/div>$/,row+'</div>'):`<div class="goalbar">${row}</div>`}catch(_){return h}})(goalBar);
+render=(o=>function(){const x=o.apply(this,arguments);try{if((!run||run.over||picking)&&!document.querySelector('.kv .wqkv')){const kv=document.querySelector('dl.kv'),w=meta.draft;
+  if(kv&&w&&WQ2[w]&&WQ[w]&&document.querySelector('.roster')){const n=(meta.wqBest||{})[w]||0;
+    document.querySelectorAll('.legbox p').forEach(q=>{if(/의 이야기 · 1장/.test(q.textContent))q.remove()});kv.insertAdjacentHTML('beforeend',`<dt class="wqkv">이야기</dt><dd class="wqkv"><b style="color:var(--gold)">3장</b> · ${WQ[w].t} → ${WQ2[w][0].t} → ${WQ2[w][1].t}<br><small style="color:var(--dim)">1장을 깨면 고유 능력이 깨어나고, 3장까지 보면 전승 「${LEGACY[w][0]}」(${LEGACY[w][1]})이 다음 생부터 누구에게나 따라온다 · 지금 ${n}/3</small></dd>`)}}}catch(_){}return x})(render);
+startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&WQ2[r.who]&&WQ[r.who]){r.toast=(r.toast?r.toast+' · ':'')+`${WHO[r.who].n}의 이야기가 시작된다(3장) — 거처 맨 위와 수첩에서 볼 수 있다`;save()}}catch(_){}return x})(startRun);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
