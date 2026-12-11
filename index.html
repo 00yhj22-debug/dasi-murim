@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 08:55';
+const BUILD='12/11 09:01';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6716,7 +6716,7 @@ const wellNext=s=>{const v=run.stat[s]||0;return [8,12,16].find(n=>v<n)||null};
 const bodyN=()=>{try{return Math.min(10,Object.keys(run.arts||{}).filter(k=>ARTS[k]&&!artGone(k)&&artLv(k)>=3).length)}catch(_){return 0}};
 artBoost=(o=>function(k){let m=o.apply(this,arguments);try{const r=run,lv=artLv(k);m*=STG_MUL[clamp(lv-1,0,4)]*(1+mainPct(k)/100)*(1+wellPct(statOf(k))/100);
   const d=r.duel;if(d&&!d.over&&lv>=4&&d.used&&d.used[k]===1&&['atk','ult'].includes(ARTS[k].t))m*=1.25}catch(_){}return m})(artBoost);
-pStats=(o=>function(){const p=o.apply(this,arguments);try{const b=bodyN();if(b)p.hp=Math.round(p.hp*(1+.02*b));if(run&&(run.hurt||0)>0)p.hp=Math.round(p.hp*.88)}catch(_){}return p})(pStats);
+pStats=(o=>function(){const p=o.apply(this,arguments);try{const b=bodyN();if(b)p.hp=Math.round(p.hp*(1+.02*b))}catch(_){}return p})(pStats);
 function focusBox(){const r=run,m=mainArt(),b=bodyN();
   const st=STATK.map(s=>{const p=wellPct(s),n=wellNext(s);return p||((r.stat[s]||0)>=6)?`<p class="${p?'on':''}"><b>${STATN[s][0]} ${r.stat[s]}</b> ${p?`${STAT_USE[s]} 위력 +${p}%`:''}${n?` <i>${p?'· ':''}다음 고지 ${n}</i>`:' <i>· 끝까지 올랐다</i>'}</p>`:''}).join('');
   return `<div class="box fcbox"><div class="lbl">한 우물 · 하나를 깊이 팔수록</div>
@@ -6745,11 +6745,16 @@ endDuel=(o=>function(res){const r=run,d=r&&r.duel,c=d&&d.ctx||{},lv=d?d.f.lv:0,m
   if(pen&&!pen.flee&&r.swar&&c.type==='swar')pen.more=false;
   if(pen){try{r.fame-=pen.f;if(pen.flee){r.lossNote=pen.f?`등을 보였다는 말이 돈다 · ${fameN()} -${pen.f}`:''}
     else{let lost=0;if(pen.more&&c.type!=='ep'){lost=Math.min(r.money,Math.max(3,Math.round(r.money*.1)));r.money-=lost}
-      r.lossNote=`<b class="ngc">진 값</b> · ${pen.f?`${fameN()} -${pen.f} · `:''}${lost?`돈 -${lost}냥 · `:''}부상 닷새(기력 -1칸 · 대결 기혈 -12%)`;r.lossHurt=pen.hurt}}catch(_){}}
+      r.rest=REST_DAYS;r.lossNote=`<b class="ngc">진 값</b> · ${pen.f?`${fameN()} -${pen.f} · `:''}${lost?`돈 -${lost}냥 · `:''}운기조식 열흘 — 다친 몸을 고치느라 열흘이 그냥 지나간다`}}catch(_){}}
   const x=o.apply(this,arguments);return x})(endDuel);
+/* 12/11 "지면 운기조식 10일" — 진 뒤 거처로 돌아오면 열흘이 지나간다. 닷새 끝(정산)은 건너뛰지 않고 하나씩 거친다. */
+const REST_DAYS=10;let restBusy=0;
+function restStep(){const r=run,left=r.month*PER-r.day+1,n=Math.min(r.rest,Math.max(1,left));r.rest-=n;tab=null;r.place=null;addDays(n);
+  if(r.pendingMonth){r.restLog=`<b>운기조식</b> — ${n===1?'하루를':n+'일을'} 누워 보냈다.${r.rest>0?` 아직 ${r.rest}일 더 쉬어야 한다.`:' 몸이 다 나았다.'}`;monthEnd();return}
+  r.toast='운기조식을 마쳤다. 진 값으로 열흘이 지나갔다.';save();render()}
 const fameN=()=>typeof isHeuk==='function'&&isHeuk()?'악명':'명성';
 /* endDuel 안에서 부상이 4로 덮이므로, 결과 화면을 만들 때 닷새로 맞추고 한 줄을 붙인다 */
-done=(o=>function(){const A=Array.prototype.slice.call(arguments);while(A.length<6)A.push(undefined);try{const r=run;if(r&&r.lossHurt){r.hurt=Math.max(r.hurt||0,r.lossHurt);r.lossHurt=0}
+done=(o=>function(){const A=Array.prototype.slice.call(arguments);while(A.length<6)A.push(undefined);try{const r=run;
   if(r&&r.lossNote){if(r.begNote)r.begNote=r.begNote.replace(/\. 몸을 다쳐 사흘 동안 기력이 한 칸 적다/,'');A[5]=[r.lossNote,A[5]].filter(Boolean).join('<br>');r.lossNote=''}}catch(_){}return o.apply(this,A)})(done);
 /* 전투 의뢰 실패 · 문파전 패배 */
 cqEnd=(o=>function(res,c){try{const r=run,q=((r.cq&&r.cq.list)||[]).find(x=>x.id===c.id);if(q&&res!=='win'){const fee=Math.min(r.money,Math.max(8,Math.round(cqPay(q)*.4))),f=Math.min(r.fame,q.tier+1);r.money-=fee;r.fame-=f;if(q.from)rpAdd(q.from,-1);
@@ -6758,14 +6763,15 @@ swFinish=(o=>function(){try{const r=run,W=r.swar;if(W&&W.side){const aWin=W.ib>=
 /* 이야기에서 실패 */
 epChoose=(o=>function(i){const r=run,ep=r&&r.ep,bi=ep?ep.bi:-1;const x=o.apply(this,arguments);try{const e2=run&&run.ep;if(e2&&e2===ep&&e2.chosen&&e2.bi===bi){const bt=EPS[e2.k].beats[bi],op=bt&&bt.o&&bt.o[+i];if(op&&op.need&&!op.duel&&e2.ok===false&&!e2['pn'+bi]){e2['pn'+bi]=1;if(r.fame>0){r.fame-=1;e2.gain.push(`실패의 값 · ${fameN()} -1`)}}}}catch(_){}return x})(epChoose);
 /* 수첩에 적어 둔 일을 놓쳤다 */
-monthEnd=(o=>function(){const add=[];try{const r=run;let n=0;(r.sched||[]).forEach(x=>{if(n>=2||x.done||x.missP||!known(x.id)||r.month<=x.m+1)return;x.missP=1;if(r.month-x.m>3)return;const f=Math.min(r.fame,2);if(!f)return;r.fame-=f;n++;add.push(`놓쳤다 · 수첩에 적어 둔 「${ALL[x.id].t}」 — ${fameN()} -${f}`)})}catch(_){}
+monthEnd=(o=>function(){const add=[];try{const r=run;if(r&&r.restLog){add.push(r.restLog);r.restLog=''}let n=0;(r.sched||[]).forEach(x=>{if(n>=2||x.done||x.missP||!known(x.id)||r.month<=x.m+1)return;x.missP=1;if(r.month-x.m>3)return;const f=Math.min(r.fame,2);if(!f)return;r.fame-=f;n++;add.push(`놓쳤다 · 수첩에 적어 둔 「${ALL[x.id].t}」 — ${fameN()} -${f}`)})}catch(_){}
   const x=o.apply(this,arguments);try{const r=run;if(add.length&&r&&r.view==='monthend'){r.monthLog=(r.monthLog||[]).concat(add);save();render()}}catch(_){}return x})(monthEnd);
 
 /* 조합법 도감 · 비전 조합은 12/11 "5번 없애"로 뺐다 (옛 것은 murim_merit_v260_backup.js). 무공 합성은 예전 그대로. */
 
 /* ── 화면 ── */
 askGate=(o=>function(a,v){if(a==='susok'){susAlert=0;holdY=1;render();return true}if(a==='susgo'){susAlert=0;try{tab=null;goPlace('office')}catch(_){render()}return true}return o.apply(this,arguments)})(askGate);
-render=(o=>function(){try{susCheck()}catch(_){}const x=o.apply(this,arguments);try{const r=run;if(r&&!r.over&&!showTitle){
+render=(o=>function(){try{const r=run;if(r&&!r.over&&!showTitle&&(r.rest||0)>0&&r.view==='home'&&!r.duel&&!r.ep&&!r.pendingMonth&&!restBusy){restBusy=1;try{restStep()}finally{restBusy=0}return}}catch(_){restBusy=0}
+  try{susCheck()}catch(_){}const x=o.apply(this,arguments);try{const r=run;if(r&&!r.over&&!showTitle){
   const sp=app.querySelector('.pill.sus');if(sp&&r.sus>=60){sp.classList.add(r.sus>=80?'d2':'d1');if(r.sus>=80&&!sp.querySelector('em'))sp.insertAdjacentHTML('beforeend','<em>위험</em>')}
   if((r.hurt||0)>0){const ps=app.querySelector('.hud .pills');if(ps&&!ps.querySelector('.hurtp'))ps.insertAdjacentHTML('beforeend',`<span class="pill hurtp">부상 <b>${r.hurt}</b>일</span>`)}
   if(r.view==='home'&&!tab&&r.sus>=60&&!(typeof isHeuk==='function'&&isHeuk())){const m=app.querySelector('main');if(m&&!m.querySelector('.susband'))m.insertAdjacentHTML('afterbegin',`<div class="susband ${r.sus>=80?'d2':''}"><b>의심 ${r.sus} / 100</b><span>${r.sus>=90?'한 번만 더 눈에 띄면 자객이 온다.':r.sus>=80?'내 목에 값이 붙었다. 100이 되면 죽는다.':'누가 뒤를 밟는다. 100이 되면 자객이 온다.'} 관아 일·세금으로 낮출 수 있다.</span>${r.sta>=1?B('susgo','','관아로','','go'):''}</div>`)}
