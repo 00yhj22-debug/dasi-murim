@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 23:02';
+const BUILD='12/11 23:08';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5848,7 +5848,7 @@ const QZ_OK={
  quick:['몸을 틀어 {wt이} 지나갈 줄 밖으로 빠진다','한 발 비스듬히 비켜 찌르는 선을 피한다','어깨를 돌려 몸을 옆으로 세운다','{p을} 사이에 두고 옆으로 돈다'],
  charge:['멀리 몸을 날려 기운이 닿는 자리를 벗어난다','땅을 굴러 기운이 터지는 정면을 피한다','{p} 뒤로 몸을 던진다','거리를 크게 벌려 기운이 흩어질 만큼 물러난다']};
 const QZ_NG={
- heavy:[['품으로 뛰어들어 먼저 친다','counter','내리치는 줄 한가운데로 뛰어든 셈이다. 받아 흘려야 했다.'],['같이 내리쳐 힘으로 맞부딪친다','counter','온 힘이 실린 건 놈 쪽이다. 맞부딪치면 밀린다.'],['제자리에 버티고 서서 맨몸으로 견딘다','endure','내리찍기를 맨몸으로 견디면 그대로 박힌다. 받아 흘려야 했다.'],['{p}에 등을 붙이고 버틴다','endure','등이 막히면 흘릴 데도 없다.'],['눈을 질끈 감고 웅크린다','endure','눈을 감으면 흘릴 수도 없다. 끝까지 보고 받아 흘려야 했다.']],
+ heavy:[['품으로 뛰어들어 먼저 친다','counter','내리치는 줄 한가운데로 뛰어든 셈이다. 받아 흘려야 했다.'],['같이 내리쳐 힘으로 맞부딪친다','counter','온 힘이 실린 건 놈 쪽이다. 맞부딪치면 밀린다.'],['제자리에 버티고 서서 맨몸으로 견딘다','endure','내리찍기를 맨몸으로 견디면 그대로 박힌다. 받아 흘려야 했다.'],['{p}에 등을 붙이고 버틴다','endure','등이 막히면 흘릴 데도 없다.'],['무기를 가로로 들어 정면으로 받는다','endure','온 힘이 실린 내리찍기를 곧게 받으면 팔째 짓눌린다. 비스듬히 흘려야 했다.']],
  quick:[['뒤로 크게 물러난다','endure','찌르기는 앞으로 길게 따라온다. 뒤가 아니라 옆으로 비켰어야 했다.'],['제자리에서 이를 악물고 버틴다','endure','찌르기는 한 점을 뚫는다. 버티면 그대로 박힌다.'],['같이 내질러 맞찌른다','counter','놈이 먼저 움직였다. 맞찌르면 내가 먼저 맞는다.'],['두 팔로 몸통을 감싸 막는다','endure','빠른 끝은 팔 사이로 파고든다. 막기보다 피해야 했다.'],['찔러 오는 {wt을} 손으로 쳐 낸다','counter','빠른 끝을 손으로 쫓으면 늦는다. 몸을 틀었어야 했다.']],
  charge:[['기운이 다 모이기 전에 달려들어 끊는다','counter','기운이 모일 때 달려들면 터지는 한가운데로 들어가는 셈이다.'],['한 번은 맞아도 된다. 버틴다','endure','다 모인 기운은 맨몸으로 견딜 수 없다. 자리를 비웠어야 했다.'],['옆으로 반 걸음만 비킨다','endure','터지는 기운은 넓다. 반 걸음으로는 모자랐다.'],['나도 기운을 모아 맞받는다','counter','이미 다 모은 놈과 이제 모으는 나는 상대가 안 된다.'],['놈을 노려보며 빈틈을 기다린다','endure','기다리는 사이 기운이 다 모였다. 바로 피했어야 했다.']]};
 const QZ_WHY={
@@ -5881,8 +5881,8 @@ const QZ_GAP=[
  {k:'swap',c:['{f} {w을} 고쳐 쥐느라 손을 바꾼다.','{f} 미끄러진 {w을} 다시 쥐려고 손가락을 편다.'],ok:['다시 쥐는 그 찰나에 친다','다 쥐기 전에 곧장 들어간다'],ng:['다 쥘 때까지 지켜본다','나도 무기를 고쳐 쥔다','뒤로 물러나 기다린다'],w:['다시 쥐는 사이엔 막을 손이 없다.'],if:x=>!x.fist},
  {k:'spun',c:['{f} 성난 듯 {w을} 크게 헛휘둘렀다. 몸이 반 바퀴 돌아갔다.'],ok:['드러난 등 쪽으로 들어가 친다','돌아간 몸 뒤로 붙어 친다'],ng:['놈이 돌아설 때까지 기다린다','정면으로 돌아가 친다','휘두른 {w을} 쳐 낸다'],w:['크게 헛친 뒤엔 몸이 돌아간다. 등이 빈 순간이다.']},
  {k:'flee',c:['{fp} 눈이 자꾸 뒤쪽 길을 본다. 발끝이 그쪽을 향한다.','{f} 싸우면서도 자꾸 달아날 곳을 살핀다.'],ok:['달아날 길을 막아서며 몰아친다','도망칠 쪽으로 먼저 돌아가 몰아붙인다'],ng:['길을 비켜 주고 숨을 고른다','멀리서 지켜본다','놈이 마음먹을 때까지 기다린다'],w:['도망칠 생각을 하는 놈은 싸움에 마음이 없다. 몰아치면 무너진다.'],if:x=>x.hurt||!!x.f.fear},
- {k:'proud',c:['{f} 한 손을 뒷짐 진 채 나를 내려다본다.'],ok:['뒷짐 진 쪽으로 돌아 들어간다','방심한 지금 곧장 친다'],ng:['놈이 두 손을 쓸 때까지 기다린다','더 크게 기운을 모은다','고개를 숙여 예를 갖춘다'],w:['뒷짐 진 손은 막지 못한다. 얕보는 순간이 가장 비어 있다.']},
- {k:'proud2',c:['!{f} 나를 얕보고 {w을} 어깨에 걸친다.','{f} 나를 얕보고 하품을 한다.'],ok:['방심한 지금 곧장 친다','자세를 잡기 전에 파고든다'],ng:['놈이 진지해질 때까지 기다린다','더 크게 기운을 모은다','고개를 숙여 예를 갖춘다'],w:['얕보는 순간이 가장 비어 있다.']},
+ {k:'proud',c:['{f} 한 손을 뒷짐 진 채 나를 내려다본다.'],ok:['뒷짐 진 쪽으로 돌아 들어간다','방심한 지금 곧장 친다'],ng:['놈이 두 손을 쓸 때까지 기다린다','더 크게 기운을 모은다','먼저 크게 소리쳐 기세를 올린다'],w:['뒷짐 진 손은 막지 못한다. 얕보는 순간이 가장 비어 있다.']},
+ {k:'proud2',c:['!{f} 나를 얕보고 {w을} 어깨에 걸친다.','{f} 나를 얕보고 하품을 한다.'],ok:['방심한 지금 곧장 친다','자세를 잡기 전에 파고든다'],ng:['놈이 진지해질 때까지 기다린다','더 크게 기운을 모은다','먼저 크게 소리쳐 기세를 올린다'],w:['얕보는 순간이 가장 비어 있다.']},
  {k:'tall',c:['{fp} 키가 크다. {w을} 높이 든 채 나를 내려다본다.'],ok:['몸을 낮춰 품 안 아래로 파고든다','낮게 들어가 무릎을 친다'],ng:['위로 뛰어 머리를 노린다','곧게 서서 맞선다','멀찍이서 기회를 본다'],w:['키 큰 놈은 발밑이 멀다. 낮게 들어가면 무기가 닿지 않는다.']},
  {k:'reach',c:['{f} {w을} 길게 뻗어 나를 멀찍이 묶어 둔다.','{f} 거리를 넓게 두고 {wt}만 까딱거린다.'],ok:['{w}의 안쪽으로 미끄러지듯 파고든다','{wt을} 비껴 품 안으로 뛰어든다'],ng:['{wt} 바깥에서 기회를 본다','{wt을} 정면으로 쳐 낸다','더 멀리 물러난다'],w:['거리를 두려는 놈은 품 안이 약하다. 안으로 들어가면 무기가 쓸모없다.'],if:x=>!x.fist},
  {k:'close',c:['{f} 바짝 붙으려고 자꾸 파고든다.','{f} 고개를 숙이고 황소처럼 밀고 들어온다.'],ok:['한 발 비켜나며 들어오는 머리를 친다','옆으로 빠지며 지나가는 놈의 옆을 친다'],ng:['같이 바짝 붙어 엉겨 붙는다','정면에서 힘으로 받아 낸다','등을 돌려 달아난다'],w:['밀고 들어오는 놈은 들어오는 순간이 가장 약하다. 비키며 친다.'],if:x=>x.wpn!=='창'},
@@ -5920,12 +5920,12 @@ function qzMake(d){const x=qzCtx(d),F=t=>qzFill(t,x),it=d.intent;
     else if(it==='feint'){const sk=pick(['heavy','quick','charge']);qzUse(x,QZ_WK[sk]);const sur=F(qzPk(QZ_TELL[sk],x)).replace(/ 그런데 /,' 그리고 ');
       const G=QZ_FAKE.filter(z=>(!z[3]||sk==='charge')&&!qzClash(sur,z[2])),g=pick(G.length?G:QZ_FAKE.filter(z=>!z[3]));
       core=`${sur} 그런데 ${F(g[0])}.`;why=`겉으론 ${QZ_KN[sk]}처럼 보였다. 하지만 ${g[1]}. 속임수엔 먼저 친다.`;
-      ok=[F(pick(QZ_FOK)),'counter'];ng=[[F(qzPk(QZ_OK[sk],x)),'endure'],...qzShuf(QZ_FNG.slice()).slice(0,1).map(n=>[F(n[0]),n[1]])]}
+      ok=[F(pick(QZ_FOK)),'counter'];ng=[[F(qzPk(QZ_OK[sk],x)),'endure'],...qzShuf(QZ_FNG.slice()).slice(0,2).map(n=>[F(n[0]),n[1]])]}
     else if(it==='open'){qzUse(x,'b');core=F(qzPk(QZ_OPEN,x));why=pick(QZ_OWHY);ok=[F(pick(QZ_OOK)),'counter'];ng=qzShuf(QZ_ONG.slice()).slice(0,2).map(n=>[F(n[0]),n[1],n[2]])}
     else return null;
     return {kind:'def',core,sit:qzFlav(x)+core,why,opts:qzShuf([{t:ok[0],act:ok[1],ok:1},...ng.map(n=>({t:n[0],act:n[1],ok:0,why:n[2]||''}))])}}
   qzUse(x,'b');const H=(run.qzH=run.qzH||[]),okG=g=>!g.if||g.if(x),L=QZ_GAP.filter(g=>!H.includes(g.k)&&okG(g));const G=pick(L.length?L:QZ_GAP.filter(okG));H.push(G.k);while(H.length>10)H.shift();
-  return {kind:'atk',sit:qzFlav(x)+F(qzPk(G.c,x)),why:F(pick(G.w)),opts:qzShuf([{t:F(pick(G.ok)),ok:1},...qzShuf(G.ng.slice()).slice(0,2).map(t=>({t:F(t),ok:0}))])}}
+  return {kind:'atk',sit:qzFlav(x)+F(qzPk(G.c,x)),why:F(pick(G.w)),opts:qzShuf([{t:F(pick(G.ok)),ok:1},...qzShuf(G.ng.slice()).slice(0,3).map(t=>({t:F(t),ok:0}))])}}
 function qzRoll(d){try{if(!d||d.over||d.f.beg||d.f.run||d.qz)return;if(typeof foeKind==='function'&&['beast','snake'].includes(foeKind(d)))return;if(typeof isSmallFry==='function'&&isSmallFry(d))return;
   if(d.qzT!=null&&d.turn-d.qzT<2&&!(d.phase==='def'&&d.intent==='charge'))return;
   const ch=d.phase==='def'?(d.intent==='charge'?1:.4):.25;if(d.phase==='atk'&&d.turn<2)return;if(rnd()>=ch)return;
@@ -6835,6 +6835,24 @@ render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.o
 /* 12/11 "안 한 거 해결해" — 누워 있는 동안 오는 위기에서 몸을 써야 하는 것(밤의 그림자 붙잡기·관아에 불려 가기)은 빼고 고른다 */
 nextMonth=(o=>function(){const r=run;let cut=null;try{if(r&&(r.rest||0)>0){cut=[];for(let i=CRISIS.length-1;i>=0;i--)if(CRISIS[i].id==='tail'||CRISIS[i].id==='summon')cut.push([i,CRISIS.splice(i,1)[0]])}}catch(_){cut=null}
   try{return o.apply(this,arguments)}finally{if(cut)cut.reverse().forEach(([i,c])=>CRISIS.splice(i,0,c))}})(nextMonth);
+
+/* ═════ 12/11 "퀴즈가 좀 쉽다" (murim_qz2.js) ═════
+   쉬웠던 까닭: ① 보기 셋 중 틀린 답이 티가 났다(막는다·기다린다·물러난다뿐)
+   ② 정답 문장이 늘 같았다(속임수엔 "미끼는 버려 두고…", 진짜엔 "비스듬히…") ③ "그런데"가 붙으면 거의 속임수였다.
+   바꾼 것: 보기 넷 · 진짜 공격에도 "속임수 받는 답"을 미끼로 넣는다 · 단서 앞 말을 섞어 "그런데"만 보고는 못 맞힌다.
+   단서 자체(발에 힘이 없다 / 숨을 멈췄다 …)를 읽어야 맞힌다. */
+const QZ_CN=['그런데','가만 보니','자세히 보니','눈여겨보니'];
+const QZ_OPENNG=[['온 기운을 모아 필살기로 단번에 끝낸다','기운을 모으는 사이 빈틈이 닫혔다. 빈틈엔 가장 빠른 수다.'],['온 기운을 모아 필살기로 단번에 끝낸다','큰 수는 준비가 길다. 그사이 놈이 자세를 고쳤다.'],['비스듬히 받아 힘을 옆으로 흘린다','놈은 치러 오지 않았다. 받을 게 아니라 들어갔어야 했다.'],['한 발 비스듬히 비켜 선을 피한다','날아오는 것이 없었다. 비키는 사이 빈틈이 닫혔다.'],['멀리 몸을 날려 자리를 벗어난다','피할 것도 없었다. 들어갔어야 했다.']];
+qzMake=(o=>function(d){const q=o.apply(this,arguments);try{if(!q||q.kind!=='def')return q;const it=d.intent,cn0=c=>QZ_CN.filter(z=>c.indexOf('그런데')<0||z!=='그런데');
+  const setCore=c=>{q.sit=q.sit.replace(q.core,c);q.core=c};
+  if(QZ_TELL[it]){let c=q.core;
+    if(c.indexOf(' 이번엔 ')>=0)c=c.replace(' 이번엔 ',' '+pick(cn0(c))+' ');
+    else if(!QZ_REAL.some(z=>c.indexOf(z[0])>=0)&&rnd()<.4){const R=QZ_REAL.filter(z=>!qzClash(c,z[2]));if(R.length){const z=pick(R);c+=` ${pick(cn0(c))} ${z[0]}.`;q.why=z[1]+'. '+q.why}}
+    setCore(c);
+    q.opts.push({t:pick(QZ_FOK),act:'counter',ok:0,why:`속임수가 아니라 진짜 ${QZ_KN[it]}였다. 파고들다 그대로 맞았다.`})}
+  else if(it==='feint'){const i=q.core.lastIndexOf(' 그런데 ');if(i>=0)setCore(q.core.slice(0,i)+' '+pick(QZ_CN)+' '+q.core.slice(i+5))}
+  else if(it==='open'){const z=pick(QZ_OPENNG);q.opts.push({t:z[0],act:'endure',ok:0,why:z[1]})}
+  qzShuf(q.opts)}catch(_){}return q})(qzMake);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
