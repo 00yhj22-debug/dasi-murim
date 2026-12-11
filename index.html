@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 00:38';
+const BUILD='12/12 00:41';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4997,7 +4997,7 @@ askGate=(o=>function(a,v){if(a==='mtsel'){mtSel=mtSel===v?null:v;try{holdY=1}cat
    갈래 퀘스트는 장소의 단추·지도 '퀘스트' 표시·'어디서 누구를 만나라' 안내를 모두 없앤다.
    대신 닫힌 갈래의 사람이 있는 장소에 들어서면 가끔(하루 한 번, 22%) 그 사람과 우연히 마주친다.
    실패해도 다른 날 또 우연히 마주칠 수 있다. */
-const JQ_P=.4;/* 12/12 "다른 무공 얻기 왜 이리 힘들어" .22→.4 */
+const JQ_P=.22;
 placeActs=(o=>function(p){const L=o.apply(this,arguments);try{if(Array.isArray(L))return L.filter(x=>!(x&&typeof x.id==='string'&&x.id.indexOf('jq_')===0))}catch(_){}return L})(placeActs);
 whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);return typeof x==='string'&&x.indexOf('닫힌 갈래')===0?'닫힌 갈래 · 아직 가르쳐 줄 사람과 인연이 닿지 않았다':x})(whyNotBuy);
 shutRow=function(c){const got=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&knowArt(k)).length;
@@ -6913,24 +6913,65 @@ fuseBox=(o=>function(){const h=o.apply(this,arguments);try{if(fuseSel.length!==2
   return h.replace(/(<button[^>]*data-a="fuse")/,line+'$1')}catch(_){return h}})(fuseBox);
 (function(){try{const s=document.createElement('style');s.textContent=`.fzcmp{margin:8px 0 6px;line-height:1.6}.fzcmp b{color:var(--gold)}.fzcmp b.up{color:#8fe0a8}`;document.head.appendChild(s)}catch(_){}})();
 
-/* ═════════ 12/12 "다른 무공 얻기 왜 이리 힘들어 안 떠" (murim_artdrop.js) ═════════
-   재 보니 한 해(120일) 동안 새로 '배울 수 있게 열린' 무공이 1.2개(거의 경지 각성뿐).
-   사람·인연 무공은 정이 깊어야 하고, 갈래 스승은 그 장소에서 22%로만 만났다. 무공창엔 '이긴 상대'라고 써 있었는데 실제 길은 없었다.
-   → ① 이긴 상대의 품에서 비급: 같은 경지 이상이면 35%, 약한 상대 12% (하루 한 번) → 그 무공이 '배울 수 있게 열림'
-     ② 갈래 스승 만날 확률 22%→40% (murim_ui.js) */
-const DROP_NO=/^(my_|aw_|cv_|mt_|qy)|_secret$|^dn_wake$/;
-function dropCand(){const r=run;try{const closed=new Set((typeof closedCats==='function'?closedCats():[]).map(c=>c.k));
-  return Object.keys(ARTS).filter(k=>{const a=ARTS[k];if(!a||DROP_NO.test(k)||knowArt(k)||(r.unl||{})[k]||(r.fusedAway||{})[k])return false;
-    if(typeof lateArt==='function'&&lateArt(k))return false;if(typeof isDemonArt==='function'&&isDemonArt(k)&&!canDemon())return false;
-    if((a.rq||0)>(r.gy||0)+1)return false;if(a.base&&!closed.has(catOf(k)))return false;/* 이미 배울 수 있는 기본 무공은 빼고 */
-    return catOf(k)!=='my'})}catch(_){return []}}
-endDuel=(o=>function(res){const r=run,d=r&&r.duel;let sf=false,ok=false;
-  try{ok=!!(d&&d.f&&res==='win'&&r.dropDay!==r.day);sf=ok&&typeof isSmallFry==='function'&&isSmallFry(d)}catch(_){}
-  const x=o.apply(this,arguments);
-  try{if(ok&&rnd()<(sf?.12:.35)){const C=dropCand();if(C.length){const k=C[Math.floor(rnd()*C.length)];
-    if(learnArt(k,'쓰러진 상대의 품에서 나온 비급 한 장')&&(r.unl||{})[k]){r.dropDay=r.day;
-      const msg=`쓰러진 상대의 품에서 비급 한 장 — 「${ARTS[k].n}」${joP(ARTS[k].n,'을','를')} 배울 수 있게 됐다 (무공 탭)`;
-      r.toast=r.toast?r.toast+' · '+msg:msg;save()}}}}catch(_){}return x})(endDuel);
+/* ═════════ 12/12 "그냥 무공 쪽에서 눌러서 퀘스트 받아서 깨는 걸로 가자" (murim_aquest.js) ═════════
+   (같은 날 넣었던 '이긴 상대 비급(murim_artdrop.js)'은 빼고 이걸로 바꿈)
+   - 무공 탭에서 아직 못 익힌 무공을 누르면 「퀘스트 받기」. 깨면 그 무공이 '배울 수 있게 열림' → 수련점으로 배운다.
+   - 퀘스트는 한 번에 하나. 종류: 이기기(약한 상대 빼고) / 장소 들르기(하루 한 번) / 수련하기. 어려움은 무공 경지(rq)에 따라.
+   - 닫힌 갈래도 「퀘스트 받기」 → 그 장소에 가면 스승을 반드시 만난다.
+   - 숨은 무공도 이제 이름이 보인다(퀘스트로 연다). 비전·합성·경지 각성·청운검법·특별한 곳 무공은 원래 길 그대로. */
+const AQ_NO=/^(my_|aw_|cv_|mt_|qy)|_secret$|^dn_wake$/;
+const AQ_TRAIN=['meditate','form','train','spar','falls','drill'];
+const aqHash=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
+function aqOk(k){const a=ARTS[k];return !!a&&!AQ_NO.test(k)&&catOf(k)!=='my'&&!(typeof lateArt==='function'&&lateArt(k))}
+function aqPlan(k){const a=ARTS[k],rq=a.rq||0,h=aqHash(k);
+  const t=a.t==='mind'?'train':['win','place','train'][h%3];
+  if(t==='win')return {type:'win',n:2+Math.ceil(rq/2),txt:n=>`싸워서 ${n}번 이긴다 (약한 상대 빼고)`};
+  if(t==='place'){const jp=JQ[catOf(k)]&&JQ[catOf(k)].p,p=jp&&PL[jp]?jp:PORDER[h%PORDER.length];return {type:'place',p,n:2+Math.ceil(rq/2),txt:n=>`${PL[p].n}에 ${n}번 들른다 (하루 한 번)`}}
+  return {type:'train',n:3+rq,txt:n=>`수련을 ${n}번 한다 (수련·폭포·대련 같은 것)`}}
+const aqCur=()=>{try{return run&&run.aq||null}catch(_){return null}};
+function aqName(q){return q.k.indexOf('cat:')===0?CATM[q.k.slice(4)].n+' 갈래':ARTS[q.k]?'「'+ARTS[q.k].n+'」':''}
+function aqTxt(q){if(q.type==='meet')return `${PL[q.p].n}에 가서 ${JQ[q.k.slice(4)].who}${joP(JQ[q.k.slice(4)].who,'을','를')} 찾는다`;const P=aqPlan(q.k);return P.txt(q.n)}
+function aqWhyNot(k){const r=run,a=ARTS[k];if(!aqOk(k))return '이 무공은 퀘스트로 열 수 없다';if(typeof isDemonArt==='function'&&isDemonArt(k)&&!canDemon())return '흑도나 마교만 익힌다';
+  if((a.rq||0)>(r.gy||0)+1)return `${RANK[(a.rq||0)-1]}에 오르면 퀘스트를 받을 수 있다`;return ''}
+function aqTake(v){const r=run;if(v.indexOf('cat:')===0){const ck=v.slice(4);if(!JQ[ck])return;r.aq={k:v,type:'meet',p:JQ[ck].p,n:1,c:0,d:r.day}}
+  else{if(aqWhyNot(v)||knowArt(v)||unlOf(v))return;const P=aqPlan(v);r.aq={k:v,type:P.type,p:P.p||null,n:P.n,c:0,d:r.day}}
+  r.toast=`퀘스트를 받았다 — ${aqName(r.aq)}: ${aqTxt(r.aq)}`;try{sfx.buy()}catch(_){}save();render()}
+function aqStep(type,p){const r=run,q=aqCur();if(!q||q.type!==type)return;if(type==='place'){if(q.p!==p||q.last===r.day)return;q.last=r.day}
+  q.c++;if(q.c<q.n){r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 ${aqName(q)} ${q.c}/${q.n}`;return}
+  const k=q.k;r.aq=null;learnArt(k,'퀘스트를 깨고 비급을 얻었다');
+  r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 완료! ${aqName({k})}${joP(ARTS[k].n+'」','을','를')} 배울 수 있게 됐다 (무공 탭)`;try{sfx.level()}catch(_){}}
+/* 세는 곳 */
+endDuel=(o=>function(res){const r=run,d=r&&r.duel;let ok=false;try{ok=!!(d&&d.f&&res==='win'&&!(typeof isSmallFry==='function'&&isSmallFry(d)))}catch(_){}
+  const x=o.apply(this,arguments);try{if(ok){aqStep('win');save()}}catch(_){}return x})(endDuel);
+doAct=(o=>function(id){const x=o.apply(this,arguments);try{if(AQ_TRAIN.includes(id)){aqStep('train');save()}}catch(_){}return x})(doAct);
+goPlace=(o=>function(p){const x=o.apply(this,arguments);try{const r=run,q=aqCur();if(q&&r.view==='place'&&r.place===p){
+  if(q.type==='place'){aqStep('place',p);save();render()}
+  else if(q.type==='meet'&&q.p===p&&!r.cur&&r.enc==null&&r.jqDay!==r.day&&r.sta>=1){const ck=q.k.slice(4);if(EPS['jq_'+ck]&&closedCats().some(c=>c.k===ck)){r.jqDay=r.day;startEp('jq_'+ck,'jq_'+ck)}}}}catch(_){}return x})(goPlace);
+/* 닫힌 갈래가 열리면 그 퀘스트는 끝 */
+render=(o=>function(){try{const r=run,q=r&&r.aq;if(q&&q.k.indexOf('cat:')===0&&!closedCats().some(c=>c.k===q.k.slice(4)))r.aq=null;if(q&&q.k.indexOf('cat:')!==0&&(knowArt(q.k)||unlOf(q.k)))r.aq=null}catch(_){}return o.apply(this,arguments)})(render);
+/* 단추 */
+askGate=(o=>function(a,v){if(a==='aqtake'){aqTake(v);return}if(a==='aqdrop'){run.aq=null;run.toast='퀘스트를 내려놓았다.';save();render();return}return o.apply(this,arguments)})(askGate);
+function aqBox(){const q=aqCur();if(!q)return '';return `<div class="box aqbox"><div class="lbl">진행 중인 무공 퀘스트</div><p class="aq-t"><b>${aqName(q)}</b></p><p class="sub">${aqTxt(q)}${q.type==='meet'?'':` · <b class="aq-n">${q.c}/${q.n}</b>`}</p><div class="aq-bar"><i style="width:${Math.round(100*q.c/q.n)}%"></i></div>${B('aqdrop','','퀘스트 내려놓기','','ghost')}</div>`}
+artInfo=(o=>function(k){let h=o.apply(this,arguments);try{const a=ARTS[k];if(typeof h!=='string'||!a||knowArt(k)||unlOf(k)||a.base)return h;
+  const q=aqCur(),mine=q&&q.k===k,no=aqWhyNot(k);let box;
+  if(no)box=`<div class="box aqbox"><div class="lbl">퀘스트</div><p class="sub">${no}</p></div>`;
+  else if(mine)box=aqBox();
+  else{const P=aqPlan(k);box=`<div class="box aqbox"><div class="lbl">퀘스트로 연다</div><p class="sub" style="color:var(--fg)">${P.txt(P.n)}</p><p class="sub">깨면 이 무공을 수련점으로 배울 수 있게 된다. 퀘스트는 한 번에 하나만.</p>${B('aqtake',k,q?'이 퀘스트로 바꾼다':'퀘스트 받기',q?`지금 하던 ${aqName(q)} 퀘스트는 내려놓는다`:'','go')}</div>`}
+  return h+box}catch(_){return h}})(artInfo);
+shutPage=(o=>function(k){let h=o.apply(this,arguments);try{if(!JQ[k])return h;const q=aqCur(),mine=q&&q.k==='cat:'+k;
+  const box=mine?aqBox():`<div class="box aqbox"><div class="lbl">퀘스트로 연다</div><p class="sub" style="color:var(--fg)">${PL[JQ[k].p].n}에 가서 ${JQ[k].who}${joP(JQ[k].who,'을','를')} 찾는다</p><p class="sub">퀘스트를 받으면 그곳에 갈 때 반드시 만난다.</p>${B('aqtake','cat:'+k,q?'이 퀘스트로 바꾼다':'퀘스트 받기',q?`지금 하던 ${aqName(q)} 퀘스트는 내려놓는다`:'','go')}</div>`;
+  h=h.replace(/에 갈 때마다 가끔 마주친다\. 기력이 남아 있을 때 들러 보자\./,'에 가면 가끔 마주친다. 아래 퀘스트를 받으면 반드시 만난다.');
+  return h.replace(/(<div class="box jqtip"><div class="lbl">[^<]*<\/div>(?:<p[\s\S]*?<\/p>)*\s*<\/div>)/,'$1'+box)}catch(_){return h}})(shutPage);
+/* 갈래 목록: 숨은 무공도 이름을 보이고 '퀘스트로 연다' */
+treeList=(o=>function(ck){const cx=(meta.codex=meta.codex||{}).art=meta.codex.art||{},add=Object.keys(ARTS).filter(k=>catOf(k)===ck&&!cx[k]&&!ARTS[k].base&&aqOk(k));add.forEach(k=>cx[k]=1);
+  let h;try{h=o.apply(this,arguments)}finally{add.forEach(k=>delete cx[k])}
+  try{const q=aqCur();h=h.replace('>만나야 익힌다 <','>퀘스트로 연다 <');if(q&&ARTS[q.k])h=h.replace(new RegExp(`(data-v="${q.k}"[^>]*>[\\s\\S]*?<small>)[^<]*`),`$1퀘스트 진행 중 · ${q.c}/${q.n}`)}catch(_){}return h})(treeList);
+/* 무공 탭 맨 위에 진행 중인 퀘스트 */
+tabView=(o=>function(){const h=o.apply(this,arguments);try{if(tab==='arts'&&!artSel&&aqCur()&&typeof h==='string')return aqBox()+h}catch(_){}return h})(tabView);
+(function(){try{const s=document.createElement('style');s.textContent=`.aqbox .aq-t{margin:2px 0 4px;font-size:17px}.aqbox .aq-n{color:var(--gold)}.aqbox .aq-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin:8px 0 10px;overflow:hidden}.aqbox .aq-bar i{display:block;height:100%;background:linear-gradient(90deg,#c9933a,#ffd76a)}`;document.head.appendChild(s)}catch(_){}})();
+/* 지도: 퀘스트 장소에 작은 표시 */
+render=(o=>function(){const x=o.apply(this,arguments);try{const q=aqCur();if(q&&q.p){const b=document.querySelector(`#app button[data-a="go"][data-v="${q.p}"]`);if(b&&!b.querySelector('.aq-pin')){b.style.position='relative';b.insertAdjacentHTML('beforeend','<em class="aq-pin">퀘스트</em>')}}}catch(_){}return x})(render);
+(function(){try{const s=document.createElement('style');s.textContent=`.aq-pin{position:absolute;top:4px;right:4px;font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;background:#ffd76a;color:#2a1a08;z-index:2;pointer-events:none}`;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
