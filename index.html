@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 00:29';
+const BUILD='12/12 00:33';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6882,6 +6882,36 @@ qzMake=(o=>function(d){const q=o.apply(this,arguments);try{if(!q||q.kind!=='def'
   else if(it==='feint'){const i=q.core.lastIndexOf(' 그런데 ');if(i>=0)setCore(q.core.slice(0,i)+' '+pick(QZ_CN)+' '+q.core.slice(i+5))}
   else if(it==='open'){const z=pick(QZ_OPENNG);q.opts.push({t:z[0],act:'endure',ok:0,why:z[1]})}
   qzShuf(q.opts)}catch(_){}return q})(qzMake);
+
+/* ═════════ 12/12 "무공 합성하는데 극의까지 올려 놨는데 더 안 좋아져" (murim_fuse2.js) ═════════
+   원인: 합성한 새 초식이 숙련 0(입문)부터 시작하고, '나의 무공' 갈래라 오성으로 계산돼
+   극의 무공(숙련 ×1.48·단계 ×1.15·갈래 덤)보다 실제로 약했다.
+   → ① 숙련은 두 무공 중 높은 쪽을 이어받는다 ② 힘은 주재료 무공의 스탯·갈래로 계산
+     ③ 그래도 주재료보다 약하면 위력을 올려 늘 15% 이상 세게 ④ 미리보기에 '실제 힘 비교'를 보여 준다 */
+const fzEff=k=>{try{const a=ARTS[k];return pwMul(a.pw||85)*(1+((run.arts||{})[k]||0)*.005)*statMul(k)}catch(_){return 0}};
+const fzStatF=s=>{try{const r=run;return (1+(((r.stat||{})[s]||3)-3)*.03)*(typeof wellPct==='function'?1+wellPct(s)/100:1)}catch(_){return 1}};
+artBoost=(o=>function(k){let m=o.apply(this,arguments);try{const a=ARTS[k];if(a&&k.indexOf('my_')===0&&a.st&&a.st!==statOf(k)){m*=fzStatF(a.st)/fzStatF(statOf(k))}
+  if(a&&k.indexOf('my_')===0&&a.cat&&CATM[a.cat]){const cb=catBonus(a.cat),mb=catBonus(catOf(k));if(cb>mb)m*=cb/mb}}catch(_){}return m})(artBoost);
+fusePlan=(o=>function(a,b){const P=o.apply(this,arguments);if(!P)return P;try{const r=run,A=ARTS[a],Bx=ARTS[b];
+  const at=[a,b].filter(k=>['atk','ult'].includes(ARTS[k].t)).sort((x,y)=>(ARTS[y].pw||85)-(ARTS[x].pw||85));
+  const main=at[0]||([a,b].sort((x,y)=>((r.arts||{})[y]||0)-((r.arts||{})[x]||0))[0]);
+  P.def.cat=catOf(main);P.def.st=statOf(main);
+  const m=Math.max((r.arts||{})[a]||0,(r.arts||{})[b]||0);P.mast=m;P.main=main;
+  if(['atk','ult'].includes(P.def.t)){const best=Math.max(...at.map(fzEff)),mb=(typeof mainArt==='function'&&mainArt()===main)?1+mainPct(main)/100:1;/* 주력 무공 덤은 새 초식이 이어받는다 */
+    const id=P.id,oA=ARTS[id],oC=ART_CAT[id],had=Object.prototype.hasOwnProperty.call(r.arts,id),oM=r.arts[id];
+    let ef=0;try{ARTS[id]=P.def;ART_CAT[id]='my';r.arts[id]=m;ef=fzEff(id)*mb;
+      if(best>0&&ef<best*1.15){const need=pwMul(P.def.pw)*best*1.15/ef;P.def.pw=Math.ceil((need-.5)*200);ef=fzEff(id)*mb}}
+    finally{if(oA)ARTS[id]=oA;else delete ARTS[id];if(oC)ART_CAT[id]=oC;else delete ART_CAT[id];if(had)r.arts[id]=oM;else delete r.arts[id]}
+    P.cmp={n:ARTS[main].n.replace(/^청운검법 /,''),a:best/pwMul(85),b:ef/pwMul(85)}}}catch(_){}return P})(fusePlan);
+fuseDo=(o=>function(){const r=run;let P=null,src=null;try{if(fuseSel.length===2){src=fuseSel.slice();P=fusePlan(src[0],src[1])}}catch(_){}
+  const n0=Object.keys(r.myDefs||{}).length;const x=o.apply(this,arguments);
+  try{if(P&&Object.keys(r.myDefs||{}).length>n0&&knowArt(P.id)){r.arts[P.id]=Math.max(r.arts[P.id]||0,P.mast||0);
+    const ap=(r.apex||{})[P.main];if(ap!=null&&(ARTS[P.main]||{}).t===P.def.t)(r.apex=r.apex||{})[P.id]=ap;save();render()}}catch(_){}return x})(fuseDo);
+fuseBox=(o=>function(){const h=o.apply(this,arguments);try{if(fuseSel.length!==2)return h;const P=fusePlan(fuseSel[0],fuseSel[1]);if(!P)return h;
+  const st=MASTERY[mStage(P.mast||0)][1];
+  const line=`<p class="sub fzcmp">숙련은 높은 쪽을 이어받는다 · 새 초식도 <b>${st}</b>부터${P.cmp?`<br>실제 힘(평타 기준): 「${P.cmp.n}」 <b>${P.cmp.a.toFixed(2)}배</b> → 새 초식 <b class="up">${P.cmp.b.toFixed(2)}배</b>`:''}</p>`;
+  return h.replace(/(<button[^>]*data-a="fuse")/,line+'$1')}catch(_){return h}})(fuseBox);
+(function(){try{const s=document.createElement('style');s.textContent=`.fzcmp{margin:8px 0 6px;line-height:1.6}.fzcmp b{color:var(--gold)}.fzcmp b.up{color:#8fe0a8}`;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
