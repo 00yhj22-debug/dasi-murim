@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 00:33';
+const BUILD='12/12 00:38';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4997,7 +4997,7 @@ askGate=(o=>function(a,v){if(a==='mtsel'){mtSel=mtSel===v?null:v;try{holdY=1}cat
    갈래 퀘스트는 장소의 단추·지도 '퀘스트' 표시·'어디서 누구를 만나라' 안내를 모두 없앤다.
    대신 닫힌 갈래의 사람이 있는 장소에 들어서면 가끔(하루 한 번, 22%) 그 사람과 우연히 마주친다.
    실패해도 다른 날 또 우연히 마주칠 수 있다. */
-const JQ_P=.22;
+const JQ_P=.4;/* 12/12 "다른 무공 얻기 왜 이리 힘들어" .22→.4 */
 placeActs=(o=>function(p){const L=o.apply(this,arguments);try{if(Array.isArray(L))return L.filter(x=>!(x&&typeof x.id==='string'&&x.id.indexOf('jq_')===0))}catch(_){}return L})(placeActs);
 whyNotBuy=(o=>function(k){const x=o.apply(this,arguments);return typeof x==='string'&&x.indexOf('닫힌 갈래')===0?'닫힌 갈래 · 아직 가르쳐 줄 사람과 인연이 닿지 않았다':x})(whyNotBuy);
 shutRow=function(c){const got=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&knowArt(k)).length;
@@ -6912,6 +6912,25 @@ fuseBox=(o=>function(){const h=o.apply(this,arguments);try{if(fuseSel.length!==2
   const line=`<p class="sub fzcmp">숙련은 높은 쪽을 이어받는다 · 새 초식도 <b>${st}</b>부터${P.cmp?`<br>실제 힘(평타 기준): 「${P.cmp.n}」 <b>${P.cmp.a.toFixed(2)}배</b> → 새 초식 <b class="up">${P.cmp.b.toFixed(2)}배</b>`:''}</p>`;
   return h.replace(/(<button[^>]*data-a="fuse")/,line+'$1')}catch(_){return h}})(fuseBox);
 (function(){try{const s=document.createElement('style');s.textContent=`.fzcmp{margin:8px 0 6px;line-height:1.6}.fzcmp b{color:var(--gold)}.fzcmp b.up{color:#8fe0a8}`;document.head.appendChild(s)}catch(_){}})();
+
+/* ═════════ 12/12 "다른 무공 얻기 왜 이리 힘들어 안 떠" (murim_artdrop.js) ═════════
+   재 보니 한 해(120일) 동안 새로 '배울 수 있게 열린' 무공이 1.2개(거의 경지 각성뿐).
+   사람·인연 무공은 정이 깊어야 하고, 갈래 스승은 그 장소에서 22%로만 만났다. 무공창엔 '이긴 상대'라고 써 있었는데 실제 길은 없었다.
+   → ① 이긴 상대의 품에서 비급: 같은 경지 이상이면 35%, 약한 상대 12% (하루 한 번) → 그 무공이 '배울 수 있게 열림'
+     ② 갈래 스승 만날 확률 22%→40% (murim_ui.js) */
+const DROP_NO=/^(my_|aw_|cv_|mt_|qy)|_secret$|^dn_wake$/;
+function dropCand(){const r=run;try{const closed=new Set((typeof closedCats==='function'?closedCats():[]).map(c=>c.k));
+  return Object.keys(ARTS).filter(k=>{const a=ARTS[k];if(!a||DROP_NO.test(k)||knowArt(k)||(r.unl||{})[k]||(r.fusedAway||{})[k])return false;
+    if(typeof lateArt==='function'&&lateArt(k))return false;if(typeof isDemonArt==='function'&&isDemonArt(k)&&!canDemon())return false;
+    if((a.rq||0)>(r.gy||0)+1)return false;if(a.base&&!closed.has(catOf(k)))return false;/* 이미 배울 수 있는 기본 무공은 빼고 */
+    return catOf(k)!=='my'})}catch(_){return []}}
+endDuel=(o=>function(res){const r=run,d=r&&r.duel;let sf=false,ok=false;
+  try{ok=!!(d&&d.f&&res==='win'&&r.dropDay!==r.day);sf=ok&&typeof isSmallFry==='function'&&isSmallFry(d)}catch(_){}
+  const x=o.apply(this,arguments);
+  try{if(ok&&rnd()<(sf?.12:.35)){const C=dropCand();if(C.length){const k=C[Math.floor(rnd()*C.length)];
+    if(learnArt(k,'쓰러진 상대의 품에서 나온 비급 한 장')&&(r.unl||{})[k]){r.dropDay=r.day;
+      const msg=`쓰러진 상대의 품에서 비급 한 장 — 「${ARTS[k].n}」${joP(ARTS[k].n,'을','를')} 배울 수 있게 됐다 (무공 탭)`;
+      r.toast=r.toast?r.toast+' · '+msg:msg;save()}}}}catch(_){}return x})(endDuel);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
