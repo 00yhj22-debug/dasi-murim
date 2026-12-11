@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 23:11';
+const BUILD='12/12 00:09';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2467,7 +2467,7 @@ function artCard(k){const r=run,a=ARTS[k],L=artLv(k),own=L>0,c=CATM[catOf(k)],se
    ${btn}${B('artinfo',k,'자세히 ›','','ghost')}</div>`}
 function treeView(){const r=run;if(!treeCat)return statPanel()+`<div class="lbl">무공 갈래</div><div class="catgrid">${CATS.map(catCard).join('')}</div>`;
   const c=CATM[treeCat],ks=Object.keys(ARTS).filter(k=>catOf(k)===c.k&&!artGone(k)).sort((a,b)=>(artLv(b)>0)-(artLv(a)>0)||(!!ARTS[b].base)-(!!ARTS[a].base)||ARTS[a].rq-ARTS[b].rq);
-  return `<div class="cathead" style="--c:${c.c}"><b>${c.h}</b><div><div class="an">${c.n}</div><small>이 갈래 무공은 <b>${jo(STATN[c.st][0],'이','가')}</b> 높을수록 잘 쓴다. 지금 ${STATN[c.st][0]} <b>${r.stat[c.st]}</b></small><small>${ks.length}개 중 ${ks.filter(knowArt).length}개 익힘 · 남은 공격 ${r.sp||0}점 · 막기 ${r.spd||0}점</small></div>${B('statup',c.st,`${STATN[c.st][0]} +1`,`수련점 ${statCost(c.st)}점 쓴다`,spAny()>=statCost(c.st)?'known':'',spAny()<statCost(c.st))}</div>
+  return `<div class="cathead" style="--c:${c.c}"><b>${c.h}</b><div><div class="an">${c.n}</div><small>이 갈래 무공은 <b>${jo(STATN[c.st][0],'이','가')}</b> 높을수록 잘 쓴다. 지금 ${STATN[c.st][0]} <b>${r.stat[c.st]}</b></small><small>${ks.length}개 중 ${ks.filter(knowArt).length}개 익힘 · 남은 공격 ${r.sp||0}점 · 막기 ${r.spd||0}점</small></div>${B('tab','stat',`${STATN[c.st][0]} 올리기`,`특성점 ${r.tp||0}점 · 특성 탭으로`,(r.tp||0)>=statCost(c.st)?'known':'')}</div>
    <div class="car" data-k="arts_${c.k}">${ks.map(artCard).join('')}</div><p class="sub" style="text-align:center">← 옆으로 넘겨 본다 (모두 ${ks.length}개) →</p>`}
 /* 출타: 장소 카드 */
 function placeCard(p){const r=run,isShop=p==='shop',pl=isShop?{n:`내 ${SHOPS[r.shop].n}`,s:'shop',h:'店'}:PL[p],evs=isShop?[]:activeAt(p),kn=evs.filter(x=>known(x.id)),T=todayOf();
