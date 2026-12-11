@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/11 23:08';
+const BUILD='12/11 23:11';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5926,10 +5926,10 @@ function qzMake(d){const x=qzCtx(d),F=t=>qzFill(t,x),it=d.intent;
     return {kind:'def',core,sit:qzFlav(x)+core,why,opts:qzShuf([{t:ok[0],act:ok[1],ok:1},...ng.map(n=>({t:n[0],act:n[1],ok:0,why:n[2]||''}))])}}
   qzUse(x,'b');const H=(run.qzH=run.qzH||[]),okG=g=>!g.if||g.if(x),L=QZ_GAP.filter(g=>!H.includes(g.k)&&okG(g));const G=pick(L.length?L:QZ_GAP.filter(okG));H.push(G.k);while(H.length>10)H.shift();
   return {kind:'atk',sit:qzFlav(x)+F(qzPk(G.c,x)),why:F(pick(G.w)),opts:qzShuf([{t:F(pick(G.ok)),ok:1},...qzShuf(G.ng.slice()).slice(0,3).map(t=>({t:F(t),ok:0}))])}}
-function qzRoll(d){try{if(!d||d.over||d.f.beg||d.f.run||d.qz)return;if(typeof foeKind==='function'&&['beast','snake'].includes(foeKind(d)))return;if(typeof isSmallFry==='function'&&isSmallFry(d))return;
-  if(d.qzT!=null&&d.turn-d.qzT<2&&!(d.phase==='def'&&d.intent==='charge'))return;
-  const ch=d.phase==='def'?(d.intent==='charge'?1:.4):.25;if(d.phase==='atk'&&d.turn<2)return;if(rnd()>=ch)return;
-  const q=qzMake(d);if(q){d.qz=q;d.qzT=d.turn;if(q.kind==='def'){const blk=d.story[d.story.length-1],Ls=blk&&blk.lines;if(Ls)for(let i=Ls.length-1;i>=0;i--){if(/^<b class="intent">/.test(String(Ls[i]))){Ls[i]=`<b class="intent">${foeShort(d.f.n)}의 차례</b> ${q.core}`;break}}}}}catch(_){}}
+function qzRoll(d){try{if(!d||d.over||d.f.beg||d.f.run||d.qz)return;if(typeof foeKind==='function'&&['beast','snake'].includes(foeKind(d)))return;const sf=typeof isSmallFry==='function'&&isSmallFry(d);/* 12/11 "잘 안 떠 퀴즈가" — 약한 상대에도 뜨고(절반 확률), 한 합 쉬고 다시, 확률도 올림 */
+  if(d.qzT!=null&&d.turn-d.qzT<1&&!(d.phase==='def'&&d.intent==='charge'))return;
+  let ch=d.phase==='def'?(d.intent==='charge'?1:.65):.45;if(sf)ch*=.5;else if(!d.qzN&&d.turn>=2)ch=1;if(d.phase==='atk'&&d.turn<1)return;if(rnd()>=ch)return;
+  const q=qzMake(d);if(q){d.qz=q;d.qzT=d.turn;d.qzN=(d.qzN||0)+1;if(q.kind==='def'){const blk=d.story[d.story.length-1],Ls=blk&&blk.lines;if(Ls)for(let i=Ls.length-1;i>=0;i--){if(/^<b class="intent">/.test(String(Ls[i]))){Ls[i]=`<b class="intent">${foeShort(d.f.n)}의 차례</b> ${q.core}`;break}}}}}catch(_){}}
 /* 간파 연속: 한 판(회차) 안에서 이어진다. 3연속마다 기세 +1, 5연속마다 놈이 휘청 */
 function qzCombo(d,ok){const r=run;try{if(!ok){const n=r.qzStreak||0;r.qzStreak=0;return n>=3?`<span class="qzbreak">간파 ${n}연속이 끊겼다</span>`:''}
   const n=r.qzStreak=(r.qzStreak||0)+1;meta.qzN=(meta.qzN||0)+1;if(n>(meta.qzBest||0))meta.qzBest=n;if(n<2)return '';let s=`<b class="qzcombo">간파 ${n}연속!</b>`;
@@ -6826,9 +6826,18 @@ render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.o
     const bb=g.querySelector('button[data-v=bag]');const tp=r.tp||0;
     const nb=B('tab','stat',tp>0?`특성 <b style="color:#c9a6ff">●${tp}</b>`:'특성');
     if(ab)ab.insertAdjacentHTML('afterend',nb);else g.insertAdjacentHTML('beforeend',nb);
-    g.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';g.classList.add('tabs5')}}}catch(_){}return x})(render);
+    g.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';g.classList.add('tabs5')}
+    /* 12/11 "밑에 ui 깨진다" — 다섯 칸에 '무공 ●9 ●'처럼 점이 여럿 붙어 넘쳤다. 글자는 이름만, 점·숫자는 오른쪽 위 작은 딱지 하나로 */
+    if(g)g.querySelectorAll('button[data-a=tab]').forEach(b=>{if(b.querySelector('.tbadge'))return;const s=b.querySelector('span')||b,nd=s.querySelector('.newdot');if(nd){nd.remove();s.insertAdjacentHTML('beforeend','●')}const t=s.textContent||'';if(t.indexOf('●')<0)return;
+      const m=t.match(/●\s*(\d+)/),lab=t.replace(/●\s*\d*/g,'').trim();s.textContent=lab;
+      b.insertAdjacentHTML('beforeend',`<em class="tbadge${m?' n':''}${b.dataset.v==='stat'?' tp':''}">${m?m[1]:''}</em>`)})}}catch(_){}return x})(render);
 (function(){try{const s=document.createElement('style');s.textContent=`
 .foot .tabs.tabs5 button{padding-left:2px!important;padding-right:2px!important;font-size:14px;white-space:nowrap}
+.foot .tabs button[data-a=tab]{position:relative;overflow:visible;justify-content:center}.foot .tabs button[data-a=tab]>span{flex:1 1 auto;min-width:0;text-align:center}
+.foot .tabs .tbadge{position:absolute;top:-6px;right:-3px;min-width:12px;height:12px;padding:0;border-radius:99px;background:var(--gold);box-shadow:0 0 0 2px #140f0b;font-style:normal;font-size:11px;font-weight:700;line-height:18px;color:#1a1410;text-align:center;pointer-events:none}
+.foot .tabs .tbadge.n{min-width:18px;height:18px;padding:0 5px}
+.foot .tabs .tbadge.tp{background:#c9a6ff}
+footer.foot:has(>.tabs){background:linear-gradient(180deg,rgba(17,13,10,0),rgba(17,13,10,.97) 14%)!important}
 .st2-h{margin:10px 2px 0;font-size:12.5px;color:var(--faint)}.st2-h b{color:var(--fg)}
 `;document.head.appendChild(s)}catch(_){}})();
 
