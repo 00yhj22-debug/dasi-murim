@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 21:32';
+const BUILD='12/12 21:42';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7022,6 +7022,10 @@ button:has(>.ui3i){gap:.18em}
 .foot .tabs button[data-a=tab].on .ui3i,.foot .tabs button[data-a=tab][aria-pressed=true] .ui3i{opacity:1;color:var(--gold)}
 .page>.hrow .lbl{font-size:11.5px;line-height:1.3;flex:1 1 auto;min-width:0;text-align:center;color:var(--faint)}
 .page>.hrow .tiny{white-space:nowrap}
+.ma-pic{flex:0 0 46px;width:46px;max-width:46px;min-width:46px;height:46px;justify-self:start;border-radius:9px;overflow:hidden;position:relative;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);box-shadow:0 2px 6px rgba(0,0,0,.45);background:#1a1510}
+.ma-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ma-pic.off img{filter:grayscale(.3) brightness(.78)}
+.ma-r:has(.ma-pic){padding-left:8px;min-height:62px}
 @keyframes ui3in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ui3in{animation:ui3in .26s cubic-bezier(.16,1,.3,1) both}
 @media (prefers-reduced-motion:reduce){.ui3in{animation:none}}
@@ -7045,7 +7049,8 @@ const UI3_TABI={arts:'arts',stat:'stat',note:'note',bag:'bag',people:'people'};
 function ui3Tabs(){const t=document.querySelector('.foot .tabs');if(!t||t.dataset.ui3)return;t.dataset.ui3=1;t.querySelectorAll('button[data-a=tab]').forEach(b=>{const k=UI3_TABI[b.dataset.v];if(!k||b.querySelector('.ui3i'))return;b.insertAdjacentHTML('afterbegin',ui3Svg(k))})}
 let ui3VK=null;
 function ui3Enter(){try{const vk=typeof viewKey==='function'?viewKey():'';if(ui3VK!==null&&vk!==ui3VK){const m=document.querySelector('main.stage')||document.querySelector('#app .page');if(m){m.classList.remove('ui3in');void m.offsetWidth;m.classList.add('ui3in')}}ui3VK=vk}catch(e){}}
-function ui3All(){try{ui3Hud();ui3Glyphs(document.getElementById('app')||document.body);ui3Tabs()}catch(e){}}
+function ui3ArtPics(){document.querySelectorAll('button.ma-r[data-a=artinfo] > i.ma-dot').forEach(d=>{const b=d.parentElement,k=b.dataset.v;let h='';try{h=artPic(k,'')}catch(e){}if(!h)return;const p=document.createElement('span');p.className='ma-pic'+(typeof knowArt==='function'&&!knowArt(k)?' off':'');p.innerHTML=h;d.replaceWith(p)})}
+function ui3All(){try{ui3ArtPics();ui3Hud();ui3Glyphs(document.getElementById('app')||document.body);ui3Tabs()}catch(e){}}
 render=(o=>function(){const r=o.apply(this,arguments);ui3All();ui3Enter();return r})(render);
 /* 이야기·전투처럼 render 밖에서 바뀌는 화면도 고치기 */
 (function(){try{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;ui3All()})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}})();
