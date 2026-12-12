@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 19:24';
+const BUILD='12/12 21:32';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6988,6 +6988,67 @@ render=(o=>function(){const x=o.apply(this,arguments);try{if((!run||run.over||pi
   if(kv&&w&&WQ2[w]&&WQ[w]&&document.querySelector('.roster')){const n=(meta.wqBest||{})[w]||0;
     document.querySelectorAll('.legbox p').forEach(q=>{if(/의 이야기 · 1장/.test(q.textContent))q.remove()});kv.insertAdjacentHTML('beforeend',`<dt class="wqkv">이야기</dt><dd class="wqkv"><b style="color:var(--gold)">3장</b> · ${WQ[w].t} → ${WQ2[w][0].t} → ${WQ2[w][1].t}<br><small style="color:var(--dim)">1장을 깨면 고유 능력이 깨어나고, 3장까지 보면 전승 「${LEGACY[w][0]}」(${LEGACY[w][1]})이 다음 생부터 누구에게나 따라온다 · 지금 ${n}/3</small></dd>`)}}}catch(_){}return x})(render);
 startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&WQ2[r.who]&&WQ[r.who]){r.toast=(r.toast?r.toast+' · ':'')+`${WHO[r.who].n}의 이야기가 시작된다(3장) — 거처 맨 위와 수첩에서 볼 수 있다`;save()}}catch(_){}return x})(startRun);
+
+/* 12/12 UI 전체 다듬기(앱판)
+   1) 위 띠 한 줄 줄이기: '하루 마치기'는 이름 줄 오른쪽으로, 기력 칸은 돈·경지 줄 끝으로
+   2) 글자로 대신하던 표시(◀ ← ☾ ☰ ▸ ♪)를 그린 아이콘으로
+   3) 아래 탭에 아이콘
+   4) 화면이 바뀔 때만 살짝 떠오르듯 들어오기(움직임 줄이기 설정이면 안 함) */
+const UI3_I={
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  go:'<path d="M9 5l7 7-7 7"/>',
+  moon:'<path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  snd:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  arts:'<path d="M18.5 3.5h2v2L9 17l-2-2z"/><path d="M5 13.5l5.5 5.5M4 20l2.5-2.5"/>',
+  stat:'<path d="M5 20v-6M10 20V9M15 20v-8M20 20V4"/>',
+  note:'<path d="M6 4h10.5A2.5 2.5 0 0 1 19 6.5V20H8.5A2.5 2.5 0 0 1 6 17.5z"/><path d="M6 17.5A2.5 2.5 0 0 1 8.5 15H19M10 8h5"/>',
+  bag:'<path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M5.5 8h13l-1 12h-11z"/>',
+  people:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/>'
+};
+const ui3Svg=k=>`<svg class="ui3i" viewBox="0 0 24 24" aria-hidden="true">${UI3_I[k]}</svg>`;
+(function(){try{const st=document.createElement('style');st.textContent=`
+.ui3i{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;flex:none}
+button .ui3i{margin-right:.18em}
+button:has(>.ui3i){gap:.18em}
+.hud .hmenu .ui3i{width:22px;height:22px;margin:0;vertical-align:middle}
+.hud .hrow .ui3sleep{order:2;margin-left:auto;display:inline-flex;align-items:center;white-space:nowrap}
+.hud .hrow .ui3sleep~.hmenu,.hud .ui3sleep+.hmenu{margin-left:0}
+.hud .pills .ui3sta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
+.hud .pills .ui3sta .tiny{padding:4px 2px;min-height:0;border:0;background:none;color:var(--dim);font-size:0;display:inline-flex;align-items:center;gap:3px}
+.hud .pills .ui3sta .pips{display:flex;gap:3px}
+.foot .tabs button[data-a=tab]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-top:7px;padding-bottom:7px;line-height:1.1}
+.foot .tabs button[data-a=tab] .ui3i{width:20px;height:20px;margin:0;stroke-width:1.8;opacity:.85}
+.foot .tabs button[data-a=tab].on .ui3i,.foot .tabs button[data-a=tab][aria-pressed=true] .ui3i{opacity:1;color:var(--gold)}
+.page>.hrow .lbl{font-size:11.5px;line-height:1.3;flex:1 1 auto;min-width:0;text-align:center;color:var(--faint)}
+.page>.hrow .tiny{white-space:nowrap}
+@keyframes ui3in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ui3in{animation:ui3in .26s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){.ui3in{animation:none}}
+`;document.head.appendChild(st)}catch(e){}})();
+function ui3Glyphs(root){
+  root.querySelectorAll('button').forEach(b=>{if(!/[◀←☾☰▸♪]/.test(b.textContent))return;const h=b.innerHTML;let n=h;
+    if(/^\s*◀/.test(b.textContent))n=n.replace(/◀\s?/,ui3Svg('back'));
+    else if(/^\s*←/.test(b.textContent))n=n.replace(/←\s?/,ui3Svg('back'));
+    if(n.indexOf('☾')>=0)n=n.replace(/☾\s?/,ui3Svg('moon'));
+    if(b.classList.contains('hmenu')&&n.indexOf('☰')>=0)n=n.replace('☰',ui3Svg('menu'));
+    if(/▸\s*$/.test(b.textContent))n=n.replace(/\s?▸(\s*)$/,' '+ui3Svg('go')+'$1');
+    if(n.indexOf('♪')>=0)n=n.replace(/\s?♪/,' '+ui3Svg('snd'));
+    if(n!==h)b.innerHTML=n});
+}
+function ui3Hud(){const hud=document.querySelector('.hud');if(!hud)return;const sr=hud.querySelector('.starow'),row=hud.querySelector('.hrow'),pills=hud.querySelector('.pills');
+  if(!sr||!row||!pills)return;const sl=sr.querySelector('button[data-a=sleep]');
+  if(sl){sl.classList.add('ui3sleep');const mn=row.querySelector('.hmenu');mn?row.insertBefore(sl,mn):row.appendChild(sl)}
+  const pp=sr.querySelector('.pips');if(pp){const w=document.createElement('span');w.className='ui3sta';const lb=sr.querySelector('button.tiny:not([data-a=sleep])');if(lb){lb.setAttribute('aria-label','기력 '+pp.querySelectorAll('i.on').length+'칸');lb.textContent='';lb.appendChild(pp);w.appendChild(lb)}else w.appendChild(pp);pills.appendChild(w)}
+  if(!sr.querySelector('button,.pips')&&!sr.textContent.trim())sr.remove();else if(!sr.querySelector('button,.pips'))sr.style.marginTop='0'}
+const UI3_TABI={arts:'arts',stat:'stat',note:'note',bag:'bag',people:'people'};
+function ui3Tabs(){const t=document.querySelector('.foot .tabs');if(!t||t.dataset.ui3)return;t.dataset.ui3=1;t.querySelectorAll('button[data-a=tab]').forEach(b=>{const k=UI3_TABI[b.dataset.v];if(!k||b.querySelector('.ui3i'))return;b.insertAdjacentHTML('afterbegin',ui3Svg(k))})}
+let ui3VK=null;
+function ui3Enter(){try{const vk=typeof viewKey==='function'?viewKey():'';if(ui3VK!==null&&vk!==ui3VK){const m=document.querySelector('main.stage')||document.querySelector('#app .page');if(m){m.classList.remove('ui3in');void m.offsetWidth;m.classList.add('ui3in')}}ui3VK=vk}catch(e){}}
+function ui3All(){try{ui3Hud();ui3Glyphs(document.getElementById('app')||document.body);ui3Tabs()}catch(e){}}
+render=(o=>function(){const r=o.apply(this,arguments);ui3All();ui3Enter();return r})(render);
+/* 이야기·전투처럼 render 밖에서 바뀌는 화면도 고치기 */
+(function(){try{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;ui3All()})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
