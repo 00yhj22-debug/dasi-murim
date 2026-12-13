@@ -154,6 +154,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
 .plhero{height:170px;margin:0 -14px 10px;background:center/cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .face{display:block;width:62%;max-width:260px;margin:0 auto 10px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
 /* ── 12/14 가독성: 글자 키우고 회색 밝게 ── */
+html,body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,.btn b,.place b{text-wrap:balance}
+p,.sub,small,.c{text-wrap:pretty}
 :root{--dim:#c6c3dc;--faint:#9693b4}
 html,body{font-size:16px}
 .sub{font-size:15px;line-height:1.6}
@@ -224,7 +227,7 @@ const ELEM={fire:{n:'불',c:'#ff7a45'},water:{n:'물',c:'#4aa8ff'},wind:{n:'바�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_libfire", "ev_poison", "ev_smallrift", "ev_thief", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -4765,6 +4768,7 @@ function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&
 function save(){try{localStorage.setItem(KEY,JSON.stringify({meta,run}))}catch(_){}}
 function toast(t){document.querySelector('.toast')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="toast">${t}</div>`);clearTimeout(toastT);toastT=setTimeout(()=>document.querySelector('.toast')?.remove(),2200)}
 const PERK={gold:{n:'기억: 비상금',d:'시작 금화 +25',c:3},body:{n:'기억: 단련된 몸',d:'시작 체력 +2',c:3},spell:{n:'기억: 손에 익은 주문',d:'기본 주문 하나 더 들고 시작',c:5},mind:{n:'기억: 맑은 머리',d:'시작 지성 +2',c:4},lp:{n:'기억: 공부 요령',d:'시작 학습점 +3',c:6},core:{n:'기억: 고리의 감각',d:'마력 순도 6으로 시작',c:8},ap:{n:'기억: 지치지 않는 몸',d:'하루 행동 +1',c:14}};
+const whoGenderOk=(k,g)=>!(k==='saint'&&g==='m');
 const whoOpen=k=>OPENALL||!WHOX[k].hid||(k==='tome'?meta.runs>=2:k==='ghost'?meta.runs>=3:meta.runs>=4||!!meta.ends.true);
 
 /* ── 고르기 ── */
@@ -4799,7 +4803,7 @@ function vTitle(){const cont=run&&run.path;const ne=Object.keys(meta.ends).lengt
 function vIntro(){return `<div class="title" style="justify-content:center"><div class="intro">${['지난 생, 나는 마법 학원을 꼴찌로 졸업했다.','그리고 졸업 축제의 밤, 하늘이 찢어졌다.','균열에서 검은 손이 내려왔고, 친구들은 하나씩 쓰러졌다.','나는 아무것도 할 수 없었다.','…종소리가 울린다.'].map((t,i)=>`<p style="animation-delay:${i*.5}s">${t}</p>`).join('')}</div><div class="stack" style="margin-top:20px">${B('introok','','눈을 뜬다','','go')}</div></div>`}
 function vDraft(){const d=ui.draft;const W=d.who?WHOX[d.who]:null;
  return `<div class="lbl">나는</div><div class="row">${['m','f'].map(g=>`<button class="btn ${d.g===g?'go':''}" style="justify-content:center" data-a="dg" data-v="${g}"><b>${g==='m'?'남학생':'여학생'}</b></button>`).join('')}</div>
- <div class="lbl">지난 생의 나 · 회귀자</div><div class="pick">${WORDER2.map(k=>{const w=WHOX[k],op=whoOpen(k);return `<button class="btn ${d.who===k?'sel':''}" data-a="dwho" data-v="${k}" ${op?'':'disabled'}><b style="color:${w.c}">${op?w.n:'???'}</b><small>${op?w.past.split('.')[0]+'.':'회귀를 거듭하면 열린다'}</small></button>`}).join('')}</div>
+ <div class="lbl">지난 생의 나 · 회귀자</div><div class="pick">${WORDER2.map(k=>{const w=WHOX[k],op=whoOpen(k),gx=whoGenderOk(k,d.g);return `<button class="btn ${d.who===k?'sel':''}" data-a="dwho" data-v="${k}" ${op&&gx?'':'disabled'}><b style="color:${w.c}">${op?w.n:'???'}</b><small>${!op?'회귀를 거듭하면 열린다':!gx?'여학생만 고를 수 있다':w.past.split('.')[0]+'.'}</small></button>`}).join('')}</div>
  ${W?`<div class="box who-card" style="margin-top:10px;border-color:${W.c}66"><h3 style="color:${W.c};font-size:22px">${W.n}</h3>
   ${whoRow('지난 생',W.past.replace(/^지난 생,\s*/,''))}
   ${whoRow('이번 생',W.now.replace(/ · ([^·]+관)$/,'<br><span class="faint">기숙사</span> $1').replace(/ · /g,'<br>'))}
@@ -4900,7 +4904,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!
  if(a==='meta'){ui.scr='meta';render();return}
  if(a==='perk'){const p=PERK[v];if(p&&!meta.perks[v]&&meta.mem>=p.c){meta.mem-=p.c;meta.perks[v]=1;save();toast(`${p.n} — 다음 생부터`);render()}return}
  if(a==='home'){ui.scr='title';ui.ev=null;if(run)run.place=null;save();render();return}
- if(a==='dg'){ui.draft.g=v;render();return}
+ if(a==='dg'){ui.draft.g=v;if(!whoGenderOk(ui.draft.who,v))ui.draft.who=null;render();return}
  if(a==='dwho'){ui.draft.who=v;render();return}
  if(a==='dsp'){ui.draft.pick=v;render();return}
  if(a==='dre'){ui.draft.re=0;ui.draft.pick=null;ui.draft.sp=shuffle(Object.keys(SPELLS).filter(k=>SPELLS[k].base&&SPELLS[k].rq===0&&SPELLS[k].t==='atk')).slice(0,3);render();return}
