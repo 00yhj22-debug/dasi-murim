@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/13 23:07';
+const BUILD='12/13 23:08';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7147,6 +7147,9 @@ renderDraft=(o=>function(){const x=o.apply(this,arguments);try{if(shopLocked('hi
 .shop-msg{margin:0;color:var(--gold);font-size:13.5px}.shop-x{width:100%}
 .roster .rcb{position:relative}.shop-lk{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;background:#e8c77a;color:#000;border-radius:4px;padding:0 4px}`;document.head.appendChild(s)}catch(_){}})();
 setTimeout(()=>{shopInit().catch(()=>{})},800);
+/* ── 12/13 '광고를 한판 끝나면 자동으로 보이게 하자 앱 만들어지면' ──
+   한 판이 끝나면(endRun) 2초 뒤 전면 광고 한 번. 앱 안에서, 진짜 광고(애드센스 adBreak)가 붙었을 때만 — 가짜 '광고 자리'는 안 띄운다. */
+endRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.adEnd&&shopInApp()&&typeof adBreak==='function'){r.adEnd=1;save();setTimeout(()=>{try{adBreak({type:'next',name:'run_end'})}catch(_){}},2000)}}catch(_){}return x})(endRun);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
