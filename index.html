@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/12 21:42';
+const BUILD='12/13 22:46';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7054,6 +7054,91 @@ function ui3All(){try{ui3ArtPics();ui3Hud();ui3Glyphs(document.getElementById('a
 render=(o=>function(){const r=o.apply(this,arguments);ui3All();ui3Enter();return r})(render);
 /* 이야기·전투처럼 render 밖에서 바뀌는 화면도 고치기 */
 (function(){try{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;ui3All()})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}})();
+
+/* ═════════ 상점(12/13 준비) — 구글 플레이 결제(앱 안에서만) + 광고 제거 ═════════
+   - 앱(TWA)에서만 결제가 된다: window.getDigitalGoodsService 가 있을 때.
+   - 산 물건은 meta.own 에 적고, 앱을 켤 때마다 구글에서 산 목록(listPurchases)을 다시 받아 맞춘다(환불되면 빠진다).
+   - 구글은 결제 뒤 3일 안에 '받았다(acknowledge)'고 서버가 알려야 한다 → SHOP.ack 주소(우리 작은 서버)로 보낸다.
+   - SHOP.lock=0 이면 아직 아무것도 잠그지 않는다(지금처럼 다 무료). 결정 나면 1로. */
+const SHOP={
+  ack:'',            /* 결제 확인 서버 주소(Supabase 함수) — 비어 있으면 결제 단추를 막는다 */
+  lock:0,            /* 1 = 유료 물건을 잠근다 */
+  items:{
+    heuk:{sku:'mode_heuk',n:'흑도 모드',d:'이번 생은 악인으로 산다 · 흑도 전용 이야기와 엔딩 4개'},
+    hidden:{sku:'who_hidden3',n:'숨겨진 회귀자 3명',d:'독왕 · 마교 장로 · 살수 · 더 강한 고유 능력'},
+    noads:{sku:'no_ads',n:'광고 제거',d:'광고 없이 보상을 바로 받는다'}
+  }
+};
+let shopSvc=null,shopPrice={},shopOpen=false,shopMsg='';
+const shopInApp=()=>!!shopSvc;
+function owns(k){const it=SHOP.items[k];return !!(it&&meta&&meta.own&&meta.own[it.sku])}
+/* 잠겨 있나: lock 이 꺼져 있으면 늘 열림 */
+const shopLocked=k=>!!SHOP.lock&&!owns(k);
+async function shopInit(){
+  try{if(!('getDigitalGoodsService' in window))return;shopSvc=await window.getDigitalGoodsService('https://play.google.com/billing')}catch(_){shopSvc=null;return}
+  try{const ids=Object.values(SHOP.items).map(x=>x.sku),d=await shopSvc.getDetails(ids);(d||[]).forEach(x=>{try{shopPrice[x.itemId]=new Intl.NumberFormat('ko-KR',{style:'currency',currency:x.price.currency}).format(x.price.value)}catch(_){shopPrice[x.itemId]=x.price.value}})}catch(_){}
+  await shopRestore();
+}
+/* 산 목록을 구글에서 다시 받아 meta.own 을 맞춘다 · 아직 확인 안 된 결제는 서버에 다시 확인 요청 */
+async function shopRestore(){
+  if(!shopSvc)return;try{const ps=await shopSvc.listPurchases(),own={};
+    for(const p of ps||[]){own[p.itemId]=1;if(SHOP.ack)shopAck(p.itemId,p.purchaseToken).catch(()=>{})}
+    meta.own=own;save();try{render()}catch(_){}}catch(_){}
+}
+async function shopAck(sku,token){
+  const r=await fetch(SHOP.ack,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sku,token})});
+  const j=await r.json().catch(()=>({}));return !!(r.ok&&j.ok)
+}
+async function shopBuy(k){
+  const it=SHOP.items[k];if(!it||!shopSvc||!SHOP.ack)return;
+  shopMsg='결제 창을 여는 중...';shopDraw();
+  try{
+    const req=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku:it.sku}}],{total:{label:'합계',amount:{currency:'KRW',value:'0'}}});
+    const res=await req.show(),tok=res.details&&res.details.purchaseToken;
+    const ok=tok?await shopAck(it.sku,tok).catch(()=>false):false;
+    await res.complete(ok?'success':'fail');
+    if(ok){meta.own=Object.assign({},meta.own,{[it.sku]:1});save();shopMsg=it.n+' — 고맙습니다! 바로 열렸다.';try{sfx.level()}catch(_){}}
+    else shopMsg='결제 확인이 늦어지고 있다. 앱을 다시 켜면 다시 확인한다.';
+  }catch(e){shopMsg=(e&&e.name==='AbortError')?'결제를 취소했다.':'결제를 마치지 못했다. 잠시 뒤 다시 해 보자.'}
+  shopDraw();try{render()}catch(_){}
+}
+/* ── 상점 화면(겹쳐 띄우는 창) ── */
+function shopShow(why){shopOpen=true;shopMsg=why||'';shopDraw()}
+function shopHide(){shopOpen=false;document.getElementById('shopov')?.remove()}
+function shopDraw(){
+  if(!shopOpen)return;document.getElementById('shopov')?.remove();
+  const rows=Object.entries(SHOP.items).map(([k,it])=>{const have=owns(k),pr=shopPrice[it.sku];
+    const btn=have?'<em class="shop-own">보유 중</em>':(shopInApp()&&SHOP.ack)?`<button data-shop="${k}" class="go shop-buy">${pr||'사기'}</button>`:'<em class="shop-off">앱에서 살 수 있다</em>';
+    return `<div class="shop-r"><div class="grow"><b>${it.n}</b><small>${it.d}</small></div>${btn}</div>`}).join('');
+  document.body.insertAdjacentHTML('beforeend',`<div id="shopov" class="shopov"><div class="shop-in"><div class="lbl">상점</div>${shopMsg?`<p class="shop-msg">${shopMsg}</p>`:''}${rows}
+    <button data-shop="_x" class="ghost shop-x">닫기</button>${shopInApp()?'<button data-shop="_r" class="ghost shop-x"><small>산 것 다시 불러오기</small></button>':''}</div></div>`);
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-shop]');if(!b)return;e.stopPropagation();const k=b.dataset.shop;
+  if(k==='_x')return shopHide();if(k==='_r'){shopMsg='산 목록을 다시 불러왔다.';shopRestore().then(shopDraw);return}shopBuy(k)},true);
+
+/* ── 광고 제거: 보상 광고를 건너뛰고 바로 보상 ── */
+adReward=(o=>function(name,ok){if(owns('noads'))return ok();return o.apply(this,arguments)})(adReward);
+
+/* ── 잠금(SHOP.lock=1 일 때만) ── */
+heukGo=(o=>function(){if(shopLocked('heuk'))return shopShow('흑도 모드는 상점에서 열 수 있다.');return o.apply(this,arguments)})(heukGo);
+drawWho=(o=>function(ex){if(!shopLocked('hidden'))return o.apply(this,arguments);const sv={};['dw','mg','sl'].forEach(k=>{sv[k]=meta.unlocked[k];meta.unlocked[k]=0});try{return o.apply(this,arguments)}finally{Object.assign(meta.unlocked,sv)}})(drawWho);
+askGate=(o=>function(a,v){if(a==='pickwho'&&['dw','mg','sl'].includes(v)&&shopLocked('hidden')){shopShow('숨겨진 회귀자는 상점에서 열 수 있다.');return true}
+  if(a==='shop'){shopShow();return true}return o.apply(this,arguments)})(askGate);
+
+/* ── 첫 화면에 상점 단추(앱이거나 잠금이 켜졌을 때만) ── */
+renderTitle=(o=>function(){o.apply(this,arguments);try{if(!(shopInApp()||SHOP.lock))return;const t=document.querySelector('.tbtns');if(t&&!t.querySelector('[data-a="shop"]')){const b=document.createElement('div');b.innerHTML=B('shop','','상점','흑도 · 숨겨진 회귀자 · 광고 제거','ghost');t.appendChild(b.firstChild)}}catch(_){}})(renderTitle);
+/* 회귀자 고르기 칸: 잠긴 숨겨진 회귀자에 자물쇠 표시 */
+renderDraft=(o=>function(){const x=o.apply(this,arguments);try{if(shopLocked('hidden'))document.querySelectorAll('#app .roster [data-a="pickwho"]').forEach(b=>{if(['dw','mg','sl'].includes(b.dataset.v)&&!b.querySelector('.shop-lk'))b.insertAdjacentHTML('beforeend','<em class="shop-lk">상점</em>')})}catch(_){}return x})(renderDraft);
+
+(function(){try{const s=document.createElement('style');s.textContent=`
+.shopov{position:fixed;inset:0;z-index:9998;background:rgba(5,4,3,.9);display:flex;align-items:center;justify-content:center;padding:18px}
+.shop-in{width:min(92vw,420px);max-height:86dvh;overflow:auto;background:#17120d;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.shop-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.shop-r .grow{flex:1;display:flex;flex-direction:column;gap:3px}.shop-r small{color:var(--dim);font-size:12.5px;line-height:1.4}
+.shop-buy{flex:0 0 auto;min-width:84px;padding:8px 10px}.shop-own{font-style:normal;color:var(--jade);font-size:13px}.shop-off{font-style:normal;color:var(--faint);font-size:12px;text-align:right}
+.shop-msg{margin:0;color:var(--gold);font-size:13.5px}.shop-x{width:100%}
+.roster .rcb{position:relative}.shop-lk{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;background:#e8c77a;color:#000;border-radius:4px;padding:0 4px}`;document.head.appendChild(s)}catch(_){}})();
+setTimeout(()=>{shopInit().catch(()=>{})},800);
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
