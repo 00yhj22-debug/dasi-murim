@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.dasimurim.game",
+    "sha256_cert_fingerprints": [
+      "83:04:36:6C:68:A1:16:EB:9A:D9:B8:E4:6A:39:68:A9:73:72:53:79:AD:BA:A0:FE:AF:6D:59:76:C3:87:A6:56"
+    ]
+  }
+}]

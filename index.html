@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/13 22:52';
+const BUILD='12/13 23:07';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7071,7 +7071,7 @@ render=(o=>function(){const r=o.apply(this,arguments);ui3All();ui3Enter();return
    - SHOP.lock=0 이면 아직 아무것도 잠그지 않는다(지금처럼 다 무료). 결정 나면 1로. */
 const SHOP={
   ack:'',            /* 결제 확인 서버 주소(Supabase 함수) — 비어 있으면 결제 단추를 막는다 */
-  lock:0,            /* 1 = 유료 물건을 잠근다 */
+  lock:1,            /* 1 = 유료 물건을 잠근다 · 12/13 "다 잠궈버려" — 웹·앱 모두 */
   items:{
     pack:{sku:'pack_all',n:'무림 확장팩',d:'흑도 모드(악인의 길 · 전용 이야기와 엔딩 4개) + 숨겨진 회귀자 3명(독왕 · 마교 장로 · 살수)'}
   }
@@ -7133,7 +7133,8 @@ askGate=(o=>function(a,v){if(a==='pickwho'&&['dw','mg','sl'].includes(v)&&shopLo
   if(a==='pshop'){shopShow();return true}return o.apply(this,arguments)})(askGate);
 
 /* ── 첫 화면에 상점 단추(앱이거나 잠금이 켜졌을 때만) ── */
-renderTitle=(o=>function(){o.apply(this,arguments);try{if(!(shopInApp()||SHOP.lock))return;const t=document.querySelector('.tbtns');if(t&&!t.querySelector('[data-a="pshop"]')){const b=document.createElement('div');b.innerHTML=B('pshop','','상점','무림 확장팩 · 흑도 모드 + 숨겨진 회귀자','ghost');t.appendChild(b.firstChild)}}catch(_){}})(renderTitle);
+renderTitle=(o=>function(){o.apply(this,arguments);try{if(!(shopInApp()||SHOP.lock))return;const t=document.querySelector('.tbtns');if(t&&!t.querySelector('[data-a="pshop"]')){const b=document.createElement('div');b.innerHTML=B('pshop','','상점','무림 확장팩 · 흑도 모드 + 숨겨진 회귀자','ghost');t.appendChild(b.firstChild)}
+  if(shopLocked('heuk')){const hs=t&&t.querySelector('[data-a="heuk"] small');if(hs)hs.textContent='무림 확장팩 · 상점에서 연다'}}catch(_){}})(renderTitle);
 /* 회귀자 고르기 칸: 잠긴 숨겨진 회귀자에 자물쇠 표시 */
 renderDraft=(o=>function(){const x=o.apply(this,arguments);try{if(shopLocked('hidden'))document.querySelectorAll('#app .roster [data-a="pickwho"]').forEach(b=>{if(['dw','mg','sl'].includes(b.dataset.v)&&!b.querySelector('.shop-lk'))b.insertAdjacentHTML('beforeend','<em class="shop-lk">상점</em>')})}catch(_){}return x})(renderDraft);
 
