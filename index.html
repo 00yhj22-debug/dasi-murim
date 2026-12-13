@@ -1629,7 +1629,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/13 22:46';
+const BUILD='12/13 22:52';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -4579,6 +4579,15 @@ askGate=(o=>function(a,v){if(a==='adroll'){if(!meta.rerolled||(meta.adRolls||0)>
 renderDraft=(o=>function(){const x=o.apply(this,arguments);try{const rb=document.querySelector('#app button[data-a="reroll"]');if(rb&&meta.rerolled&&!document.querySelector('#app [data-a="adroll"]')){const n=meta.adRolls||0;
     rb.insertAdjacentHTML('afterend',B('adroll','','광고 보고 한 번 더 뽑기',n>=AD_ROLL_MAX?'이번 판은 다 썼다':`광고 하나 = 한 번 · 이번 판 ${AD_ROLL_MAX-n}번 남음`,'ghost adbtn',n>=AD_ROLL_MAX)+'<small class="adnote"></small>')}}catch(_){}return x})(renderDraft);
 startRun=(o=>function(){meta.adRolls=0;return o.apply(this,arguments)})(startRun);
+/* ── 12/13 '죽으면 광고보고 다시 싸우기' ──
+   대결에서 지면(패배 화면) '광고 보고 다시 싸운다' 단추. 광고를 끝까지 보면 같은 상대와 기혈·내력을 가득 채워 처음부터 다시 싸운다.
+   한 싸움에 한 번만. */
+startDuel=(o=>function(opt){const x=o.apply(this,arguments);try{if(run&&run.duel&&opt&&typeof opt==='object')run.duel.src=opt}catch(_){}return x})(startDuel);
+askGate=(o=>function(a,v){if(a==='adretry'){const d=run&&run.duel;if(!d||d.over!=='lose'||!d.src||d.src._retry)return true;
+    adReward('retry_duel',()=>{try{const s=Object.assign({},d.src,{_retry:1});if(run.duel!==d)return;run.duel=null;startDuel(s);run.toast='다시 맞선다. 이번엔 진다고 정해진 게 아니다.'}catch(_){}});return true}
+  return o.apply(this,arguments)})(askGate);
+render=(o=>function(){const x=o.apply(this,arguments);try{const d=run&&run.duel;if(d&&d.over==='lose'&&d.src&&!d.src._retry&&!document.querySelector('#app [data-a="adretry"]')){const e=document.querySelector('#app button[data-a="dk"][data-v="end"]');
+    if(e)e.insertAdjacentHTML('beforebegin',B('adretry','','광고 보고 다시 싸운다','같은 상대 · 기혈·내력 가득 · 이 싸움에 한 번','ghost adbtn'))}}catch(_){}return x})(render);
 
 /* ── 12/5 수호 2장 '흩어진 문파' ──
    예전 2장은 장사 줄거리(가게→큰 상인 연회→800냥)를 그대로 써서 '수호'와 안 맞았다.
@@ -7055,7 +7064,7 @@ render=(o=>function(){const r=o.apply(this,arguments);ui3All();ui3Enter();return
 /* 이야기·전투처럼 render 밖에서 바뀌는 화면도 고치기 */
 (function(){try{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;ui3All()})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}})();
 
-/* ═════════ 상점(12/13 준비) — 구글 플레이 결제(앱 안에서만) + 광고 제거 ═════════
+/* ═════════ 상점(12/13 준비) — 구글 플레이 결제(앱 안에서만) · 12/13 '패키지 하나(5천 원)로 흑도+숨겨진 회귀자 다 열리게' · 광고 제거 없앰 ═════════
    - 앱(TWA)에서만 결제가 된다: window.getDigitalGoodsService 가 있을 때.
    - 산 물건은 meta.own 에 적고, 앱을 켤 때마다 구글에서 산 목록(listPurchases)을 다시 받아 맞춘다(환불되면 빠진다).
    - 구글은 결제 뒤 3일 안에 '받았다(acknowledge)'고 서버가 알려야 한다 → SHOP.ack 주소(우리 작은 서버)로 보낸다.
@@ -7064,14 +7073,13 @@ const SHOP={
   ack:'',            /* 결제 확인 서버 주소(Supabase 함수) — 비어 있으면 결제 단추를 막는다 */
   lock:0,            /* 1 = 유료 물건을 잠근다 */
   items:{
-    heuk:{sku:'mode_heuk',n:'흑도 모드',d:'이번 생은 악인으로 산다 · 흑도 전용 이야기와 엔딩 4개'},
-    hidden:{sku:'who_hidden3',n:'숨겨진 회귀자 3명',d:'독왕 · 마교 장로 · 살수 · 더 강한 고유 능력'},
-    noads:{sku:'no_ads',n:'광고 제거',d:'광고 없이 보상을 바로 받는다'}
+    pack:{sku:'pack_all',n:'무림 확장팩',d:'흑도 모드(악인의 길 · 전용 이야기와 엔딩 4개) + 숨겨진 회귀자 3명(독왕 · 마교 장로 · 살수)'}
   }
 };
 let shopSvc=null,shopPrice={},shopOpen=false,shopMsg='';
 const shopInApp=()=>!!shopSvc;
-function owns(k){const it=SHOP.items[k];return !!(it&&meta&&meta.own&&meta.own[it.sku])}
+const SHOP_OF={heuk:'pack',hidden:'pack'};/* 잠긴 것 → 어느 상품이 여는지 */
+function owns(k){const it=SHOP.items[SHOP_OF[k]||k];return !!(it&&meta&&meta.own&&meta.own[it.sku])}
 /* 잠겨 있나: lock 이 꺼져 있으면 늘 열림 */
 const shopLocked=k=>!!SHOP.lock&&!owns(k);
 async function shopInit(){
@@ -7104,29 +7112,28 @@ async function shopBuy(k){
 }
 /* ── 상점 화면(겹쳐 띄우는 창) ── */
 function shopShow(why){shopOpen=true;shopMsg=why||'';shopDraw()}
-function shopHide(){shopOpen=false;document.getElementById('shopov')?.remove()}
+function shopHide(){shopOpen=false;try{const o=document.getElementById('shopov');if(o&&o.remove)o.remove()}catch(_){}}
 function shopDraw(){
-  if(!shopOpen)return;document.getElementById('shopov')?.remove();
+  if(!shopOpen)return;try{const o=document.getElementById('shopov');if(o&&o.remove)o.remove()}catch(_){}
+  try{
   const rows=Object.entries(SHOP.items).map(([k,it])=>{const have=owns(k),pr=shopPrice[it.sku];
     const btn=have?'<em class="shop-own">보유 중</em>':(shopInApp()&&SHOP.ack)?`<button data-shop="${k}" class="go shop-buy">${pr||'사기'}</button>`:'<em class="shop-off">앱에서 살 수 있다</em>';
     return `<div class="shop-r"><div class="grow"><b>${it.n}</b><small>${it.d}</small></div>${btn}</div>`}).join('');
   document.body.insertAdjacentHTML('beforeend',`<div id="shopov" class="shopov"><div class="shop-in"><div class="lbl">상점</div>${shopMsg?`<p class="shop-msg">${shopMsg}</p>`:''}${rows}
-    <button data-shop="_x" class="ghost shop-x">닫기</button>${shopInApp()?'<button data-shop="_r" class="ghost shop-x"><small>산 것 다시 불러오기</small></button>':''}</div></div>`);
+    <button data-shop="_x" class="ghost shop-x">닫기</button>${shopInApp()?'<button data-shop="_r" class="ghost shop-x"><small>산 것 다시 불러오기</small></button>':''}</div></div>`);}catch(_){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-shop]');if(!b)return;e.stopPropagation();const k=b.dataset.shop;
   if(k==='_x')return shopHide();if(k==='_r'){shopMsg='산 목록을 다시 불러왔다.';shopRestore().then(shopDraw);return}shopBuy(k)},true);
 
-/* ── 광고 제거: 보상 광고를 건너뛰고 바로 보상 ── */
-adReward=(o=>function(name,ok){if(owns('noads'))return ok();return o.apply(this,arguments)})(adReward);
 
 /* ── 잠금(SHOP.lock=1 일 때만) ── */
 heukGo=(o=>function(){if(shopLocked('heuk'))return shopShow('흑도 모드는 상점에서 열 수 있다.');return o.apply(this,arguments)})(heukGo);
 drawWho=(o=>function(ex){if(!shopLocked('hidden'))return o.apply(this,arguments);const sv={};['dw','mg','sl'].forEach(k=>{sv[k]=meta.unlocked[k];meta.unlocked[k]=0});try{return o.apply(this,arguments)}finally{Object.assign(meta.unlocked,sv)}})(drawWho);
 askGate=(o=>function(a,v){if(a==='pickwho'&&['dw','mg','sl'].includes(v)&&shopLocked('hidden')){shopShow('숨겨진 회귀자는 상점에서 열 수 있다.');return true}
-  if(a==='shop'){shopShow();return true}return o.apply(this,arguments)})(askGate);
+  if(a==='pshop'){shopShow();return true}return o.apply(this,arguments)})(askGate);
 
 /* ── 첫 화면에 상점 단추(앱이거나 잠금이 켜졌을 때만) ── */
-renderTitle=(o=>function(){o.apply(this,arguments);try{if(!(shopInApp()||SHOP.lock))return;const t=document.querySelector('.tbtns');if(t&&!t.querySelector('[data-a="shop"]')){const b=document.createElement('div');b.innerHTML=B('shop','','상점','흑도 · 숨겨진 회귀자 · 광고 제거','ghost');t.appendChild(b.firstChild)}}catch(_){}})(renderTitle);
+renderTitle=(o=>function(){o.apply(this,arguments);try{if(!(shopInApp()||SHOP.lock))return;const t=document.querySelector('.tbtns');if(t&&!t.querySelector('[data-a="pshop"]')){const b=document.createElement('div');b.innerHTML=B('pshop','','상점','무림 확장팩 · 흑도 모드 + 숨겨진 회귀자','ghost');t.appendChild(b.firstChild)}}catch(_){}})(renderTitle);
 /* 회귀자 고르기 칸: 잠긴 숨겨진 회귀자에 자물쇠 표시 */
 renderDraft=(o=>function(){const x=o.apply(this,arguments);try{if(shopLocked('hidden'))document.querySelectorAll('#app .roster [data-a="pickwho"]').forEach(b=>{if(['dw','mg','sl'].includes(b.dataset.v)&&!b.querySelector('.shop-lk'))b.insertAdjacentHTML('beforeend','<em class="shop-lk">상점</em>')})}catch(_){}return x})(renderDraft);
 
