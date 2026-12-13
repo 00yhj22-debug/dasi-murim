@@ -153,6 +153,28 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
 .place.hasimg small{color:#c9cce6}
 .plhero{height:170px;margin:0 -14px 10px;background:center/cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .face{display:block;width:62%;max-width:260px;margin:0 auto 10px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+/* ── 12/14 가독성: 글자 키우고 회색 밝게 ── */
+:root{--dim:#c6c3dc;--faint:#9693b4}
+html,body{font-size:16px}
+.sub{font-size:15px;line-height:1.6}
+.btn{padding:14px 16px}.btn b{font-size:16px}
+.btn small{font-size:14px;line-height:1.55;margin-top:4px}
+.btn .r{font-size:14px}
+.lbl{font-size:14px;letter-spacing:.02em;color:#b9b5d6;font-weight:600;margin:22px 2px 10px}
+.hud .day{font-size:19px}.hud .left{font-size:13px;color:var(--dim)}.hud .sub{font-size:14px}
+.bar{font-size:13px}
+.chip{font-size:13px;padding:3px 10px}
+.place small{font-size:13.5px;line-height:1.45;color:#d3d0e6}
+.place b{font-size:18px}
+.place .who i{font-size:12.5px;padding:2px 8px}
+.place .mark{font-size:12px}
+.tabs button{font-size:12.5px}
+.li{gap:10px;padding:13px 0}
+.li .d{flex:0 0 48px;font-size:14.5px}
+.li .c b{font-size:16px}
+.li .c small{font-size:14px;line-height:1.6;margin-top:3px}
+.ev .lines p{font-size:17px;line-height:1.8}
+.gain span{font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -4015,7 +4037,7 @@ function placeActs(p){const r=run,L=[];
  if(p==='mkt'){L.push({id:'job',n:'연금술 가게 일',d:'금화 · 물약 조제',mg:'job'});L.push({id:'shop',n:'가게 둘러보기',d:'물약 · 마력석 · 선물 · 장비',open:1,free:1})}
  if(p==='dorm'){L.push({id:'rest',n:'푹 쉰다',d:'기혈 가득 · 의심 -6'});L.push({id:'medit',n:'명상',d:'마력 순도 +2 · 마력'});
    const cr=circleReady();if(cr)L.push({id:'break',n:`${CIRCLE[cr.c]}에 도전`,d:cr.core&&cr.gate?'벽을 넘을 때가 됐다':`마력 순도 ${r.core}/${CORE[cr.c]} · ${GATE[cr.c].d}`,dis:!(cr.core&&cr.gate)||(r.brk&&r.brk>r.day)});
-   if(r.awake&&!(r.skUsed>r.day))L.push({id:'skill',n:`비기 · ${WHOX[r.who].skill.n}`,d:WHOX[r.who].skill.d})}
+   if(r.awake&&!(r.skUsed>r.day))L.push({id:'skill',n:`특기 · ${WHOX[r.who].skill.n}`,d:WHOX[r.who].skill.d})}
  if(p==='garden'){L.push({id:'herb',n:'약초 돌보기',d:'금화 조금 · 기혈 · 약초 고르기',mg:'herb'});L.push({id:'pond',n:'연못가 명상',d:'마력 순도 +1 · 의지 · 의심 -3'})}
  if(p==='tower'){L.push({id:'star',n:'별자리 관측',d:'지성 · 감응 · 별자리 잇기',mg:'star'});L.push({id:'skym',n:'별빛 명상',d:r.day>=10?'마력 순도 +3':'10일부터',dis:r.day<10})}
  if(p==='tavern'){L.push({id:'work',n:'선술집 일손',d:'금화 · 주문 받아 나르기',mg:'tav'});L.push({id:'rumor',n:'소문 사기',d:'금화 15 · 앞일이나 단서',g:15});L.push({id:'dice',n:'마력석 내기',d:'금화를 걸고 운을 본다',mg:'dice'})}
@@ -4085,7 +4107,7 @@ function useSkill(){const r=run,w=r.who,g=[];r.skUsed=r.day+4;
  applyFx(F).forEach(x=>g.push(x));
  if(w==='merc')r.flags.merc=1;if(w==='ghost')r.flags.ghost=1;if(w==='tome'&&chance(.4))applyFx({clue:1}).forEach(x=>g.push(x));
  if(w==='saint')r.hp=maxHp();if(w==='prof')['serin','kael','lumi','hale','noah'].forEach(k=>addAff(k,3));
- showEvent({title:`비기 · ${WHOX[w].skill.n}`,lines:[WHOX[w].skill.d],gain:g,choices:[{t:'계속',go:()=>{ui.ev=null;save();render()}}]})}
+ showEvent({title:`특기 · ${WHOX[w].skill.n}`,lines:[WHOX[w].skill.d],gain:g,choices:[{t:'계속',go:()=>{ui.ev=null;save();render()}}]})}
 
 /* ── 들어가기 ── */
 function enterPlace(p){const r=run;r.place=p;ui.sub=null;questTick('visit',p);
@@ -4760,7 +4782,7 @@ function startRun(){const d=ui.draft,W=WHOX[d.who];const st={mana:3,int:3,body:3
  run.ap=apMax();gearCalc();run.hp=maxHp();scheduleEvents();run.board=mkBoard();
  meta.runs++;ui.scr='day';ui.ev=null;save();
  const again=meta.runs>1?[`……또다. 벌써 ${meta.runs}번째로 눈을 뜬다.`,meta.lastEnd?`지난번 삶은 「${meta.lastEnd}」로 끝났다.`:'']:[];
- showEvent({title:'지난 생의 마지막',lines:W.death.concat(again).filter(Boolean),choices:[{t:'…종소리',go:()=>{ui.ev=null;showEvent({title:'입학식 아침',lines:[`눈을 떴다. ${W.now}.`,'달력이 120일 전을 가리킨다. 졸업 축제의 밤, 균열의 날까지 120일.',`지난 생 · ${W.past}`],choices:[{t:'이번 생의 뜻을 정한다',go:()=>{ui.ev=null;ui.scr='path';render()}}]})}}]})}
+ showEvent({title:'지난 생의 마지막',lines:W.death.concat(again).filter(Boolean),choices:[{t:'…종소리',go:()=>{ui.ev=null;showEvent({title:'입학식 아침',lines:[`눈을 떴다. ${W.now}.`,'달력이 120일 전을 가리킨다. 졸업 축제의 밤, 균열의 날까지 120일.',W.past],choices:[{t:'이번 생의 뜻을 정한다',go:()=>{ui.ev=null;ui.scr='path';render()}}]})}}]})}
 function choosePath(k){const r=run,P=PATHS[k];r.path=k;r.pch=0;r.pst=0;save();
  showEvent({title:`이번 생의 뜻 · ${P.n}`,lines:(P.vow||[P.promise]).map(fill),choices:[{t:'수첩을 펼친다',go:()=>{ui.ev=null;ui.scr='note';dayStart()}}]})}
 
@@ -4778,9 +4800,16 @@ function vIntro(){return `<div class="title" style="justify-content:center"><div
 function vDraft(){const d=ui.draft;const W=d.who?WHOX[d.who]:null;
  return `<div class="lbl">나는</div><div class="row">${['m','f'].map(g=>`<button class="btn ${d.g===g?'go':''}" style="justify-content:center" data-a="dg" data-v="${g}"><b>${g==='m'?'남학생':'여학생'}</b></button>`).join('')}</div>
  <div class="lbl">지난 생의 나 · 회귀자</div><div class="pick">${WORDER2.map(k=>{const w=WHOX[k],op=whoOpen(k);return `<button class="btn ${d.who===k?'sel':''}" data-a="dwho" data-v="${k}" ${op?'':'disabled'}><b style="color:${w.c}">${op?w.n:'???'}</b><small>${op?w.past.split('.')[0]+'.':'회귀를 거듭하면 열린다'}</small></button>`}).join('')}</div>
- ${W?`<div class="box" style="margin-top:10px;border-color:${W.c}66"><h3 style="color:${W.c}">${W.n}</h3><p class="sub" style="margin:4px 0">${W.now}</p><p class="sub" style="margin:4px 0">회귀자 능력(처음엔 잠듦) · <b>${W.passive.n}</b> — ${W.passive.d}</p><p class="sub" style="margin:4px 0">깨우는 법 · ${W.wake.d}</p><p class="sub" style="margin:4px 0">원수 · ${W.nemesis.n}</p><div class="chips">${Object.entries(W.st).map(([k,v])=>`<span class="chip">${STN[k]} <b>+${v}</b></span>`).join('')}</div></div>`:''}
+ ${W?`<div class="box who-card" style="margin-top:10px;border-color:${W.c}66"><h3 style="color:${W.c};font-size:22px">${W.n}</h3>
+  ${whoRow('지난 생',W.past.replace(/^지난 생,\s*/,''))}
+  ${whoRow('이번 생',W.now.replace(/ · ([^·]+관)$/,'<br><span class="faint">기숙사</span> $1').replace(/ · /g,'<br>'))}
+  ${whoRow('숨은 힘',`<b>${W.passive.n}</b><br>${W.passive.d.replace(/ · /g,'<br>')}<br><span class="faint">처음엔 잠들어 있다. 깨우려면 → ${W.wake.d.split(' — ')[0]}</span>`)}
+  ${whoRow('특기',`<b>${W.skill.n}</b><br>${W.skill.d.replace(/ · /g,'<br>')}`)}
+  ${whoRow('원수',`<b>${W.nemesis.n}</b><br>${W.nemesis.d}`)}
+  ${whoRow('시작 능력',Object.entries(W.st).map(([k,v])=>`${STN[k]} +${v}`).join(' · '))}</div>`:''}
  <div class="lbl">타고난 주문 하나</div><div class="stack">${d.sp.map(k=>{const s=SPELLS[k];return B('dsp',k,`<span class="ebadge" style="background:${(ELEM[s.e]||{c:"#cfd3ff"}).c}"></span>${s.n}`,s.d,d.pick===k?'go':'')}).join('')}${d.re?B('dre','','다시 뽑기','한 번','ghost'):''}</div>
  <div class="stack" style="margin-top:16px">${B('begin','','회귀한다',d.who&&d.pick?'지난 생의 마지막으로':'회귀자와 주문을 고르자','go',!(d.who&&d.pick))}${B('home','','돌아가기','','ghost')}</div>`}
+const whoRow=(k,v)=>`<div class="li"><span class="d" style="flex-basis:64px">${k}</span><span class="c" style="font-size:15px;line-height:1.6">${v}</span></div>`;
 function vPath(){const r=run,W=WHOX[r.who];return `<div class="lbl">이번 생의 뜻</div><p class="sub">한 번 고르면 바꿀 수 없다. 길마다 이야기 3장이 있다.</p><div class="stack" style="margin-top:10px">${PORDER2.filter(k=>OPENALL||!PATHS[k].mode||r.who==='tome'||r.who==='herald').map(k=>{const P=PATHS[k];return B('path',k,`<span style="color:${P.c}">${P.n}</span>${W.pref===k?' <span class="chip">어울림</span>':''}`,`${P.promise} — ${P.d}`,W.pref===k?'go':'')}).join('')}</div>`}
 function vDay(){const r=run;const P=pathOf();const ch=P&&P.chs[r.pch];
  const cards=PORDER.concat(['vault','deep','cloister'].filter(placeOpen)).map(p=>{const Pl=PL[p],ppl=peopleAt(p),x=r.inc.find(y=>y.day===r.day&&!y.done&&pk(y.p)===p&&(y.mine||y.known));const st=storyActs(p).length;const tr=r.todayRumor&&!r.todayRumor.done&&r.todayRumor.day===r.day&&pk(r.todayRumor.p)===p;
@@ -4820,14 +4849,14 @@ function learnList(){const r=run;const f=ui.sf||'all';
  return `<p class="sub">학습점 <b class="gold">${r.lp}</b> · 기본 주문은 바로, 나머지는 길을 따라 열린다. 과제는 한 번에 하나.${r.q?` 지금 과제 · ${r.q.d} (${r.q.have}/${r.q.n})`:''}</p>
  <div class="chips" style="margin:8px 0">${['all'].concat(SCHO).map(s=>`<button class="chip ${f===s?'on':''}" data-a="sf" data-v="${s}">${s==='all'?'전부':SCH[s]}</button>`).join('')}</div>
  <div class="stack">${ks.slice(0,40).map(([k,s])=>{const S=SPELLS[k],q=questOf(k);const el=ELEM[S.e]||{c:'#cfd3ff'};
-  const why=s==='ok'?S.d:s==='quest'?`과제 · ${q.task.d}`:`열리는 길 · ${(q.req||[]).filter(x=>!reqOk(x)).map(x=>x.d).join(' · ')||S.how}`;
+  const why=s==='ok'?S.d:s==='quest'?`${S.d}<br>과제 · ${q.task.d}`:`${S.d}<br>열리는 길 · ${(q.req||[]).filter(x=>!reqOk(x)).map(x=>x.d).join(' · ')||S.how}`;
   return B(s==='ok'?'learn':s==='quest'?'qtake':'noop',k,`<span class="ebadge" style="background:${el.c}"></span>${S.n} <span class="faint" style="font-size:12px">${TYN[S.t]}</span>`,why,s==='ok'?'go':'',s==='lock'||(s==='ok'&&r.lp<lpCost(k))||(s==='quest'&&r.q&&r.q.k!==k),s==='ok'?`학습점 ${lpCost(k)}`:s==='quest'?(r.q&&r.q.k===k?'진행 중':'과제 받기'):'')}).join('')}</div>`}
 
 /* 탭 화면 */
 function vNote(){const r=run,P=pathOf(),W=WHOX[r.who];const ch=P&&P.chs[r.pch];
  const mine=r.inc.filter(x=>x.mine||x.known);
- return hud()+`<div class="lbl">이번 생의 뜻</div><div class="box"><h3 style="color:${P.c}">${P.n}</h3><p class="sub" style="margin:4px 0">${P.promise}</p>${P.chs.map((c,i)=>`<div class="li"><span class="d ${i<r.pch||r.goalDone?'past':''}">${i+1}장</span><span class="c"><b>${c.n}</b><small>${i===r.pch&&!r.goalDone?(r.day<c.open?`${c.open}일에 열린다 · `:'')+c.goal+` · 단계 ${Math.min(r.pst,c.steps.length)}/${c.steps.length} · ${chapterNeed()}`:i<r.pch||r.goalDone?'끝':`${c.open}일부터`}</small></span></div>`).join('')}</div>
- <div class="lbl">회귀자 · ${W.n}</div><div class="box"><div class="li"><span class="d">${r.awake?'깨어남':'잠듦'}</span><span class="c"><b>${W.passive.n}</b><small>${r.awake?W.passive.d:'깨우는 법 · '+W.wake.d}</small></span></div>
+ return hud()+`<div class="lbl">이번 생의 뜻</div><div class="box"><h3 style="color:${P.c}">${P.n}</h3><p class="sub" style="margin:4px 0">${P.promise}</p>${P.chs.map((c,i)=>`<div class="li"><span class="d ${i<r.pch||r.goalDone?'past':''}">${i+1}장</span><span class="c"><b>${c.n}</b><small>${i===r.pch&&!r.goalDone?(r.day<c.open?`${c.open}일에 열린다<br>`:'')+c.goal+`<br><span class="gold">단계 ${Math.min(r.pst,c.steps.length)}/${c.steps.length} · ${chapterNeed()}</span>`:i<r.pch||r.goalDone?'끝':`${c.open}일부터`}</small></span></div>`).join('')}</div>
+ <div class="lbl">회귀자 · ${W.n}</div><div class="box"><div class="li"><span class="d">${r.awake?'깨어남':'잠듦'}</span><span class="c"><b>${W.passive.n}</b><small>${r.awake?W.passive.d:'깨우는 법<br>'+W.wake.d}</small></span></div>
   ${[['ch2',2],['ch3',3]].map(([c,n])=>`<div class="li"><span class="d ${r.wq>=n?'past':''}">${n}장</span><span class="c"><b>${W[c].t}</b><small>${r.wq>=n?'봤다':W[c].d}</small></span></div>`).join('')}<div class="li"><span class="d">원수</span><span class="c"><b>${W.nemesis.n}</b><small>${W.nemesis.now}</small></span></div></div>
  <div class="lbl">회귀자 수첩 · 지난 생의 기억</div><div class="box">${mine.length?mine.map(x=>{const E=EVX[x.k]||{n:x.k};const past=x.day<r.day||x.done;return `<div class="li"><span class="d ${past?'past':''}">${x.day}일</span><span class="c"><b>${E.n}${x.done===1?' · 바꿨다':x.done===2?' · 놓쳤다':''}</b><small>${PL[pk(x.p)].n}${E.memo?' · '+E.memo:''}</small></span></div>`}).join(''):'<p class="sub">아직 적힌 게 없다.</p>'}</div>
  ${r.log.length?`<div class="lbl">들려온 소식</div><div class="box">${r.log.slice(-8).reverse().map(l=>`<p class="sub" style="margin:4px 0">${esc(l)}</p>`).join('')}</div>`:''}${tabs('note')}`}
@@ -4835,7 +4864,7 @@ function vSpells(){const r=run;const aw=(r.apexWait||[])[0];
  if(aw){const s=SPELLS[aw],A=APEX[s.t]||APEX.atk;return hud()+`<div class="box"><h3>극의 각성 · ${s.n}</h3><p class="sub">숙련이 끝에 닿았다. 둘 중 하나를 고른다. 바꿀 수 없다.</p></div><div class="stack" style="margin-top:10px">${A.map((x,i)=>B('apex',i,x[0],x[1],i===0?'go':'')).join('')}</div>${tabs('spells')}`}
  const ks=Object.keys(r.spells);
  return hud()+`<div class="lbl">장착 ${r.eq.length}/${eqMax()} · 학습점 ${r.lp} · 눌러서 넣고 빼기</div><div class="stack">${ks.map(k=>{const s=SPELLS[k],v=r.spells[k],on=r.eq.includes(k);const el=ELEM[s.e]||{c:'#cfd3ff'};
-  return B('eq',k,`<span class="ebadge" style="background:${el.c}"></span>${s.n}${r.apex[k]!=null?` · ${(APEX[s.t]||APEX.atk)[r.apex[k]][0]}`:''}`,`${SCH[s.sch]} ${TYN[s.t]} · ${MASTN[mastLv(v)]} ${v}${s.mp?` · 마나 ${s.mp}`:''} — ${s.d}`,on?'go':'',false,on?'장착':'')}).join('')}</div>${tabs('spells')}`}
+  return B('eq',k,`<span class="ebadge" style="background:${el.c}"></span>${s.n}${r.apex[k]!=null?` · ${(APEX[s.t]||APEX.atk)[r.apex[k]][0]}`:''}`,`${SCH[s.sch]} ${TYN[s.t]} · ${MASTN[mastLv(v)]} ${v}${s.mp?` · 마나 ${s.mp}`:''}<br>${s.d}`,on?'go':'',false,on?'장착':'')}).join('')}</div>${tabs('spells')}`}
 function vBonds(){const r=run;const ks=Object.keys(r.met||{}).concat(Object.keys(r.npcM||{})).filter((k,i,a)=>a.indexOf(k)===i);
  return hud()+`<div class="lbl">인연 · 호감 70이 넘거나 연인이면 균열의 날 함께 싸운다</div><div class="box">${ks.length?ks.map(k=>{const L=LOVERS[k],N=NPCS[k];const a=r.aff[k]||0;return `<div class="li"><span class="d" style="color:${(L||N).c}">${(L||N).n}</span><span class="c"><b>${L?LSTN[lst(a)]:'만남 '+((r.npcM||{})[k]||0)+'/3'}${(r.lovers||[]).includes(k)?' · 연인':''}</b><small>${(L||N).who}</small><div class="heart"><i style="width:${a}%"></i></div></span></div>`}).join(''):'<p class="sub">아직 만난 사람이 없다. 장소에 있는 사람을 눌러 보자.</p>'}</div>${tabs('bonds')}`}
 function vStat(){const r=run,W=WHOX[r.who];const cr=circleReady();
