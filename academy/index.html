@@ -490,7 +490,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_ciel", "npc_evan", "npc_hale", "npc_kael", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_noah", "npc_orel", "npc_pio", "npc_rina", "npc_serin", "npc_thea", "npc_theo", "npc_vera", "npc_yurian", "npc_zed", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_hale", "npc_kael", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_noah", "npc_orel", "npc_pio", "npc_rina", "npc_serin", "npc_thea", "npc_theo", "npc_vera", "npc_yurian", "npc_zed", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -4741,38 +4741,43 @@ function endTurn(d,L,noDecay){const r=run,me=d.me,f=d.f;
 
 /* ── 싸움 속 퀴즈 1: 영창 간파 (속성 징조) ── */
 function wantCharge(d){const f=d.f;if(d.charge)return false;const T=FT[f.ty];if(f.boss)return d.turn%3===0;return d.turn%3===2&&chance((f.lv>=1?.85:.5)+(T.charge||0))}
-function doCharge(d,L){const f=d.f,ks=Object.keys(ELEM);const real=f.lv>=3&&chance(.4)?pick(ks.filter(k=>k!==f.e)):f.e;const lv=f.boss?6:f.lv;
- const feint=lv>=2&&chance(lv>=5?.7:lv>=3?.5:.3)?pick(ks.filter(k=>k!==real)):null;let n=feint?2:lv<=1&&chance(.5)?1:2;if(run.circle>=1)n++;
- d.charge=real;d.charges++;d.omen={lines:omenSet(real,n,feint).map(x=>x.t),opts:omenOpts(real,feint),feint:feint||''};L.push(`${jo(f.n,'이','가')} 큰 마법을 모은다! 징조를 읽어라.`)}
-function clash(el){const r=run,d=r.duel;if(!d||!d.charge)return;const f=d.f,me=d.me,L=[];const X=d.charge,good=el===ctrOf(X);const fe=d.omen&&d.omen.feint;d.charge=null;d.omen=null;d.hitMe=false;
+/* 12/14 어렵게: 상대가 제 속성(화면 위에 보이는 것)과 다른 마법을 모을 때가 더 많다 → 이름표만 보고는 못 맞힌다. 징조는 omenBuild(두 속성 징조를 겹쳐 읽기) */
+function doCharge(d,L){const f=d.f,ks=Object.keys(ELEM);const real=chance(.35)?f.e:pick(ks.filter(k=>k!==f.e));const lv=(f.boss?5:f.lv)+(meta.runs>=3?1:0);
+ const Q=omenBuild(real,lv,real===f.e?null:f.e);d.charge=real;d.charges++;d.omen={lines:Q.lines,opts:Q.opts,feint:Q.feint,why:Q.why};L.push(`${jo(f.n,'이','가')} 큰 마법을 모은다! 징조를 읽어라.`)}
+function clash(el){const r=run,d=r.duel;if(!d||!d.charge)return;const f=d.f,me=d.me,L=[];const X=d.charge,good=el===ctrOf(X);const fe=d.omen&&d.omen.feint,why=d.omen&&d.omen.why;d.charge=null;d.omen=null;d.hitMe=false;
  if(good){let x=f.atk*1.7*(1+r.st.mana/40)*(r.circle>=5?1.5:1);const own=Object.keys(r.spells).some(k=>SPELLS[k].e===el);if(own)x*=1.3;x=Math.max(1,Math.round(x));f.hp=Math.max(0,f.hp-x);
   r.flags.clashOk=(r.flags.clashOk||0)+1;r.streak=(r.streak||0)+1;me.mom++;f.mom=Math.max(0,f.mom-1);
   L.push(`간파했다! ${ELEM[X].n}의 마법을 ${jo(ELEM[el].n,'으로','로')} 맞받아 되돌렸다. ${x}의 피해${own?' · 손에 익은 속성':''}.`);
   if(me.mom>=3){me.mom=0;me.amp=1;L.push('기세가 찼다! 다음 주문이 증폭된다.')}}
  else{let x=f.atk*2.1;if(me.grd)x*=1-me.grd.v;x=Math.max(1,Math.round(x));me.hp=Math.max(0,me.hp-x);d.hitMe=true;r.streak=0;f.mom++;
   L.push(el===X?`같은 ${ELEM[el].n}끼리 부딪쳐 터졌다! ${x}의 피해.`:fe&&(el===ctrOf(fe)||el===fe)?`가짜 징조에 속았다! 진짜는 ${ELEM[X].n}${jo(ELEM[X].n,'이었다','였다').slice(ELEM[X].n.length)}. ${x}의 피해.`:`${jo(ELEM[el].n,'으로','로')}는 ${jo(ELEM[X].n,'을','를')} 못 막는다! ${x}의 피해.`)}
+ if(why)L.push(`<small class="faint">${why}</small>`);
  if(f.hp<=0){d.over='win';L.push(`${jo(f.n,'이','가')} 쓰러졌다!`)}else if(me.hp<=0){d.over='lose';L.push('무릎이 꺾였다.')}
  d.turn++;d.log=d.log.concat(L).slice(-8);save();render()}
 
 /* ── 싸움 속 퀴즈 2: 마력핵 찾기 (화살표를 따라가면 어느 칸에 닿나) ── */
 const ARW={u:[0,-1,'↑'],d:[0,1,'↓'],l:[-1,0,'←'],r:[1,0,'→']};
-function mkCore(lv){const N=lv>=5?5:lv>=3?4:3;const len=[3,4,5,6,7,8][Math.min(5,Math.floor(lv/1.5))];
+/* 12/14 어렵게: 판 4~5칸 · 길 5~10걸음 · 가짜 핵 자리는 끝 가까이에 두고, 옆 칸 화살표가 가짜 자리를 가리키게 해 '화살표가 들어오는 칸' 눈치를 막는다 */
+function mkCore(lv){const N=lv>=4?5:4;const len=[5,6,7,8,9,10][Math.min(5,Math.floor(lv/1.5))];
  for(let t=0;t<200;t++){const sx=R(0,N-1),sy=R(0,N-1);const path=[[sx,sy]];const seen=new Set([sx+','+sy]);const g={};
   let ok=true;for(let i=0;i<len;i++){const [x,y]=path[path.length-1];const c=shuffle(Object.keys(ARW)).filter(k=>{const nx=x+ARW[k][0],ny=y+ARW[k][1];return nx>=0&&ny>=0&&nx<N&&ny<N&&!seen.has(nx+','+ny)});if(!c.length){ok=false;break}g[x+','+y]=c[0];const nx=x+ARW[c[0]][0],ny=y+ARW[c[0]][1];path.push([nx,ny]);seen.add(nx+','+ny)}
   if(!ok)continue;const [tx,ty]=path[path.length-1];
   const off=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!seen.has(x+','+y))off.push([x,y]);if(off.length<3)continue;
-  const dec=shuffle(off).slice(0,3);
+  const dd=p=>Math.abs(p[0]-tx)+Math.abs(p[1]-ty)+Math.random()*2.5;const dec=off.slice().sort((a,b)=>dd(a)-dd(b)).slice(0,3);
   /* 나머지 칸 화살표 — 길 위가 아닌 칸만 무작위 */
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const key=x+','+y;if(g[key]||(x===tx&&y===ty))continue;g[key]=pick(Object.keys(ARW))}
+  const isC=(x,y)=>(x===tx&&y===ty)||dec.some(p=>p[0]===x&&p[1]===y);
+  dec.forEach(([x,y])=>{const nb=shuffle(Object.keys(ARW)).map(k=>[x-ARW[k][0],y-ARW[k][1],k]).filter(([nx,ny])=>nx>=0&&ny>=0&&nx<N&&ny<N&&!seen.has(nx+','+ny)&&!isC(nx,ny));if(nb.length&&!nb.some(([nx,ny,k])=>g[nx+','+ny]===k))g[nb[0][0]+','+nb[0][1]]=nb[0][2]});
   g[tx+','+ty]='o';
   const cands=shuffle([[tx,ty],...dec]);const lab=['가','나','다','라'];
-  return {N,g,s:[sx,sy],c:cands.map((p,i)=>({x:p[0],y:p[1],l:lab[i]})),a:cands.findIndex(p=>p[0]===tx&&p[1]===ty)}}
+  return {N,g,s:[sx,sy],len,c:cands.map((p,i)=>({x:p[0],y:p[1],l:lab[i]})),a:cands.findIndex(p=>p[0]===tx&&p[1]===ty)}}
  return null}
 function maybeCore(d,L){const f=d.f;if(f.lv<1||d.turn-d.lastCq<3||d.cqN>=3)return;const p=f.boss?.5:f.lv>=4?.4:.28;if(!chance(p))return;
  const q=mkCore(f.lv+(meta.runs>3?1:0));if(!q)return;d.cq=q;d.lastCq=d.turn;d.cqN=(d.cqN||0)+1;L.push(`${f.n}의 몸에 마력 흐름이 드러났다. 핵을 찾아라.`)}
 function coreAns(i){const r=run,d=r.duel;if(!d||!d.cq)return;const q=d.cq,ok=+i===q.a;d.cq=null;const L=[];
  if(ok){d.me.ampC=1;d.me.mom++;r.flags.coreOk=(r.flags.coreOk||0)+1;L.push(`찾았다! 「${q.c[q.a].l}」 자리가 핵이다. 다음 주문이 핵을 꿰뚫는다.`);if(d.me.mom>=3){d.me.mom=0;d.me.amp=1;L.push('기세가 찼다! 다음 주문이 증폭된다.')}}
  else{d.f.mom++;L.push(`빗나갔다. 핵은 「${q.c[q.a].l}」 자리였다. ${jo(d.f.n,'이','가')} 기세를 탄다.`)}
+ L.push(`<small class="faint">★ 칸에서 화살표 ${q.len||''}개를 차례로 따라가면 「${q.c[q.a].l}」 칸에 닿는다.</small>`);
  d.log=d.log.concat(L).slice(-8);save();render()}
 function coreHtml(q){const cell=(x,y)=>{const k=x+','+y,c=q.c.find(o=>o.x===x&&o.y===y),st=q.s[0]===x&&q.s[1]===y;const a=q.g[k];
   return `<td class="${st?'st':''} ${c?'cd':''}">${st?'<i>★</i>':''}${a==='o'||c?'':`<span>${ARW[a]?ARW[a][2]:''}</span>`}${c?`<b>${c.l}</b>`:''}</td>`};
@@ -4808,16 +4813,21 @@ function vDuel(){const r=run,d=r.duel,f=d.f,me=d.me,E=ELEM[f.e];
 const MGMUL=[.5,1,1.5,2],MGWORD=['엉망이었다','그럭저럭','잘했다','완벽했다'];
 const MGINFO={
  circle:{t:'마법진 한붓그리기',how:'모든 선을 <b>한 번씩만</b> 지나가게 점을 차례로 누른다. 같은 선은 두 번 못 지난다. 어디서 시작하느냐가 열쇠다. 기회 두 번.'},
- rune:{t:'룬 규칙 찾기',how:'룬 네 개가 어떤 규칙으로 바뀌는지 보고 다섯 번째를 고른다. 가시 수 · 보라 점 자리 · 가운데 점 · 테두리 모양을 본다. 세 문제.'},
- brew:{t:'물약 조제',how:'재료 세 가지를 넣는 <b>순서</b>를 맞힌다. ● 재료와 자리 모두 맞음 · ○ 재료만 맞음. 다섯 번 안에.'}
+ rune:{t:'룬 규칙 찾기',how:'룬 네 개가 어떤 규칙으로 바뀌는지 보고 다섯 번째를 고른다. 가시 수 · 보라 점 자리 · 가운데 점 · 테두리 모양 가운데 <b>두세 가지가 한꺼번에</b> 바뀐다. 보기는 모두 한 군데씩만 다르다. 세 문제.'},
+ brew:{t:'물약 조제',how:'재료를 넣는 <b>순서</b>를 맞힌다. ● 재료와 자리 모두 맞음 · ○ 재료만 맞음. 앞서 끓인 결과와 모두 맞아떨어지는 순서를 골라 보자. 빨리 맞힐수록 좋은 물약이 된다.'}
 };
 const lvMg=()=>clamp(Math.floor((run.day-1)/30)+(meta.runs>3?1:0),0,3);
 const ek=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 /* 마법진: 무작위로 한 번 걸은 길 = 반드시 풀리는 그림 */
-function mkCircle(){const L=lvMg();const n=[5,6,7,7][L],len=[6,8,10,12][L];
- const pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [50+38*Math.cos(a),50+38*Math.sin(a)]});if(L>=2)pts.push([50,50]);
- let best=null;for(let t=0;t<80;t++){const E=[];let cur=R(0,pts.length-1);const s0=cur;for(let s=0;s<len;s++){const far=(a,b)=>{if(pts.length===n||a===n||b===n)return false;const d=Math.abs(a-b)%n;return Math.min(d,n-d)>=3};const c=shuffle(pts.map((_,j)=>j)).filter(j=>j!==cur&&!E.includes(ek(cur,j))&&!far(cur,j));if(!c.length)break;E.push(ek(cur,c[0]));cur=c[0]}
-  if(E.length===len&&cur!==s0){best=E;break}if(!best||E.length>best.length)best=E}
+function mkCircle(){const L=lvMg();const n=[7,7,9,9][L],len=[12,13,15,17][L]; /* 12/14 어렵게: 선을 늘리고 1단계부터 가운데 점 · 가운데 점이 있으면 점 수를 홀수로(지름 선이 가운데 점을 지나지 않게) */
+ const pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [50+38*Math.cos(a),50+38*Math.sin(a)]});pts.push([50,50]);
+ let best=null,bw=2,lng=null;const goal=[.4,.35,.3,.25][L];
+ /* 12/14: 그림을 여러 장 그려 보고, 홀수 점에서 시작해 아무렇게나 그으면 잘 막히는 그림을 고른다(생각해야 풀린다) */
+ const walkOk=E=>{const adj={};E.forEach(e=>{const [a,b]=e.split('-').map(Number);(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a)});const odd=Object.keys(adj).filter(k=>adj[k].length%2).map(Number);let w=0;
+  for(let t=0;t<40;t++){let c=odd.length?pick(odd):+pick(Object.keys(adj));const u=new Set();for(;;){const nx=adj[c].filter(j=>!u.has(ek(c,j)));if(!nx.length)break;const j=pick(nx);u.add(ek(c,j));c=j}if(u.size===E.length)w++}return w/40};
+ for(let t=0;t<160;t++){const E=[];let cur=R(0,pts.length-1);const s0=cur;for(let s=0;s<len;s++){const far=(a,b)=>{if(pts.length===n||a===n||b===n)return false;const d=Math.abs(a-b)%n;return Math.min(d,n-d)>=3};const c=shuffle(pts.map((_,j)=>j)).filter(j=>j!==cur&&!E.includes(ek(cur,j))&&!far(cur,j));if(!c.length)break;E.push(ek(cur,c[0]));cur=c[0]}
+  if(!lng||E.length>lng.length)lng=E;if(E.length!==len||cur===s0)continue;const w=walkOk(E);if(w<bw){best=E;bw=w}if(bw<=goal)break}
+ if(!best)best=lng;
  return {kind:'circle',pts,edges:best,used:[],path:[],tries:0,msg:''}}
 function circleTap(g,i){if(!g.path.length){g.path=[i];g.msg='';return}const cur=g.path[g.path.length-1];if(i===cur)return;const k=ek(cur,i);
  if(!g.edges.includes(k)){g.msg='그 두 점 사이엔 선이 없다.';return}if(g.used.includes(k)){g.msg='이미 지난 선이다.';return}
@@ -4830,49 +4840,81 @@ function circleView(g){const cur=g.path[g.path.length-1];return `<div class="mgc
 function glyph(p,S){S=S||50;const sh=p.s===0?'<circle cx="20" cy="20" r="15"/>':p.s===1?'<rect x="6" y="6" width="28" height="28" rx="2"/>':'<polygon points="20,4 36,33 4,33"/>';let sp='';
  for(let k=0;k<p.n;k++){const a=-Math.PI/2+k*2*Math.PI/p.n;sp+=`<line x1="20" y1="20" x2="${(20+9.5*Math.cos(a)).toFixed(1)}" y2="${(20+9.5*Math.sin(a)).toFixed(1)}"/>`}
  const ma=-Math.PI/2+p.r*Math.PI/4;return `<svg viewBox="0 0 40 40" width="${S}" height="${S}" fill="none" stroke="#e8c46a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">${sh}${sp}<circle cx="20" cy="20" r="2.6" ${p.f?'fill="#e8c46a"':''}/><circle cx="${(20+15*Math.cos(ma)).toFixed(1)}" cy="${(20+15*Math.sin(ma)).toFixed(1)}" r="2.8" fill="#b39cff" stroke="none"/></svg>`}
-function mkRuneQ(L){const nR=[1,2,2,3][L];const pool=nR===1?['n','r']:['n','r','f','s'];const rules=shuffle(pool).slice(0,nR);const base={n:R(1,4),r:R(0,7),f:R(0,1),s:R(0,2)},st={};
- rules.forEach(k=>{if(k==='n'){st.n=pick([1,-1]);base.n=st.n>0?R(0,3):R(4,7)}if(k==='r')st.r=pick([1,2,3,-1]);if(k==='f')st.f=1;if(k==='s')st.s=pick([1,2])});
- const at=i=>({n:base.n+(st.n||0)*i,r:((base.r+(st.r||0)*i)%8+8)%8,f:st.f?(base.f+i)%2:base.f,s:(base.s+(st.s||0)*i)%3});
- const seq=[0,1,2,3].map(at),ans=at(4);const pt=(p,k,alt)=>{const q=Object.assign({},p);if(k==='n')q.n=q.n>=7?q.n-1-(alt?1:0):q.n<=0?q.n+1+(alt?1:0):q.n+(alt?-1:1);if(k==='r')q.r=(q.r+(alt?7:1))%8;if(k==='f')q.f=1-q.f;if(k==='s')q.s=(q.s+(alt?2:1))%3;return q};
- let opts;if(nR===1){const k=rules[0];opts=[ans,pt(ans,k,0),pt(ans,k,1),k==='r'?Object.assign({},ans,{r:(ans.r+4)%8}):pt(pt(ans,k,0),k,0)]}else{const [a,b]=rules;opts=[ans,pt(ans,a,0),pt(ans,b,0),pt(pt(ans,a,0),b,0)]}
- const key=p=>[p.n,p.r,p.f,p.s].join();const seen=new Set();opts=opts.filter(p=>!seen.has(key(p))&&seen.add(key(p)));while(opts.length<4){const q=pt(ans,pick(['n','r']),chance(.5));q.r=(q.r+R(1,6))%8;if(!seen.has(key(q))){seen.add(key(q));opts.push(q)}}
- opts=shuffle(opts);return {seq,opts,a:opts.findIndex(p=>key(p)===key(ans))}}
+/* 12/14 룬 어렵게: 규칙 둘~셋이 함께 바뀐다 · 2회차 뒤엔 '번갈아 늘기'·'점점 더 늘기'.
+   보기 넷은 '규칙 하나씩만 틀린 룬'을 골고루 섞는다 → 보기끼리 견줘 많이 겹치는 걸 고르는 눈치가 안 통한다(속성마다 맞는 값 2 : 틀린 값 2). */
+const RUNE_M={n:0,r:8,f:2,s:3},RUNE_SH=['동그라미','네모','세모'];
+function runeRule(k,L){const t=L>=3?pick(['c','c','a','i']):L>=2?pick(['c','c','a']):'c';
+ if(k==='n'){if(t==='a'){const d=shuffle([1,2,-1]).slice(0,2);return {k,t,d}}if(t==='i')return {k,t,d:[0]};return {k,t:'c',d:[pick(L?[1,-1,2,-2]:[1,-1])]}}
+ if(k==='r'){if(t==='a'){const d=shuffle([1,2,3,-1]).slice(0,2);return {k,t,d}}if(t==='i')return {k,t,d:[pick([0,1])]};return {k,t:'c',d:[pick(L?[1,2,3,-1,-2]:[1,2,-1])]}}
+ if(k==='f')return t==='a'?{k,t,d:[0,1]}:{k,t:'c',d:[1]};
+ return t==='a'?{k,t,d:[1,2]}:{k,t:'c',d:[pick([1,2])]}}
+const runeStep=(u,i)=>u.t==='c'?u.d[0]:u.t==='a'?u.d[i%2]:u.d[0]+i;
+function runeWhy(u){const d=u.d,abs=Math.abs;
+ if(u.k==='n')return u.t==='c'?`가시가 ${abs(d[0])}개씩 ${d[0]>0?'늘어난다':'줄어든다'}`:u.t==='a'?`가시가 ${d.map(x=>`${abs(x)}개 ${x>0?'늘기':'줄기'}`).join(', ')}를 번갈아 한다`:'가시가 0, 1, 2, 3개씩 점점 더 늘어난다';
+ if(u.k==='r'){const w=x=>`${x>0?'시계 방향으로':'거꾸로'} ${abs(x)}칸`;return u.t==='c'?`보라 점이 ${w(d[0])}씩 돈다`:u.t==='a'?`보라 점이 ${w(d[0])}, ${w(d[1])}을 번갈아 돈다`:`보라 점이 ${d[0]}, ${d[0]+1}, ${d[0]+2}칸씩 점점 더 많이 돈다`}
+ if(u.k==='f')return u.t==='c'?'가운데 점이 찼다 비었다 번갈아 바뀐다':'가운데 점이 두 번씩 같은 모양을 하고 바뀐다';
+ return u.t==='c'?`테두리가 ${(d[0]===1?[0,1,2]:[0,2,1]).map(i=>RUNE_SH[i]).join(', ')} 차례로 돈다`:'테두리가 두 모양을 오간다'}
+function mkRuneQ(L){L=clamp(L||0,0,3);const key=p=>[p.n,p.r,p.f,p.s].join();
+ for(let t=0;t<80;t++){const nR=[2,2,3,3][L];const ks=L===0?['n','r']:shuffle(['n','r','f','s']).slice(0,nR);const U=ks.map(k=>runeRule(k,L));
+  const base={n:R(0,8),r:R(0,7),f:R(0,1),s:R(0,2)};const val=(u,i)=>{let v=base[u.k];for(let j=0;j<i;j++)v+=runeStep(u,j);return u.k==='n'?v:((v%RUNE_M[u.k])+RUNE_M[u.k])%RUNE_M[u.k]};
+  const at=i=>{const p=Object.assign({},base);U.forEach(u=>p[u.k]=val(u,i));return p};const seq=[0,1,2,3,4].map(at);if(seq.some(p=>p.n<0||p.n>8))continue;const ans=seq.pop();
+  /* 규칙마다 '그럴듯한 틀린 값' 하나: 안 바뀐다고 봄 · 마지막 걸음을 또 함 · 걸음을 두 번 함 · 거꾸로 감 */
+  const W={};let okW=true;U.forEach(u=>{const x3=seq[3][u.k],M=RUNE_M[u.k];const md=v=>M?((v%M)+M)%M:v;const last=runeStep(u,2);
+   const c=[x3,md(x3+last),md(x3+2*runeStep(u,3)),md(x3-runeStep(u,3))].filter(v=>v!==ans[u.k]&&(u.k!=='n'||v>=0&&v<=8));if(!c.length)okW=false;else W[u.k]=pick(c)});if(!okW)continue;
+  const sk=shuffle(U.map(u=>u.k));const pat=sk.length===2?[[0,0],[1,0],[0,1],[1,1]]:[[0,0,0],[1,1,0],[1,0,1],[0,1,1]];
+  let opts=pat.map(p=>{const q=Object.assign({},ans);p.forEach((w,j)=>{if(w)q[sk[j]]=W[sk[j]]});return q});if(new Set(opts.map(key)).size!==4)continue;
+  opts=shuffle(opts);return {seq,opts,a:opts.findIndex(p=>key(p)===key(ans)),why:U.map(runeWhy).join(' · ')+'.'}}
+ return mkRuneQ(Math.max(0,L-1))}
 function mkRune(){const L=clamp(lvMg()+(run.day>=20?1:0),0,3);return {kind:'rune',L,i:0,ok:0,q:mkRuneQ(L)}}
 function runeQHtml(q){return `<div class="rseq">${q.seq.map(p=>`<span>${glyph(p,52)}</span>`).join('')}<span class="qm">?</span></div>`}
 function runeView(g){return `<p class="sub" style="text-align:center">문제 ${g.i+1}/3 · 맞힌 수 ${g.ok}</p>${runeQHtml(g.q)}<div class="ropt">${g.q.opts.map((p,i)=>`<button class="btn" data-a="mgr" data-v="${i}">${glyph(p,58)}</button>`).join('')}</div>`}
-function runeAns(g,i){const ok=+i===g.q.a;if(ok)g.ok++;toast(ok?'맞았다':'틀렸다');g.i++;if(g.i>=3)return mgEnd(g.ok);g.q=mkRuneQ(g.L)}
+function runeAns(g,i){const ok=+i===g.q.a;if(ok)g.ok++;g.fb={ok,why:g.q.why,vis:runeQHtml(g.q).replace('<span class="qm">?</span>',`<span>${glyph(g.q.opts[g.q.a],52)}</span>`)}}
+/* 답한 뒤 까닭 상자 (룬·약초·별자리·선술집·마력석 공통) — 「다음」을 눌러야 넘어간다 */
+function mgFbHtml(g){const f=g.fb;return `<div class="box" style="text-align:center">${f.vis||''}<b class="${f.ok?'gold':''}" style="font-size:17px;${f.ok?'':'color:var(--rose)'}">${f.ok?'맞았다':'틀렸다'}</b><p class="sub" style="margin:6px 0 0">${f.why}</p></div><div class="stack" style="margin-top:10px">${B('mgnext','',g.i>=2?'결과 보기':'다음 문제','','go')}</div>`}
+function mgNext(g){g.fb=null;g.i++;if(g.i>=3)return mgEnd(g.ok);const mk={rune:mkRuneQ,herb:mkHerbQ,star:mkStarQ,tav:mkTavQ,dice:mkDiceQ}[g.kind];g.q=mk?mk(g.L):null;if(!g.q)return mgEnd(g.ok)}
 /* 물약 조제(순서 추리) */
-const ING=[['달빛 이슬','#9db3ff'],['화염초','#ff7a45'],['바람 깃털','#5fd3a6'],['흙뿌리','#c9a26b'],['별가루','#ffe27a']];
-function mkBrew(){const L=lvMg();const m=L>=1?5:4;return {kind:'brew',m,sec:shuffle([...Array(m).keys()]).slice(0,3),cur:[],hist:[]}}
+const ING=[['달빛 이슬','#9db3ff'],['화염초','#ff7a45'],['바람 깃털','#5fd3a6'],['흙뿌리','#c9a26b'],['별가루','#ffe27a'],['그림자 버섯','#8a6cff'],['피꽃잎','#ff5c8a']];
+/* 12/14 어렵게: 재료 6~7개 · 넣는 칸 3~4개. 생각하며 풀면(앞 결과와 어긋나지 않게 고르면) 늘 시간 안에 풀린다(봇 3,000판 확인). 빨리 풀수록 점수가 높다 */
+function mkBrew(){const L=lvMg();const m=[6,6,6,7][L],k=[3,4,4,4][L];return {kind:'brew',m,k,tries:[5,6,6,7][L],top:[3,4,4,4][L],sec:shuffle([...Array(m).keys()]).slice(0,k),cur:[],hist:[]}}
 const dot=i=>`<i class="ing" style="background:${ING[i][1]}"></i>`;
-function brewView(g){return `<div class="box brew">${g.hist.map(h=>`<div class="brow"><span>${h.g.map(dot).join('')}</span><span class="fb">${'●'.repeat(h.b)}${'○'.repeat(h.w)}${!h.b&&!h.w?'<em>하나도 없음</em>':''}</span></div>`).join('')}
- <div class="brow now"><span>${[0,1,2].map(k=>g.cur[k]!=null?dot(g.cur[k]):'<i class="ing empty"></i>').join('')}</span><span class="fb faint">${5-g.hist.length}번 남음</span></div></div>
- <div class="ings">${ING.slice(0,g.m).map((x,i)=>`<button class="btn" data-a="mgb" data-v="${i}" ${g.cur.includes(i)||g.cur.length>=3?'disabled':''}>${dot(i)}<span>${x[0]}</span></button>`).join('')}</div>
- <div class="row" style="margin-top:8px">${B('mgbx','','하나 빼기','','ghost',!g.cur.length)}${B('mgbgo','','끓인다','','go',g.cur.length<3)}</div>`}
-function brewGo(g){if(g.cur.length<3)return;let b=0,w=0;g.cur.forEach((x,i)=>{if(g.sec[i]===x)b++;else if(g.sec.includes(x))w++});g.hist.push({g:g.cur.slice(),b,w});g.cur=[];
- if(b===3){const n=g.hist.length;return mgEnd(n<=3?3:n===4?2:1)}if(g.hist.length>=5){toast('물약이 터졌다. 정답 순서: '+g.sec.map(i=>ING[i][0]).join(', '));return mgEnd(0)}}
+function brewView(g){const K=g.k||3,T=g.tries||5;return `<div class="box brew">${g.hist.map(h=>`<div class="brow"><span>${h.g.map(dot).join('')}</span><span class="fb">${'●'.repeat(h.b)}${'○'.repeat(h.w)}${!h.b&&!h.w?'<em>하나도 없음</em>':''}</span></div>`).join('')}
+ <div class="brow now"><span>${[...Array(K).keys()].map(k=>g.cur[k]!=null?dot(g.cur[k]):'<i class="ing empty"></i>').join('')}</span><span class="fb faint">${T-g.hist.length}번 남음</span></div></div>
+ <div class="ings">${ING.slice(0,g.m).map((x,i)=>`<button class="btn" data-a="mgb" data-v="${i}" ${g.cur.includes(i)||g.cur.length>=K?'disabled':''}>${dot(i)}<span>${x[0]}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:8px">${B('mgbx','','하나 빼기','','ghost',!g.cur.length)}${B('mgbgo','','끓인다','','go',g.cur.length<K)}</div>`}
+function brewGo(g){const K=g.k||3,T=g.tries||5;if(g.cur.length<K)return;let b=0,w=0;g.cur.forEach((x,i)=>{if(g.sec[i]===x)b++;else if(g.sec.includes(x))w++});g.hist.push({g:g.cur.slice(),b,w});g.cur=[];
+ if(b===K){const n=g.hist.length,top=g.top||3;return mgEnd(n<=top?3:n===top+1?2:1)}if(g.hist.length>=T){toast('물약이 터졌다. 정답 순서: '+g.sec.map(i=>ING[i][0]).join(', '));return mgEnd(0)}}
 /* 공통 */
 /* 공통 — startMg·vMg·mgClick 은 ac_mg2.js */
 function mgEnd(s){const g=run.mg;run.mg=null;finishAct(g.act,s);return true}
 
 /* ───────── 시험: 진짜 문제를 푼다 ───────── */
 const ctrOf=X=>X==='light'?'dark':X==='dark'?'light':Object.keys(BEATS).find(k=>BEATS[k]===X);
-function mkMatchQ(){const ks=Object.keys(ELEM);if(chance(.5)){const X=pick(ks),a=ctrOf(X);const o=shuffle([a,...shuffle(ks.filter(k=>k!==a&&k!==X)).slice(0,3)]);return {t:`<b>${ELEM[X].n}</b> 속성 상대에게 가장 센 속성은?`,opts:o.map(k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`),a:o.indexOf(a)}}
- const Y=pick(['fire','water','wind','earth']),a=BEATS[Y];const o=shuffle([a,...shuffle(ks.filter(k=>k!==a&&k!==Y)).slice(0,3)]);return {t:`<b>${ELEM[Y].n}</b> 주문이 1.5배로 들어가는 상대는?`,opts:o.map(k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`),a:o.indexOf(a)}}
-function mkLoreQ(){if(chance(.55)){const k=pick(Object.keys(SPELLS).filter(k=>ELEM[SPELLS[k].e])),s=SPELLS[k];const o=shuffle([s.e,...shuffle(Object.keys(ELEM).filter(e=>e!==s.e)).slice(0,3)]);return {t:`주문 「${s.n}」의 속성은?`,opts:o.map(e=>ELEM[e].n),a:o.indexOf(s.e)}}
+/* 12/14 어렵게: 단서 셋을 상성표로 하나씩 풀어 지워 나간다(단서 하나만으로는 못 맞힌다) */
+const ebd=k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`;
+function mkMatchQ(){const B4=['fire','water','wind','earth'],nm=k=>ELEM[k].n;const D=pick(B4);const out=shuffle(B4.filter(k=>k!==D));const num=['①','②','③'];
+ const C=out.map(e=>{const f=R(0,2);if(f===0){const Z=ctrOf(e);return {t:`${jo(nm(Z),'으로','로')} 치면 1.5배가 들어가지 <b>않는다</b>.`,e}}
+  if(f===1){const Z=BEATS[e];return {t:`상대의 주문은 ${nm(Z)} 상대에게 1.5배로 들어가지 <b>않는다</b>.`,e}}
+  const Z=BEATS[e];return {t:`${jo(nm(Z),'으로','로')} 쳐도 0.75배로 줄지 <b>않는다</b>.`,e}});
+ const o=shuffle(B4);return {t:`상대 속성은 불 · 물 · 바람 · 땅 가운데 하나다. 단서를 모두 맞추면 상대 속성은?`,vis:`<ul class="omen">${C.map((c,i)=>`<li>${num[i]} ${c.t}</li>`).join('')}</ul><p class="sub" style="margin:6px 0 0">${ELEM_RULE} 이기면 1.5배, 지면 0.75배.</p>`,
+  opts:o.map(ebd),a:o.indexOf(D),why:C.map((c,i)=>`${num[i]}로 ${jo(nm(c.e),'이','가')} 빠진다`).join(' · ')+`. 남는 건 <b>${nm(D)}</b>.`}}
+function mkLoreQ(){if(chance(.55)){/* 12/14: 주문 이름 → 속성 → 상성, 두 걸음 */const k=pick(Object.keys(SPELLS).filter(k=>ELEM[SPELLS[k].e]&&SPELLS[k].t==='atk')),s=SPELLS[k],e=s.e,nm=x=>ELEM[x].n;const weak=['fire','water','wind','earth'].includes(e)&&chance(.5);const a=weak?ctrOf(e):BEATS[e];
+  const o=[...new Set([a,e,weak?BEATS[e]:ctrOf(e)])];shuffle(Object.keys(ELEM)).forEach(x=>{if(o.length<4&&!o.includes(x))o.push(x)});const oo=shuffle(o);
+  return {t:`주문 「${s.n}」${weak?jo(s.n,'이','가').slice(s.n.length)+' <b>0.75배로 덜</b> 들어가는':jo(s.n,'으로','로').slice(s.n.length)+' <b>1.5배</b>를 낼 수 있는'} 상대 속성은?`,vis:`<p class="sub">${ELEM_RULE}</p>`,opts:oo.map(ebd),a:oo.indexOf(a),why:`「${s.n}」${jo(s.n,'은','는').slice(s.n.length)} ${nm(e)} 주문이다. ${weak?`${jo(nm(e),'은','는')} ${nm(a)}에게 진다.`:`${jo(nm(e),'은','는')} ${jo(nm(a),'을','를')} 이긴다.`}`}}
  const ks=Object.keys(LOVERS);const k=pick(ks);const wk=x=>LOVERS[x].who.split('.')[0];const o=shuffle([k,...shuffle(ks.filter(x=>x!==k&&wk(x)!==wk(k))).slice(0,3)]);return {t:`이 사람은 누구일까? 「${LOVERS[k].who.split('.').slice(0,2).join('.').trim()}」`,opts:o.map(x=>LOVERS[x].n),a:o.indexOf(k)}}
-function mkRuneExamQ(L){const q=mkRuneQ(L);return {t:'다음에 올 룬은?',vis:runeQHtml(q),opts:q.opts.map(p=>glyph(p,50)),a:q.a,rune:1}}
+function mkRuneExamQ(L){const q=mkRuneQ(L);return {t:'다음에 올 룬은?',vis:runeQHtml(q),opts:q.opts.map(p=>glyph(p,50)),a:q.a,rune:1,why:q.why}}
 function startExam(id){const r=run;const qs=id==='mid'?[mkOmenQ(0),mkChainQ(),mkCalcQ(),mkRuneExamQ(1),mkRuneExamQ(2),chance(.5)?mkLoreQ():mkMatchQ()]:[mkOmenQ(1),mkOmenQ(0),mkChainQ(),mkCalcQ(),mkCalcQ(),mkRuneExamQ(2),mkRuneExamQ(3),mkBondQ()];
  r.exam={id,qs:shuffle(qs),i:0,ok:0,hint:Math.floor(r.st.int/8),cut:[]};profCut();save();render()}
 function profCut(){const r=run,e=r.exam;if(!e||r.who!=='prof'||!r.awake)return;const q=e.qs[e.i];if(q)e.cut=[pick(q.opts.map((_,i)=>i).filter(i=>i!==q.a))]}
-function examAns(v){const r=run,e=r.exam,q=e.qs[e.i];const ok=+v===q.a;if(ok)e.ok++;toast(ok?'맞았다':'틀렸다');e.i++;e.cut=[];if(e.i>=e.qs.length)return examEnd();profCut();save();render()}
+/* 12/14: 답하면 까닭을 보여 주고, 「다음 문제」를 눌러야 넘어간다 */
+function examAns(v){const r=run,e=r.exam,q=e.qs[e.i];if(e.fb){e.fb=null;e.i++;e.cut=[];if(e.i>=e.qs.length)return examEnd();profCut();save();render();return}if(+v<0)return;
+ const ok=+v===q.a;if(ok)e.ok++;e.fb={ok,why:q.why||`정답은 「${String(q.opts[q.a]).replace(/<[^>]+>/g,'')}」.`};save();render()}
 function examHint(){const e=run.exam,q=e.qs[e.i];if(e.hint<=0||e.cut.length>=2)return;e.hint--;e.cut=shuffle(q.opts.map((_,i)=>i).filter(i=>i!==q.a)).slice(0,2);save();render()}
 function examEnd(){const r=run,e=r.exam;r.exam=null;const n=e.qs.length;const sc=Math.round(e.ok/n*70+(e.id==='mid'?r.st.int*1.2+r.grade/5:(r.st.int+r.st.mana)*.7+r.grade/6));
  const rank=sc>=95?1:sc>=75?3:sc>=55?10:sc>=40?30:80;const add=Math.round(sc/2);r.grade+=add;if(rank<=3)r.fame+=8;
  showEvent({title:FIXED[r.day].n+' 결과',lines:[`${n}문제 중 ${e.ok}개 맞혔다. 점수 ${sc}점 · 학년 ${rank}등쯤.`,rank===1?(r.who==='drop'?'게시판 맨 위에 내 이름이 걸렸다. 지난 생엔 맨 아래였는데.':'게시판 맨 위에 내 이름이 걸렸다.'):rank<=10?'꽤 좋은 성적이다.':'아쉽다. 더 공부해야 한다.'],gain:[[`성적 +${add}`]].concat(rank<=3?[['명성 +8']]:[]),choices:[{t:'계속',go:()=>{ui.ev=null;save();render()}}]});save()}
 function vExam(){const r=run,e=r.exam,q=e.qs[e.i];return hud()+`<div class="box"><div class="row" style="justify-content:space-between"><h2>${FIXED[r.day]?FIXED[r.day].n:'시험'}</h2><span class="sub">${e.i+1}/${e.qs.length}</span></div><p style="font-family:var(--serif);font-size:17px;margin:10px 0">${q.t}</p>${q.vis||''}</div>
- <div class="${q.rune?'ropt':'stack'}" style="margin-top:10px">${q.opts.map((o,i)=>e.cut.includes(i)?'':`<button class="btn" data-a="exa" data-v="${i}">${q.rune?o:`<span><b>${o}</b></span>`}</button>`).join('')}</div>
- <div class="stack" style="margin-top:12px">${B('exh','','지성으로 둘 지우기',`지성 8마다 한 번 · ${e.hint}번 남음`,'ghost',e.hint<=0||e.cut.length)}</div>`}
+ ${e.fb?`<div class="box" style="margin-top:10px;text-align:center"><b class="${e.fb.ok?'gold':''}" style="font-size:17px;${e.fb.ok?'':'color:var(--rose)'}">${e.fb.ok?'맞았다':'틀렸다'}</b>${q.rune?`<div style="margin-top:6px">${q.opts[q.a]}</div>`:''}<p class="sub" style="margin:6px 0 0">${e.fb.why}</p></div><div class="stack" style="margin-top:10px">${B('exa',-1,e.i+1>=e.qs.length?'결과 보기':'다음 문제','','go')}</div>`:`<div class="${q.rune?'ropt':'stack'}" style="margin-top:10px">${q.opts.map((o,i)=>e.cut.includes(i)?'':`<button class="btn" data-a="exa" data-v="${i}">${q.rune?o:`<span><b>${o}</b></span>`}</button>`).join('')}</div>
+ <div class="stack" style="margin-top:12px">${B('exh','','지성으로 둘 지우기',`지성 8마다 한 번 · ${e.hint}번 남음`,'ghost',e.hint<=0||e.cut.length)}</div>`}`}
 
 /* ───────── 대련: 영창 간파 (12/13 v2) ─────────
    상대가 큰 마법을 모으면 '징조'가 보인다. 속성 이름은 절대 안 나온다 — 징조를 읽어 속성을 알아내고, 그걸 이기는 속성으로 맞받는다.
@@ -4884,18 +4926,50 @@ const OMEN={
  earth:['바닥이 낮게 울린다','천장에서 돌가루가 떨어진다','발목까지 흙이 차오른다','다리가 땅에 붙은 듯 무겁다','벽에 금이 간다','흙냄새가 짙어진다','책상 다리가 바닥에 파묻힌다','자갈이 저절로 굴러 모인다'],
  light:['눈이 부셔 실눈을 뜨게 된다','그림자가 옅어진다','종소리 같은 맑은 울림이 난다','먼지가 금빛으로 반짝인다','오래된 상처가 간질거린다','하얀 빛무리가 머리 위에 맺힌다','창밖이 대낮처럼 환해진다','마음이 이상하게 편안해진다'],
  dark:['촛불이 하나씩 꺼진다','그림자가 거꾸로 움직인다','귓가에 속삭임이 들린다','주변 색이 바랜다','검은 실 같은 것이 손목에 감긴다','거울에 내 모습이 비치지 않는다','달빛이 뚝 끊긴다','방금 한 생각이 기억나지 않는다']};
-const OMEN_HOW='징조로 속성을 알아내고, 그 속성을 <b>이기는</b> 속성을 고른다. 징조가 엇갈리면 <b>둘이 가리키는 쪽</b>이 진짜다.';
+const OMEN_HOW='징조로 속성을 알아내고, 그 속성을 <b>이기는</b> 속성을 고른다. 징조 하나가 두 속성을 함께 가리킬 때도 있다(하얀 김은 불과 물). <b>가장 많은 징조가 가리키는 속성</b>이 진짜다.';
+/* 12/14 어렵게: 두 속성을 함께 가리키는 징조. 하나만 봐서는 모르고, 둘 이상을 겹쳐 봐야 진짜가 보인다 */
+const OMEN2={'fire+water':['하얀 김이 확 솟아오른다','뜨거운 물방울이 튄다'],'fire+wind':['불티가 바람에 날린다','뜨거운 바람이 훅 불어온다'],'fire+earth':['바닥 돌이 벌겋게 달아오른다','발밑 흙이 뜨겁게 갈라진다'],
+ 'fire+light':['눈부신 열기가 번진다','빛이 붉게 일렁인다'],'fire+dark':['검은 연기가 피어오른다','그을음이 바닥에 깔린다'],'water+wind':['차가운 비바람이 들이친다','물보라가 흩날린다'],
+ 'water+earth':['바닥이 질척한 진흙이 된다','축축한 흙냄새가 올라온다'],'water+light':['물방울마다 작은 무지개가 걸린다','바닥에 빛이 물결처럼 일렁인다'],'water+dark':['검은 물이 발밑에 고인다','차갑고 어두운 안개가 깔린다'],
+ 'wind+earth':['모래바람이 일어난다','흙먼지가 소용돌이친다'],'wind+light':['반짝이는 가루가 바람에 날린다','빛줄기가 회오리처럼 돈다'],'wind+dark':['검은 회오리가 일어난다','찬 바람에 등불이 꺼진다'],
+ 'earth+light':['돌바닥이 은은하게 빛난다','수정 조각이 솟아 반짝인다'],'earth+dark':['바닥에 검은 금이 번진다','무덤 같은 흙냄새가 난다'],'light+dark':['빛과 그림자가 번갈아 깜빡인다','그림자가 칼처럼 또렷해진다']};
+const omen2=(a,b)=>{const ks=Object.keys(ELEM);const [x,y]=[a,b].sort((p,q)=>ks.indexOf(p)-ks.indexOf(q));return pick(OMEN2[x+'+'+y])};
+/* lv 0~1: 또렷한 징조 + 두 속성 징조 + 가짜 하나 · lv 2~3: 두 속성 징조 둘 + 가짜 하나 · lv 4~: 두 속성 징조 넷(진짜 3번 · 가짜 2번) */
+function omenBuild(real,lv,pref){const oth=shuffle(Object.keys(ELEM).filter(k=>k!==real&&k!==pref));if(pref&&pref!==real)oth.splice(lv<=1?1:lv<=3?2:0,0,pref);const [A,B,C]=oth;let L;
+ if(lv<=1)L=[{t:pick(OMEN[real]),e:[real]},{t:omen2(real,A),e:[real,A]},{t:pick(OMEN[B]),e:[B]}];
+ else if(lv<=3)L=[{t:omen2(real,A),e:[real,A]},{t:omen2(real,B),e:[real,B]},{t:pick(OMEN[C]),e:[C]}];
+ else L=[{t:omen2(real,A),e:[real,A]},{t:omen2(real,B),e:[real,B]},{t:omen2(real,C),e:[real,C]},{t:omen2(A,B),e:[A,B]}];
+ L=shuffle(L);if(new Set(L.map(x=>x.t)).size<L.length)return omenBuild(real,lv);const dec=[...new Set(L.flatMap(x=>x.e))].filter(k=>k!==real);
+ const cr=ctrOf(real);
+ const o=[...new Set([cr,real,ctrOf(A),ctrOf(B)])];shuffle(Object.keys(ELEM)).forEach(k=>{if(o.length<4&&!o.includes(k))o.push(k)});
+ const N=k=>ELEM[k].n;return {lines:L.map(x=>x.t),opts:shuffle(o.slice(0,4)),feint:A,real,dec,
+  why:`진짜는 <b>${N(real)}</b>. 징조 ${L.filter(x=>x.e.includes(real)).length}개가 ${jo(N(real),'을','를')} 가리켜 가장 많다. ${jo(N(real),'을','를')} 이기는 건 <b>${N(cr)}</b>.`}}
 function omenSet(real,n,feint){let L=shuffle(OMEN[real]).slice(0,n).map(t=>({e:real,t}));if(feint)L.push({e:feint,t:pick(OMEN[feint])});return shuffle(L)}
 function omenOpts(real,feint){const ks=Object.keys(ELEM);const want=[ctrOf(real),real];if(feint){want.push(ctrOf(feint));want.push(feint)}const o=[...new Set(want)];shuffle(ks).forEach(k=>{if(o.length<4&&!o.includes(k))o.push(k)});return shuffle(o.slice(0,4))}
 function clashHtml(d){const o=d.omen||{lines:[],opts:Object.keys(ELEM).slice(0,4)};const hint='<p class="sub" style="margin:8px 0 0">'+ELEM_RULE+'</p>';
  return `<div class="clash"><b>징조 — 무슨 마법일까?</b><ul class="omen">${o.lines.map(t=>`<li>${t}</li>`).join('')}</ul><p class="sub" style="margin:0">${OMEN_HOW}</p>${hint}</div><div class="acts">${o.opts.map(k=>`<button class="btn" data-a="clash" data-v="${k}"><span><span class="ebadge" style="background:${ELEM[k].c}"></span><b>${ELEM[k].n}</b>${jo(ELEM[k].n,'으로','로').slice(ELEM[k].n.length)} 맞받는다</span></button>`).join('')}</div>`}
 /* ───────── 시험 문제 더 (12/13 v2: 어렵게) ───────── */
-function mkCalcQ(){const k=pick(Object.keys(SPELLS).filter(k=>SPELLS[k].t==='atk'&&ELEM[SPELLS[k].e]));const s=SPELLS[k];const X=pick(Object.keys(ELEM));const v=Math.round(s.pw*eMul(s.e,X));
- const o=shuffle([...new Set([Math.round(s.pw*1.5),Math.round(s.pw*.75),s.pw,s.pw*2])]);return {t:`「${s.n}」 주문(${ELEM[s.e].n} · 위력 ${s.pw})을 <b>${ELEM[X].n}</b> 속성 상대에게 쓰면 위력은?`,vis:`<p class="sub">잘 듣는 속성이면 1.5배, 잘 안 듣는 속성이면 0.75배다.</p>`,opts:o.map(String),a:o.indexOf(v)}}
-function mkChainQ(){const B4=['fire','wind','earth','water'];const X=pick(B4);const a=ctrOf(ctrOf(X));const o=shuffle(B4.slice());return {t:`상대가 <b>${ELEM[X].n}</b>${jo(ELEM[X].n,'으로','로').slice(ELEM[X].n.length)} 나온다. 그걸 이기는 속성이 있고, <b>그 속성을 다시 이기는</b> 속성은?`,vis:`<p class="sub">${ELEM_RULE}</p>`,opts:o.map(k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`),a:o.indexOf(a)}}
-function mkOmenQ(hard){const ks=Object.keys(ELEM);const real=pick(ks);const feint=hard?pick(ks.filter(k=>k!==real)):null;const L=omenSet(real,2,feint);const o=shuffle([...new Set([real,...(feint?[feint]:[]),ctrOf(real),...shuffle(ks)])].slice(0,4));
- return {t:`다음 징조가 보이면 상대는 <b>무슨 속성</b>의 마법을 모으는 걸까?`,vis:`<ul class="omen">${L.map(x=>`<li>${x.t}</li>`).join('')}</ul>`,opts:o.map(k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`),a:o.indexOf(real)}}
-const BONDQ=[['카엘이 학원에 온 까닭은?','여동생에게 약을 사 주려고',['기사 집안을 다시 세우려고','빚을 갚으려고','스승을 찾으려고']],['세린이 밤마다 같은 주문을 백 번씩 쏘는 까닭은?','수석은 실수하면 안 된다고 집안이 정해서',['교수에게 벌을 받아서','대련제에서 카엘을 이기려고','잠이 안 와서']],['루미가 꾸는 꿈은?','하늘이 찢어지고 검은 손이 내려오는 꿈',['학원이 불타는 꿈','바다에 빠지는 꿈','성녀로 뽑히는 꿈']],['헤일 교수 방 벽에 가득 붙어 있는 것은?','균열 관측 기록',['학생 성적표','옛 대마법사 초상','금서 목록']],['노아가 나에게만 판다며 보여 준 것은?','던전 깊은 곳이 표시된 낡은 지도',['시험지 답','고대 지팡이','금서 열쇠']]];
+/* 12/14 어렵게: 주문 넷의 세기 × 상성 배율을 각각 셈해 가장 센 것을 고른다. 세기가 제일 큰 것 · 상성이 좋은 것만 보고 고르면 자주 틀린다 */
+function mkCalcQ(){const nm=x=>ELEM[x].n;const pool=Object.keys(SPELLS).filter(k=>SPELLS[k].t==='atk'&&ELEM[SPELLS[k].e]&&SPELLS[k].n.length<=7);const want=pick(['raw','adv','adv','other','other']);
+ for(let t=0;t<300;t++){const X=pick(Object.keys(ELEM));const es=shuffle(Object.keys(ELEM)).slice(0,4);const ks=es.map(e=>pick(pool.filter(k=>SPELLS[k].e===e)));if(ks.some(k=>!k))continue;
+  const v=ks.map(k=>Math.round(SPELLS[k].pw*eMul(SPELLS[k].e,X)));const mx=Math.max(...v);const ai=v.indexOf(mx);if(v.filter(x=>mx-x<6).length!==1)continue;
+  const pw=ks.map(k=>SPELLS[k].pw),raw=pw.indexOf(Math.max(...pw)),adv=ks.map(k=>eMul(SPELLS[k].e,X)>1);if(pw.filter(p=>p===pw[raw]).length>1)continue;
+  const cat=ai===raw?'raw':adv[ai]?'adv':'other';if(cat!==want&&t<250)continue;if(cat==='adv'&&!adv.some((x,i)=>!x&&i!==ai&&pw[i]>pw[ai])&&t<250)continue;
+  return {t:`상대는 <b>${nm(X)}</b> 속성이다. 다음 주문 가운데 <b>가장 세게</b> 들어가는 것은?`,vis:`<p class="sub">${ELEM_RULE} 이기면 세기 1.5배, 지면 0.75배(빛·어둠은 서로 1.5배).</p>`,
+   opts:ks.map(k=>`「${SPELLS[k].n}」 ${nm(SPELLS[k].e)} · 세기 ${SPELLS[k].pw}`),a:ai,
+   why:ks.map((k,i)=>{const m=eMul(SPELLS[k].e,X);return `${SPELLS[k].n} ${SPELLS[k].pw}${m===1?'':`×${m}=${v[i]}`}`}).join(' · ')+`. 가장 센 건 <b>${SPELLS[ks[ai]].n}</b>.`}}
+ return mkChainQ()}
+/* 12/14 어렵게: 상성을 두세 번 이어 따라간다(이기는 쪽 · 지는 쪽이 섞인다) */
+function mkChainQ(){const B4=['fire','wind','earth','water'],nm=x=>ELEM[x].n;const X=pick(B4);const n=meta.runs>=3&&chance(.5)?3:2;const st=Array.from({length:n},()=>pick(['w','l']));
+ let cur=X;const path=[X];st.forEach(s=>{cur=s==='w'?ctrOf(cur):BEATS[cur];path.push(cur)});const num=['①','②','③'];const sj=i=>i?'방금 찾은 속성':nm(X);
+ const o=shuffle(B4.slice());return {t:`<b>${nm(X)}</b>에서 출발해 차례로 따라간다. 마지막에 닿는 속성은?`,vis:`<ul class="omen">${st.map((s,i)=>`<li>${num[i]} ${s==='w'?`${jo(sj(i),'을','를')} 이기는`:`${sj(i)}에게 지는`} 속성을 찾는다</li>`).join('')}</ul><p class="sub" style="margin:6px 0 0">${ELEM_RULE}</p>`,
+  opts:o.map(ebd),a:o.indexOf(cur),why:st.map((s,i)=>s==='w'?`${jo(nm(path[i]),'을','를')} 이기는 건 ${nm(path[i+1])}`:`${nm(path[i])}에게 지는 건 ${nm(path[i+1])}`).join(' · ')+`. 답은 <b>${nm(cur)}</b>.`}}
+function mkOmenQ(hard){const real=pick(Object.keys(ELEM));const lv=(hard?3:1)+(meta.runs>=3?1:0)+(meta.runs>=6?1:0);const Q=omenBuild(real,lv);const el=k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`;const vis=`<ul class="omen">${Q.lines.map(t=>`<li>${t}</li>`).join('')}</ul><p class="sub" style="margin:6px 0 0">징조 하나가 두 속성을 함께 가리킬 때도 있다. 가장 많이 가리키는 속성이 진짜다.</p>`;
+ if(hard||chance(.5))return {t:`상대가 큰 마법을 모은다. 다음 징조를 보고 <b>무슨 속성으로 맞받아야</b> 할까?`,vis:vis+`<p class="sub" style="margin:4px 0 0">${ELEM_RULE}</p>`,opts:Q.opts.map(el),a:Q.opts.indexOf(ctrOf(real)),why:Q.why};
+ const o=[...new Set([real,...Q.dec,ctrOf(real)])].slice(0,4);shuffle(Object.keys(ELEM)).forEach(k=>{if(o.length<4&&!o.includes(k))o.push(k)});const oo=shuffle(o);
+ return {t:`다음 징조가 보이면 상대는 <b>무슨 속성</b>의 마법을 모으는 걸까?`,vis,opts:oo.map(el),a:oo.indexOf(real),why:Q.why.split('. ').slice(0,2).join('. ')+'.'}}
+/* 12/14: 틀린 보기도 정답만큼 길게(가장 긴 보기를 고르는 눈치 막기) */
+const BONDQ=[['카엘이 학원에 온 까닭은?','여동생에게 약을 사 주려고',['무너진 기사 집안을 세우려고','아버지 빚을 대신 갚으려고','사라진 스승을 찾아내려고']],['세린이 밤마다 같은 주문을 백 번씩 쏘는 까닭은?','수석은 실수하면 안 된다고 집안이 정해서',['교수에게 벌로 백 번씩 쏘라고 들어서','대련제에서 카엘을 꼭 이기고 싶어서','밤마다 악몽 때문에 잠이 오지 않아서']],['루미가 꾸는 꿈은?','하늘이 찢어지고 검은 손이 내려오는 꿈',['학원 탑이 무너지며 불길이 번지는 꿈','깊고 검은 바다 밑으로 끝없이 가라앉는 꿈','성녀로 뽑혀 신전에 갇혀 지내는 꿈']],['헤일 교수 방 벽에 가득 붙어 있는 것은?','균열 관측 기록',['학생들 성적표','옛 학원장 초상','금서 서고 목록']],['노아가 나에게만 판다며 보여 준 것은?','던전 깊은 곳이 표시된 낡은 지도',['다음 시험 문제와 답이 적힌 종이','주인이 없는 오래된 고대 지팡이','금서 서고를 여는 녹슨 열쇠 꾸러미']]];
 function mkBondQ(){const [t,a,w]=pick(BONDQ);const o=shuffle([a,...w]);return {t,opts:o,a:o.indexOf(a)}}
 
 
@@ -4903,17 +4977,23 @@ function mkBondQ(){const [t,a,w]=pick(BONDQ);const o=shuffle([a,...w]);return {t
 Object.assign(MGINFO,{
  herb:{t:'약초 분류',how:'교수가 말한 <b>조건에 맞는 약초만</b> 모두 고른 뒤 「다 골랐다」를 누른다. 하나라도 틀리면 그 바구니는 실패. 세 바구니.'},
  star:{t:'별자리 찾기',how:'위의 별자리 모양이 밤하늘 <b>어디에</b> 숨어 있는지 찾는다. 모양은 돌아가지 않는다. ★ 자리에 해당하는 별의 글자를 고른다. 세 번.'},
- tav:{t:'선술집 계산',how:'손님이 시킨 것과 낸 돈을 보고 <b>거스름돈</b>을 고른다. 값은 모두 금화다. 차림표 아래 덤 규칙을 잊지 말 것. 세 손님.'},
- dice:{t:'마력석 내기',how:'두 주머니 중 <b>빛나는 돌이 나올 확률이 더 높은</b> 쪽을 고른다. 세 판을 한다. 3판 맞히면 판돈의 두 배를 딴다. 2판이면 판돈의 0.8배를 딴다. 1판이면 판돈의 절반을, 0판이면 판돈을 모두 잃는다. 자신 없으면 「걸지 않는다」(기력은 돌려받는다).'}});
+ tav:{t:'선술집 계산',how:'손님이 시킨 것과 낸 돈을 보고 <b>거스름돈</b>을 고른다. 값은 모두 금화다. 오늘 덤 규칙을 하나도 빼먹지 말 것. 세 손님.'},
+ dice:{t:'마력석 내기',how:'주머니 넷 가운데 <b>빛나는 돌이 나올 가능성이 가장 높은</b> 주머니를 고른다. 돌 개수가 아니라 비율을 견줘야 한다. 세 판을 한다. 3판 맞히면 판돈의 두 배를 딴다. 2판이면 판돈의 0.8배를 딴다. 1판이면 판돈의 절반을, 0판이면 판돈을 모두 잃는다. 자신 없으면 「걸지 않는다」(기력은 돌려받는다).'}});
 /* 약초: 잎(둥근·뾰족·톱니) · 색(초록·보라·노랑) · 뿌리(굵은·가는) */
 const HL=['둥근 잎','뾰족 잎','톱니 잎'],HC=[['초록','#5fd38a'],['보라','#b08cff'],['노랑','#ffd76a']],HR=['굵은 뿌리','가는 뿌리'];
+/* 12/14 어렵게: 첫 판부터 조건 두 개 이상 · 조건 낱말 하나하나가 다 쓸모 있게(하나라도 빼먹으면 답이 달라진다) */
 function herbRule(L){const at=()=>{const t=R(0,2);return t===0?{k:'l',v:R(0,2)}:t===1?{k:'c',v:R(0,2)}:{k:'r',v:R(0,1)}};const nm=a=>a.k==='l'?HL[a.v]:a.k==='c'?HC[a.v][0]+' 잎':HR[a.v];
- const has=(h,a)=>h[a.k]===a.v;
- if(L===0){const a=at();return {d:`${nm(a)}`,f:h=>has(h,a)}}
- if(L===1){let a=at(),b=at();while(b.k===a.k)b=at();return {d:`${jo(nm(a),'이면서','면서')} ${nm(b)}`,f:h=>has(h,a)&&has(h,b)}}
- let a=at(),b=at(),c=at();while(b.k===a.k)b=at();while(c.k===a.k||c.k===b.k)c=at();
- return L===2?{d:`${jo(nm(a),'이거나','거나')} ${nm(b)}. 단, ${jo(nm(c),'은','는')} 뺀다`,f:h=>(has(h,a)||has(h,b))&&!has(h,c)}:{d:`${jo(nm(a),'이면서','면서')} ${jo(nm(b),'이','가')} 아닌 것. 또는 ${nm(c)}`,f:h=>has(h,a)&&!has(h,b)||has(h,c)}}
-function mkHerbQ(L){for(let t=0;t<(L?60:400);t++){const n=L>=2?8:6;const hs=Array.from({length:n},()=>({l:R(0,2),c:R(0,2),r:R(0,1)}));const ru=herbRule(L);const ans=hs.map((h,i)=>ru.f(h)?i:-1).filter(i=>i>=0);if(ans.length>=1&&ans.length<n-1)return {hs,rule:ru.d,ans,sel:[]}}return L>0?mkHerbQ(L-1):{hs:[{l:0,c:0,r:0},{l:1,c:1,r:1},{l:2,c:2,r:0},{l:1,c:0,r:1},{l:0,c:2,r:1},{l:2,c:1,r:0}],rule:HL[0],ans:[0,4],sel:[]}}
+ const has=(h,a)=>h[a.k]===a.v,T=()=>true;let a=at(),b=at(),c=at();while(b.k===a.k)b=at();while(c.k===a.k||c.k===b.k)c=at();
+ const form=pick(L===0?[0,1]:L===1?[0,1,2]:L===2?[1,2,3]:[2,3,4]);
+ /* drop: 조건 하나씩 빼먹은 '대충 읽은' 규칙들 */
+ if(form===0)return {d:`${jo(nm(a),'이면서','면서')} ${nm(b)}`,f:h=>has(h,a)&&has(h,b),drop:[h=>has(h,b),h=>has(h,a)]};
+ if(form===1)return {d:`${jo(nm(a),'이지만','지만')} ${jo(nm(b),'은','는')} 아닌 것`,f:h=>has(h,a)&&!has(h,b),drop:[h=>!has(h,b),h=>has(h,a)]};
+ if(form===2)return {d:`${jo(nm(a),'이거나','거나')} ${nm(b)}. 단, ${jo(nm(c),'은','는')} 뺀다`,f:h=>(has(h,a)||has(h,b))&&!has(h,c),drop:[h=>has(h,b)&&!has(h,c),h=>has(h,a)&&!has(h,c),h=>has(h,a)||has(h,b)]};
+ if(form===3)return {d:`${jo(nm(a),'이면서','면서')} ${jo(nm(b),'이','가')} 아닌 것. 또는 ${nm(c)}`,f:h=>has(h,a)&&!has(h,b)||has(h,c),drop:[h=>!has(h,b)||has(h,c),h=>has(h,a)||has(h,c),h=>has(h,a)&&!has(h,b)]};
+ return {d:`${jo(nm(a),'이면서','면서')} ${jo(nm(b),'이거나','거나')} ${nm(c)}인 것`,f:h=>has(h,a)&&(has(h,b)||has(h,c)),drop:[h=>has(h,b)||has(h,c),h=>has(h,a)&&has(h,c),h=>has(h,a)&&has(h,b)]}}
+function mkHerbQ(L){L=clamp(L||0,0,3);for(let t=0;t<500;t++){const n=L>=1?8:6;const hs=Array.from({length:n},()=>({l:R(0,2),c:R(0,2),r:R(0,1)}));const ru=herbRule(L);const sel=f=>hs.map((h,i)=>f(h)?i:-1).filter(i=>i>=0);const ans=sel(ru.f);
+  if(ans.length<2||ans.length>n-2)continue;if(ru.drop.some(f=>sel(f).join()===ans.join()))continue;return {hs,rule:ru.d,ans,sel:[]}}
+ return {hs:[{l:0,c:0,r:0},{l:1,c:1,r:1},{l:2,c:2,r:0},{l:1,c:0,r:1},{l:0,c:2,r:1},{l:0,c:1,r:0}],rule:`${jo(HL[0],'이지만','지만')} ${jo(HR[1],'은','는')} 아닌 것`,ans:[0,5],sel:[]}}
 function mkHerb(){const L=lvMg();return {kind:'herb',L,i:0,ok:0,q:mkHerbQ(L)}}
 const leafSvg=h=>{const col=HC[h.c][1];const leaf=h.l===0?'<ellipse cx="20" cy="15" rx="9" ry="9"/>':h.l===1?'<path d="M20 3 L28 18 L20 24 L12 18 Z"/>':'<path d="M20 4 l4 4 -2 1 5 4 -3 1 4 5 -8 4 -8 -4 4 -5 -3 -1 5 -4 -2 -1 z"/>';
  const root=h.r===0?'<path d="M20 24 L20 36 M20 30 L14 37 M20 30 L26 37" stroke-width="3.2"/>':'<path d="M20 24 L20 37 M20 31 L16 36" stroke-width="1.2"/>';
@@ -4921,53 +5001,115 @@ const leafSvg=h=>{const col=HC[h.c][1];const leaf=h.l===0?'<ellipse cx="20" cy="
 function herbView(g){const q=g.q;return `<p class="sub" style="text-align:center">바구니 ${g.i+1}/3 · 맞힌 바구니 ${g.ok}</p><div class="box" style="text-align:center"><b style="font-family:var(--serif);font-size:17px">조건 · ${q.rule}</b></div>
  <div class="ropt" style="grid-template-columns:repeat(4,1fr);margin-top:10px">${q.hs.map((h,i)=>`<button class="btn ${q.sel.includes(i)?'go':''}" data-a="mgh" data-v="${i}" aria-label="약초 ${i+1}">${leafSvg(h)}</button>`).join('')}</div>
  <div class="stack" style="margin-top:10px">${B('mghgo','',`다 골랐다 (${q.sel.length}개)`,'','go')}</div>`}
-function herbGo(g){const q=g.q;if(!q)return mgEnd(g.ok);const ok=q.sel.length===q.ans.length&&q.sel.every(i=>q.ans.includes(i));if(ok)g.ok++;toast(ok?'맞게 골랐다':`틀렸다 · 맞는 것은 ${q.ans.length}개였다`);g.i++;if(g.i>=3)return mgEnd(g.ok);g.q=mkHerbQ(g.L)}
-/* 별자리: 5x5 하늘에 별 · 모양(점 3~5개) 하나가 숨어 있다 */
-function mkStarQ(L){const N=L>=2?6:5,k=[3,4,4,5][L];for(let t=0;t<(L?200:600);t++){
+function herbGo(g){const q=g.q;if(!q)return mgEnd(g.ok);const ok=q.sel.length===q.ans.length&&q.sel.every(i=>q.ans.includes(i));if(ok)g.ok++;const miss=q.ans.filter(i=>!q.sel.includes(i)).length,extra=q.sel.filter(i=>!q.ans.includes(i)).length;
+ g.fb={ok,vis:`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px">${q.hs.map((h,i)=>`<span style="border-radius:8px;padding:2px;${q.ans.includes(i)?'outline:2px solid #e8c46a':'opacity:.35'}">${leafSvg(h)}</span>`).join('')}</div>`,
+  why:`「${q.rule}」에 맞는 약초는 밝게 보이는 ${q.ans.length}개다.${ok?'':` 빠뜨린 것 ${miss}개 · 잘못 넣은 것 ${extra}개.`}`}}
+/* 별자리: 하늘에 '별 하나만 모자란 닮은꼴'을 일부러 심는다. 보기 글자도 닮은꼴 자리에 붙인다 → 대충 보면 속는다 */
+function mkStarQ(L){L=clamp(L||0,0,3);const N=[5,6,6,7][L],k=[4,4,5,5][L];for(let t=0;t<600;t++){
   const shape=[[0,0]];while(shape.length<k){const b=pick(shape);const c=[b[0]+R(-1,1),b[1]+R(-1,1)];if(c[0]<0||c[1]<0||c[0]>2||c[1]>2)continue;if(!shape.some(s=>s[0]===c[0]&&s[1]===c[1]))shape.push(c)}
   const w=Math.max(...shape.map(s=>s[0]))+1,h=Math.max(...shape.map(s=>s[1]))+1;const ox=R(0,N-w),oy=R(0,N-h);
-  const sky=new Set(shape.map(s=>(s[0]+ox)+','+(s[1]+oy)));const extra=[5,7,9,10][L];let z=0;while(z<extra*6&&sky.size<k+extra){sky.add(R(0,N-1)+','+R(0,N-1));z++}
+  const sky=new Set(shape.map(s=>(s[0]+ox)+','+(s[1]+oy)));
+  for(let tw=0;tw<[1,2,2,3][L];tw++){const tx=R(0,N-w),ty=R(0,N-h);if(tx===ox&&ty===oy)continue;const miss=R(0,k-1);shape.forEach((s,j)=>{if(j!==miss)sky.add((s[0]+tx)+','+(s[1]+ty))})}
+  const extra=[3,5,6,8][L];let z=0;const n0=sky.size;while(z<extra*6&&sky.size<n0+extra){sky.add(R(0,N-1)+','+R(0,N-1));z++}
   /* 모양이 한 곳에만 있어야 한다 */
   const fits=[];for(let y=0;y<=N-h;y++)for(let x=0;x<=N-w;x++)if(shape.every(s=>sky.has((s[0]+x)+','+(s[1]+y))))fits.push([x,y]);if(fits.length!==1)continue;
   /* ★ 자리는 모양의 아무 별이나 (늘 왼쪽 위가 아니게) */
   const ai=R(0,shape.length-1);const tmp=shape[0];shape[0]=shape[ai];shape[ai]=tmp;const ax=shape[0][0]+ox,ay=shape[0][1]+oy;
   const pts=[...sky].map(s=>s.split(',').map(Number));const ans=ax+','+ay;
-  const others=shuffle(pts.filter(p=>p[0]+','+p[1]!==ans)).slice(0,3);const cand=shuffle([[ax,ay],...others]);const lab=['가','나','다','라'];
-  return {N,shape,pts,cand:cand.map((p,i)=>({x:p[0],y:p[1],l:lab[i]})),a:cand.findIndex(p=>p[0]===ax&&p[1]===ay)}}return L>0?mkStarQ(L-1):null}
+  const score=p=>shape.filter(s=>sky.has((s[0]-shape[0][0]+p[0])+','+(s[1]-shape[0][1]+p[1]))).length;
+  const others=pts.filter(p=>p[0]+','+p[1]!==ans).map(p=>[p,score(p)+Math.random()*.5]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);const near=others.filter(p=>score(p)>=k-1);
+  if(near.length<Math.min(2,L+1))continue;const pickd=shuffle(near).slice(0,3);others.forEach(p=>{if(pickd.length<3&&!pickd.includes(p))pickd.push(p)});
+  const cand=shuffle([[ax,ay],...pickd]);const lab=['가','나','다','라'];
+  return {N,shape,pts,cand:cand.map((p,i)=>({x:p[0],y:p[1],l:lab[i],s:score(p)})),a:cand.findIndex(p=>p[0]===ax&&p[1]===ay)}}return L>0?mkStarQ(L-1):null}
 function mkStar(){const L=lvMg();return {kind:'star',L,i:0,ok:0,q:mkStarQ(L)}}
-function starView(g){const q=g.q,S=100/q.N;const sh=`<svg viewBox="0 0 60 60" width="90" height="90">${q.shape.map((s,i)=>`<circle cx="${10+s[0]*20}" cy="${10+s[1]*20}" r="${i===0?6:4}" fill="${i===0?'#e8c46a':'#cfd3ff'}"/>${i===0?`<text x="${10+s[0]*20}" y="${13+s[1]*20}" font-size="8" text-anchor="middle" fill="#1b1608">★</text>`:''}`).join('')}</svg>`;
- const sky=`<div class="mgc" style="aspect-ratio:1;background:radial-gradient(#1b2050,#0c0e18);border-radius:14px"><svg viewBox="0 0 100 100">${q.pts.map(p=>`<circle cx="${S/2+p[0]*S}" cy="${S/2+p[1]*S}" r="2.6" fill="#e9ecff"/>`).join('')}${q.cand.map(c=>`<text x="${S/2+c.x*S+4}" y="${S/2+c.y*S-4}" font-size="6.5" fill="#e8c46a">${c.l}</text>`).join('')}</svg></div>`;
- return `<p class="sub" style="text-align:center">${g.i+1}/3 · 찾은 수 ${g.ok}</p><div class="row" style="justify-content:center;gap:14px"><div class="box" style="padding:8px">${sh}</div><p class="sub" style="max-width:180px">이 모양을 찾는다. 노란 별이 ★ 자리.</p></div>${sky}<div class="acts">${q.cand.map((c,i)=>B('mgs',i,`「${c.l}」 별이 ★`)).join('')}</div>`}
-function starAns(g,i){if(!g.q)return mgEnd(g.ok);const ok=+i===g.q.a;if(ok)g.ok++;toast(ok?'찾았다':`아니다 · 「${g.q.cand[g.q.a].l}」였다`);g.i++;if(g.i>=3)return mgEnd(g.ok);g.q=mkStarQ(g.L)}
-/* 선술집 계산 */
+function starSky(q,hl){const S=100/q.N,on=new Set();if(hl){const c=q.cand[q.a];q.shape.forEach(s=>on.add((s[0]-q.shape[0][0]+c.x)+','+(s[1]-q.shape[0][1]+c.y)))}
+ return `<div class="mgc" style="aspect-ratio:1;background:radial-gradient(#1b2050,#0c0e18);border-radius:14px"><svg viewBox="0 0 100 100">${q.pts.map(p=>`<circle cx="${S/2+p[0]*S}" cy="${S/2+p[1]*S}" r="${on.has(p[0]+','+p[1])?3.4:2.6}" fill="${on.has(p[0]+','+p[1])?'#e8c46a':'#e9ecff'}"/>`).join('')}${q.cand.map(c=>`<text x="${S/2+c.x*S+4}" y="${S/2+c.y*S-4}" font-size="6.5" fill="#e8c46a">${c.l}</text>`).join('')}</svg></div>`}
+function starView(g){const q=g.q;const sh=`<svg viewBox="0 0 60 60" width="90" height="90">${q.shape.map((s,i)=>`<circle cx="${10+s[0]*20}" cy="${10+s[1]*20}" r="${i===0?6:4}" fill="${i===0?'#e8c46a':'#cfd3ff'}"/>${i===0?`<text x="${10+s[0]*20}" y="${13+s[1]*20}" font-size="8" text-anchor="middle" fill="#1b1608">★</text>`:''}`).join('')}</svg>`;
+ return `<p class="sub" style="text-align:center">${g.i+1}/3 · 찾은 수 ${g.ok}</p><div class="row" style="justify-content:center;gap:14px"><div class="box" style="padding:8px">${sh}</div><p class="sub" style="max-width:180px">이 모양을 찾는다. 노란 별이 ★ 자리. 별 하나만 모자란 닮은꼴도 숨어 있다.</p></div>${starSky(q)}<div class="acts">${q.cand.map((c,i)=>B('mgs',i,`「${c.l}」 별이 ★`)).join('')}</div>`}
+function starAns(g,i){if(!g.q)return mgEnd(g.ok);const q=g.q,ok=+i===q.a;if(ok)g.ok++;const c=q.cand[+i]||q.cand[q.a],k=q.shape.length;
+ g.fb={ok,vis:starSky(q,1),why:`★은 「${q.cand[q.a].l}」 별이다. 모양이 꼭 맞는 곳은 노란 별들 하나뿐이다.${ok?'':c.s!=null?` 「${c.l}」 자리는 별 ${k} 개 가운데 ${c.s}개만 맞는다.`:''}`}}
+/* 선술집 계산: 덤 규칙 1~2개 · 틀린 보기는 '덤 하나 빼먹음 · 덤 잘못 셈 · 받아내림 실수' 같은 진짜 실수 값 */
 const MENU=[['보리 맥주',3],['꿀술',5],['고기 파이',7],['버섯 수프',4],['검은 빵',2],['사과주',6]];
-function mkTavQ(L){const its=shuffle(MENU).slice(0,2+Math.min(2,L));const ord=its.map(([n,p])=>[n,p,R(1,L>=2?4:3)]);let tot=ord.reduce((s,[n,p,c])=>s+p*c,0);let rule='';
- if(L>=1){const [n,p,c]=pick(ord);if(c>=2){rule=`${jo(n,'은','는')} 두 개째부터 하나에 1씩 깎아 준다`;tot-=(c-1)}}
- if(L>=3&&tot>=20){rule+=(rule?' · ':'')+'합이 20 이상이면 2를 더 깎아 준다';tot-=2}
- let pay=tot<10?10:tot<20?20:tot<50?50:tot<100?100:Math.floor(tot/50)*50+50;const a=pay-tot;const o=shuffle([...new Set([a,a+1,a-1,a+2,a-2,pay-tot-(L>=1?1:0)+2].filter(x=>x>=0))]).slice(0,4);if(!o.includes(a))o[0]=a;
- return {ord,rule,pay,a,opts:shuffle(o)}}
+function mkTavQ(L){L=clamp(L||0,0,3);for(let t=0;t<300;t++){const its=shuffle(MENU).slice(0,[2,3,3,4][L]);const ord=its.map(([n,p])=>[n,p,R(1,L>=1?4:3)]);const raw=ord.reduce((s,[n,p,c])=>s+p*c,0);
+  const RU=[];const used=new Set();const nR=[1,2,2,2][L];
+  for(let z=0;z<12&&RU.length<nR;z++){const ty=pick(L>=2?['from2','free3','pair','thr']:['from2','free3','pair']);if(used.has(ty))continue;
+   if(ty==='from2'){const it=ord.find(o=>o[2]>=2&&!RU.some(r=>r.it===o[0]));if(!it)continue;RU.push({ty,it:it[0],d:`${jo(it[0],'은','는')} 두 개째부터 하나에 1씩 깎아 준다`,cut:it[2]-1,mis:it[2]})}
+   else if(ty==='free3'){const it=ord.find(o=>o[2]>=3&&!RU.some(r=>r.it===o[0]));if(!it)continue;RU.push({ty,it:it[0],d:`${jo(it[0],'은','는')} 셋을 시키면 하나 값을 받지 않는다`,cut:it[1]*Math.floor(it[2]/3)})}
+   else if(ty==='pair'){if(ord.length<2)continue;const [x,y]=shuffle(ord.slice()).slice(0,2);RU.push({ty,d:`${jo(x[0],'과','와')} ${jo(y[0],'을','를')} 함께 시키면 3을 깎아 준다`,cut:3,mis:3*Math.min(x[2],y[2])})}
+   else if(ty==='thr'){RU.push({ty,d:'',cut:0})}
+   used.add(ty)}
+  if(RU.length<nR)continue;
+  let tot=raw;RU.filter(r=>r.ty!=='thr').forEach(r=>tot-=r.cut);const th=RU.find(r=>r.ty==='thr');
+  if(th){const T=Math.max(10,Math.round((tot+R(-4,4))/5)*5);th.d=`앞의 덤을 빼고 ${T} 이상이면 2를 더 깎아 준다`;th.cut=tot>=T?2:0;th.mis=tot>=T?0:2;tot-=th.cut}
+  if(tot<=0)continue;let pay=[10,20,30,50,100].find(p=>p>=tot);if(!pay)continue;if(pay===tot||chance(.3))pay=[10,20,30,50,100].find(p=>p>tot)||pay;const a=pay-tot;
+  const W=new Set();W.add(pay-raw);RU.forEach(r=>{W.add(a-r.cut);if(r.mis!=null)W.add(a-r.cut+r.mis)});[a+10,a-10,a+ord[0][1],a-ord[ord.length-1][1]].forEach(x=>W.add(x));
+  const wr=shuffle([...W].filter(x=>x>=0&&x!==a));const rulesW=wr.filter(x=>x!==a+10&&x!==a-10);let o=[...new Set([...rulesW.slice(0,2),...wr])].slice(0,3);if(o.length<3)continue;
+  const srt=[a,...o].sort((x,y)=>x-y),mid=srt.indexOf(a)===1||srt.indexOf(a)===2;if(mid&&chance(.4)&&t<280)continue;
+  const opts=shuffle([a,...o]);const rule=RU.map(r=>r.d).join(' · ');
+  const why=`${ord.map(([n,p,c])=>`${n} ${c}개 ${p*c}`).join(' + ')} = ${raw}. ${RU.filter(r=>r.cut).map(r=>`덤 ${r.cut}`).join(', ')||'덤 없음'}${RU.some(r=>r.cut)?` 빼면 ${tot}`:''}. ${pay} − ${tot} = <b>${a}</b>.`;
+  return {ord,rule,pay,a,opts,why}}
+ return {ord:[['보리 맥주',3,2],['꿀술',5,1]],rule:'보리 맥주는 두 개째부터 하나에 1씩 깎아 준다',pay:20,a:10,opts:[10,9,11,12],why:'보리 맥주 2개 6 + 꿀술 1개 5 = 11. 덤 1 빼면 10. 20 − 10 = <b>10</b>.'}}
 function mkTav(){const L=lvMg();return {kind:'tav',L,i:0,ok:0,q:mkTavQ(L)}}
 function tavView(g){const q=g.q;return `<p class="sub" style="text-align:center">손님 ${g.i+1}/3 · 맞힌 수 ${g.ok}</p><div class="box"><p class="sub" style="margin:0 0 6px">차림표 · ${MENU.map(([n,p])=>`${n} ${p}`).join(' · ')}</p><b style="font-family:var(--serif);font-size:16px">${q.ord.map(([n,p,c])=>`${n} ${c}개`).join(', ')}</b><p class="sub" style="margin:6px 0 0">${q.rule?'오늘 덤 · '+q.rule+' · ':''}손님이 <b class="gold">금화 ${q.pay}</b>${jo(q.pay,'을','를').slice(String(q.pay).length)} 냈다.</p></div>
  <div class="acts" style="margin-top:10px">${q.opts.map(v=>B('mgt',v,`거스름돈 금화 ${v}`)).join('')}</div>`}
-function tavAns(g,v){const ok=+v===g.q.a;if(ok)g.ok++;toast(ok?'맞았다':`틀렸다 · 금화 ${g.q.a}${jo(g.q.a,'이었다','였다').slice(String(g.q.a).length)}`);g.i++;if(g.i>=3)return mgEnd(g.ok);g.q=mkTavQ(g.L)}
-/* 마력석 내기: 확률 견주기 (가까운 값일수록 어렵다) */
-function mkDiceQ(L){for(let t=0;t<100;t++){const a=[R(1,6),R(2,9)],b=[R(1,6),R(2,9)];const pa=a[0]/(a[0]+a[1]),pb=b[0]/(b[0]+b[1]);const gap=Math.abs(pa-pb);const lim=[.15,.08,.04,.02][L];if(gap<lim||gap>lim*3.5)continue;return {a,b,ans:pa>pb?0:1}}return {a:[3,2],b:[2,3],ans:0}}
+function tavAns(g,v){const q=g.q,ok=+v===q.a;if(ok)g.ok++;g.fb={ok,why:q.why||`거스름돈은 금화 ${q.a}.`}}
+/* 마력석 내기: 주머니 넷 · 빛나는 돌 '비율'을 견준다. 빛나는 돌이 제일 많은 주머니나 흐린 돌이 제일 적은 주머니가 답이 아닐 때가 많다 */
+function mkDiceQ(L){L=clamp(L||0,0,3);const lim=[.07,.05,.035,.025][L];for(let t=0;t<4000;t++){const bags=Array.from({length:4},()=>[R(1,7),R(1,9)]);const pr=bags.map(b=>b[0]/(b[0]+b[1]));const so=pr.slice().sort((a,b)=>b-a);
+  if(so[0]-so[1]<lim||so[0]-so[1]>lim*4)continue;if(new Set(bags.map(b=>b.join())).size<4)continue;const ans=pr.indexOf(so[0]);
+  const g=bags.map(b=>b[0]),d=bags.map(b=>b[1]);const mg=g[ans]===Math.max(...g),fd=d[ans]===Math.min(...d),df=g[ans]-d[ans]===Math.max(...bags.map(b=>b[0]-b[1]));
+  if((mg||fd)&&chance(.97)||df&&chance(.5))continue;return {bags,ans}}return {bags:[[3,2],[2,3],[4,5],[1,3]],ans:0}}
 function mkDice(){const L=lvMg();return {kind:'dice',L,i:0,ok:0,q:mkDiceQ(L)}}
-const bagH=(x,n)=>`<div class="box" style="text-align:center;min-width:0;padding:12px 8px"><b>주머니 ${n}</b><p style="margin:6px 0 0;font-size:13px;letter-spacing:0;line-height:1.5;word-break:break-all"><span style="color:#ffe27a">${'●'.repeat(x[0])}</span><span style="color:#555a80">${'●'.repeat(x[1])}</span></p><small class="faint">빛나는 돌 ${x[0]} · 흐린 돌 ${x[1]}</small></div>`;
-function diceView(g){const q=g.q;return `<p class="sub" style="text-align:center">판돈 금화 ${diceBet()} · ${g.i+1}/3판 · 맞힌 수 ${g.ok}</p><div class="acts">${bagH(q.a,'가')}${bagH(q.b,'나')}</div><div class="acts" style="margin-top:10px">${B('mgd',0,'「가」에서 뽑는다')}${B('mgd',1,'「나」에서 뽑는다')}</div>`}
-function diceAns(g,v){const q=g.q;const pa=q.a[0]/(q.a[0]+q.a[1]),pb=q.b[0]/(q.b[0]+q.b[1]);const ok=+v===q.ans;if(ok)g.ok++;toast(ok?'더 좋은 쪽을 골랐다':`아깝다 · 가 ${Math.round(pa*100)}% / 나 ${Math.round(pb*100)}%`);g.i++;if(g.i>=3)return mgEnd(g.ok);g.q=mkDiceQ(g.L)}
+const bagH=(x,n)=>`<div class="box" style="text-align:center;min-width:0;padding:10px 6px"><b>주머니 ${n}</b><p style="margin:6px 0 0;font-size:13px;letter-spacing:0;line-height:1.5;word-break:break-all"><span style="color:#ffe27a">${'●'.repeat(x[0])}</span><span style="color:#555a80">${'●'.repeat(x[1])}</span></p><small class="faint">빛나는 돌 ${x[0]} · 흐린 돌 ${x[1]}</small></div>`;
+const DLAB=['가','나','다','라'];
+function diceView(g){const q=g.q,bags=q.bags||[q.a,q.b];return `<p class="sub" style="text-align:center">판돈 금화 ${diceBet()} · ${g.i+1}/3판 · 맞힌 수 ${g.ok}</p><div class="acts">${bags.map((b,i)=>bagH(b,DLAB[i])).join('')}</div><div class="acts" style="margin-top:10px">${bags.map((b,i)=>B('mgd',i,`「${DLAB[i]}」에서 뽑는다`)).join('')}</div>`}
+function diceAns(g,v){const q=g.q,bags=q.bags||[q.a,q.b];const ok=+v===q.ans;if(ok)g.ok++;
+ g.fb={ok,why:bags.map((b,i)=>`${DLAB[i]} ${b[0]+b[1]}개 중 ${b[0]}개(${Math.round(b[0]/(b[0]+b[1])*100)}%)`).join(' · ')+`. 가장 잘 나오는 건 <b>「${DLAB[q.ans]}」</b>.`}}
 
 /* 공통 */
 function startMg(id){const r=run;r.mg=id==='ctrl'?mkCircle():id==='study'?mkRune():id==='job'?mkBrew():id==='herb'?mkHerb():id==='star'?mkStar():id==='work'?mkTav():mkDice();r.mg.act=id;save();render()}
 function vMg(){const g=run.mg,I=MGINFO[g.kind];const V={circle:circleView,rune:runeView,brew:brewView,herb:herbView,star:starView,tav:tavView,dice:diceView}[g.kind];
- return hud()+`<div class="box mgbox"><h2>${I.t}</h2><p class="sub" style="margin:6px 0 0">${I.how}</p></div>${V(g)}<div class="stack" style="margin-top:12px">${B('mgskip','',g.kind==='dice'?'걸지 않는다':'대충 하고 넘어간다',g.kind==='dice'?(g.i>0?'이미 시작한 내기라 물릴 수 없다':'잃지도 따지도 않는다 · 기력 돌려받음'):'결과는 그럭저럭','ghost',g.kind==='dice'&&g.i>0)}</div>`}
+ return hud()+`<div class="box mgbox"><h2>${I.t}</h2><p class="sub" style="margin:6px 0 0">${I.how}</p></div>${g.fb?mgFbHtml(g):V(g)}<div class="stack" style="margin-top:12px">${B('mgskip','',g.kind==='dice'?'걸지 않는다':'대충 하고 넘어간다',g.kind==='dice'?(g.i>0||g.fb?'이미 시작한 내기라 물릴 수 없다':'잃지도 따지도 않는다 · 기력 돌려받음'):'결과는 그럭저럭','ghost',g.kind==='dice'&&(g.i>0||!!g.fb))}</div>`}
 function mgClick(a,v){const g=run.mg;let done=false;
- if(a==='mgskip'){if(g.kind==='dice'){if(g.i>0)return;run.mg=null;run.ap++;toast('걸지 않았다. 기력은 그대로다.');save();render();return}mgEnd(1);return}
+ if(a==='mgskip'){if(g.kind==='dice'){if(g.i>0||g.fb)return;run.mg=null;run.ap++;toast('걸지 않았다. 기력은 그대로다.');save();render();return}mgEnd(1);return}
+ if(a==='mgnext'){if(g.fb)mgNext(g);if(run.mg){save();render()}return}if(g.fb)return;
  if(a==='mgc')done=circleTap(g,+v);else if(a==='mgreset')done=circleFail(g,'다시 긋는다.');else if(a==='mgr')done=runeAns(g,v);
- else if(a==='mgb'){if(g.cur.length<3&&!g.cur.includes(+v))g.cur.push(+v)}else if(a==='mgbx')g.cur.pop();else if(a==='mgbgo')done=brewGo(g);
+ else if(a==='mgb'){if(g.cur.length<(g.k||3)&&!g.cur.includes(+v))g.cur.push(+v)}else if(a==='mgbx')g.cur.pop();else if(a==='mgbgo')done=brewGo(g);
  else if(a==='mgh'){const q=g.q,i=+v,j=q.sel.indexOf(i);if(j>=0)q.sel.splice(j,1);else q.sel.push(i)}else if(a==='mghgo')done=herbGo(g);
  else if(a==='mgs')done=starAns(g,v);else if(a==='mgt')done=tavAns(g,v);else if(a==='mgd')done=diceAns(g,v);
  if(run.mg){save();render()}}
+
+/* ───────── 수수께끼 카드 3장을 판마다 새로 만든다 (12/14) ─────────
+   서고 문 · 깨진 물건 · 마력석 저울. 정답은 컴퓨터가 경우를 모두 따져 '딱 하나'일 때만 낸다. 글 여러 개를 함께 따져야 풀린다 */
+const ORD=['첫째','둘째','셋째','넷째'];
+const RIDGEN={
+ c_r_doors(){const K=meta.runs>=3&&chance(.5)?2:1;for(let t=0;t<400;t++){
+   const st=[0,1,2,3].map(i=>{const j=pick([0,1,2,3].filter(x=>x!==i));const ty=pick(['here','no','at','notat','left','right']);
+    if(ty==='left'&&i===0||ty==='right'&&i===3)return null;
+    return ty==='here'?{t:'책은 이 문 뒤에 있다.',f:l=>l===i}:ty==='no'?{t:'책은 이 문 뒤에 없다.',f:l=>l!==i}:ty==='at'?{t:`책은 ${ORD[j]} 문 뒤에 있다.`,f:l=>l===j}:ty==='notat'?{t:`책은 ${ORD[j]} 문 뒤에 없다.`,f:l=>l!==j}:ty==='left'?{t:'책은 이 문보다 왼쪽에 있다.',f:l=>l<i}:{t:'책은 이 문보다 오른쪽에 있다.',f:l=>l>i}});
+   if(st.some(x=>!x)||new Set(st.map(x=>x.t)).size<3)continue;const cnt=l=>st.filter(s=>s.f(l)).length;const ok=[0,1,2,3].filter(l=>cnt(l)===K);if(ok.length!==1)continue;const A=ok[0];
+   return {lines:['금서 서고 앞. 똑같이 생긴 문이 네 개 나란히 있다.','하나 뒤에만 책이 있고, 나머지는 함정이다.',...st.map((s,i)=>`${ORD[i]} 문: "${s.t}"`),`문틀에 새겨진 글: "네 문의 글 가운데 참말은 딱 ${K===1?'하나':'둘'}다."`],
+    ch:[0,1,2,3].map(l=>l===A?{t:`${ORD[l]} 문`,sub:'',ans:1,x:`문이 소리 없이 열렸다. 책이 ${ORD[l]} 문 뒤에 있으면 참말이 딱 ${K===1?'하나':'둘'}로 맞아떨어진다. 책장 안쪽에 학원 지하 봉인 기록이 꽂혀 있었다.`,fx:{clue:2,int:1}}
+     :{t:`${ORD[l]} 문`,sub:'',x:`문을 열자 바닥이 꺼졌다. 책이 ${ORD[l]} 문 뒤에 있다면 참말이 ${cnt(l)}개가 된다.`,fx:{hp:-8}})}}return null},
+ c_r_pot(){const NM=shuffle(['리안','베로','도윤','미나','하랑','소이','유진','태오']).slice(0,4);const OB=pick([['온실의 귀한 화분','온실'],['실험실 유리 플라스크','실험실'],['도서관 별 지구본','도서관'],['기숙사 복도 거울','복도']]);
+  const K=meta.runs>=3&&chance(.4)?3:1;const p=x=>jo(NM[x],'이','가');
+  for(let t=0;t<600;t++){const st=[];for(let i=0;i<4;i++){const j=pick([0,1,2,3].filter(x=>x!==i));const ty=pick(['did','not','me','liar']);
+    if(ty==='did')st.push({t:`"${p(j)} 깼어요."`,f:c=>c===j});else if(ty==='not')st.push({t:`"${jo(NM[j],'은','는')} 안 깼어요."`,f:c=>c!==j});else if(ty==='me')st.push({t:'"저는 안 깼어요."',f:c=>c!==i});else st.push({t:`"${jo(NM[j],'은','는')} 거짓말을 해요."`,liar:j})}
+   if(st.some((s,i)=>s.liar!=null&&st[s.liar].liar!=null))continue;st.forEach(s=>{if(s.liar!=null){const o=st[s.liar];s.f=c=>!o.f(c)}});
+   const cnt=c=>st.filter(s=>s.f(c)).length;const ok=[0,1,2,3].filter(c=>cnt(c)===K);if(ok.length!==1)continue;const A=ok[0];
+   return {lines:[`${jo(OB[0],'이','가')} 깨졌다. 그때 ${OB[1]}에 있던 학생은 넷.`,...st.map((s,i)=>`${NM[i]}: ${s.t}`),K===1?'넷 중 참말을 한 사람은 딱 하나다. 범인은?':'넷 중 거짓말을 한 사람은 딱 하나다. 범인은?'],
+    ch:[0,1,2,3].map(c=>c===A?{t:NM[c],sub:'',ans:1,x:`${NM[c]}${jo(NM[c],'이','가').slice(NM[c].length)} 범인이면 참말이 딱 ${cnt(c)}개로 맞아떨어진다. ${jo(NM[c],'이','가')} 얼굴을 붉히며 털어놓았다. 교수가 내 이름을 기억해 뒀다.`,fx:{grade:3,int:1,fame:2}}
+     :{t:NM[c],sub:'',x:`${NM[c]}${jo(NM[c],'이','가').slice(NM[c].length)} 범인이라면 참말이 ${cnt(c)}개가 된다. ${jo(NM[c],'이','가')} 억울한 얼굴로 나를 봤다.`,fx:{fame:-1}})}}return null},
+ c_r_scale(){const T='연금 교수|';const lg=(n,b)=>{let w=0,c=1;while(c<n){c*=b;w++}return w};
+  if(chance(.5)){const n=pick([5,6,7,8,9,10,11,12,13,15,18,20,24,27]);const a=lg(n,3),h=lg(n,2);const lo=clamp(a-R(0,3),1,a);const o=[0,1,2,3].map(i=>lo+i);if(!o.includes(h)&&chance(.6))o[o[0]===a?3:0]=h;o.sort((x,y)=>x-y);
+   return {lines:[T+`마력석 ${n}개 가운데 하나만 조금 무겁다. 눈으로는 모른다.`,T+'양팔 저울을 몇 번 쓰면 무거운 것을 반드시 찾을 수 있지?',T+'가장 적은 횟수로 답해라.','맞히면 그 마력석을 상으로 주겠단다.'],
+    ch:o.map(v=>v===a?{t:`${v}번`,sub:'',ans:1,x:['셋으로 나눠 두 무더기를 단다. 기울면 무거운 쪽, 같으면 남은 무더기에 있다. 한 번 달 때마다 후보가 셋 중 하나로 준다.',T+'정답. 반으로만 나누는 애들이 꼭 더 많이 부르지.'],fx:{mana:1,grade:3}}
+     :{t:`${v}번`,sub:'',x:[T+(v<a?`그걸론 반드시는 못 찾는다. 셋으로 나누면 ${a}번이면 된다.`:`너무 많아. 저울은 '같다'도 알려 준다. 셋으로 나누면 ${a}번이면 된다.`)],fx:{}})}}
+  const w=pick([2,3]);const a=Math.pow(3,w);const o=[a,...shuffle([...new Set([Math.pow(2,w),a-1,a+1,a+w,2*a,3*w,a-3])].filter(x=>x!==a&&x>0)).slice(0,3)].sort((x,y)=>x-y);
+  return {lines:[T+`무거운 마력석 하나가 섞여 있다. 저울은 딱 ${w}번만 쓸 수 있다.`,T+'반드시 찾아내려면, 마력석이 많아야 몇 개일 때까지 되겠나?','맞히면 마력석 하나를 상으로 주겠단다.'],
+   ch:o.map(v=>v===a?{t:`${v}개`,sub:'',ans:1,x:['한 번 달 때마다 셋으로 나눈다. 그러면 '+Array(w).fill(3).join(' 곱하기 ')+`, ${a}개까지 된다.`,T+'정답.'],fx:{mana:1,grade:3}}
+    :{t:`${v}개`,sub:'',x:[T+`한 번에 셋으로 나눌 수 있다. ${w}번이면 ${a}개까지 된다.`],fx:{}})}}};
+/* 카드가 열릴 때 새 문제로 갈아 끼운다(만들기에 실패하면 원래 문제 그대로) */
+openScene=(o=>function(sc,opt){if(sc&&sc.kind==='riddle'&&RIDGEN[sc.id]){try{const x=RIDGEN[sc.id]();if(x)sc=Object.assign({},sc,x)}catch(_){}}return o.call(this,sc,opt)})(openScene);
 
 /* ───────── 이야기 2판 (12/14): 뜻 3장 · 회귀자 이야기 · 본편 · 정해진 날 · 균열의 날 · 엔딩 54 ───────── */
 const FIXED={
