@@ -495,7 +495,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train", "who_drop_f", "who_drop_m"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train", "who_drop_f", "who_drop_m", "who_noble_f", "who_noble_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -4817,29 +4817,34 @@ function vDuel(){const r=run,d=r.duel,f=d.f,me=d.me,E=ELEM[f.e];
    무림(박자·호흡·순서 외우기·글 읽기 퀴즈)과 겹치지 않게: 한붓그리기 퍼즐 · 룬 규칙 찾기 · 물약 순서 추리 · 상성 반응 */
 const MGMUL=[.5,1,1.5,2],MGWORD=['엉망이었다','그럭저럭','잘했다','완벽했다'];
 const MGINFO={
- circle:{t:'마법진 한붓그리기',how:'모든 선을 <b>한 번씩만</b> 지나가게 점을 차례로 누른다. 같은 선은 두 번 못 지난다. 어디서 시작하느냐가 열쇠다. 기회 두 번.'},
+ circle:{t:'마법진 한붓그리기',how:'모든 선을 <b>한 번씩만</b> 지나가게 점을 차례로 누른다. 같은 선은 두 번 못 지난다. <b>화살표 선은 화살표 쪽으로만</b> 간다. 어디서 시작할지, 갈림길에서 어느 선을 남길지 먼저 따져라. 기회 두 번.'},
  rune:{t:'룬 규칙 찾기',how:'룬 네 개가 어떤 규칙으로 바뀌는지 보고 다섯 번째를 고른다. 가시 수 · 보라 점 자리 · 가운데 점 · 테두리 모양 가운데 <b>두세 가지가 한꺼번에</b> 바뀐다. 보기는 모두 한 군데씩만 다르다. 세 문제.'},
  brew:{t:'물약 조제',how:'재료를 넣는 <b>순서</b>를 맞힌다. ● 재료와 자리 모두 맞음 · ○ 재료만 맞음. 앞서 끓인 결과와 모두 맞아떨어지는 순서를 골라 보자. 빨리 맞힐수록 좋은 물약이 된다.'}
 };
 const lvMg=()=>clamp(Math.floor((run.day-1)/30)+(meta.runs>3?1:0),0,3);
 const ek=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 /* 마법진: 무작위로 한 번 걸은 길 = 반드시 풀리는 그림 */
-function mkCircle(){const L=lvMg();const n=[7,7,9,9][L],len=[12,13,15,17][L]; /* 12/14 어렵게: 선을 늘리고 1단계부터 가운데 점 · 가운데 점이 있으면 점 수를 홀수로(지름 선이 가운데 점을 지나지 않게) */
+function mkCircle(){const L=lvMg();const n=[7,7,9,9][L],len=[11,12,14,16][L],pd=[.3,.35,.4,.5][L],tg=[.16,.13,.1,.08][L];
+ /* 12/15 어렵게: 일부 선은 화살표 쪽으로만 지난다(한쪽 길). 아무렇게나 그으면 거의 막히고, 화살표와 갈림길을 미리 따져야 풀린다.
+    그림은 실제로 한 번 그어 본 길로 만들어서 반드시 풀린다. 여러 장 그려 보고 '막 그으면 성공 비율'이 목표(tg)에 가장 가까운 것을 고른다 */
  const pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [50+38*Math.cos(a),50+38*Math.sin(a)]});pts.push([50,50]);
- let best=null,bw=2,lng=null;const goal=[.4,.35,.3,.25][L];
- /* 12/14: 그림을 여러 장 그려 보고, 홀수 점에서 시작해 아무렇게나 그으면 잘 막히는 그림을 고른다(생각해야 풀린다) */
- const walkOk=E=>{const adj={};E.forEach(e=>{const [a,b]=e.split('-').map(Number);(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a)});const odd=Object.keys(adj).filter(k=>adj[k].length%2).map(Number);let w=0;
-  for(let t=0;t<40;t++){let c=odd.length?pick(odd):+pick(Object.keys(adj));const u=new Set();for(;;){const nx=adj[c].filter(j=>!u.has(ek(c,j)));if(!nx.length)break;const j=pick(nx);u.add(ek(c,j));c=j}if(u.size===E.length)w++}return w/40};
- for(let t=0;t<160;t++){const E=[];let cur=R(0,pts.length-1);const s0=cur;for(let s=0;s<len;s++){const far=(a,b)=>{if(pts.length===n||a===n||b===n)return false;const d=Math.abs(a-b)%n;return Math.min(d,n-d)>=3};const c=shuffle(pts.map((_,j)=>j)).filter(j=>j!==cur&&!E.includes(ek(cur,j))&&!far(cur,j));if(!c.length)break;E.push(ek(cur,c[0]));cur=c[0]}
-  if(!lng||E.length>lng.length)lng=E;if(E.length!==len||cur===s0)continue;const w=walkOk(E);if(w<bw){best=E;bw=w}if(bw<=goal)break}
- if(!best)best=lng;
- return {kind:'circle',pts,edges:best,used:[],path:[],tries:0,msg:''}}
+ const far=(a,b)=>{if(a===n||b===n)return false;const d=Math.abs(a-b)%n;return Math.min(d,n-d)>=3};
+ const walkOk=(E,one)=>{const nodes=[...new Set(E.flatMap(e=>e.split('-').map(Number)))];const deg=v=>E.filter(e=>e.split('-').map(Number).includes(v)).length;const odd=nodes.filter(v=>deg(v)%2);let w=0;
+  for(let t=0;t<30;t++){let c=odd.length?pick(odd):pick(nodes);const u=new Set();for(;;){const nx=E.filter(e=>!u.has(e)&&e.split('-').map(Number).includes(c)&&(one[e]==null||one[e]===c));if(!nx.length)break;const e=pick(nx);u.add(e);const [a,b]=e.split('-').map(Number);c=a===c?b:a}if(u.size===E.length)w++}return w/30};
+ let best=null,bd=9;
+ for(let t=0;t<140;t++){const E=[],one={};let cur=R(0,pts.length-1);const s0=cur;for(let s=0;s<len;s++){const c=shuffle(pts.map((_,j)=>j)).filter(j=>j!==cur&&!E.includes(ek(cur,j))&&!far(cur,j));if(!c.length)break;const k=ek(cur,c[0]);E.push(k);if(chance(pd))one[k]=cur;cur=c[0]}
+  if(E.length!==len||cur===s0)continue;const d=Math.abs(walkOk(E,one)-tg);if(d<bd){bd=d;best={E,one,s0}}if(bd<.04&&t>20)break}
+ if(!best){const E=[];let cur=0;for(let s=0;s<len&&s<n;s++){const j=(cur+1)%n;E.push(ek(cur,j));cur=j}best={E,one:{},s0:0}}
+ return {kind:'circle',pts,edges:best.E,one:best.one,used:[],path:[],tries:0,msg:''}}
+const circleCan=(g,e,from)=>!g.one||g.one[e]==null||g.one[e]===from;
 function circleTap(g,i){if(!g.path.length){g.path=[i];g.msg='';return}const cur=g.path[g.path.length-1];if(i===cur)return;const k=ek(cur,i);
- if(!g.edges.includes(k)){g.msg='그 두 점 사이엔 선이 없다.';return}if(g.used.includes(k)){g.msg='이미 지난 선이다.';return}
+ if(!g.edges.includes(k)){g.msg='그 두 점 사이엔 선이 없다.';return}if(g.used.includes(k)){g.msg='이미 지난 선이다.';return}if(!circleCan(g,k,cur)){g.msg='그 선은 화살표 쪽으로만 지날 수 있다.';return}
  g.used.push(k);g.path.push(i);g.msg='';if(g.used.length===g.edges.length)return mgEnd(g.tries===0?3:2);
- if(!g.edges.some(e=>!g.used.includes(e)&&e.split('-').map(Number).includes(i)))circleFail(g,'막혔다. 마력이 흩어진다.')}
+ if(!g.edges.some(e=>!g.used.includes(e)&&e.split('-').map(Number).includes(i)&&circleCan(g,e,i)))circleFail(g,'막혔다. 마력이 흩어진다.')}
 function circleFail(g,why){const ratio=g.used.length/g.edges.length;g.tries++;if(g.tries>=2)return mgEnd(ratio>=.7?1:0);g.msg=why+' 한 번 더.';g.used=[];g.path=[]}
-function circleView(g){const cur=g.path[g.path.length-1];return `<div class="mgc"><svg viewBox="0 0 100 100">${g.edges.map(e=>{const [a,b]=e.split('-').map(Number);return `<line x1="${g.pts[a][0]}" y1="${g.pts[a][1]}" x2="${g.pts[b][0]}" y2="${g.pts[b][1]}" class="${g.used.includes(e)?'u':''}"/>`}).join('')}</svg>${g.pts.map((p,i)=>`<button class="nd ${i===cur?'cur':''} ${g.path.includes(i)?'v':''}" style="left:${p[0]}%;top:${p[1]}%" data-a="mgc" data-v="${i}" aria-label="점 ${i+1}"></button>`).join('')}</div>
+function circleView(g){const cur=g.path[g.path.length-1];const arw=(e,a,b)=>{if(!g.one||g.one[e]==null)return '';const f=g.one[e],t=f===a?b:a;const P=g.pts[f],Q=g.pts[t];const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,mx=P[0]+dx*.62,my=P[1]+dy*.62;
+  const p=(x,y)=>x.toFixed(1)+','+y.toFixed(1);return `<polygon points="${p(mx+ux*3.6,my+uy*3.6)} ${p(mx-ux*2.4-uy*2.8,my-uy*2.4+ux*2.8)} ${p(mx-ux*2.4+uy*2.8,my-uy*2.4-ux*2.8)}" fill="${g.used.includes(e)?'#e8c46a':'#c9b6ff'}"/>`};
+ return `<div class="mgc"><svg viewBox="0 0 100 100">${g.edges.map(e=>{const [a,b]=e.split('-').map(Number);return `<line x1="${g.pts[a][0]}" y1="${g.pts[a][1]}" x2="${g.pts[b][0]}" y2="${g.pts[b][1]}" class="${g.used.includes(e)?'u':''}"/>${arw(e,a,b)}`}).join('')}</svg>${g.pts.map((p,i)=>`<button class="nd ${i===cur?'cur':''} ${g.path.includes(i)?'v':''}" style="left:${p[0]}%;top:${p[1]}%" data-a="mgc" data-v="${i}" aria-label="점 ${i+1}"></button>`).join('')}</div>
  <p class="sub" style="text-align:center">선 ${g.used.length}/${g.edges.length} · 남은 기회 ${2-g.tries}${g.msg?`<br><b style="color:var(--rose)">${g.msg}</b>`:''}</p>${g.path.length?`<div class="stack">${B('mgreset','','처음부터 다시 긋기','기회 하나를 쓴다','ghost')}</div>`:''}`}
 /* 룬 규칙 */
 function glyph(p,S){S=S||50;const sh=p.s===0?'<circle cx="20" cy="20" r="15"/>':p.s===1?'<rect x="6" y="6" width="28" height="28" rx="2"/>':'<polygon points="20,4 36,33 4,33"/>';let sp='';
@@ -4980,7 +4985,7 @@ function mkBondQ(){const [t,a,w]=pick(BONDQ);const o=shuffle([a,...w]);return {t
 
 /* ───────── 미니게임 더 (12/14) — 무림과 다른 방식: 조건 거르기 · 모양 찾기 · 거스름돈 셈 · 확률 견주기 ───────── */
 Object.assign(MGINFO,{
- herb:{t:'약초 분류',how:'교수가 말한 <b>조건에 맞는 약초만</b> 모두 고른 뒤 「다 골랐다」를 누른다. 하나라도 틀리면 그 바구니는 실패. 세 바구니.'},
+ herb:{t:'약초 분류',how:'교수가 말한 <b>조건에 맞는 약초만</b> 모두 고른 뒤 <b style="white-space:nowrap">다 골랐다</b> 단추를 누른다. 하나라도 틀리면 그 바구니는 실패. 세 바구니.'},
  star:{t:'별자리 찾기',how:'위의 별자리 모양이 밤하늘 <b>어디에</b> 숨어 있는지 찾는다. 모양은 돌아가지 않는다. ★ 자리에 해당하는 별의 글자를 고른다. 세 번.'},
  tav:{t:'선술집 계산',how:'손님이 시킨 것과 낸 돈을 보고 <b>거스름돈</b>을 고른다. 값은 모두 금화다. 오늘 덤 규칙을 하나도 빼먹지 말 것. 세 손님.'},
  dice:{t:'마력석 내기',how:'주머니 넷 가운데 <b>빛나는 돌이 나올 가능성이 가장 높은</b> 주머니를 고른다. 돌 개수가 아니라 비율을 견줘야 한다. 세 판을 한다. 3판 맞히면 판돈의 두 배를 딴다. 2판이면 판돈의 0.8배를 딴다. 1판이면 판돈의 절반을, 0판이면 판돈을 모두 잃는다. 자신 없으면 「걸지 않는다」(기력은 돌려받는다).'}});
@@ -5028,7 +5033,7 @@ function mkStarQ(L){L=clamp(L||0,0,3);const N=[5,6,6,7][L],k=[4,4,5,5][L];for(le
   return {N,shape,pts,cand:cand.map((p,i)=>({x:p[0],y:p[1],l:lab[i],s:score(p)})),a:cand.findIndex(p=>p[0]===ax&&p[1]===ay)}}return L>0?mkStarQ(L-1):null}
 function mkStar(){const L=lvMg();return {kind:'star',L,i:0,ok:0,q:mkStarQ(L)}}
 function starSky(q,hl){const S=100/q.N,on=new Set();if(hl){const c=q.cand[q.a];q.shape.forEach(s=>on.add((s[0]-q.shape[0][0]+c.x)+','+(s[1]-q.shape[0][1]+c.y)))}
- return `<div class="mgc" style="aspect-ratio:1;background:radial-gradient(#1b2050,#0c0e18);border-radius:14px"><svg viewBox="0 0 100 100">${q.pts.map(p=>`<circle cx="${S/2+p[0]*S}" cy="${S/2+p[1]*S}" r="${on.has(p[0]+','+p[1])?3.4:2.6}" fill="${on.has(p[0]+','+p[1])?'#e8c46a':'#e9ecff'}"/>`).join('')}${q.cand.map(c=>`<text x="${S/2+c.x*S+4}" y="${S/2+c.y*S-4}" font-size="6.5" fill="#e8c46a">${c.l}</text>`).join('')}</svg></div>`}
+ return `<div class="mgc" style="aspect-ratio:1;background:radial-gradient(#1b2050,#0c0e18);border-radius:14px"><svg viewBox="0 0 100 100">${q.pts.map(p=>`<circle cx="${S/2+p[0]*S}" cy="${S/2+p[1]*S}" r="${on.has(p[0]+','+p[1])?3.4:2.6}" fill="${on.has(p[0]+','+p[1])?'#e8c46a':'#e9ecff'}"/>`).join('')}${q.cand.map(c=>`<circle cx="${S/2+c.x*S}" cy="${S/2+c.y*S}" r="4.6" fill="none" stroke="#e8c46a" stroke-width=".8"/><text x="${S/2+c.x*S+(c.x>=q.N-1?-4.4:4.4)}" y="${S/2+c.y*S+(c.y<=0?8.6:-4.2)}" text-anchor="${c.x>=q.N-1?'end':'start'}" font-size="6" font-weight="700" fill="#e8c46a">${c.l}</text>`).join('')}</svg></div>`}
 function starView(g){const q=g.q;const sh=`<svg viewBox="0 0 60 60" width="90" height="90">${q.shape.map((s,i)=>`<circle cx="${10+s[0]*20}" cy="${10+s[1]*20}" r="${i===0?6:4}" fill="${i===0?'#e8c46a':'#cfd3ff'}"/>${i===0?`<text x="${10+s[0]*20}" y="${13+s[1]*20}" font-size="8" text-anchor="middle" fill="#1b1608">★</text>`:''}`).join('')}</svg>`;
  return `<p class="sub" style="text-align:center">${g.i+1}/3 · 찾은 수 ${g.ok}</p><div class="row" style="justify-content:center;gap:14px"><div class="box" style="padding:8px">${sh}</div><p class="sub" style="max-width:180px">이 모양을 찾는다. 노란 별이 ★ 자리. 별 하나만 모자란 닮은꼴도 숨어 있다.</p></div>${starSky(q)}<div class="acts">${q.cand.map((c,i)=>B('mgs',i,`「${c.l}」 별이 ★`)).join('')}</div>`}
 function starAns(g,i){if(!g.q)return mgEnd(g.ok);const q=g.q,ok=+i===q.a;if(ok)g.ok++;const c=q.cand[+i]||q.cand[q.a],k=q.shape.length;
@@ -5104,14 +5109,16 @@ const RIDGEN={
    return {lines:[`${jo(OB[0],'이','가')} 깨졌다. 그때 ${OB[1]}에 있던 학생은 넷.`,...st.map((s,i)=>`${NM[i]}: ${s.t}`),K===1?'넷 중 참말을 한 사람은 딱 하나다. 범인은?':'넷 중 거짓말을 한 사람은 딱 하나다. 범인은?'],
     ch:[0,1,2,3].map(c=>c===A?{t:NM[c],sub:'',ans:1,x:`${NM[c]}${jo(NM[c],'이','가').slice(NM[c].length)} 범인이면 참말이 딱 ${cnt(c)}개로 맞아떨어진다. ${jo(NM[c],'이','가')} 얼굴을 붉히며 털어놓았다. 교수가 내 이름을 기억해 뒀다.`,fx:{grade:3,int:1,fame:2}}
      :{t:NM[c],sub:'',x:`${NM[c]}${jo(NM[c],'이','가').slice(NM[c].length)} 범인이라면 참말이 ${cnt(c)}개가 된다. ${jo(NM[c],'이','가')} 억울한 얼굴로 나를 봤다.`,fx:{fame:-1}})}}return null},
- c_r_scale(){const T='연금 교수|';const lg=(n,b)=>{let w=0,c=1;while(c<n){c*=b;w++}return w};
-  if(chance(.5)){const n=pick([5,6,7,8,9,10,11,12,13,15,18,20,24,27]);const a=lg(n,3),h=lg(n,2);const lo=clamp(a-R(0,3),1,a);const o=[0,1,2,3].map(i=>lo+i);if(!o.includes(h)&&chance(.6))o[o[0]===a?3:0]=h;o.sort((x,y)=>x-y);
-   return {lines:[T+`마력석 ${n}개 가운데 하나만 조금 무겁다. 눈으로는 모른다.`,T+'양팔 저울을 몇 번 쓰면 무거운 것을 반드시 찾을 수 있지?',T+'가장 적은 횟수로 답해라.','맞히면 그 마력석을 상으로 주겠단다.'],
-    ch:o.map(v=>v===a?{t:`${v}번`,sub:'',ans:1,x:['셋으로 나눠 두 무더기를 단다. 기울면 무거운 쪽, 같으면 남은 무더기에 있다. 한 번 달 때마다 후보가 셋 중 하나로 준다.',T+'정답. 반으로만 나누는 애들이 꼭 더 많이 부르지.'],fx:{mana:1,grade:3}}
+ c_r_scale(){/* 12/15: 물건 6가지 · 무거움/가벼움 · 개수 30가지 이상 · 보기 자리는 섞는다(정답 자리 쏠림 막기) */const T='연금 교수|';const lg=(n,b)=>{let w=0,c=1;while(c<n){c*=b;w++}return w};
+  const ob=pick(['마력석','은화','유리구슬','별가루 병','룬 조각','황금 열쇠']),hv=chance(.5),adj=hv?'무겁다':'가볍다',adn=hv?'무거운':'가벼운';
+  if(chance(.55)){const n=pick([5,6,7,8,9,10,11,12,13,14,15,16,18,20,21,24,25,27,28,30,32,36,40,45,50,54,60,64,72,81]);const a=lg(n,3),h=lg(n,2);
+   const o=shuffle([...new Set([a,h,a-1,a+1,a+2,h+1].filter(x=>x>=1&&x!==a))]).slice(0,3);const oo=shuffle([a,...o]);
+   return {lines:[T+`${ob} ${n}개 가운데 하나만 조금 ${adj}. 눈으로는 모른다.`,T+`양팔 저울을 몇 번 쓰면 ${adn} 것을 반드시 찾을 수 있지?`,T+'가장 적은 횟수로 답해라.',`맞히면 ${ob} 하나를 상으로 주겠단다.`],
+    ch:oo.map(v=>v===a?{t:`${v}번`,sub:'',ans:1,x:[`셋으로 나눠 두 무더기를 단다. 기울면 ${adn} 쪽이 보이고, 같으면 남은 무더기에 있다. 한 번 달 때마다 후보가 셋 중 하나로 준다. ${n}개면 ${a}번이다.`,T+'정답. 반으로만 나누는 애들이 꼭 더 많이 부르지.'],fx:{mana:1,grade:3}}
      :{t:`${v}번`,sub:'',x:[T+(v<a?`그걸론 반드시는 못 찾는다. 셋으로 나누면 ${a}번이면 된다.`:`너무 많아. 저울은 '같다'도 알려 준다. 셋으로 나누면 ${a}번이면 된다.`)],fx:{}})}}
-  const w=pick([2,3]);const a=Math.pow(3,w);const o=[a,...shuffle([...new Set([Math.pow(2,w),a-1,a+1,a+w,2*a,3*w,a-3])].filter(x=>x!==a&&x>0)).slice(0,3)].sort((x,y)=>x-y);
-  return {lines:[T+`무거운 마력석 하나가 섞여 있다. 저울은 딱 ${w}번만 쓸 수 있다.`,T+'반드시 찾아내려면, 마력석이 많아야 몇 개일 때까지 되겠나?','맞히면 마력석 하나를 상으로 주겠단다.'],
-   ch:o.map(v=>v===a?{t:`${v}개`,sub:'',ans:1,x:['한 번 달 때마다 셋으로 나눈다. 그러면 '+Array(w).fill(3).join(' 곱하기 ')+`, ${a}개까지 된다.`,T+'정답.'],fx:{mana:1,grade:3}}
+  const w=pick([2,3,4]);const a=Math.pow(3,w);const oo=shuffle([a,...shuffle([...new Set([Math.pow(2,w),a-1,a+1,a+w,2*a,3*w,a-3,Math.pow(2,w+1)])].filter(x=>x!==a&&x>0)).slice(0,3)]);
+  return {lines:[T+`${adn} ${ob} 하나가 섞여 있다. 저울은 딱 ${w}번만 쓸 수 있다.`,T+`반드시 찾아내려면, ${ob}${jo(ob,'이','가').slice(ob.length)} 많아야 몇 개일 때까지 되겠나?`,`맞히면 ${ob} 하나를 상으로 주겠단다.`],
+   ch:oo.map(v=>v===a?{t:`${v}개`,sub:'',ans:1,x:['한 번 달 때마다 셋으로 나눈다. 그러면 '+Array(w).fill(3).join(' 곱하기 ')+`, ${a}개까지 된다.`,T+'정답.'],fx:{mana:1,grade:3}}
     :{t:`${v}개`,sub:'',x:[T+`한 번에 셋으로 나눌 수 있다. ${w}번이면 ${a}개까지 된다.`],fx:{}})}}};
 /* 카드가 열릴 때 새 문제로 갈아 끼운다(만들기에 실패하면 원래 문제 그대로) */
 openScene=(o=>function(sc,opt){if(sc&&sc.kind==='riddle'&&RIDGEN[sc.id]){try{const x=RIDGEN[sc.id]();if(x)sc=Object.assign({},sc,x)}catch(_){}}return o.call(this,sc,opt)})(openScene);
