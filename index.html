@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/15 18:52';
+const BUILD='12/15 19:05';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1738,7 +1738,7 @@ function storyAt(m){const r=run;
    if(L.length===1)L.push(['','곁에 선 사람이 없다. 혼자다.']);L.push(['나','이번엔 지킨다.']);return {t:'전야',s:'gate',lines:L}}
  return null}
 function playScene(sc,then){tab=null;run.scene=Object.assign({i:0,then:then||sc.then||'home'},sc);run.view='scene';save();render()}
-function sceneNext(){const r=run,sc=r.scene;sc.i++;if(sc.i<sc.lines.length){pluck(PENT[3+(sc.i%4)],0,.07,1);save();render();return}
+function sceneNext(){const r=run,sc=r.scene;if(sc.i<sc.lines.length-1){sc.p0=sc.i+1;sc.i=Math.min(sc.lines.length-1,sc.i+2);pluck(PENT[3+(sc.i%4)],0,.07,1);save();render();return}
   if(sc.fx)apply(sc.fx,0);if(sc.quest!==undefined)r.quest=sc.quest;if(sc.chapter)r.chapter=sc.chapter;
   r.scene=null;if(sc.then==='endrun'){const e=r.pendingEnd;endRun('climax',e.tier,e.L,e.sc);return}
   if(sc.then==='final'){r.view='final';save();render();return}
@@ -2369,7 +2369,7 @@ function mgTap(v){const r=run,g=r.mg;if(!g)return;
   if(g.ty==='fish')return fishTap(g);if(g.ty==='cards')return cardTap(g,v);
   if(['breath','hold','beat','fire','shoot'].includes(g.ty)){const now=(typeof performance!=='undefined'?performance.now():Date.now()),ph=tri(((now-mgT0)%g.T)/g.T),ok=ph>=g.z0-.02&&ph<=g.z1+.02;
     if(ok){g.hits++;pluck(PENT[5+g.hits],0,.12)}else{g.miss++;pluck(PENT[0],0,.1,.6)}g.last=ok;g.round++;g.T=Math.round(g.T*.85);newZone(g);if(g.round>=3)return mgEnd(g.hits);}
-  else if(g.ty==='seq'||g.ty==='order'){if(v==='peek'){if(g.peek&&!g.show){g.peek=0;g.show=1;save();render()}return}if(g.show)return;const want=g.seq[g.pos];
+  else if(g.ty==='seq'||g.ty==='order'){if(v==='peek'){if(g.peek&&!g.show){g.peek=0;g.show=1;save();render()}return}if(v==='memo'){if(g.show){g.show=0;save();render()}return}if(g.show)return;const want=g.seq[g.pos];
     if(+v===want){g.pos++;g.wrongI=null;pluck(PENT[4+g.pos],0,.1);if(g.pos>=g.seq.length)return mgEnd(g.err?2:3)}else{g.err++;g.wrongI=+v;pluck(PENT[0],0,.1,.6);if(g.err>=2)return mgEnd(g.pos>=2?1:0)}}
   else if(g.ty==='find'){if(+v===g.ans){if(!g.wrong)g.hits++;pluck(PENT[5+g.round],0,.12)}else{g.wrong=1;g.miss++;pluck(PENT[0],0,.1,.6);save();render();return}g.round++;g.wrong=0;if(g.round>=3)return mgEnd(g.hits);newGrid(g)}
   save();render()}
@@ -2390,9 +2390,8 @@ function mgView(){const r=run,g=r.mg,M=MGT[g.ty],act=ACTNAME[g.id]||(placeActs(r
     foot=`<button data-a="mgtap" class="go mgtapbtn"><span>${g.ty==='breath'?'숨을 멈춘다':g.ty==='hold'?'버틴다':g.ty==='fire'?'부채를 멈춘다':g.ty==='shoot'?'시위를 놓는다':'친다'}</span></button>`}
   else if(g.ty==='seq'||g.ty==='order'){const S=g.ty==='seq'?MOVES:FOODS;
     main+=`<div class="mgseq ${g.show?'play':''}">${g.seq.map((x,i)=>`<i class="${g.show?'':(i<g.pos?'ok':'hid')}" style="animation-delay:${(i*.7).toFixed(1)}s"><small>${i+1}</small><b>${g.show||i<g.pos?S[x][1]:'?'}</b>${g.show||i<g.pos?`<u>${S[x][0]}</u>`:''}</i>`).join('')}</div>`;
-    main+=`<p class="sub" style="text-align:center">${g.show?'순서대로 불이 들어온다. 외워라…':`${g.pos+1}번째 동작은? ${g.err?'<b style="color:var(--danger)">한 번 틀렸다 · 한 번 더 틀리면 끝</b>':''}`}</p>`;
-    if(g.show)setTimeout(()=>{if(run&&run.mg===g&&g.show){g.show=0;save();render()}},3600);
-    foot=`<div class="mgopts">${g.opts.map(i=>`<button data-a="mgtap" data-v="${i}" class="${g.wrongI===i?'wrong':''}" ${g.show?'disabled':''}><b>${S[i][1]}</b><small>${S[i][0]}</small></button>`).join('')}</div>`+(g.peek&&!g.show?B('mgtap','peek','한 번 더 본다','한 번만',''):'')}
+    main+=`<p class="sub" style="text-align:center">${g.show?'순서를 외웠으면 아래 <b>다 외웠다</b>를 누른다. 시간은 얼마든지 써도 된다.':`${g.pos+1}번째 동작은? ${g.err?'<b style="color:var(--danger)">한 번 틀렸다 · 한 번 더 틀리면 끝</b>':''}`}</p>`;
+    foot=`<div class="mgopts">${g.opts.map(i=>`<button data-a="mgtap" data-v="${i}" class="${g.wrongI===i?'wrong':''}" ${g.show?'disabled':''}><b>${S[i][1]}</b><small>${S[i][0]}</small></button>`).join('')}</div>`+(g.show?B('mgtap','memo','다 외웠다','순서를 가리고 맞혀 본다','go'):g.peek?B('mgtap','peek','한 번 더 본다','한 번만',''):'')}
   else if(g.ty==='find'){main+=`<p class="sub" style="text-align:center">${g.round+1}/3 · 한 번에 맞힌 수 ${g.hits}${g.wrong?' · <b style="color:var(--danger)">그건 그냥 풀이다</b>':''}</p><div class="mgfind">${g.cells.map((c,i)=>`<button data-a="mgtap" data-v="${i}">${c}</button>`).join('')}</div>`}
   foot+=B('mgskip','','대충 한다','결과 ×0.9','ghost');return [main,foot]}
 function mgScale(b){const r=run;if(r.mgMul==null&&!r.staScale)return;const m=r.mgMul==null?1:r.mgMul,sq=r.staScale?.5:1,sm=r.staScale?.55:1;r.mgMul=null;r.staScale=0;
@@ -3343,7 +3342,7 @@ function quizGen(g){const u=g.used=g.used||[];const pk=L=>{let i,t=0;do{i=Math.f
 startMg=(orig=>function(id){const ty=MG[id];if(ty&&ty[0]==='q'){const r=run,g={id,ty,round:0,hits:0,miss:0};g.q=quizGen(g);r.mg=g;r.view='mg';save();render();return}return orig(id)})(startMg);
 mgTap=(orig=>function(v){const r=run,g=r.mg;if(!g||g.ty[0]!=='q')return orig(v);const ok=+v===g.q.ans;g.last={ok,ans:g.q.o[g.q.ans],why:g.q.why||''};
   if(ok){g.hits++;pluck(PENT[5+g.hits],0,.12)}else{g.miss++;pluck(PENT[0],0,.1,.6)}g.round++;if(g.round>=3)return mgEnd(g.hits);g.q=quizGen(g);save();render()})(mgTap);
-mgView=(orig=>function(){const r=run,g=r.mg;if(!g||g.ty[0]!=='q')return orig();const M=MGT[g.ty],act=ACTNAME[g.id]||'';
+mgView=(orig=>function(){const r=run,g=r.mg;if(!g||g.ty[0]!=='q')return orig();const M=MGT[g.ty];let act=ACTNAME[g.id]||'';try{if(!act)act=(placeActs(r.place||'home').find(a=>a.id===g.id)||{}).n||''}catch(_){}if(g.n>1)act+=` · ${act5L()} 몰아 하기 (이 한 판 점수가 그동안 내내 적용된다)`;
   const main=`<div class="mghead"><small>${act}</small><b>${M.t}</b><p>${M.how}</p></div>`+(g.last?`<p class="sub" style="text-align:center">${g.last.ok?'<b style="color:var(--jade)">맞았다!</b>':`<b style="color:var(--danger)">틀렸다</b> · 답은 ${g.last.ans}${g.last.why?'<br>'+g.last.why:''}`}</p>`:'')
    +`<div class="box mgq"><small>${g.round+1}/3 · 맞힌 수 ${g.hits}</small><p class="line">${g.q.p}</p></div>`;
   const foot=`<div class="mgq-o">${g.q.o.map((t,i)=>`<button data-a="mgtap" data-v="${i}"><span>${t}</span></button>`).join('')}</div>`+B('mgskip','','대충 한다','결과 그저 그렇게','ghost');
@@ -3695,6 +3694,62 @@ lvArt=(orig=>function(k){const a=ARTS[k];const before=a&&a.t!=='mind'?skInfo(k):
   if(artLv(k)>L0){const L=artLv(k);run.lvNote=`「${a.n}」 ${L}단계 ${MASTERY[L-1][1]}에 올랐다!`+(before?`<br><small>${before}</small><br><b style="color:var(--gold)">이제 · ${skInfo(k)}</b>`:'')+(L>=3?'<br><small>전투에서 쓸 때 몸놀림이 달라진다.</small>':'')}})(lvArt);
 treeView=(orig=>function(){const n=run.lvNote;run.lvNote=null;return (n?`<div class="memo flash"><i>升</i><div><p>${n}</p></div></div>`:'')+orig()})(treeView);
 
+/* ═════════ 12/15 시간 재는 놀거리 → 생각하는 문제로 ═════════
+   '시간 제한 없음' 규칙. 눈금·찌·원을 보고 제때 누르던 놀거리(호흡·폭포·박자·불 조절·활 사냥·낚시)를
+   같은 자리, 같은 보상(맞힌 수 0~3 → 예전 점수 그대로)의 세 문제 풀이로 바꾼다.
+   보기 넷 · 단서 둘을 합쳐야 풀린다 · 풀고 나면 까닭을 보여 준다 · 아무거나 찍으면 1/4 */
+Object.assign(MG,{meditate:'qbreath',falls:'qfall',bellows:'qbeat',jim:'qbeat',forge:'qbeat',alch:'qfire',hunt:'qhunt',fish:'qfish'});
+Object.assign(MGT,{
+ qbreath:{t:'숨 고르기',how:'한 바퀴는 <b>들숨 + 멈춤 + 날숨</b>이다. 날숨은 늘 <b>들숨의 두 배</b>로 길게 내쉰다.'},
+ qfall:{t:'물줄기 읽기',how:'폭포 물줄기는 같은 차례로 되풀이된다. <b>되풀이되는 묶음</b>을 찾으면 다음이 보인다.'},
+ qbeat:{t:'박자 세기',how:'한 마디가 끝나면 처음부터 다시 되풀이된다. 몇 번째 박인지는 <b>한 마디 길이씩 덜어 내고 남은 수</b>로 센다.'},
+ qfire:{t:'불 조절',how:'약초마다 알맞은 불이 다르다. 여럿을 함께 달일 땐 <b>가장 약한 불</b>에 맞춘다. 센 불에 약한 약초를 넣으면 타 버린다.'},
+ qhunt:{t:'발자국 읽기',how:'갈라진 발굽은 <b>사슴·고라니</b>, 발톱 자국이 찍힌 네 발가락은 <b>늑대·여우</b>, 발톱 자국이 없는 네 발가락은 <b>호랑이·살쾡이</b>, 다섯 발가락은 <b>곰·오소리</b>. 둘 중 앞의 짐승이 더 크다.'},
+ qfish:{t:'물고기 읽기',how:'<b>붕어</b>는 수초 옆에서 지렁이, <b>메기</b>는 깊은 물에서 지렁이, <b>잉어</b>는 깊은 물에서 삶은 콩, <b>가물치</b>는 수초 옆에서 개구리, <b>쏘가리</b>는 바위 틈에서 작은 물고기를 문다.'}});
+Object.assign(ACTNAME,{falls:'폭포 수련',bellows:'풀무질',jim:'짐 나르기',forge:'검 두드리기',alch:'단약 달이기',hunt:'활 사냥',fish:'낚시'});
+const MQ_N=['한','두','세'],MQ_R=n=>Math.floor(rnd()*n);
+/* 보기 넷 만들기: 답 + 다른 것들(겹치지 않게) */
+function mqOpts(ans,wr){const o=[ans];wr.forEach(x=>{if(o.length<4&&!o.includes(x))o.push(x)});return o}
+const MQ_FALL=['굵게','가늘게','물보라','틈'],MQ_BEAT=['세게','살살','쉰다','두 번'];
+const MQ_FIRE=['약한 불','중간 불','센 불','아주 센 불'],MQ_HERB=['감초','당귀','인삼','황기','천궁','작약','구기자','오미자'];
+const MQ_HUNT=[['갈라진 발굽',['사슴','고라니']],['발가락 넷 · 발톱 자국 있음',['늑대','여우']],['발가락 넷 · 발톱 자국 없음',['호랑이','살쾡이']],['발가락 다섯',['곰','오소리']]];
+const MQ_FISH=[['붕어','지렁이','수초 옆'],['메기','지렁이','깊은 물'],['잉어','삶은 콩','깊은 물'],['가물치','개구리','수초 옆'],['쏘가리','작은 물고기','바위 틈']];
+const MQ_BAIT=['지렁이','삶은 콩','개구리','작은 물고기'],MQ_SPOT=['수초 옆','깊은 물','바위 틈'];
+/* 되풀이 묶음 하나(같은 것만 있으면 안 된다) */
+function mqPat(S,n){let p;do{p=Array.from({length:n},()=>S[MQ_R(S.length)])}while(new Set(p).size<2);return p}
+function mqGen(g){const R=g.round||0;
+  if(g.ty==='qbreath'){const a=2+MQ_R(3),b=1+MQ_R(3),n=1+MQ_R(3),one=3*a+b,ans=n*one;
+    const o=shuffle(mqOpts(ans,[n*(2*a+b),n*3*a,n*(3*a+b+a),ans+n,ans-n,ans+2*n].filter(x=>x>0)));
+    return {p:`들숨 <b>${a}박</b>, 숨 멈춤 <b>${b}박</b>, 날숨은 <b>들숨의 두 배</b>.<br>${MQ_N[n-1]} 바퀴를 돌면 모두 몇 박일까?`,o:o.map(x=>x+'박'),ans:o.indexOf(ans),
+      why:`한 바퀴 = 들숨 ${a} + 멈춤 ${b} + 날숨 ${2*a} = ${one}박.${n>1?` ${MQ_N[n-1]} 바퀴면 ${one}×${n} = ${ans}박.`:''}`}}
+  if(g.ty==='qfall'){const p=[2,3,4][Math.min(2,R)],pat=mqPat(MQ_FALL,p),L=2*p+MQ_R(p),seq=Array.from({length:L},(_,i)=>pat[i%p]),ans=pat[L%p],o=shuffle(MQ_FALL.slice());
+    return {p:`물줄기가 이렇게 떨어진다.<br><b>${seq.join(' · ')}</b> · ?<br>다음은 무엇일까?`,o,ans:o.indexOf(ans),why:`「${pat.join(' · ')}」 ${p}개가 되풀이된다. 다음은 ${ans}.`}}
+  if(g.ty==='qbeat'){const m=[3,4,5][Math.min(2,R)],pat=mqPat(MQ_BEAT,m),k=2*m+1+MQ_R(2*m),q=Math.floor((k-1)/m),rm=(k-1)%m+1,ans=pat[rm-1],o=shuffle(MQ_BEAT.slice());
+    return {p:`한 마디: <b>${pat.join(' → ')}</b><br>(끝나면 처음부터 다시) <b>${k}번째</b> 박은?`,o,ans:o.indexOf(ans),why:`한 마디가 ${m}박이다. ${k} = ${m}×${q} + ${rm} → 한 마디의 ${rm}번째 박, ${ans}.`}}
+  if(g.ty==='qfire'){const H=shuffle(MQ_HERB.slice()).slice(0,3),a=MQ_R(4),ask=R>=2?3:2,lv=H.map((_,i)=>i===0?a:i<ask?a+MQ_R(4-a):MQ_R(4)),ord=shuffle([0,1,2]);
+    const list=ord.map(i=>`${jo(H[i],'은','는')} ${MQ_FIRE[lv[i]]}`).join(', '),who=ask===3?'셋을':`${jo(H[1],'과','와')} ${jo(H[0],'을','를')}`;
+    return {p:`${list}에 달인다.<br><b>${who}</b> 함께 달이면 불은?`,o:MQ_FIRE.slice(),ans:a,why:`${ask===3?'세 약초':'두 약초'} 가운데 가장 약한 불은 ${MQ_FIRE[a]}이다. 함께 달일 땐 가장 약한 불에 맞춘다.`}}
+  if(g.ty==='qhunt'){const gi=MQ_R(4),si=MQ_R(2),G=MQ_HUNT[gi],ans=G[1][si],og=(gi+1+MQ_R(3))%4,rest=MQ_HUNT.flatMap(x=>x[1]).filter(x=>x!==ans);
+    const o=shuffle(mqOpts(ans,[G[1][1-si],MQ_HUNT[og][1][si],...shuffle(rest)]));
+    return {p:`흙에 찍힌 자국: <b>${G[0]}</b>.<br>자국은 <b>${si?'작은':'큰'}</b> 편이다. 무슨 짐승일까?`,o,ans:o.indexOf(ans),why:`${G[0]} → ${G[1].join('·')}. ${si?'작은':'큰'} 쪽은 ${ans}.`}}
+  /* qfish */
+  const F=MQ_FISH[MQ_R(MQ_FISH.length)],[fn,bt,sp]=F;
+  if(rnd()<.5){const fits=(b,s)=>MQ_FISH.some(x=>x[1]===b&&x[2]===s&&x[0]===fn),L=a=>a.join(' · ');
+    const oB=shuffle(MQ_BAIT.filter(x=>x!==bt)),oS=shuffle(MQ_SPOT.filter(x=>x!==sp)),cand=[[bt,oS[0]],[oB[0],sp],[oB[1],oS[1]||oS[0]],[oB[2],oS[0]]].filter(c=>!fits(c[0],c[1]));
+    const o=shuffle(mqOpts(L([bt,sp]),cand.map(L)));
+    return {p:`<b>${jo(fn,'을','를')}</b> 낚고 싶다.<br>무엇을 어디에 던질까?`,o:o.map(x=>x.replace(' · ',' 미끼 · ')),ans:o.indexOf(L([bt,sp])),why:`${jo(fn,'은','는')} ${sp}에서 ${jo(bt,'을','를')} 문다.`}}
+  const share=MQ_FISH.filter(x=>x!==F&&(x[1]===bt||x[2]===sp)).map(x=>x[0]),oth=shuffle(MQ_FISH.filter(x=>x!==F).map(x=>x[0]));
+  const o=shuffle(mqOpts(fn,[...shuffle(share),...oth]));
+  return {p:`<b>${bt}</b> 미끼를 <b>${sp}</b>에 던졌다.<br>무엇이 물까?`,o,ans:o.indexOf(fn),why:`${sp}에서 ${jo(bt,'을','를')} 무는 건 ${fn}다.`}}
+quizGen=(orig=>function(g){if(g&&MGT[g.ty]&&/^q(breath|fall|beat|fire|hunt|fish)$/.test(g.ty))return mqGen(g);
+  const q=orig.apply(this,arguments);
+  /* 시세 읽기: 오른다·내린다·그대로다가 고르게(그대로다는 넷에 하나꼴) */
+  try{if(g.ty==='qtrade'&&q.o.length>=3){const u=g.ut=g.ut||[],x=rnd();
+      if(x<.25){const L=QTRADE_SAME.filter(t=>!u.includes(t[0])),s=pick(L.length?L:QTRADE_SAME);u.push(s[0]);q.p=`소문: <b>${s[0]}</b>.<br>${s[1]} 값은?`;q.ans=2;q.why='물건과 상관없는 소문이다. 값은 그대로다.'}
+      else{const want=x<.625?0:1,L=QTRADE.filter(t=>t[2]===want&&!u.includes(t[0])),t=pick(L.length?L:QTRADE.filter(t=>t[2]===want));u.push(t[0]);q.p=`소문: <b>${t[0]}</b>.<br>${t[1]} 값은?`;q.ans=want;q.why=want?'흔해지면 값이 내린다.':'귀해지면 값이 오른다.'}}}catch(_){}
+  return q})(quizGen);
+QTRADE_SAME.push(['장터 우물에 두레박을 새로 달았다','소금'],['고을 원님 댁 잔치에 광대가 왔다','쌀'],['산 위 절에서 큰 종을 새로 걸었다','철'],['객잔 주방장이 이름을 바꿨다','차'],['포졸 둘이 새로 들어왔다','말린 생선']);
+
 /* ═════════ 장비: 무기·옷·장신구 칸에 끼고 뺀다 (12/4) ═════════
    g:{s:칸, atk 공격, hp 체력, mp 기운, def 막기%, eva 피하기%, crit 급소%} · 칸을 직접 고르지 않으면 가장 좋은 것을 저절로 낀다 */
 const GSLOT={wp:'무기',ar:'옷',ac:'장신구'};
@@ -3818,7 +3873,7 @@ function qLists(){const r=run,K=r.sched.filter(x=>known(x.id));
   const fin=K.filter(x=>x.done&&(x.won||x.q)).sort((a,b)=>b.m-a.m);
   const ppl=Object.keys(NPC).filter(k=>r.found[k]&&(r.npc[k]||0)<3);const pdone=Object.keys(NPC).filter(k=>r.found[k]&&(r.npc[k]||0)>=3);return {open,soon,fin,ppl,pdone}}
 const qCount=()=>{try{const q=qLists();return q.open.length}catch(_){return 0}};
-const qRw=k=>{const w=(NPC[k].rw||{})[3]||{},L=[];if(w.item&&ITEMS[w.item])L.push(ITEMS[w.item].n);if(w.fl&&QFL[w.fl])L.push(QFL[w.fl]);if(w.g)L.push('경지 깨달음');if(w.m)L.push(`${w.m}냥`);if(w.f)L.push(`명성 +${w.f}`);if(w.i)L.push(`닷새 수입 +${w.i}`);if(w.peek)L.push('앞일 소문');if(w.s)L.push(w.s>0?'':'의심이 준다');return L.filter(Boolean).join(' · ')||'좋은 인연'};
+const qRw=k=>{const w=(NPC[k].rw||{})[3]||{},L=[];if(w.item&&ITEMS[w.item])L.push(ITEMS[w.item].n);if(w.fl&&QFL[w.fl])L.push(QFL[w.fl]);if(w.g)L.push('경지 깨달음');if(w.m){const c=NPC[k].cost||0;L.push(`${Math.max(1,G3M(Math.max(1,w.m-c))+c)}냥`)}if(w.f)L.push(`명성 +${G3(w.f)}`);/* 12/15 만나기도 하루 일이라 세 배·기력 보정이 붙는다 — 보이는 숫자도 실제대로 */if(w.i)L.push(`닷새 수입 +${w.i}`);if(w.peek)L.push('앞일 소문');if(w.s)L.push(w.s>0?'':'의심이 준다');return L.filter(Boolean).join(' · ')||'좋은 인연'};
 function questBox(){const r=run,q=qLists(),go=(p,lb)=>B('qgo',p,lb||'가 본다','','go',r.sta<1);
   const row=(x,ch,chc,sub,btn)=>{const ev=ALL[x.id];return `<div class="row qrow"><span class="qch ${chc}">${ch}</span><div class="grow"><b>${ev.t}</b><small>${sub}</small></div>${btn||''}</div>`};
   let h=`<div class="box"><div class="lbl">의뢰 · 지금 할 수 있는 일 ${q.open.length}</div>`;
@@ -5858,7 +5913,7 @@ foe=(o=>function(){const f=o.apply(this,arguments);try{f.hp=f.mh=Math.round(f.mh
 /* ── ① 이야기 빨리 ── */
 askGate=(o=>function(a,v){try{const r=run;
   if(a==='epn'&&r&&r.ep&&r.ep.lines&&r.ep.li<r.ep.lines.length-1){const ep=r.ep;ep.li=Math.min(ep.lines.length-1,ep.li+2);try{pluck(PENT[3+(ep.li%4)],0,.07,1)}catch(_){}save();render();return true}
-  if(a==='skipln'&&r){if(r.view==='ep'&&r.ep&&r.ep.lines){r.ep.li=r.ep.lines.length-1}else if(r.view==='scene'&&r.scene){r.scene.i=r.scene.lines.length-1}try{sfx.tap()}catch(_){}save();render();return true}
+  if(a==='skipln'&&r){if(r.view==='ep'&&r.ep&&r.ep.lines){r.ep.li=r.ep.lines.length-1}else if(r.view==='scene'&&r.scene){const sc=r.scene;sc.p0=Math.max(sc.i+1,sc.lines.length-2);sc.i=sc.lines.length-1}try{sfx.tap()}catch(_){}save();render();return true}
 }catch(_){}return o.apply(this,arguments)})(askGate);
 const skipBtn=()=>`<button class="skipln" data-a="skipln"><span>끝까지 ▸▸</span></button>`;
 render=(o=>function(){const x=o.apply(this,arguments);try{document.querySelectorAll('button.skipln').forEach(e=>e.remove());const r=run;if(r&&!showTitle){
@@ -7336,7 +7391,7 @@ function renderGame(){const r=run;let main='',foot='';pathCheck();
   if(r.pscene&&r.view==='home'&&!tab){const s=r.pscene;r.pscene=null;playScene(s,'home');return}
   if(r.view==='vow'){[main,foot]=vowView();app.innerHTML=hud()+`<main class="stage">${main}</main><footer class="foot">${foot}</footer>`+(menuOpen?menuBox():'');return}
   if(r.view==='scene'){const sc=r.scene,[sp0,tx0,lk]=sc.lines[sc.i],sp=pf(sp0),tx=pf(tx0),last=sc.i>=sc.lines.length-1,ik=(lk&&IMG[lk]?lk:null)||spkImg(sp)||sc.s||'dawn',isP=/^(lover_|npc_|pc_|who_)/.test(ik);
-    main=artBox(ik,'',sc.t,sc.hz,isP?'person':'')+(sp?`<div class="saybox"><span class="spk">${sp}</span><p class="line say">「${tx}」</p></div>`:`<p class="line">${tx}</p>`)+(last&&sc.big?`<div class="bigrank">${sc.big}</div>`:'')+`<div class="scdots">${sc.lines.map((_,i)=>`<i class="${i<=sc.i?'on':''}"></i>`).join('')}</div>`;
+    main=artBox(ik,'',sc.t,sc.hz,isP?'person':'')+sc.lines.slice(Math.min(sc.i,sc.p0==null?sc.i:sc.p0),sc.i+1).map(([a,b])=>{const s1=pf(a),t1=pf(b);return s1?`<div class="saybox"><span class="spk">${s1}</span><p class="line say">「${t1}」</p></div>`:`<p class="line">${t1}</p>`}).join('')+(last&&sc.big?`<div class="bigrank">${sc.big}</div>`:'')+`<div class="scdots">${sc.lines.map((_,i)=>`<i class="${i<=sc.i?'on':''}"></i>`).join('')}</div>`;
     foot=B('snext','',last?(sc.then==='endrun'?'날이 밝는다':'계속'):'다음 ▸','',last?'go':'')}
   else if(r.view==='wall'){const n=r.gy+1,bt=BT[n],pc=Math.round(breakChance()*100);
     main=artBox('cave','벽 앞에서',bt.t)+`<p class="line">${bt.pre}</p><div class="memo"><i>壁</i><div><p>지금 내공 ${fmtQi(r.qi)} · ${QI[n]}년이 있어야 한다</p><small>성공할 가능성 ${pc}%. 실패하면 기가 꼬인다(주화입마). 내공을 잃고 닷새를 앓아눕는다${r.flags.master?' · 사부가 곁에 있다':''}</small></div></div>`;
@@ -7489,7 +7544,7 @@ function preHint(){try{const r=run;
 }catch(_){}}
 
 /* ═════════ 입력 ═════════ */
-let wipeArmed=false;
+
 function goPlace(v){const r=run;if(r.sta<1){r.toast='기력이 다했다. 오늘은 더 돌아다닐 수 없다.';r.view='home';r.place=null;save();render();return}r.place=v;r.view='place';skipEv=false;r.cur=null;r.enc=null;r.daily=null;meetCheck(v);r.greet=GREET[v]&&GREET[v][honorLv()]?GREET[v][honorLv()].map(pf):null;r.arrive=v;
   const hasEv=v!=='shop'&&activeAt(v).length;if(!hasEv&&v!=='shop'){const e=rollEnc(v);if(e!=null){r.enc=e;drum(0,.45)}else if(rnd()<.28){const d=pick(DAILY);r.daily=d.x;if(d.e)apply(d.e,0)}}
   if(r.newFound.length||r.newLover.length)sfx.heart();else if(r.enc==null)sfx.step();save();render()}
@@ -7572,7 +7627,6 @@ const appClick=e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)
   else if(a==='artinfo'){artSel=v||null;if(v)pluck(PENT[7],0,.08);render()}
   else if(a==='nextm')nextMonth();
   else if(a==='buff'){meta.buff=v;meta.lastWho=run.who;run=null;wind(false);save();render()}
-  else if(a==='wipe'){if(!wipeArmed){wipeArmed=true;b.querySelector('span').textContent='한 번 더 누르면 전부 지워진다';return}try{localStorage.removeItem(KEY)}catch(_){}meta=freshMeta();run=null;wipeArmed=false;render()}
   if(meta&&meta.snd&&run&&!run.over&&!SND.amb)wind(true);if(meta&&meta.snd&&meta.bgm&&!BGM.t)bgmStart()};app.addEventListener('click',appClick);;
 
 load();setFont();try{applyMyArt()}catch(e){}
