@@ -439,6 +439,12 @@ html.axrm *,html.axrm *::before,html.axrm *::after{animation:none!important;tran
 .btn.hasth{gap:10px}.btn .spth{flex:0 0 56px;width:56px;height:42px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .btn.hasth>span:not(.r){flex:1;min-width:0}
 .who-card .whoface{width:46%;max-width:200px}
+/* 12/15 2차 점검 */
+@keyframes axtoast{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast{animation:axtoast .25s both}
+.pick .btn{justify-content:flex-start}
+button.chip{min-height:38px;padding:6px 14px;display:inline-flex;align-items:center}
+.axterm{position:relative}.axterm::after{content:'';position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
 </style>
 </head>
 <body>
@@ -495,7 +501,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blast_f", "sp_blast_m", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_inferno_f", "sp_inferno_m", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blast_f", "sp_blast_m", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_inferno_f", "sp_inferno_m", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -2760,7 +2766,7 @@ const WHO2={
   ch3:{ep:'wq_herald_3',t:'장갑 낀 왼손',cond:'clue>=5&&circle>=2',d:'단서 다섯 개, 3서클 — 가면의 주인 앞에 선다'},
   legacy:{n:'전령의 낙인',d:'어둠 주문 하나를 알고 시작한다(익힐 때 의심이 오르지 않는다)',fx:{spell:'dark1'}}},
 
- ghost:{n:'이름 없는 그림자',c:'#8a9bb0',pref:'rev',hid:1,
+ ghost:{n:'이름 없는 그림자',c:'#9aa8ff',pref:'rev',hid:1,
   past:'지난 생, 나는 학원 뒷골목에서 돈을 받고 몰래 일하던 그림자였다. 마지막 일은 「성녀 후보를 데려와라」였다. 루미를 넘긴 그날 밤, 하늘이 열렸다.',
   now:'이름 칸이 비어 있는 특별 입학생 · 기숙사 없이 창고 다락에서 산다',
   st:{sense:3,body:1,mana:1},
@@ -4163,14 +4169,14 @@ const EPS_TODAY=['t_golem','t_bounty','t_auction','t_owl','t_pit','t_herb','t_me
 /* ───────── 2판 체계: 특성 5 · 서클 6 · 주문 숙련 5 · 익히는 길 · 장착 (12/14) ───────── */
 const STK=['mana','int','body','sense','will'];
 const STN={mana:'마력',int:'지성',body:'체력',sense:'감응',will:'의지'};
-const STD={mana:'최대 마나 +4 · 순수 마력 위력 +3%',int:'모든 주문 위력 +3% · 학습점이 잘 쌓인다',body:'기혈 +7 · 땅 주문 위력 +3%',sense:'피하기 +1% · 영창 징조가 잘 보인다 · 호감이 잘 오른다',will:'받는 피해 -1% · 의심이 덜 오른다 · 금지 마법 반동 -3%'};
+const STD={mana:'최대 마나 +4 · 순수 마력 주문 세기 +1%',int:'모든 주문 세기 +3% · 학습점이 잘 쌓인다',body:'기혈 +7 · 땅 주문 세기 +1%',sense:'피하기 주문 +1% · 호감이 잘 오른다',will:'받는 피해 -1% · 의심이 덜 오른다 · 서클 돌파 +3%'};
 const SCH={fire:'불',water:'물·얼음',wind:'바람·번개',earth:'땅',light:'빛',dark:'어둠',arcane:'순수 마력',ward:'결계',summon:'소환',forbid:'금지 마법'};
 const SCHO=['fire','water','wind','earth','light','dark','arcane','ward','summon','forbid'];
 const TYN={atk:'공격',ult:'승부수',def:'방벽',step:'회피',heal:'회복',mind:'명상법'};
 /* 서클 6단계 (무림 경지 사다리 자리) */
 const CIRCLE=['1서클 견습','2서클','3서클','4서클','5서클','6서클 대마법사'];
 const CORE=[0,8,20,38,60,90];               // 마력 순도
-const CPERK=[null,{n:'마력 감지',d:'영창 징조가 한 줄 더 보인다'},{n:'이중 영창',d:'다섯 합마다 한 번, 주문을 두 번 쏜다'},{n:'마력 순환',d:'싸움 중 숨 고르기로 차는 마나 1.5배 · 기숙사 명상 순도 +1 · 하루 기력 +1'},{n:'영창 생략',d:'승부수를 쉬지 않고 쓸 수 있다'},{n:'대마법사의 눈',d:'매 합 마나 +10% · 간파하면 반사 피해 1.5배'}];
+const CPERK=[null,{n:'마력 감지',d:'영창 징조가 한 줄 더 보인다'},{n:'이중 영창',d:'다섯 합마다 한 번, 주문을 두 번 쏜다'},{n:'마력 순환',d:'싸움 중 숨 고르기로 차는 마나 1.5배 · 기숙사 명상 순도 +1 · 하루 행동 +1'},{n:'영창 생략',d:'승부수를 쉬지 않고 쓸 수 있다'},{n:'대마법사의 눈',d:'매 합 마나 +10% · 간파하면 반사 피해 1.5배'}];
 /* '강한 상대' = 위험도가 (서클 번호×1.5+1) 이상. 3서클(circle 2)이면 위험도 4 이상 */
 const bigLv=()=>Math.ceil(run.circle*1.5+1);
 const GATE=[null,
@@ -4245,7 +4251,7 @@ function questTick(t,p){const r=run,q=r.q;if(!q)return;
 function addMast(k,v){const r=run;if(!(k in r.spells))return null;const b=mastLv(r.spells[k]);r.spells[k]=Math.min(100,r.spells[k]+v);const a=mastLv(r.spells[k]);
  if(a>b){if(a===4)(r.apexWait=r.apexWait||[]).push(k);return MASTN[a]}return null}
 /* 극의 각성: 종류마다 둘 중 하나 */
-const APEX={atk:[['폭주','위력 +25%'],['쌍격','두 번 맞힌다(각 65%)']],ult:[['멸절','상대 기혈이 30% 아래면 두 배'],['귀환','쓰면 마나 절반이 돌아온다']],def:[['금강','막는 힘 +15%'],['반사','막은 피해의 30%를 돌려준다']],step:[['잔상','피하면 다음 주문 +30%'],['역습','피하면 바로 작은 반격']],heal:[['재생','회복 뒤 2합 동안 조금씩 더 찬다'],['정화','화상·부식·얼어붙음을 걷어낸다']],mind:[['깊은 바다','최대 마나 +12'],['강철 심장','기혈 +12']]};
+const APEX={atk:[['폭주','세기 +25%'],['쌍격','두 번 맞힌다(각 65%)']],ult:[['멸절','상대 기혈이 30% 아래면 두 배'],['귀환','쓰면 마나 절반이 돌아온다']],def:[['금강','막는 힘 +15%'],['반사','막은 피해의 30%를 돌려준다']],step:[['잔상','피하면 다음 주문 +30%'],['역습','피하면 바로 작은 반격']],heal:[['재생','회복 뒤 2합 동안 조금씩 더 찬다'],['정화','화상·부식·얼어붙음을 걷어낸다']],mind:[['깊은 바다','최대 마나 +12'],['강철 심장','기혈 +12']]};
 
 /* 특성 */
 function gainStat(k,x){const r=run;if(r.who==='drop'&&r.awake&&chance(.5))x+=Math.ceil(x/2);r.sx[k]=(r.sx[k]||0)+x;let up=0;while(r.sx[k]>=need(r.st[k])){r.sx[k]-=need(r.st[k]);r.st[k]++;up++}return up}
@@ -4292,7 +4298,7 @@ function applyFx(fx){const r=run,g=[];if(!fx)return g;
  if(fx.clue){let c=fx.clue;if(c>0&&r.who==='tome'&&r.awake&&chance(.3))c++;r.clue=Math.max(0,r.clue+c);g.push([`균열의 단서 ${c>0?'+':''}${c}`,c<0])}
  STK.forEach(k=>{if(fx[k]){r.st[k]=Math.max(1,r.st[k]+fx[k]);g.push([`${STN[k]} ${fx[k]>0?'+':''}${fx[k]}`,fx[k]<0])}});
  if(fx.aff){const L=Array.isArray(fx.aff[0])?fx.aff:[fx.aff];L.forEach(([k,v])=>addAff(k,v,g))}
- if(fx.staff){r.staff=1;g.push(['고대 지팡이 · 주문 위력 +15%'])}
+ if(fx.staff){r.staff=1;g.push(['고대 지팡이 · 주문 세기 +15%'])}
  if(fx.freeSpell){const L=Object.keys(SPELLS).filter(k=>SPELLS[k].base&&SPELLS[k].rq<=Math.max(0,fx.freeSpell-1)+r.circle&&!(k in r.spells)&&SPELLS[k].t!=='mind');if(L.length){const k=pick(L);learnSpell(k,1);g.push([`새 주문 · ${SPELLS[k].n}`])}}
  if(fx.spell&&SPELLS[fx.spell]&&!(fx.spell in r.spells)){learnSpell(fx.spell,1);g.push([`새 주문 · ${SPELLS[fx.spell].n}`])}
  if(fx.hp){r.hp=clamp(r.hp+fx.hp,1,maxHp());g.push([`기혈 ${fx.hp>0?'+':''}${fx.hp}`,fx.hp<0])}
@@ -4311,7 +4317,7 @@ const gainHtml=g=>g&&g.length?`<div class="gain">${g.map(([t,bad])=>`<span class
 function showEvent(ev){ui.ev=ev;render()}
 function lineHtml(l){const m=/^([^|]{1,10})\|(.*)$/.exec(l);return m?`<p class="say"><em>${esc(m[1])}</em>${esc(m[2])}</p>`:`<p>${esc(l)}</p>`}
 function flash(g){if(g&&g.length)toast(g.map(x=>x[0]).join(' · '))}
-function spendAp(){if(run.ap<=0){toast('오늘은 기력이 없다. 하루를 끝내자.');return false}run.ap--;return true}
+function spendAp(){if(run.ap<=0){toast('오늘 행동을 다 썼다. 하루를 끝내자.');return false}run.ap--;return true}
 
 /* ── 장소 할 일 ── 미니게임 연결은 mg 키 */
 function placeActs(p){const r=run,L=[];
@@ -4319,15 +4325,15 @@ function placeActs(p){const r=run,L=[];
  storyActs(p).forEach(x=>L.push(x));
  if(p==='hall'){L.push({id:'lec',n:'이론 수업',d:'지성 · 성적 +3 · 학습점'});L.push({id:'ctrl',n:'마력 제어 실습',d:'마력 · 성적 · 마법진 한붓그리기',mg:'ctrl'});L.push({id:'board',n:'의뢰 게시판',d:'닷새마다 바뀌는 의뢰 셋',open:1})}
  if(p==='lib'){L.push({id:'study',n:'자습',d:'지성 · 학습점 · 룬 규칙 찾기',mg:'study'});L.push({id:'learn',n:'주문 익히기',d:'학습점으로 새 주문을 배운다',open:1,free:1});L.push({id:'forbid',n:'금서 구역 엿보기',d:r.st.int>=8?'단서를 찾을지도 · 의심 +5':'지성 8 필요',dis:r.st.int<8})}
- if(p==='train'){L.push({id:'gym',n:'체력 단련',d:'체력 +'});L.push({id:'drill',n:'주문 연습',d:'주문 하나의 숙련을 올린다',open:1});L.push({id:'spar',n:'모의 대련',d:'동기와 겨룬다 · 이기면 명성'})}
+ if(p==='train'){L.push({id:'gym',n:'체력 단련',d:'체력이 오른다'});L.push({id:'drill',n:'주문 연습',d:'주문 하나의 숙련을 올린다',open:1});L.push({id:'spar',n:'모의 대련',d:'동기와 겨룬다 · 이기면 명성'})}
  if(p==='dun'){L.push({id:'dun1',n:'얕은 층 탐색',d:'약한 마수 · 금화'});L.push({id:'dun2',n:'깊은 층으로',d:r.day<15?'15일부터':'강한 마수 · 금화 많이',dis:r.day<15})}
  if(p==='mkt'){L.push({id:'job',n:'연금술 가게 일',d:'금화 · 물약 조제',mg:'job'});L.push({id:'shop',n:'가게 둘러보기',d:'물약 · 마력석 · 선물 · 장비',open:1,free:1})}
- if(p==='dorm'){L.push({id:'rest',n:'푹 쉰다',d:'기혈 가득 · 의심 -6'});L.push({id:'medit',n:'명상',d:'마력 순도 +2 · 마력'});
+ if(p==='dorm'){L.push({id:'rest',n:'푹 쉰다',d:'기혈 가득 · 의심 -6'});L.push({id:'medit',n:'명상',d:`마력 순도 +${2+(r.circle>=3?1:0)} · 마력`});
    const cr=circleReady();if(cr)L.push({id:'break',n:`${CIRCLE[cr.c]}에 도전`,d:r.brk&&r.brk>r.day?`몸을 추스르는 중 · ${r.brk-r.day}일 뒤 다시`:cr.core&&cr.gate?'벽을 넘을 때가 됐다':`마력 순도 ${r.core}/${CORE[cr.c]} · ${GATE[cr.c].d}${cr.c===3?` (${r.bigWins||0}/4)`:''}`,dis:!(cr.core&&cr.gate)||(r.brk&&r.brk>r.day)});
    if(r.awake){const cd=(r.skUsed||0)>r.day;L.push({id:'skill',n:`특기 · ${WHOX[r.who].skill.n}`,d:cd?`다시 쓰려면 ${r.skUsed-r.day}일 · 닷새에 한 번`:WHOX[r.who].skill.d,dis:cd})}}
- if(p==='garden'){L.push({id:'herb',n:'약초 돌보기',d:'금화 조금 · 기혈 · 약초 고르기',mg:'herb'});L.push({id:'pond',n:'연못가 명상',d:'마력 순도 +1 · 의지 · 의심 -3'})}
- if(p==='tower'){L.push({id:'star',n:'별자리 관측',d:'지성 · 감응 · 별자리 잇기',mg:'star'});L.push({id:'skym',n:'별빛 명상',d:r.day>=10?'마력 순도 +3':'10일부터',dis:r.day<10})}
- if(p==='tavern'){L.push({id:'work',n:'선술집 일손',d:'금화 · 주문 받아 나르기',mg:'tav'});L.push({id:'rumor',n:'소문 사기',d:'금화 15 · 앞일이나 단서',g:15});L.push({id:'dice',n:'마력석 내기',d:run.today&&run.today.dice!=null?'오늘 내기는 이미 했다':`판돈 금화 ${diceBet()} · 하루 한 번`,mg:'dice',dis:!!(run.today&&run.today.dice!=null)||run.gold<1})}
+ if(p==='garden'){L.push({id:'herb',n:'약초 돌보기',d:'금화 조금 · 기혈 · 약초 분류',mg:'herb'});L.push({id:'pond',n:'연못가 명상',d:'마력 순도 +1 · 의지 · 의심 -3'})}
+ if(p==='tower'){L.push({id:'star',n:'별자리 관측',d:'지성 · 감응 · 별자리 찾기',mg:'star'});L.push({id:'skym',n:'별빛 명상',d:r.day>=10?'마력 순도 +3':'10일부터',dis:r.day<10})}
+ if(p==='tavern'){L.push({id:'work',n:'선술집 일손',d:'금화 · 거스름돈 셈하기',mg:'tav'});L.push({id:'rumor',n:'소문 사기',d:'금화 15 · 앞일이나 단서',g:15});L.push({id:'dice',n:'마력석 내기',d:run.today&&run.today.dice!=null?'오늘 내기는 이미 했다':`판돈 금화 ${diceBet()} · 하루 한 번`,mg:'dice',dis:!!(run.today&&run.today.dice!=null)||run.gold<1})}
  if(p==='vault'){L.push({id:'vread',n:'봉인된 책 읽기',d:'단서 · 금지 마법 · 의심 +8'})}
  if(p==='deep'){L.push({id:'deepf',n:'숨은 방 탐색',d:'아주 강한 마수 · 귀한 것'})}
  if(p==='cloister'){L.push({id:'cpray',n:'회랑 깊이 들어가기',d:'빛 주문 · 단서 · 의심 +4'})}
@@ -4528,7 +4534,7 @@ function meetNpc(k){const r=run,N=NPCS[k];r.npcM=r.npcM||{};const i=r.npcM[k]||0
  r.npcLast=Object.assign(r.npcLast||{},{[k]:r.day});
  const doReward=()=>{r.npcM[k]=i+1;const g=npcReward(N.reward[i]);addAff(k,15);save();
   showEvent({title:`${N.n} · ${i+1}번째 만남`,lines:N.meet[i].slice(i===2&&N.test?2:0),gain:g,choices:[{t:'계속',go:()=>{ui.ev=null;ui.sub=null;render()}}]})};
- if(i===2&&N.test){save();showEvent({title:`${N.n} · 시험`,lines:N.meet[i].slice(0,2),choices:[{t:'시험을 받는다',sub:`싸움 · ${N.test.n}`,go:()=>{ui.ev=null;r.npcTest=k;startDuel(N.test,{k:'npc',id:k})}},{t:'아직은 이르다',sub:'기력을 돌려받는다 · 언제든 다시 올 수 있다',go:()=>{ui.ev=null;r.ap++;if(r.npcLast)delete r.npcLast[k];save();render()}}]});return}
+ if(i===2&&N.test){save();showEvent({title:`${N.n} · 시험`,lines:N.meet[i].slice(0,2),choices:[{t:'시험을 받는다',sub:`싸움 · ${N.test.n}`,go:()=>{ui.ev=null;r.npcTest=k;startDuel(N.test,{k:'npc',id:k})}},{t:'아직은 이르다',sub:'행동은 돌려받는다 · 언제든 다시 올 수 있다',go:()=>{ui.ev=null;r.ap++;if(r.npcLast)delete r.npcLast[k];save();render()}}]});return}
  doReward()}
 function npcReward(x){const r=run,g=[];if(!x)return g;
  if(typeof x==='object'){const g2=applyFx(x);if(x.flag==='cloister')g2.push(['숨은 곳 · 교단 비밀 회랑이 열렸다']);return g2}
@@ -4819,7 +4825,7 @@ const MGMUL=[.5,1,1.5,2],MGWORD=['엉망이었다','그럭저럭','잘했다','�
 const MGINFO={
  circle:{t:'마법진 한붓그리기',how:'모든 선을 <b>한 번씩만</b> 지나가게 점을 차례로 누른다. 같은 선은 두 번 못 지난다. <b>화살표 선은 화살표 쪽으로만</b> 간다. 어디서 시작할지, 갈림길에서 어느 선을 남길지 먼저 따져라. 기회 두 번.'},
  rune:{t:'룬 규칙 찾기',how:'룬 네 개가 어떤 규칙으로 바뀌는지 보고 다섯 번째를 고른다. 가시 수 · 보라 점 자리 · 가운데 점 · 테두리 모양 가운데 <b>두세 가지가 한꺼번에</b> 바뀐다. 보기는 모두 한 군데씩만 다르다. 세 문제.'},
- brew:{t:'물약 조제',how:'재료를 넣는 <b>순서</b>를 맞힌다. ● 재료와 자리 모두 맞음 · ○ 재료만 맞음. 앞서 끓인 결과와 모두 맞아떨어지는 순서를 골라 보자. 빨리 맞힐수록 좋은 물약이 된다.'}
+ brew:{t:'물약 조제',how:'재료를 넣는 <b>순서</b>를 맞힌다. ● 재료와 자리 모두 맞음 · ○ 재료만 맞음. 앞서 끓인 결과와 모두 맞아떨어지는 순서를 골라 보자. 적은 횟수로 맞힐수록 좋은 물약이 된다.'}
 };
 const lvMg=()=>clamp(Math.floor((run.day-1)/30)+(meta.runs>3?1:0),0,3);
 const ek=(a,b)=>a<b?a+'-'+b:b+'-'+a;
@@ -4880,8 +4886,8 @@ function runeQHtml(q){return `<div class="rseq">${q.seq.map(p=>`<span>${glyph(p,
 function runeView(g){return `<p class="sub" style="text-align:center">문제 ${g.i+1}/3 · 맞힌 수 ${g.ok}</p>${runeQHtml(g.q)}<div class="ropt">${g.q.opts.map((p,i)=>`<button class="btn" data-a="mgr" data-v="${i}">${glyph(p,58)}</button>`).join('')}</div>`}
 function runeAns(g,i){const ok=+i===g.q.a;if(ok)g.ok++;g.fb={ok,why:g.q.why,vis:runeQHtml(g.q).replace('<span class="qm">?</span>',`<span>${glyph(g.q.opts[g.q.a],52)}</span>`)}}
 /* 답한 뒤 까닭 상자 (룬·약초·별자리·선술집·마력석 공통) — 「다음」을 눌러야 넘어간다 */
-function mgFbHtml(g){const f=g.fb;return `<div class="box" style="text-align:center">${f.vis||''}<b class="${f.ok?'gold':''}" style="font-size:17px;${f.ok?'':'color:var(--rose)'}">${f.ok?'맞았다':'틀렸다'}</b><p class="sub" style="margin:6px 0 0">${f.why}</p></div><div class="stack" style="margin-top:10px">${B('mgnext','',g.i>=2?'결과 보기':'다음 문제','','go')}</div>`}
-function mgNext(g){g.fb=null;g.i++;if(g.i>=3)return mgEnd(g.ok);const mk={rune:mkRuneQ,herb:mkHerbQ,star:mkStarQ,tav:mkTavQ,dice:mkDiceQ}[g.kind];g.q=mk?mk(g.L):null;if(!g.q)return mgEnd(g.ok)}
+function mgFbHtml(g){const f=g.fb;return `<div class="box" style="text-align:center">${f.vis||''}<b class="${f.ok?'gold':''}" style="font-size:17px;${f.ok?'':'color:var(--rose)'}">${f.ok?'맞았다':'틀렸다'}</b><p class="sub" style="margin:6px 0 0">${f.why}</p></div><div class="stack" style="margin-top:10px">${B('mgnext','',f.end!=null||g.i>=2?'결과 보기':'다음 문제','','go')}</div>`}
+function mgNext(g){if(g.fb&&g.fb.end!=null){const s=g.fb.end;g.fb=null;return mgEnd(s)}g.fb=null;g.i++;if(g.i>=3)return mgEnd(g.ok);const mk={rune:mkRuneQ,herb:mkHerbQ,star:mkStarQ,tav:mkTavQ,dice:mkDiceQ}[g.kind];g.q=mk?mk(g.L):null;if(!g.q)return mgEnd(g.ok)}
 /* 물약 조제(순서 추리) */
 const ING=[['달빛 이슬','#9db3ff'],['화염초','#ff7a45'],['바람 깃털','#5fd3a6'],['흙뿌리','#c9a26b'],['별가루','#ffe27a'],['그림자 버섯','#8a6cff'],['피꽃잎','#ff5c8a']];
 /* 12/14 어렵게: 재료 6~7개 · 넣는 칸 3~4개. 생각하며 풀면(앞 결과와 어긋나지 않게 고르면) 늘 시간 안에 풀린다(봇 3,000판 확인). 빨리 풀수록 점수가 높다 */
@@ -4892,7 +4898,7 @@ function brewView(g){const K=g.k||3,T=g.tries||5;return `<div class="box brew">$
  <div class="ings">${ING.slice(0,g.m).map((x,i)=>`<button class="btn" data-a="mgb" data-v="${i}" ${g.cur.includes(i)||g.cur.length>=K?'disabled':''}>${dot(i)}<span>${x[0]}</span></button>`).join('')}</div>
  <div class="row" style="margin-top:8px">${B('mgbx','','하나 빼기','','ghost',!g.cur.length)}${B('mgbgo','','끓인다','','go',g.cur.length<K)}</div>`}
 function brewGo(g){const K=g.k||3,T=g.tries||5;if(g.cur.length<K)return;let b=0,w=0;g.cur.forEach((x,i)=>{if(g.sec[i]===x)b++;else if(g.sec.includes(x))w++});g.hist.push({g:g.cur.slice(),b,w});g.cur=[];
- if(b===K){const n=g.hist.length,top=g.top||3;return mgEnd(n<=top?3:n===top+1?2:1)}if(g.hist.length>=T){toast('물약이 터졌다. 정답 순서: '+g.sec.map(i=>ING[i][0]).join(', '));return mgEnd(0)}}
+ if(b===K){const n=g.hist.length,top=g.top||3;return mgEnd(n<=top?3:n===top+1?2:1)}if(g.hist.length>=T){g.fb={ok:0,end:0,why:'물약이 터졌다. 정답 순서는 '+g.sec.map(i=>ING[i][0]).join(' → ')+'.'};return false}}
 /* 공통 */
 /* 공통 — startMg·vMg·mgClick 은 ac_mg2.js */
 function mgEnd(s){const g=run.mg;run.mg=null;finishAct(g.act,s);return true}
@@ -4924,7 +4930,7 @@ function examEnd(){const r=run,e=r.exam;r.exam=null;const n=e.qs.length;const sc
  showEvent({title:FIXED[r.day].n+' 결과',lines:[`${n}문제 중 ${e.ok}개 맞혔다. 점수 ${sc}점 · 학년 ${rank}등쯤.`,rank===1?(r.who==='drop'?'게시판 맨 위에 내 이름이 걸렸다. 지난 생엔 맨 아래였는데.':'게시판 맨 위에 내 이름이 걸렸다.'):rank<=10?'꽤 좋은 성적이다.':'아쉽다. 더 공부해야 한다.'],gain:[[`성적 +${add}`]].concat(rank<=3?[['명성 +8']]:[]),choices:[{t:'계속',go:()=>{ui.ev=null;save();render()}}]});save()}
 function vExam(){const r=run,e=r.exam,q=e.qs[e.i];return hud()+`<div class="box"><div class="row" style="justify-content:space-between"><h2>${FIXED[r.day]?FIXED[r.day].n:'시험'}</h2><span class="sub">${e.i+1}/${e.qs.length}</span></div><p style="font-family:var(--serif);font-size:17px;margin:10px 0">${q.t}</p>${q.vis||''}</div>
  ${e.fb?`<div class="box" style="margin-top:10px;text-align:center"><b class="${e.fb.ok?'gold':''}" style="font-size:17px;${e.fb.ok?'':'color:var(--rose)'}">${e.fb.ok?'맞았다':'틀렸다'}</b>${q.rune?`<div style="margin-top:6px">${q.opts[q.a]}</div>`:''}<p class="sub" style="margin:6px 0 0">${e.fb.why}</p></div><div class="stack" style="margin-top:10px">${B('exa',-1,e.i+1>=e.qs.length?'결과 보기':'다음 문제','','go')}</div>`:`<div class="${q.rune?'ropt':'stack'}" style="margin-top:10px">${q.opts.map((o,i)=>e.cut.includes(i)?'':`<button class="btn" data-a="exa" data-v="${i}">${q.rune?o:`<span><b>${o}</b></span>`}</button>`).join('')}</div>
- <div class="stack" style="margin-top:12px">${B('exh','','지성으로 둘 지우기',`지성 8마다 한 번 · ${e.hint}번 남음`,'ghost',e.hint<=0||e.cut.length)}</div>`}`}
+ <div class="stack" style="margin-top:12px">${B('exh','','지성으로 둘 지우기',`지성 8마다 한 번 · ${e.hint}번 남음`,'ghost',e.hint<=0||e.cut.length>=2)}</div>`}`}
 
 /* ───────── 대련: 영창 간파 (12/13 v2) ─────────
    상대가 큰 마법을 모으면 '징조'가 보인다. 속성 이름은 절대 안 나온다 — 징조를 읽어 속성을 알아내고, 그걸 이기는 속성으로 맞받는다.
@@ -4988,7 +4994,7 @@ Object.assign(MGINFO,{
  herb:{t:'약초 분류',how:'교수가 말한 <b>조건에 맞는 약초만</b> 모두 고른 뒤 <b style="white-space:nowrap">다 골랐다</b> 단추를 누른다. 하나라도 틀리면 그 바구니는 실패. 세 바구니.'},
  star:{t:'별자리 찾기',how:'위의 별자리 모양이 밤하늘 <b>어디에</b> 숨어 있는지 찾는다. 모양은 돌아가지 않는다. ★ 자리에 해당하는 별의 글자를 고른다. 세 번.'},
  tav:{t:'선술집 계산',how:'손님이 시킨 것과 낸 돈을 보고 <b>거스름돈</b>을 고른다. 값은 모두 금화다. 오늘 덤 규칙을 하나도 빼먹지 말 것. 세 손님.'},
- dice:{t:'마력석 내기',how:'주머니 넷 가운데 <b>빛나는 돌이 나올 가능성이 가장 높은</b> 주머니를 고른다. 돌 개수가 아니라 비율을 견줘야 한다. 세 판을 한다. 3판 맞히면 판돈의 두 배를 딴다. 2판이면 판돈의 0.8배를 딴다. 1판이면 판돈의 절반을, 0판이면 판돈을 모두 잃는다. 자신 없으면 「걸지 않는다」(기력은 돌려받는다).'}});
+ dice:{t:'마력석 내기',how:'주머니 넷 가운데 <b>빛나는 돌이 나올 가능성이 가장 높은</b> 주머니를 고른다. 돌 개수가 아니라 비율을 견줘야 한다. 세 판을 한다. 3판 맞히면 판돈의 두 배를 딴다. 2판이면 판돈의 0.8배를 딴다. 1판이면 판돈의 절반을, 0판이면 판돈을 모두 잃는다. 자신 없으면 「걸지 않는다」(행동은 돌려받는다).'}});
 /* 약초: 잎(둥근·뾰족·톱니) · 색(초록·보라·노랑) · 뿌리(굵은·가는) */
 const HL=['둥근 잎','뾰족 잎','톱니 잎'],HC=[['초록','#5fd38a'],['보라','#b08cff'],['노랑','#ffd76a']],HR=['굵은 뿌리','가는 뿌리'];
 /* 12/14 어렵게: 첫 판부터 조건 두 개 이상 · 조건 낱말 하나하나가 다 쓸모 있게(하나라도 빼먹으면 답이 달라진다) */
@@ -5000,7 +5006,7 @@ function herbRule(L){const at=()=>{const t=R(0,2);return t===0?{k:'l',v:R(0,2)}:
  if(form===1)return {d:`${jo(nm(a),'이지만','지만')} ${jo(nm(b),'은','는')} 아닌 것`,f:h=>has(h,a)&&!has(h,b),drop:[h=>!has(h,b),h=>has(h,a)]};
  if(form===2)return {d:`${jo(nm(a),'이거나','거나')} ${nm(b)}. 단, ${jo(nm(c),'은','는')} 뺀다`,f:h=>(has(h,a)||has(h,b))&&!has(h,c),drop:[h=>has(h,b)&&!has(h,c),h=>has(h,a)&&!has(h,c),h=>has(h,a)||has(h,b)]};
  if(form===3)return {d:`${jo(nm(a),'이면서','면서')} ${jo(nm(b),'이','가')} 아닌 것. 또는 ${nm(c)}`,f:h=>has(h,a)&&!has(h,b)||has(h,c),drop:[h=>!has(h,b)||has(h,c),h=>has(h,a)||has(h,c),h=>has(h,a)&&!has(h,b)]};
- return {d:`${jo(nm(a),'이면서','면서')} ${jo(nm(b),'이거나','거나')} ${nm(c)}인 것`,f:h=>has(h,a)&&(has(h,b)||has(h,c)),drop:[h=>has(h,b)||has(h,c),h=>has(h,a)&&has(h,c),h=>has(h,a)&&has(h,b)]}}
+ return {d:`${nm(a)} 가운데, ${jo(nm(b),'이거나','거나')} ${nm(c)}인 것`,f:h=>has(h,a)&&(has(h,b)||has(h,c)),drop:[h=>has(h,b)||has(h,c),h=>has(h,a)&&has(h,c),h=>has(h,a)&&has(h,b)]}}
 function mkHerbQ(L){L=clamp(L||0,0,3);for(let t=0;t<500;t++){const n=L>=1?8:6;const hs=Array.from({length:n},()=>({l:R(0,2),c:R(0,2),r:R(0,1)}));const ru=herbRule(L);const sel=f=>hs.map((h,i)=>f(h)?i:-1).filter(i=>i>=0);const ans=sel(ru.f);
   if(ans.length<2||ans.length>n-2)continue;if(ru.drop.some(f=>sel(f).join()===ans.join()))continue;return {hs,rule:ru.d,ans,sel:[]}}
  return {hs:[{l:0,c:0,r:0},{l:1,c:1,r:1},{l:2,c:2,r:0},{l:1,c:0,r:1},{l:0,c:2,r:1},{l:0,c:1,r:0}],rule:`${jo(HL[0],'이지만','지만')} ${jo(HR[1],'은','는')} 아닌 것`,ans:[0,5],sel:[]}}
@@ -5037,7 +5043,7 @@ function starSky(q,hl){const S=100/q.N,on=new Set();if(hl){const c=q.cand[q.a];q
 function starView(g){const q=g.q;const sh=`<svg viewBox="0 0 60 60" width="90" height="90">${q.shape.map((s,i)=>`<circle cx="${10+s[0]*20}" cy="${10+s[1]*20}" r="${i===0?6:4}" fill="${i===0?'#e8c46a':'#cfd3ff'}"/>${i===0?`<text x="${10+s[0]*20}" y="${13+s[1]*20}" font-size="8" text-anchor="middle" fill="#1b1608">★</text>`:''}`).join('')}</svg>`;
  return `<p class="sub" style="text-align:center">${g.i+1}/3 · 찾은 수 ${g.ok}</p><div class="row" style="justify-content:center;gap:14px"><div class="box" style="padding:8px">${sh}</div><p class="sub" style="max-width:180px">이 모양을 찾는다. 노란 별이 ★ 자리. 별 하나만 모자란 닮은꼴도 숨어 있다.</p></div>${starSky(q)}<div class="acts">${q.cand.map((c,i)=>B('mgs',i,`「${c.l}」 별이 ★`)).join('')}</div>`}
 function starAns(g,i){if(!g.q)return mgEnd(g.ok);const q=g.q,ok=+i===q.a;if(ok)g.ok++;const c=q.cand[+i]||q.cand[q.a],k=q.shape.length;
- g.fb={ok,vis:starSky(q,1),why:`★은 「${q.cand[q.a].l}」 별이다. 모양이 꼭 맞는 곳은 노란 별들 하나뿐이다.${ok?'':c.s!=null?` 「${c.l}」 자리는 별 ${k} 개 가운데 ${c.s}개만 맞는다.`:''}`}}
+ g.fb={ok,vis:starSky(q,1),why:`★은 「${q.cand[q.a].l}」 별이다. 모양이 꼭 맞는 곳은 노란 별들 하나뿐이다.${ok?'':c.s!=null?` 「${c.l}」 자리는 별 ${k}개 가운데 ${c.s}개만 맞는다.`:''}`}}
 /* 선술집 계산: 덤 규칙 1~2개 · 틀린 보기는 '덤 하나 빼먹음 · 덤 잘못 셈 · 받아내림 실수' 같은 진짜 실수 값 */
 const MENU=[['보리 맥주',3],['꿀술',5],['고기 파이',7],['버섯 수프',4],['검은 빵',2],['사과주',6]];
 function mkTavQ(L){L=clamp(L||0,0,3);for(let t=0;t<300;t++){const its=shuffle(MENU).slice(0,[2,3,3,4][L]);const ord=its.map(([n,p])=>[n,p,R(1,L>=1?4:3)]);const raw=ord.reduce((s,[n,p,c])=>s+p*c,0);
@@ -5078,9 +5084,9 @@ function diceAns(g,v){const q=g.q,bags=q.bags||[q.a,q.b];const ok=+v===q.ans;if(
 /* 공통 */
 function startMg(id){const r=run;r.mg=id==='ctrl'?mkCircle():id==='study'?mkRune():id==='job'?mkBrew():id==='herb'?mkHerb():id==='star'?mkStar():id==='work'?mkTav():mkDice();r.mg.act=id;save();render()}
 function vMg(){const g=run.mg,I=MGINFO[g.kind];const V={circle:circleView,rune:runeView,brew:brewView,herb:herbView,star:starView,tav:tavView,dice:diceView}[g.kind];
- return hud()+`<div class="box mgbox"><h2>${I.t}</h2><p class="sub" style="margin:6px 0 0">${I.how}</p></div>${g.fb?mgFbHtml(g):V(g)}<div class="stack" style="margin-top:12px">${B('mgskip','',g.kind==='dice'?'걸지 않는다':'대충 하고 넘어간다',g.kind==='dice'?(g.i>0||g.fb?'이미 시작한 내기라 물릴 수 없다':'잃지도 따지도 않는다 · 기력 돌려받음'):'결과는 그럭저럭','ghost',g.kind==='dice'&&(g.i>0||!!g.fb))}</div>`}
+ return hud()+`<div class="box mgbox"><h2>${I.t}</h2><p class="sub" style="margin:6px 0 0">${I.how}</p></div>${g.fb?mgFbHtml(g):V(g)}<div class="stack" style="margin-top:12px">${B('mgskip','',g.kind==='dice'?'걸지 않는다':'대충 하고 넘어간다',g.kind==='dice'?(g.i>0||g.fb?'이미 시작한 내기라 물릴 수 없다':'잃지도 따지도 않는다 · 행동 돌려받음'):g.fb&&g.fb.end!=null?'물약은 이미 터졌다 · 결과는 실패':(g.i>0||g.fb)?'하나라도 맞혔으면 그럭저럭, 아니면 실패':'결과는 그럭저럭','ghost',g.kind==='dice'&&(g.i>0||!!g.fb))}</div>`}
 function mgClick(a,v){const g=run.mg;let done=false;
- if(a==='mgskip'){if(g.kind==='dice'){if(g.i>0||g.fb)return;run.mg=null;run.ap++;toast('걸지 않았다. 기력은 그대로다.');save();render();return}mgEnd(1);return}
+ if(a==='mgskip'){if(g.kind==='dice'){if(g.i>0||g.fb)return;run.mg=null;run.ap++;toast('걸지 않았다. 행동은 그대로다.');save();render();return}mgEnd(g.fb&&g.fb.end!=null?g.fb.end:(g.i>0||g.fb)?Math.min(1,g.ok||0):1);return}
  if(a==='mgnext'){if(g.fb)mgNext(g);if(run.mg){save();render()}return}if(g.fb)return;
  if(a==='mgc')done=circleTap(g,+v);else if(a==='mgreset')done=circleFail(g,'다시 긋는다.');else if(a==='mgr')done=runeAns(g,v);
  else if(a==='mgb'){if(g.cur.length<(g.k||3)&&!g.cur.includes(+v))g.cur.push(+v)}else if(a==='mgbx')g.cur.pop();else if(a==='mgbgo')done=brewGo(g);
@@ -5178,7 +5184,7 @@ function runFixed(id){const r=run;ui.ev=null;(r.fxd=r.fxd||{})[r.day]=1;
  if(id==='tour'){r.tour=0;tourNext();return}
  if(id==='rift'){return riftStart()}
  if(id==='mid'||id==='final'){startExam(id);return}}
-function tourNext(){const r=run;const foes=[{n:'옆 반 수석',e:'fire',lv:5},{n:'방패술사 상급생',e:'earth',lv:6},{n:'세린',e:'water',lv:7}];startDuel(foes[r.tour],{k:'tour'})}
+function tourNext(){const r=run;r.tourPend=0;const foes=[{n:'옆 반 수석',e:'fire',lv:5},{n:'방패술사 상급생',e:'earth',lv:6},{n:'세린',e:'water',lv:7}];startDuel(foes[r.tour],{k:'tour'})}
 /* 싸움 끝 갈래 (duelEnd 가 부른다) */
 function duelHook(win,ctx,g){const r=run;let lines=null;
  if(ctx.k==='scene')return sceneDuelEnd(win,ctx,g);
@@ -5189,7 +5195,7 @@ function duelHook(win,ctx,g){const r=run;let lines=null;
  if(ctx.k==='npc'){const k=ctx.id;if(win){r.npcM[k]=2;const N=NPCS[k];r.npcM[k]=3;npcReward(N.reward[2]).forEach(x=>g.push(x));addAff(k,15,g);lines=N.meet[2].slice(2).length?N.meet[2].slice(2):['인정받았다.']}else lines=['아직 모자라다. 다음에 다시.']}
  if(ctx.k==='fixed'){if(ctx.id==='prac'){const a=win?14:4;r.grade+=a;g.push([`성적 +${a}`]);if(win){r.fame+=5;g.push(['명성 +5'])}lines=[win?'시험관이 고개를 끄덕였다. "합격. 아주 좋아."':'시험관이 혀를 찬다. "다음엔 더 잘해 보게."']}
    if(ctx.id==='field'){if(win){r.gold+=60;r.fame+=8;g.push(['금화 +60'],['명성 +8'])}lines=[win?'조원들이 나를 다시 본다.':'조원들 덕에 겨우 살아 나왔다.']}}
- if(ctx.k==='tour'){if(win){r.fame+=5;g.push(['명성 +5']);r.tour++;if(r.tour<3){save();showEvent({title:`대련제 ${r.tour}승`,lines:['다음 상대가 걸어 나온다.'],gain:g,choices:[{t:'다음 판',go:()=>{ui.ev=null;tourNext()}}]});return true}r.fame+=15;r.grade+=10;g.push(['우승 · 명성 +15'],['성적 +10']);const sa=r.aff.serin||0,sl=(r.lovers||[]).includes('serin');addAff('serin',10,g);r.flags.tourWin=1;lines=['우승!',sl?'세린이 웃으며 내 손을 잡아 일으켰다. 「다음엔 안 져.」':sa>=70?'세린이 고개를 끄덕였다. 「인정할게. 오늘은 네가 셌어.」':'세린이 처음으로 내게 손을 내밀었다.']}else lines=[`대련제 ${r.tour}승으로 끝났다.`]}
+ if(ctx.k==='tour'){if(win){r.fame+=5;g.push(['명성 +5']);r.tour++;if(r.tour<3){r.tourPend=1;save();showEvent({title:`대련제 ${r.tour}승`,lines:['다음 상대가 걸어 나온다.'],gain:g,choices:[{t:'다음 판',go:()=>{ui.ev=null;tourNext()}}]});return true}r.fame+=15;r.grade+=10;g.push(['우승 · 명성 +15'],['성적 +10']);const sa=r.aff.serin||0,sl=(r.lovers||[]).includes('serin');addAff('serin',10,g);r.flags.tourWin=1;lines=['우승!',sl?'세린이 웃으며 내 손을 잡아 일으켰다. 「다음엔 안 져.」':sa>=70?'세린이 고개를 끄덕였다. 「인정할게. 오늘은 네가 셌어.」':'세린이 처음으로 내게 손을 내밀었다.']}else lines=[`대련제 ${r.tour}승으로 끝났다.`]}
  if(ctx.k==='rift'){r.riftWin=win;save();finish();return true}
  if(lines){save();showEvent({title:win?'승리':'패배',lines,gain:g,choices:[{t:'계속',go:()=>{ui.ev=null;render()}}]});return true}
  return false}
@@ -5257,7 +5263,7 @@ function startRun(){const d=ui.draft,W=WHOX[d.who];const st={mana:3,int:3,body:3
  run.ap=apMax();gearCalc();run.hp=maxHp();scheduleEvents();run.board=mkBoard();
  meta.runs++;ui.scr='day';ui.ev=null;save();
  const again=meta.runs>1?[`……또다. 벌써 ${meta.runs}번째로 눈을 뜬다.`,meta.lastEnd?`지난번 삶은 ${jo('「'+meta.lastEnd+'」','으로','로')} 끝났다.`:'']:[];
- showEvent({title:'지난 생의 마지막',lines:W.death.concat(again).filter(Boolean),choices:[{t:'…종소리',go:()=>{ui.ev=null;showEvent({title:'입학식 아침',lines:[`눈을 떴다. ${W.now}.`,'오늘이 첫째 날. 학원 축제의 밤, 균열의 날은 120일째다.',W.past],choices:[{t:'이번 생의 뜻을 정한다',go:()=>{ui.ev=null;ui.scr='path';render()}}]})}}]})}
+ showEvent({title:'지난 생의 마지막',lines:W.death.concat(again).filter(Boolean),choices:[{t:'…종소리',go:()=>{ui.ev=null;showEvent({title:'입학식 아침',lines:[`눈을 떴다. ${W.now.replace(/ · /g,', ')}.`,'오늘이 첫째 날. 학원 축제의 밤, 균열의 날은 120일째다.',W.past],choices:[{t:'이번 생의 뜻을 정한다',go:()=>{ui.ev=null;ui.scr='path';render()}}]})}}]})}
 function choosePath(k){const r=run,P=PATHS[k];r.path=k;r.pch=0;r.pst=0;save();
  showEvent({title:`이번 생의 뜻 · ${P.n}`,lines:(P.vow||[P.promise]).map(fill),choices:[{t:'수첩을 펼친다',go:()=>{ui.ev=null;ui.scr='note';dayStart()}}]})}
 
@@ -5384,7 +5390,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!
  if(!run)return;
  if(a==='path'){choosePath(v);return}
  if(a==='tab'){ui.scr=ui.scr===v?'day':v;ui.sub=null;render();return}
- if(a==='endday'){if(run.duel||run.mg||run.exam||run.ep)return;if(run.ap>0&&!ui.endAsk){ui.endAsk=1;toast('기력이 남았다. 한 번 더 누르면 하루를 끝낸다.');setTimeout(()=>ui.endAsk=0,2500);return}ui.endAsk=0;ui.scr='day';endDay();return}
+ if(a==='endday'){if(run.duel||run.mg||run.exam||run.ep)return;if(run.ap>0&&!ui.endAsk){ui.endAsk=1;toast('행동이 남았다. 한 번 더 누르면 하루를 끝낸다.');setTimeout(()=>ui.endAsk=0,2500);return}ui.endAsk=0;ui.scr='day';endDay();return}
  if(a==='go'){ui.scr='day';enterPlace(v);return}
  if(a==='back'){run.place=null;ui.sub=null;save();render();return}
  if(a==='sub'){ui.sub=v||null;render();return}
@@ -5478,7 +5484,7 @@ try{AX.dom=typeof document!=='undefined'&&typeof document.createElement==='funct
 const AXA={},AXH=[];
 const XB=(x,t,sub,cls,dis,right)=>`<button class="btn ${cls||''}" data-x="${esc(x)}" ${dis?'disabled':''}><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${right?`<span class="r">${right}</span>`:''}</button>`;
 /* 두 번 눌러 확인: 처음 누르면 true(멈춤), 2.6초 안에 또 누르면 false(진행) */
-function axArm(k,msg){if(AX.arm[k]){AX.arm[k]=0;clearTimeout(AX.armT[k]);return false}AX.arm[k]=1;if(msg)toast(msg);clearTimeout(AX.armT[k]);AX.armT[k]=setTimeout(()=>{AX.arm[k]=0;try{render()}catch(_){}},2600);return true}
+function axArm(k,msg,ms){if(AX.arm[k]){AX.arm[k]=0;clearTimeout(AX.armT[k]);return false}AX.arm[k]=1;if(msg)toast(msg);clearTimeout(AX.armT[k]);AX.armT[k]=setTimeout(()=>{AX.arm[k]=0;try{render()}catch(_){}},ms||2600);return true}
 
 /* ── 선 아이콘 더하기 ── */
 Object.assign(IC,{
@@ -5572,7 +5578,7 @@ if(AX.dom)document.addEventListener('click',e=>{try{const t=e.target;if(!t||!t.c
 /* 처음 화면으로 갈 때 보던 곳을 기억 → 이어 하기에서 그대로 */
 AXA['@home']=()=>{if(run&&ui.scr!=='end')AX.last={scr:ui.scr,place:run.place,sub:ui.sub}};
 AXA['@cont']=()=>{if(!run)return;const L=AX.last;ui.ev=null;if(L){ui.scr=['note','spells','bonds','stat'].includes(L.scr)?L.scr:'day';run.place=L.place||null;ui.sub=L.sub||null}else ui.scr='day';render();return true};
-/* 하루 끝: 기력이 남았으면 한 번 더 묻기(원래 있음) — 말만 쉽게 */
+/* 하루 끝: 행동이 남았으면 한 번 더 묻기(원래 있음) — 말만 쉽게 */
 /* 강적 의뢰는 한 번 더 묻는다(#9 위험 미리 알림) */
 AXA['@job']=v=>{const j=run&&run.board&&run.board[+v];if(!j||j.done||j.i<2)return;if(axArm('job'+v,'강한 상대다. 지면 다쳐서 오늘은 쉬어야 한다. 한 번 더 누르면 싸운다.')){return true}};
 
@@ -5645,7 +5651,7 @@ vTitle=function(){const L=slotsGet().filter(s=>!s.over),live=!!run,ne=Object.key
  ${B('meta','',`기억 · 조각 ${meta.mem}`,'지난 생에서 가져온 것 · 엔딩 도감','',false,svg('spell'))}
  ${XB('pan:menu','설정',`글씨체 · 소리 · 용어 사전 · 업적`,'ghost',false,svg('menu'))}</div>
  <p class="axtfoot">지금까지 ${meta.runs}번 회귀했다 · 엔딩 ${ne}/${Object.keys(ENDS).length}</p></div>`};
-AXA['@new']=()=>{if(run&&ui.scr==='title'&&axArm('new','하던 판은 저장 칸에 보관된다. 한 번 더 누르면 새로 시작한다.')){render();return true}};
+AXA['@new']=()=>{if(run&&ui.scr==='title'&&axArm('new','하던 판은 저장 칸에 보관된다. 한 번 더 누르면 새로 시작한다.',4500)){render();return true}};
 
 /* 새 판을 시작할 때 하던 판을 보관하고, 새 판에도 칸을 준다 */
 startRun=(o=>function(){if(run&&AX.dom){if(!slotStash()){toast('저장 칸이 꽉 찼다. 칸을 하나 지운 뒤 다시 하자.');axOpen('slots');return}}
@@ -5660,7 +5666,7 @@ AXA['@home']=(o=>function(){const r=o.apply(this,arguments);slotSync();return r}
 achk=(o=>function(){const had=Object.assign({},meta.ach||{});const x=o.apply(this,arguments);if(run){Object.keys(meta.ach||{}).forEach(k=>{if(!had[k])(run.achGot=run.achGot||[]).push(k)})}return x})(achk);
 finish=(o=>function(){const r=run;let card=null;
  try{if(r){const W=WHOX[r.who]||{};card={who:r.who,wn:W.n,wc:W.c,g:r.g,path:r.path?PATHS[r.path].n:'',pc:r.path?PATHS[r.path].c:'',day:r.day,circle:r.circle,wins:r.wins,sp:Object.keys(r.spells).length,
-  lovers:(r.lovers||[]).map(k=>LOVERS[k]&&LOVERS[k].n).filter(Boolean),ach:(r.achGot||[]).map(k=>ACH[k]&&ACH[k].n).filter(Boolean),keys:r.keys.length,jobs:r.jobs,gold:r.gold,runNo:r.runNo,awake:!!r.awake,slotId:r.slotId}}}catch(_){}
+  lovers:(r.lovers||[]).map(k=>LOVERS[k]&&LOVERS[k].n).filter(Boolean),ach:(r.achGot||[]).map(k=>ACH[k]&&ACH[k].n).filter(Boolean),pk:r.path||'',keys:r.keys.length,jobs:r.jobs,gold:r.gold,runNo:r.runNo,awake:!!r.awake,slotId:r.slotId}}}catch(_){}
  const x=o.apply(this,arguments);
  try{if(card&&ui.end){ui.end.card=card;meta.hist=(meta.hist||[]);meta.hist.unshift({at:sNow(),who:card.who,g:card.g,path:card.path,end:ui.end.id,n:ui.end.n,win:ui.end.win,day:card.day,circle:card.circle,wins:card.wins});meta.hist=meta.hist.slice(0,30);
   if(card.slotId&&AX.dom){const L=slotsGet(),i=L.findIndex(s=>s.id===card.slotId);if(i>=0){L[i]=Object.assign({},L[i],{over:1,endN:ui.end.n,at:sNow(),ts:Date.now(),day:card.day,circle:card.circle,run:null});slotsPut(L)}}
@@ -5668,7 +5674,7 @@ finish=(o=>function(){const r=run;let card=null;
 vEnd=(o=>function(){let h=o.apply(this,arguments);const c=ui.end&&ui.end.card;if(!c)return h;
  const row=(k,v)=>`<div class="axcr"><span>${k}</span><b>${v}</b></div>`;
  const card=`<div class="axcard" style="--wc:${c.wc||'#e8c46a'}"><div class="axcard-h"><small>${c.runNo||''}번째 생 · ${c.g==='f'?'여학생':'남학생'}</small><b>${c.wn}</b><span style="color:${c.pc}">${c.path}</span></div>
-  <div class="axcard-g">${row('버틴 날',`${c.day}일`)}${row('서클',CIRCLE[c.circle])}${row('이긴 싸움',`${c.wins}번`)}${row('익힌 주문',`${c.sp}개`)}${row('끝낸 의뢰',`${c.jobs}건`)}${row('진실의 조각',`${c.keys}/5`)}</div>
+  <div class="axcard-g">${row('버틴 날',`${c.day}일`)}${row('서클',CIRCLE[c.circle])}${row('이긴 싸움',`${c.wins}번`)}${row('익힌 주문',`${c.sp}개`)}${row('끝낸 의뢰',`${c.jobs}건`)}${c.pk==='seal'?row('진실의 조각',`${c.keys}/5`):row('남은 금화',`${c.gold||0}`)}</div>
   ${c.lovers.length?`<p class="axcard-l">${svg('heartf')} 연인 · ${c.lovers.join(', ')}</p>`:''}${c.ach.length?`<p class="axcard-l">${svg('trophy')} 이번 생에 얻은 업적 · ${c.ach.join(', ')}</p>`:''}<p class="axcard-l faint">숨은 힘 · ${c.awake?'깨어났다':'끝내 잠들어 있었다'}</p></div>`;
  const k='<div class="lbl">이번 생의 기록</div>';return h.indexOf(k)>=0?h.replace(k,card+'<div class="stack" style="margin:10px 0 0">'+XB('pan:ach','업적 · 지난 생 기록 보기','','ghost',false,svg('trophy'))+'</div>'+k):h})(vEnd);
 
@@ -5781,7 +5787,7 @@ AXA.totitle=()=>{AXA['@home']();ui.scr='title';ui.ev=null;if(run)run.place=null;
 /* ═════ 용어 사전 ═════ */
 const AXGLOSS=[
  ['회귀','죽기 전의 과거로 돌아가 다시 사는 것. 이 게임에서는 입학식 아침으로 돌아간다. 한 생이 끝나면 또 회귀한다.'],
- ['균열','졸업 축제의 밤(120일째)에 하늘이 찢어지는 일. 이 날을 이겨 내는 것이 마지막 목표다.'],
+ ['균열','학원 축제의 밤(120일째)에 하늘이 찢어지는 일. 이 날을 이겨 내는 것이 마지막 목표다.'],
  ['이번 생의 뜻','이번 판의 목표. 길마다 이야기가 3장 있다. 수첩 맨 위에 다음 할 일이 나온다.'],
  ['회귀자','지난 생의 나. 누구를 고르냐에 따라 숨은 힘, 특기, 원수가 다르다. 숨은 힘은 조건을 채우면 깨어난다.'],
  ['행동','하루에 할 수 있는 일의 수. 위쪽 동그라미로 보인다. 다 쓰면 하루 끝을 누른다.'],
@@ -5860,7 +5866,7 @@ AXA.tutre=()=>{meta.tut=0;meta.tutDuel=0;tutS=null;save();axClose();render();toa
    위 띠: 메뉴 단추 · 낱말 누르면 뜻 · 회귀자 숨은 힘 한 줄 · 다음 할 일 띠
    긴 글은 두 줄씩(계속 · 끝까지), 대답은 글을 다 본 뒤에 · 위험한 상대 미리 알림 */
 function axGoalTxt(){try{const r=run,P=pathOf(),ch=P&&P.chs[r.pch];if(r.goalDone)return '뜻을 이뤘다. 균열의 날을 준비하자.';if(!ch)return '';
- if(r.day<ch.open)return `${ch.open}일에 ${r.pch+1}장 「${ch.n}」이 열린다`;if(r.pst<ch.steps.length){const s=ch.steps[r.pst];return `${PL[pk(s.p)].n} · ${s.a}`}return `조건 · ${chapterNeed()}`}catch(_){return ''}}
+ if(r.day<ch.open)return `${ch.open}일에 ${r.pch+1}장 ${jo('「'+ch.n+'」','이','가')} 열린다`;if(r.pst<ch.steps.length){const s=ch.steps[r.pst];return `${PL[pk(s.p)].n} · ${s.a}`}return `조건 · ${chapterNeed()}`}catch(_){return ''}}
 hud=(o=>function(){let h=o.apply(this,arguments);if(!AX.dom)return h;try{const r=run,v=axView(),W=WHOX[r.who];
  h=h.replace('</span></div>',`</span><button class="axmenu" data-x="menu" aria-label="메뉴 열기">${svg('menu')}</button></div>`);
  h=h.replace(/<span class="left">([^<·]+?) · /,(m,c)=>`<span class="left"><button class="axterm" data-x="term:서클">${c}</button> · `);
@@ -5907,6 +5913,19 @@ AXH.push(v=>{
  const wc=app.querySelector('.who-card');if(wc&&!wc.querySelector('.whoface')){const d=ui.draft||{};const k=d.who||(typeof run!=='undefined'&&run&&run.who);const g=d.g||(run&&run.g)||'m';
   const u=k?(imgU('who_'+k+'_'+g)||(k==='saint'?imgU('who_saint_f'):'')):'';if(u)wc.insertAdjacentHTML('afterbegin',`<img class="face whoface" src="${u}" alt="">`)}
 });
+/* 12/15 2차 점검: 행동을 다 쓴 날, 장소·사람 화면에서 단추가 왜 잠겼는지 한 줄로 알려 준다 */
+vPlace=(o=>function(){let h=o.apply(this,arguments);try{if(run&&run.ap<=0&&!['shop','learn'].includes(ui.sub)){const hd=hud(),j=h.indexOf('<div class="stack"',h.startsWith(hd)?hd.length:0);if(j>=0)h=h.slice(0,j)+'<p class="sub axnoap" style="margin:0 0 8px">오늘 행동을 다 썼다. 아래 「하루 끝」을 눌러 내일로 넘어가자.</p>'+h.slice(j)}}catch(_){}return h})(vPlace);
+/* 12/15 2차 점검: 뜻은 바꿀 수 없으니 한 번 더 묻는다 */
+AXA['@path']=v=>{const P=PATHS[v];if(!run||run.path||!P)return;if(axArm('path'+v,`${jo('「'+P.n+'」','으로','로')} 정할까? 한 번 고르면 바꿀 수 없다. 한 번 더 누르면 정한다.`,4500)){Object.keys(AX.arm).forEach(k=>{if(/^path/.test(k)&&k!=='path'+v)AX.arm[k]=0});render();return true}};
+AXH.push&&AXH.push(()=>{if(!run||ui.scr!=='path')return;document.querySelectorAll('#app [data-a=path]').forEach(b=>{if(AX.arm['path'+b.dataset.v])b.classList.add('sel')})});
+/* 12/15 2차 점검: 균열의 날 고르기 창이 떠 있을 때 창을 닫거나 새로 고치면 창이 사라져 121일, 122일…로 넘어가던 막힘.
+   120일 이후 하루 끝을 누르면 균열의 날을 다시 연다 */
+endDay=(o=>function(){if(run&&run.tourPend&&!run.duel){ui.ev=null;return tourNext()}if(run&&run.day>=120&&!run.duel&&!run.exam&&!run.mg){ui.ev=null;return riftStart()}return o.apply(this,arguments)})(endDay);
+/* 12/15 2차 점검: 판이 통째로 끝나는 고르기(균열의 날에 떠나기 등)는 한 번 더 묻는다 */
+AXA['@evc']=(o=>v=>{if(o&&o(v)===true)return true;const c=ui.ev&&ui.ev.choices&&ui.ev.choices[+v];if(c&&/판은 여기서 끝난다/.test(c.sub||'')&&axArm('evend'+v,'이 판이 여기서 끝난다. 한 번 더 누르면 정말 떠난다.',4500)){render();return true}})(AXA['@evc']);
+/* 12/15 2차 점검: 기억 강화는 조각을 쓰고 되돌릴 수 없으니 한 번 더 묻는다 */
+AXA['@perk']=v=>{const p=PERK[v];if(!p||meta.perks[v]||meta.mem<p.c)return;if(axArm('perk'+v,`${p.n} · ${p.c}조각을 쓴다. 되돌릴 수 없다. 한 번 더 누르면 산다.`,4500)){Object.keys(AX.arm).forEach(k=>{if(/^perk/.test(k)&&k!=='perk'+v)AX.arm[k]=0});render();return true}};
+AXH.push(()=>{if(ui.scr!=='meta')return;document.querySelectorAll('#app [data-a=perk]').forEach(b=>{if(AX.arm['perk'+b.dataset.v])b.classList.add('sel')})});
 
 /* ───────── 소리 1 (12/14): 바탕 · 진짜 녹음 효과음 · 화면 소리 ─────────
    - 첫 터치 때 소리 장치를 만든다(브라우저 규칙). 켬/끔은 meta.snd · meta.bgm (값이 없으면 켬).
