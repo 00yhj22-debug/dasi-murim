@@ -768,6 +768,46 @@ html.axrm .tabs button.on svg{transform:none}
 @media (max-width:360px){.dfoe .n{font-size:22px}.btn.dsp{padding-left:11px}.btn.dsp .dmp{min-width:32px}.dbars{gap:10px}.btn.dba b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.res.dres{animation:none}}
 /* ═══════════ 싸움 화면 다듬기 끝 ═══════════ */
+
+/* 12/16 징조 줄 읽기 쉽게 */
+.omen li:has(.om){padding:7px 0;border-bottom:1px solid rgba(157,130,255,.13)}.omen li:has(.om):last-child{border-bottom:0}.omen li:has(.om):before{display:none}
+.om{display:grid;grid-template-columns:50px 1fr;gap:5px 10px;align-items:center;text-align:left}
+.omw{grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;padding:5px 0;font-family:system-ui,sans-serif;font-size:11px;line-height:1.2;color:#aeb3d8;border:1px solid rgba(174,179,216,.35);background:rgba(255,255,255,.04)}
+.omw b{font-size:16px;color:#fff}
+.om2 .omw{border-color:#e8c46a;color:#e8c46a;background:rgba(232,196,106,.12)}.om2 .omw b{color:#ffe08a}
+.omt{font-size:15.5px;line-height:1.4;word-break:keep-all}
+.ome{display:flex;flex-wrap:wrap;gap:5px}
+.ome i{font-style:normal;font-family:system-ui,sans-serif;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:99px;color:#10121e;background:var(--c)}
+.om0{opacity:.42}.om0 .omt{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.5)}
+
+/* 12/16 점수판·처음 설명 */
+.omw{font-size:11.5px}.om0 .omw{color:#ff9aa8;border-color:rgba(255,120,140,.4)}
+.omhelp .om{cursor:pointer;position:relative;padding-right:30px;-webkit-tap-highlight-color:transparent}
+.omhelp .om:after{content:'';position:absolute;right:2px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid rgba(174,179,216,.5)}
+.omhelp .om.ck:after{background:#e8c46a;border-color:#e8c46a;box-shadow:inset 0 0 0 4px #1a1530}
+.omhelp li:has(.om.ck){background:rgba(232,196,106,.07);border-radius:10px}
+.omtool{margin:4px 0 10px}
+.omtg{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#cfd3ff;font:600 13.5px system-ui,sans-serif;padding:6px 2px;cursor:pointer}
+.omsw{width:34px;height:20px;border-radius:99px;background:rgba(174,179,216,.3);position:relative;transition:background .2s}
+.omsw:after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.omtg.on .omsw{background:#9d82ff}.omtg.on .omsw:after{transform:translateX(14px)}
+.omsc{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px;margin-top:4px}
+.omc{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:10px;background:rgba(8,8,24,.55);border:1px solid rgba(255,255,255,.1)}
+.omc i{font-style:normal;font:700 12px system-ui,sans-serif;color:var(--c)}.omc b{font-size:20px;color:#fff;line-height:1.2}
+.omc.top{border-color:var(--c);box-shadow:0 0 12px -2px var(--c);background:rgba(255,255,255,.06)}
+.omtip{margin:6px 0 0;font-size:12.5px;color:#aeb3d8}
+.omtut{margin:10px 0;padding:12px 14px;border-radius:12px;background:rgba(232,196,106,.09);border:1px solid rgba(232,196,106,.45);text-align:left;font-size:14px;line-height:1.6}
+.omtut>b{color:#ffe08a;font-size:15px}.omtut ol{margin:6px 0 6px;padding-left:20px}.omtut li{margin:3px 0}.omtut small{color:#c9c6e0}.omtut p{margin:4px 0 8px;color:#cfd3ff}
+.omok{width:100%;padding:10px;border-radius:10px;border:1px solid #e8c46a;background:rgba(232,196,106,.16);color:#ffe08a;font:700 14.5px system-ui,sans-serif;cursor:pointer}
+.omlv{margin-left:auto;font:700 12px system-ui,sans-serif;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.om.omn{grid-template-columns:1fr}
+/* 12/16 징조마다 속성 토글 */
+.om.omq{display:block}.omq .omt{display:block;margin-bottom:6px}
+.omk{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.omk button{padding:6px 0;border-radius:9px;border:1px solid rgba(174,179,216,.28);background:rgba(255,255,255,.03);color:#9aa0c8;font:700 12.5px system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.omk button.on{background:var(--c);border-color:var(--c);color:#10121e;box-shadow:0 0 10px -3px var(--c)}
+.omsc{grid-template-columns:repeat(6,1fr)}.omc b{font-size:18px}
+.omtw{margin:6px 0 0;font-size:13px;color:#ffc58a}
 </style>
 </head>
 <body>
@@ -824,7 +864,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_abyss", "sp_blade", "sp_blast_f", "sp_blast_m", "sp_crystal", "sp_curse", "sp_dark_bind", "sp_dawn1", "sp_dawn2", "sp_dawn3", "sp_dawn4", "sp_dawn5", "sp_earth_dive", "sp_earth_fort", "sp_earth_last", "sp_earth_mind", "sp_earth_wall", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_bird5", "sp_fire_bird6", "sp_fire_bird7", "sp_fire_dash", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_flash_burst", "sp_flash_step", "sp_frost1", "sp_frost2", "sp_frost3", "sp_frost4", "sp_frost5", "sp_frost6", "sp_frost_touch", "sp_gale", "sp_giant1", "sp_giant2", "sp_giant3", "sp_giant4", "sp_giant5", "sp_heal", "sp_ice_mirror", "sp_icelance", "sp_inferno_f", "sp_inferno_m", "sp_iron_rain", "sp_light_arrow", "sp_light_bless", "sp_light_last", "sp_light_mind", "sp_light_shield", "sp_mud", "sp_pebble", "sp_quake", "sp_sanct", "sp_sand", "sp_shadow", "sp_spark", "sp_spear", "sp_stone", "sp_storm", "sp_thunder", "sp_thunder_big", "sp_tide", "sp_titan", "sp_veil", "sp_water_bolt", "sp_water_chain", "sp_water_deep", "sp_water_flow", "sp_water_mind", "sp_water_spring", "sp_water_whirl", "sp_wind_dance1", "sp_wind_dance2", "sp_wind_dance3", "sp_wind_dance4", "sp_wind_dance5", "sp_wind_feather", "sp_wind_last", "sp_wind_mind", "sp_wind_push", "sp_wind_step", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_abyss", "sp_blade", "sp_blast_f", "sp_blast_m", "sp_crystal", "sp_curse", "sp_dark_bind", "sp_dark_eat", "sp_dawn1", "sp_dawn2", "sp_dawn3", "sp_dawn4", "sp_dawn5", "sp_earth_dive", "sp_earth_fort", "sp_earth_last", "sp_earth_mind", "sp_earth_wall", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_bird5", "sp_fire_bird6", "sp_fire_bird7", "sp_fire_dash", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_flash_burst", "sp_flash_step", "sp_frost1", "sp_frost2", "sp_frost3", "sp_frost4", "sp_frost5", "sp_frost6", "sp_frost_touch", "sp_gale", "sp_giant1", "sp_giant2", "sp_giant3", "sp_giant4", "sp_giant5", "sp_heal", "sp_ice_mirror", "sp_icelance", "sp_inferno_f", "sp_inferno_m", "sp_iron_rain", "sp_light_arrow", "sp_light_bless", "sp_light_last", "sp_light_mind", "sp_light_shield", "sp_moonless1", "sp_moonless2", "sp_moonless3", "sp_moonless4", "sp_moonless5", "sp_mud", "sp_pebble", "sp_quake", "sp_sanct", "sp_sand", "sp_shadow", "sp_spark", "sp_spear", "sp_stone", "sp_storm", "sp_thunder", "sp_thunder_big", "sp_tide", "sp_titan", "sp_veil", "sp_water_bolt", "sp_water_chain", "sp_water_deep", "sp_water_flow", "sp_water_mind", "sp_water_spring", "sp_water_whirl", "sp_wind_dance1", "sp_wind_dance2", "sp_wind_dance3", "sp_wind_dance4", "sp_wind_dance5", "sp_wind_feather", "sp_wind_last", "sp_wind_mind", "sp_wind_push", "sp_wind_step", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -5292,20 +5332,20 @@ function vExam(){const r=run,e=r.exam,q=e.qs[e.i];return hud()+`<div class="box"
 /* ───────── 대련: 영창 간파 (12/13 v2) ─────────
    상대가 큰 마법을 모으면 '징조'가 보인다. 속성 이름은 절대 안 나온다 — 징조를 읽어 속성을 알아내고, 그걸 이기는 속성으로 맞받는다.
    시간 제한 없음(무림 #250 교훈). 보기 넷(진짜 속성 · 진짜를 이기는 것 · 가짜 징조 속성 · 가짜를 이기는 것). 강한 상대는 가짜 징조를 섞는다 → "둘이 가리키는 쪽이 진짜". */
-const OMEN={
- fire:['손끝에서 아지랑이가 피어오른다','주변 공기가 바싹 마른다','옷자락 끝이 그을린다','매캐한 냄새가 코를 찌른다','바닥 이끼가 누렇게 시든다','눈동자에 붉은빛이 어린다','이마에 땀이 맺힐 만큼 후끈하다','책장 모서리가 말려 오른다'],
- water:['발밑에 물기가 번진다','입김이 하얗게 나온다','바닥에 서리가 낀다','멀리서 파도 소리가 들린다','머리카락 끝에서 물방울이 떨어진다','유리창에 김이 서린다','손등에 차가운 이슬이 맺힌다','잉크병이 얼어 금이 간다'],
- wind:['옷자락이 바람도 없이 펄럭인다','먼지가 회오리치며 떠오른다','귀가 먹먹해진다','종잇장이 한꺼번에 날아오른다','휘파람 같은 소리가 난다','머리카락이 위로 솟는다','촛불이 한쪽으로 눕는다','창문이 덜컹거린다'],
- earth:['바닥이 낮게 울린다','천장에서 돌가루가 떨어진다','발목까지 흙이 차오른다','다리가 땅에 붙은 듯 무겁다','벽에 금이 간다','흙냄새가 짙어진다','책상 다리가 바닥에 파묻힌다','자갈이 저절로 굴러 모인다'],
- light:['눈이 부셔 실눈을 뜨게 된다','그림자가 옅어진다','종소리 같은 맑은 울림이 난다','먼지가 금빛으로 반짝인다','오래된 상처가 간질거린다','하얀 빛무리가 머리 위에 맺힌다','창밖이 대낮처럼 환해진다','마음이 이상하게 편안해진다'],
- dark:['촛불이 하나씩 꺼진다','그림자가 거꾸로 움직인다','귓가에 속삭임이 들린다','주변 색이 바랜다','검은 실 같은 것이 손목에 감긴다','거울에 내 모습이 비치지 않는다','달빛이 뚝 끊긴다','방금 한 생각이 기억나지 않는다']};
-const OMEN_HOW='<b>진짜 징조 구분법</b>: 징조 옆에 적힌 속성에 점수를 준다. 보통 징조는 1점, <b>또렷</b> 징조는 2점, <b>희미</b> 징조는 상대가 일부러 흘린 가짜라 0점. 점수를 모두 더해 가장 높은 속성이 진짜다. 그 속성을 <b>이기는</b> 속성으로 맞받는다.';
+const OMEN={   /* 12/16 내가 속성을 고르는 방식이 되어, 한 속성만 또렷이 떠오르게 고침 */
+ fire:['손끝에서 아지랑이가 피어오른다','공기가 불가마처럼 달아오른다','옷자락 끝이 그을린다','타는 냄새가 코를 찌른다','바닥 이끼가 불에 그을려 시든다','눈동자에 불꽃이 어린다','이마에 땀이 맺힐 만큼 후끈하다','책장 모서리에 불씨가 붙는다'],
+ water:['발밑에 물기가 번진다','공기가 축축하게 젖는다','바닥에 물웅덩이가 생긴다','멀리서 파도 소리가 들린다','머리카락 끝에서 물방울이 떨어진다','유리창에 물방울이 맺힌다','손등에 차가운 이슬이 맺힌다','잉크병에서 물이 넘쳐흐른다'],
+ wind:['옷자락이 세차게 펄럭인다','먼지가 회오리치며 떠오른다','귓가에 바람 소리가 윙윙거린다','종잇장이 한꺼번에 날아오른다','휘파람 같은 바람 소리가 난다','거센 바람에 머리카락이 날린다','촛불이 바람에 한쪽으로 눕는다','바람에 창문이 덜컹거린다'],
+ earth:['땅이 낮게 울린다','천장에서 돌가루가 떨어진다','발목까지 흙이 차오른다','다리가 땅에 붙은 듯 무겁다','벽에 금이 가며 돌이 갈라진다','흙냄새가 짙어진다','책상 다리가 흙에 파묻힌다','자갈이 저절로 굴러 모인다'],
+ light:['눈이 부셔 실눈을 뜨게 된다','환한 빛에 그림자가 옅어진다','맑은 빛이 종소리처럼 퍼진다','먼지가 금빛으로 반짝인다','오래된 상처가 빛을 받아 아문다','하얀 빛무리가 머리 위에 맺힌다','창밖이 대낮처럼 환해진다','따뜻한 햇살이 내려앉는다'],
+ dark:['어둠이 촛불을 하나씩 삼킨다','그림자가 거꾸로 움직인다','어둠 속에서 속삭임이 들린다','주변이 잿빛 어둠에 잠긴다','검은 실 같은 것이 손목에 감긴다','거울에 내 모습이 비치지 않는다','달빛이 뚝 끊기고 캄캄해진다','눈앞이 먹물처럼 캄캄해진다']};
+const OMEN_HOW='<b>푸는 법</b> ① 징조마다 떠오르는 속성을 눌러 체크한다 (둘일 때도 있다) ② 가장 많이 체크된 속성이 상대 마법이다 ③ 그 속성을 <b>이기는</b> 속성을 고른다.';
 /* 12/14 어렵게: 두 속성을 함께 가리키는 징조. 하나만 봐서는 모르고, 둘 이상을 겹쳐 봐야 진짜가 보인다 */
 const OMEN2={'fire+water':['하얀 김이 확 솟아오른다','뜨거운 물방울이 튄다'],'fire+wind':['불티가 바람에 날린다','뜨거운 바람이 훅 불어온다'],'fire+earth':['바닥 돌이 벌겋게 달아오른다','발밑 흙이 뜨겁게 갈라진다'],
  'fire+light':['눈부신 열기가 번진다','빛이 붉게 일렁인다'],'fire+dark':['검은 연기가 피어오른다','그을음이 바닥에 깔린다'],'water+wind':['차가운 비바람이 들이친다','물보라가 흩날린다'],
  'water+earth':['바닥이 질척한 진흙이 된다','축축한 흙냄새가 올라온다'],'water+light':['물방울마다 작은 무지개가 걸린다','바닥에 빛이 물결처럼 일렁인다'],'water+dark':['검은 물이 발밑에 고인다','차갑고 어두운 안개가 깔린다'],
- 'wind+earth':['모래바람이 일어난다','흙먼지가 소용돌이친다'],'wind+light':['반짝이는 가루가 바람에 날린다','빛줄기가 회오리처럼 돈다'],'wind+dark':['검은 회오리가 일어난다','찬 바람에 등불이 꺼진다'],
- 'earth+light':['돌바닥이 은은하게 빛난다','수정 조각이 솟아 반짝인다'],'earth+dark':['바닥에 검은 금이 번진다','무덤 같은 흙냄새가 난다'],'light+dark':['빛과 그림자가 번갈아 깜빡인다','그림자가 칼처럼 또렷해진다']};
+ 'wind+earth':['모래바람이 일어난다','흙먼지가 소용돌이친다'],'wind+light':['반짝이는 가루가 바람에 날린다','빛줄기가 회오리처럼 돈다'],'wind+dark':['검은 회오리가 일어난다','검은 바람이 휘몰아친다'],
+ 'earth+light':['돌바닥이 은은하게 빛난다','수정 조각이 솟아 반짝인다'],'earth+dark':['바닥에 검은 금이 번진다','무덤 같은 흙냄새가 난다'],'light+dark':['빛과 그림자가 번갈아 깜빡인다','눈부신 빛 속에 검은 그림자가 선다']};
 const omen2=(a,b)=>{const ks=Object.keys(ELEM);const [x,y]=[a,b].sort((p,q)=>ks.indexOf(p)-ks.indexOf(q));return pick(OMEN2[x+'+'+y])};
 /* omenBuild(징조 점수 판) 는 ac_hard.js (12/15 어렵게) */
 function omenSet(real,n,feint){let L=shuffle(OMEN[real]).slice(0,n).map(t=>({e:real,t}));if(feint)L.push({e:feint,t:pick(OMEN[feint])});return shuffle(L)}
@@ -5329,7 +5369,7 @@ function mkChainQ(){const B4=['fire','wind','earth','water'],nm=x=>ELEM[x].n;con
  let cur=X;const path=[X];st.forEach(s=>{cur=s==='w'?ctrOf(cur):BEATS[cur];path.push(cur)});const num=['①','②','③','④'];const sj=i=>i?'방금 찾은 속성':nm(X);
  const o=shuffle(B4.slice());return {t:`<b>${nm(X)}</b>에서 출발해 차례로 따라간다. 마지막에 닿는 속성은?`,vis:`<ul class="omen">${st.map((s,i)=>`<li>${num[i]} ${s==='w'?`${jo(sj(i),'을','를')} 이기는`:`${sj(i)}에게 지는`} 속성을 찾는다</li>`).join('')}</ul><p class="sub" style="margin:6px 0 0">${ELEM_RULE}</p>`,
   opts:o.map(ebd),a:o.indexOf(cur),why:st.map((s,i)=>s==='w'?`${jo(nm(path[i]),'을','를')} 이기는 건 ${nm(path[i+1])}`:`${nm(path[i])}에게 지는 건 ${nm(path[i+1])}`).join(' · ')+`. 답은 <b>${nm(cur)}</b>.`}}
-function mkOmenQ(hard){const real=pick(Object.keys(ELEM));const lv=(hard?3:1)+(meta.runs>=3?1:0)+(meta.runs>=6?1:0);const Q=omenBuild(real,lv);const el=k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`;const vis=`<ul class="omen">${Q.lines.map(t=>`<li>${t}</li>`).join('')}</ul><p class="sub" style="margin:6px 0 0">보통 징조 1점 · <b>또렷</b> 2점 · <b>희미</b>(가짜) 0점. 속성마다 점수를 더해 가장 높은 것이 진짜다.</p>`;
+function mkOmenQ(hard){const real=pick(Object.keys(ELEM));const lv=(hard?3:1)+(meta.runs>=3?1:0)+(meta.runs>=6?1:0);const Q=omenBuild(real,lv,null,clamp(Math.floor(lv/2),0,3));const el=k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`;const vis=`<ul class="omen">${Q.lines.map(t=>`<li>${t}</li>`).join('')}</ul><p class="sub" style="margin:6px 0 0">징조마다 속성을 눌러 체크하고, 가장 많이 나온 속성이 진짜다.</p>`;
  if(hard||chance(.5))return {t:`상대가 큰 마법을 모은다. 다음 징조를 보고 <b>무슨 속성으로 맞받아야</b> 할까?`,vis:vis+`<p class="sub" style="margin:4px 0 0">${ELEM_RULE}</p>`,opts:Q.opts.map(el),a:Q.opts.indexOf(ctrOf(real)),why:Q.why};
  const oo=shuffle([real,...Q.dec].slice(0,4));
  return {t:`다음 징조가 보이면 상대는 <b>무슨 속성</b>의 마법을 모으는 걸까?`,vis,opts:oo.map(el),a:oo.indexOf(real),why:Q.why.replace(/, [^,]*이기는 건 <b>[^<]*<\/b>\.$/,'.')}}
@@ -6165,7 +6205,7 @@ const AXGLOSS=[
  ['기혈','몸의 기운. 0이 되면 싸움에서 진다. 쉬거나 물약을 마시면 다시 찬다.'],
  ['의심','교단과 교수들이 나를 수상하게 보는 정도. 금지 마법이나 금서를 쓰면 오른다. 100이 되면 퇴학이다.'],
  ['학습점','새 주문을 익힐 때 쓰는 점수. 도서관에서 쓴다. 지성이 높으면 잘 쌓인다.'],
- ['특성점','다섯 특성을 올리는 점수. 여섯 번 이길 때마다 1점 생긴다. 「나」 탭에서 쓴다.'],
+ ['특성점','다섯 특성을 올리는 점수. 열 번 이길 때마다 1점 생긴다. 「나」 탭에서 쓴다.'],
  ['특성','마력, 지성, 체력, 감응, 의지 다섯 가지. 마력은 마나, 지성은 주문 세기, 체력은 기혈, 감응은 징조와 호감, 의지는 버티는 힘이다.'],
  ['숙련','주문에 얼마나 익숙한지. 입문, 소성, 대성, 화후, 극의 5단계가 있다. 연습하거나 싸우면 오른다.'],
  ['극의','숙련의 맨 끝. 닿으면 두 가지 새 힘 가운데 하나를 고른다. 한 번 고르면 바꿀 수 없다.'],
@@ -6244,36 +6284,46 @@ const OMW={0:'희미',2:'또렷'};
 const omenTag=w=>w===1?'':`<span style="display:inline-block;font-size:11.5px;line-height:1.45;padding:0 6px;margin-right:6px;border-radius:7px;border:1px solid ${w===2?'#e8c46a':'#7d82aa'};color:${w===2?'#e8c46a':'#9aa0c8'};vertical-align:1px">${OMW[w]}</span>`;
 /* 징조 옆에 그 징조가 가리키는 속성을 늘 적는다(12/15 사용자: "가짜인지 진짜인지 구분은 어떻게?" → 규칙은 다 보여 주고, 생각해야 풀리게) */
 const omenEl=es=>` <small style="white-space:nowrap;color:#aeb3d8">→ ${es.map(k=>`<span class="ebadge" style="background:${ELEM[k].c}"></span>${ELEM[k].n}`).join(' · ')}</small>`;
-const omenLine=x=>omenTag(x.w)+x.t+omenEl(x.e);
+/* 12/16 사용자 "보기 힘든데" → 한 줄 = [점수칸] 징조 글 / 아래에 속성 칩. 희미(0점)는 흐리게 */
+const omenLine=x=>`<span class="om om${x.w}" data-w="${x.w}" data-e="${x.e.join(',')}"><span class="omw"><b>${x.w}점</b>${x.w===0?'가짜':''}</span><span class="omt">${x.t}</span><span class="ome">${x.e.map(k=>`<i style="--c:${ELEM[k].c}">${ELEM[k].n}</i>`).join('')}</span></span>`;
+/* 점수 없는 줄: [속성 칩] 만 */
+/* 12/16 사용자: 속성은 안 보여 주고, 징조마다 내가 속성을 눌러 체크 → 가장 많이 체크한 걸 고른다. 어려운 상대는 한 문장에 속성 둘 */
+const omenLineN=x=>`<span class="om omq"><span class="omt">${x.t}</span></span>`;
 function omenScore(L){const W={},C={};L.forEach(x=>x.e.forEach(e=>{W[e]=(W[e]||0)+x.w;C[e]=(C[e]||0)+1}));return {W,C}}
 /* lv: 상대 위험도(+회차). 0~1 → 1단계(징조 5 · 희미 2) · 2~3 → 2단계(징조 6 · 희미 2 · 또렷 2) · 4~ → 3단계(징조 7 · 희미 2 · 또렷 2). 서클이 오르면 반 단계씩 더 어렵게 */
-function omenBuild(real,lv,pref){const ks=Object.keys(ELEM),N=k=>ELEM[k].n;const cir=(typeof run!=='undefined'&&run&&run.circle)||0;
- const T=clamp(Math.floor(((lv||0)+cir*.5)/2),0,2);const trap=chance(.7),trap2=T>=1&&chance(.7);
+/* 12/16 사용자 "전투 퀴즈 점수는 없애 너무 헷갈린다" → tier 를 주면 점수(0·1·2점) 없이 '많이 나온 속성 세기'만. 어려움은 징조 수·두 속성 징조·아슬아슬한 차이로 */
+/* 12/16 사용자 "상대 난이도에 맞춰 퀴즈도 어려워지고 쉬워지게" → tier(0 쉬움 · 1 보통 · 2 어려움 · 3 매우 어려움)를 주면 그걸 쓴다. 상대가 나보다 약하면 쉬움 */
+function omenBuild(real,lv,pref,tier){const ks=Object.keys(ELEM),N=k=>ELEM[k].n;const cir=(typeof run!=='undefined'&&run&&run.circle)||0;
+ const E=tier===0,NW=tier!=null;const T=tier!=null?clamp(tier-1,0,2):clamp(Math.floor(((lv||0)+cir*.5)/2),0,2);const trap=!E&&chance(.7),trap2=T>=1&&chance(.7);
  for(let t=0;t<2500;t++){const loose=t>2200;
-  const ws=T===0?[0,0,1,1,1]:T===1?[0,0,2,2,1,1]:[0,0,2,2,1,1,1];
+  const ws=NW?Array([5,5,6,7][tier]).fill(1):T===0?[0,0,1,1,1]:T===1?[0,0,2,2,1,1]:[0,0,2,2,1,1,1];
   const pool=[real];if(pref&&pref!==real)pool.push(pref);shuffle(ks).forEach(k=>{if(pool.length<4&&!pool.includes(k))pool.push(k)});
-  const L=shuffle(ws).map(w=>{if(chance(T===0?.5:.65)){const [a,b]=shuffle(pool).slice(0,2);return {e:[a,b],w,t:omen2(a,b)}}const a=pick(pool);return {e:[a],w,t:pick(OMEN[a])}});
+  const L=shuffle(ws).map(w=>{if(chance(NW?[0,.3,.65,.9][tier]:T===0?.5:.65)){const [a,b]=shuffle(pool).slice(0,2);return {e:[a,b],w,t:omen2(a,b)}}const a=pick(pool);return {e:[a],w,t:pick(OMEN[a])}});
   if(new Set(L.map(x=>x.t)).size<L.length)continue;
   const {W,C}=omenScore(L);if(pool.some(k=>!C[k]))continue;           /* 보기 속성은 모두 징조에 한 번은 나온다 → '안 나온 걸 지우기' 눈치 막기 */
   const wr=W[real]||0;if(wr<2||pool.some(k=>k!==real&&(W[k]||0)>=wr))continue;
-  const w2=Math.max(...pool.filter(k=>k!==real).map(k=>W[k]||0));if(!loose&&w2<wr-1)continue;  /* 2등과 1점 차이로 아슬아슬하게 */
+  const w2=Math.max(...pool.filter(k=>k!==real).map(k=>W[k]||0));if(!loose&&!E&&w2<wr-1)continue;  /* 2등과 1점 차이로 아슬아슬하게 */
   const naiveTop=pool.filter(k=>k!==real&&C[k]>=C[real]),naiveOver=pool.some(k=>k!==real&&C[k]>C[real]);
-  if(trap&&!loose&&!(T===0?naiveOver:naiveOver||naiveTop.length&&chance(.5)))continue;   /* 희미한 것까지 다 세면 다른 속성이 더 많아 보인다 */
-  if(!trap&&!loose&&naiveTop.length)continue;
-  if(T>=1&&!loose){const F={};L.forEach(x=>{if(x.w)x.e.forEach(e=>F[e]=(F[e]||0)+1)});const fo=pool.some(k=>k!==real&&(F[k]||0)>(F[real]||0)),fe=pool.some(k=>k!==real&&(F[k]||0)>=(F[real]||0));
+  if(!NW&&trap&&!loose&&!(T===0?naiveOver:naiveOver||naiveTop.length&&chance(.5)))continue;   /* 희미한 것까지 다 세면 다른 속성이 더 많아 보인다 */
+  if(!NW&&!trap&&!loose&&naiveTop.length)continue;
+  if(!NW&&T>=1&&!loose){const F={};L.forEach(x=>{if(x.w)x.e.forEach(e=>F[e]=(F[e]||0)+1)});const fo=pool.some(k=>k!==real&&(F[k]||0)>(F[real]||0)),fe=pool.some(k=>k!==real&&(F[k]||0)>=(F[real]||0));
    if(trap2?!fe:fe)continue;                                                 /* 또렷을 2점으로 안 세면 틀리는 판 */
    if(!L.some(x=>x.w===2&&!x.e.includes(real)))continue}                  /* 또렷 징조가 늘 진짜만 가리키지 않게 */
   const opts=shuffle(pool.map(ctrOf));const cr=ctrOf(real);
   const feint=naiveTop.length?pick(naiveTop):pool.filter(k=>k!==real).sort((a,b)=>(W[b]||0)-(W[a]||0))[0];
   const sc=pool.slice().sort((a,b)=>(W[b]||0)-(W[a]||0)).map(k=>`${N(k)} ${W[k]||0}`).join(' · ');
-  return {lines:L.map(omenLine),raw:L,opts,feint,real,dec:pool.filter(k=>k!==real),T,
-   why:`점수: ${sc}. 희미한 징조는 0점${T>=1?', 또렷한 징조는 2점':''}이다.${naiveTop.length?` 희미한 것까지 세면 ${jo(N(feint),'이','가')} 많아 보인다.`:''} 진짜는 <b>${N(real)}</b>, ${jo(N(real),'을','를')} 이기는 건 <b>${N(cr)}</b>.`}}
+  if(NW)return {lines:L.map(omenLineN),raw:L,opts,feint,real,dec:pool.filter(k=>k!==real),T,tier,why:`징조 풀이: ${L.map((x,i)=>'①②③④⑤⑥⑦'[i]+x.e.map(N).join('·')).join(' ')}<br>센 수: ${sc}. 가장 많이 나온 건 <b>${N(real)}</b>, ${jo(N(real),'을','를')} 이기는 건 <b>${N(cr)}</b>.`};
+  return {lines:L.map(omenLine),raw:L,opts,feint,real,dec:pool.filter(k=>k!==real),T,tier:tier!=null?tier:T+1,
+   why:`점수: ${sc}. 0점 징조는 가짜다.${naiveTop.length?` 가짜까지 세면 ${jo(N(feint),'이','가')} 많아 보인다.`:''} 진짜는 <b>${N(real)}</b>, ${jo(N(real),'을','를')} 이기는 건 <b>${N(cr)}</b>.`}}
  /* 못 만들었을 때(거의 없음) — 단순한 판 */
- const [A,B,C]=shuffle(ks.filter(k=>k!==real));const L=shuffle([{e:[real],w:1,t:pick(OMEN[real])},{e:[real,A],w:1,t:omen2(real,A)},{e:[A],w:0,t:pick(OMEN[A])},{e:[B,C],w:1,t:omen2(B,C)}]);
- return {lines:L.map(omenLine),opts:shuffle([real,A,B,C].map(ctrOf)),feint:A,real,dec:[A,B,C],T:0,why:`점수: ${N(real)} 2 · ${N(A)} 1 · ${N(B)} 1 · ${N(C)} 1. 희미한 징조는 0점이다. 진짜는 <b>${N(real)}</b>, ${jo(N(real),'을','를')} 이기는 건 <b>${N(ctrOf(real))}</b>.`}}
+ const [A,B,C]=shuffle(ks.filter(k=>k!==real));if(NW){const L=shuffle([{e:[real],w:1,t:pick(OMEN[real])},{e:[real,A],w:1,t:omen2(real,A)},{e:[real,B],w:1,t:omen2(real,B)},{e:[A],w:1,t:pick(OMEN[A])},{e:[B,C],w:1,t:omen2(B,C)}]);
+  return {lines:L.map(omenLineN),raw:L,opts:shuffle([real,A,B,C].map(ctrOf)),feint:A,real,dec:[A,B,C],T:0,tier,why:`센 수: ${N(real)} 3 · ${N(A)} 2 · ${N(B)} 2 · ${N(C)} 1. 가장 많이 나온 건 <b>${N(real)}</b>, ${jo(N(real),'을','를')} 이기는 건 <b>${N(ctrOf(real))}</b>.`}}
+ const L=shuffle([{e:[real],w:1,t:pick(OMEN[real])},{e:[real,A],w:1,t:omen2(real,A)},{e:[A],w:0,t:pick(OMEN[A])},{e:[B,C],w:1,t:omen2(B,C)}]);
+ return {lines:L.map(omenLine),opts:shuffle([real,A,B,C].map(ctrOf)),feint:A,real,dec:[A,B,C],T:0,why:`점수: ${N(real)} 2 · ${N(A)} 1 · ${N(B)} 1 · ${N(C)} 1. 0점 징조는 가짜다. 진짜는 <b>${N(real)}</b>, ${jo(N(real),'을','를')} 이기는 건 <b>${N(ctrOf(real))}</b>.`}}
 /* 상대가 제 속성(화면에 보이는 것) 그대로 모으는 일을 35% → 20%로: '상대 속성을 이기는 것' 찍기가 25%를 넘지 않게. (doCharge 는 ac_duel.js — 감싸서 다시 뽑는다) */
-doCharge=(o=>function(d,L){const x=o.apply(this,arguments);try{const f=d.f;if(d.charge&&d.charge===f.e&&chance(3/7)){const real=pick(Object.keys(ELEM).filter(k=>k!==f.e));const lv=(f.boss?5:f.lv)+(meta.runs>=3?1:0);
-  const Q=omenBuild(real,lv,f.e);d.charge=real;d.omen={lines:Q.lines,opts:Q.opts,feint:Q.feint,why:Q.why}}}catch(_){}return x})(doCharge);
+const omTier=f=>{const rel=f.boss?3:f.lv-((run&&run.circle)||0)*1.5+(meta.runs>=3?.5:0);return rel>=2.5?3:rel>=1.5?2:rel>-1.5?1:0};   /* ac_ux.js 의 '나보다 강하다' 구간과 같은 셈 */
+doCharge=(o=>function(d,L){const x=o.apply(this,arguments);try{const f=d.f;if(d.charge){let real=d.charge;if(real===f.e&&chance(3/7))real=pick(Object.keys(ELEM).filter(k=>k!==f.e));
+  const tier=omTier(f),Q=omenBuild(real,0,real===f.e?null:f.e,tier);d.charge=real;d.omen={lines:Q.lines,opts:Q.opts,feint:Q.feint,why:Q.why,tier}}}catch(_){}return x})(doCharge);
 
 /* ── 2. 마력핵 찾기 ── */
 Object.assign(ARW,{U:[0,-2,'⇈'],D:[0,2,'⇊'],L:[-2,0,'⇇'],R:[2,0,'⇉'],b:[0,0,'·']});
@@ -6322,6 +6372,31 @@ coreHtml=(o=>function(q){let h=o.apply(this,arguments);try{if(q&&(q.nb||q.nj)){c
 /* 답한 뒤 풀이를 걸어 간 길로 바꾼다(coreAns 는 ac_duel.js — 감싼다) */
 coreAns=(o=>function(i){const d=run&&run.duel,q=d&&d.cq;const x=o.apply(this,arguments);try{const D=run&&run.duel;if(q&&q.why&&D&&D.log&&D.log.length){const j=D.log.length-1;
   if(/^<small class="faint">★/.test(D.log[j])){D.log[j]=`<small class="faint">${q.why}${+i!==q.a&&q.mid!=null&&+i===q.mid?` 「${q.c[q.mid].l}」 칸은 겹화살표가 뛰어넘는 칸이다.`:''}</small>`;save();render()}}}catch(_){}return x})(coreAns);
+
+/* ═══ 12/16 징조 문제: 내가 속성을 체크하는 방식 ═══
+   사용자: "여러 개 징조를 내고 물인지 바람인지 불인지 토글로 내가 체크 → 뭐가 제일 많은지 보고 답" · "어려운 상대면 한 문장에 상성 2개씩"
+   - 징조 줄마다 속성 토글 6개(불 물 바람 땅 빛 어둠). 누르면 켜지고, 아래 칸이 속성별로 세어 준다. 가장 많은 칸이 빛난다.
+   - 처음 설명: meta.omTut 가 없으면 문제 위에 푸는 법 카드. 「알겠다」로 닫으면 다시 안 뜬다.
+   - 상대 강함에 따른 난이도 표시(쉬움~매우 어려움). 어려움부터 '한 징조에 속성이 둘' 안내. */
+const OM_ORD=['fire','water','wind','earth','light','dark'];
+function omTally(ul){const box=ul.parentNode.querySelector('.omtally');if(!box)return;const S={};
+ ul.querySelectorAll('.omk button.on').forEach(b=>S[b.dataset.k]=(S[b.dataset.k]||0)+1);
+ const mx=Math.max(0,...Object.values(S)),n=ul.querySelectorAll('.omq').length,done=[...ul.querySelectorAll('.omq')].filter(o=>o.querySelector('button.on')).length;
+ box.innerHTML=`<div class="omsc">${OM_ORD.map(k=>`<span class="omc${mx>0&&(S[k]||0)===mx?' top':''}" style="--c:${ELEM[k].c}"><i>${ELEM[k].n}</i><b>${S[k]||0}</b></span>`).join('')}</div>`+
+  `<p class="omtip">${done?`징조 ${n}개 중 ${done}개 체크함${done===n?' · 가장 많은 속성을 이기는 걸 고르자':''}`:'징조마다 떠오르는 속성을 눌러 체크하자'}</p>`}
+function omSetup(v){const ul=app.querySelector('.omen');if(!ul||!ul.querySelector('.omq')||ul.dataset.omx)return;ul.dataset.omx='1';
+ ul.querySelectorAll('.omq').forEach(o=>o.insertAdjacentHTML('beforeend',`<span class="omk">${OM_ORD.map(k=>`<button type="button" data-k="${k}" style="--c:${ELEM[k].c}" aria-pressed="false">${ELEM[k].n}</button>`).join('')}</span>`));
+ const tool=document.createElement('div');tool.className='omtool';tool.innerHTML='<div class="omtally"></div>';ul.after(tool);omTally(ul);
+ try{const tr=v==='duel'&&run&&run.duel&&run.duel.omen&&run.duel.omen.tier,h=ul.parentNode.querySelector('.dqh');if(tr!=null&&tr!==false&&h&&!h.querySelector('.omlv')){const T=[['쉬움','#5fd3a6'],['보통','#cfd3ff'],['어려움','#ffb36b'],['매우 어려움','#ff7a8a']][tr];
+  h.insertAdjacentHTML('beforeend',`<span class="omlv" style="--c:${T[1]}">${T[0]}</span>`);
+  if(tr>=2)ul.insertAdjacentHTML('beforebegin',`<p class="omtw">강한 상대다. 징조 하나에 속성이 <b>둘씩</b> 숨어 있을 때가 많다.</p>`)}}catch(_){}
+ if(!meta.omTut){const t=document.createElement('div');t.className='omtut';
+  t.innerHTML=`<b>처음 보는 징조 문제 · 이렇게 푼다</b><ol><li>징조 글을 읽고, 어느 속성 같은지 아래 칸을 <b>눌러 체크</b>한다.<br><small>예) 「뜨거운 물방울이 튄다」 → 물, 불 둘 다 누른다</small></li><li>맨 아래 칸이 속성마다 몇 번 체크했는지 세어 준다.</li><li>가장 <b>많이</b> 체크된 속성이 상대 마법이다.</li><li>그 속성을 <b>이기는</b> 속성을 고른다.<br><small>예) 불이 가장 많으면 → 물을 고른다</small></li></ol><button type="button" class="omok">알겠다</button>`;
+  ul.before(t)}}
+AXH.push(v=>{try{omSetup(v)}catch(_){}});
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+ const ok=t.closest('.omok');if(ok){meta.omTut=1;try{save()}catch(_){}ok.closest('.omtut').remove();return}
+ const b=t.closest('.omk button');if(b){const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);omTally(b.closest('.omen'))}});
 
 /* ═════════ 12/14 편하게 하기 (ac_ux.js) ═════════
    위 띠: 메뉴 단추 · 낱말 누르면 뜻 · 회귀자 숨은 힘 한 줄 · 다음 할 일 띠
@@ -6521,7 +6596,7 @@ const RIDDLES=[
  {q:'싸움에서 영창 간파에 한 번, 마력핵 찾기에 한 번 성공했다. 기세가 차서 다음 주문이 증폭되려면 몇 칸이 더 필요할까?',a:'1칸',w:['2칸','3칸','0칸'],x:'간파 성공과 핵 찾기 성공은 기세를 한 칸씩 채운다. 세 칸이 차야 증폭되니 2칸에서 1칸 더.'},
  {q:'시험에서 지성 8마다 한 번 "둘 지우기"를 쓸 수 있다. 지성이 20이면 몇 번 쓸 수 있을까?',a:'2번',w:['3번','1번','4번'],x:'20 안에 8은 두 번 들어간다(16). 남은 4로는 한 번 더 못 쓴다.'},
  {q:'인연은 낯선 사이, 아는 사이, 친구, 호감, 연정 차례로 깊어진다. 지금은 연정보다 세 단계 아래다. 두 단계 더 깊어지면?',a:'호감',w:['친구','연정','아는 사이'],x:'연정에서 세 단계 내려가면 아는 사이. 거기서 두 단계 오르면 호감.'},
- {q:'여섯 번 이길 때마다 특성점이 1점 생긴다. 지금 4번 이겼고 특성점은 아직 0점이다. 특성점 2점을 모으려면 몇 번 더 이겨야 할까?',a:'8번',w:['12번','6번','9번'],x:'특성점은 6번째와 12번째 승리에 생긴다. 4번 이겼으니 12번까지 8번 더.'},
+ {q:'열 번 이길 때마다 특성점이 1점 생긴다. 지금 4번 이겼고 특성점은 아직 0점이다. 특성점 2점을 모으려면 몇 번 더 이겨야 할까?',a:'16번',w:['20번','10번','6번'],x:'특성점은 10번째와 20번째 승리에 생긴다. 4번 이겼으니 20번까지 16번 더.'},
  {q:'첫 실기 평가 날에서 40일이 지나고, 그날부터 다시 20일이 지났다. 무슨 날일까?',a:'대련제',w:['던전 실습','기말고사','중간고사'],x:'첫 실기 평가는 20일. 40일 뒤는 60일, 다시 20일 뒤는 80일, 대련제다.'},
  {q:'대마법사는 6서클이다. 지금 2서클이다. 서클 하나를 오를 때마다 관문을 하나씩 넘는다. 관문을 몇 개 더 넘어야 대마법사가 될까?',a:'4개',w:['3개','5개','6개'],x:'2서클에서 6서클까지는 네 번 오른다. 그러니 관문도 넷이다.'},
  {q:'인연은 낯선 사이에서 시작한다. 친구에서 두 단계 더 깊어지면?',a:'연정',w:['호감','아는 사이','친구'],x:'낯선 사이, 아는 사이, 친구, 호감, 연정 차례다.'},
