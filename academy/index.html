@@ -451,6 +451,189 @@ html.axrm *,html.axrm *::before,html.axrm *::after{animation:none!important;tran
 .pick .btn{justify-content:flex-start}
 button.chip{min-height:38px;padding:6px 14px;display:inline-flex;align-items:center}
 .axterm{position:relative}.axterm::after{content:'';position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
+/* ═══════════ 12/15 고급 다듬기 (ui 2차) — 남색·금색 그대로, 재질만 올린다 ═══════════
+   판: 겹친 남색 판 + 위쪽 빛 한 줄 · 선: 금빛 머리카락 선은 중요한 판에만 · 모서리 장식은 사건 판·메뉴 판·엔딩 카드에만
+   단추: 금(주) / 남색(보조) / 투명(가벼운) 세 가지 · 누르면 1px 내려앉는다 */
+:root{
+ --gl:rgba(232,196,106,.30);--gl2:rgba(232,196,106,.58);--edge:rgba(146,156,228,.20);--edge2:rgba(170,180,240,.36);
+ --pnl:linear-gradient(180deg,rgba(32,37,74,.95) 0%,rgba(19,22,45,.97) 100%);
+ --hi:inset 0 1px 0 rgba(255,255,255,.065);
+ --sh1:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.28),0 8px 18px -12px rgba(0,0,0,.9);
+ --sh2:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px -2px rgba(0,0,0,.45),0 20px 38px -22px rgba(0,0,0,.95);
+ --oc:rgba(232,196,106,.62);
+ --orn:linear-gradient(var(--oc),var(--oc)) 0 0/14px 1px,linear-gradient(var(--oc),var(--oc)) 0 0/1px 14px,linear-gradient(var(--oc),var(--oc)) 100% 0/14px 1px,linear-gradient(var(--oc),var(--oc)) 100% 0/1px 14px,linear-gradient(var(--oc),var(--oc)) 0 100%/14px 1px,linear-gradient(var(--oc),var(--oc)) 0 100%/1px 14px,linear-gradient(var(--oc),var(--oc)) 100% 100%/14px 1px,linear-gradient(var(--oc),var(--oc)) 100% 100%/1px 14px}
+html{scrollbar-color:#363e72 transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#363e72;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+input,textarea{caret-color:var(--gold)}
+.hud,.axstat b,.axcr b,.hp+.sub,.btn .r{font-variant-numeric:tabular-nums}
+
+/* ── 위 띠(HUD) ── */
+.hud.axhud{margin:-14px -14px 16px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;border-radius:0 0 22px 22px;
+ background:linear-gradient(180deg,rgba(9,11,22,.94) 0%,rgba(19,23,48,.93) 100%);
+ box-shadow:inset 0 -1px 0 var(--gl),0 18px 32px -22px rgba(0,0,0,.95)}
+.axh1{display:flex;align-items:center;gap:10px}
+.axday{flex:1;min-width:0}
+.axday .day{display:block;font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.2;letter-spacing:-.01em;color:#f7efd8}
+.axday .left{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--dim)}
+.axday .left em{font-style:normal;font-weight:700;color:var(--ink);margin-left:3px}
+.axdot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--faint);margin:0 8px}
+.hud .ap{display:flex;gap:6px;flex:0 0 auto}
+.hud .ap i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(232,196,106,.55);background:rgba(232,196,106,.04)}
+.hud .ap i.on{border-color:#f3d68b;background:radial-gradient(circle at 38% 32%,#fff3c9 0%,#f0cd72 45%,#b88b2e 100%);box-shadow:0 0 8px rgba(232,196,106,.55)}
+.hud .axmenu{margin:-4px -6px -4px 2px}
+.axh2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.axm-t{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:13px;color:var(--dim)}
+.axm-t b{font-size:14px;font-weight:700;color:var(--ink)}.axm-t b small{font-size:12px;font-weight:500;color:var(--faint)}
+.axm u{display:block;height:6px;margin-top:5px;border-radius:99px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.axm u i{display:block;height:100%;border-radius:99px;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.axm-hp u i{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 60%),linear-gradient(90deg,#33b384,#8ef0c6)}
+.axm-sus u i{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),linear-gradient(90deg,#9f7bff,#ff7d95)}
+.axm-sus.hi .axm-t b{color:#ffb4c3}
+.axh3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;padding:7px 0;border-radius:12px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.axh3>span{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.axh3>span+span{box-shadow:-1px 0 0 rgba(255,255,255,.07)}
+.axh3 svg{width:16px;height:16px;color:#d9b866;flex:0 0 auto}
+.axh3 b{font-size:15px;font-weight:700;color:var(--ink)}.axh3 b.gold{color:var(--gold2)}
+/* 눌러서 뜻 보는 낱말: 밑줄 대신 작은 물음 표식 */
+.axterm{border-bottom:0;display:inline-flex;align-items:center;gap:3px;cursor:pointer;border-radius:6px}
+.axterm .axq{display:inline-flex;color:rgba(232,196,106,.7)}.axterm .axq svg{width:12px;height:12px}
+.axterm:active{color:var(--gold2)}
+.axterm:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hud .axwho{margin-top:12px;border-radius:14px;border-color:rgba(255,255,255,.07);background:rgba(255,255,255,.035)}
+.axgoal{display:flex;align-items:flex-start;gap:10px;margin-top:10px;padding:9px 12px;border:1px solid var(--gl);border-left-width:1px;border-radius:14px;background:linear-gradient(90deg,rgba(232,196,106,.10),rgba(232,196,106,.03))}
+.axgoal>svg{flex:0 0 auto;width:20px;height:20px;margin-top:2px;color:var(--gold)}
+.axgoal small{letter-spacing:.02em}
+
+/* ── 판(box) ── */
+.box{border-radius:var(--r3);border:1px solid var(--edge);background:var(--pnl);box-shadow:var(--sh2)}
+.box.goal{border-color:var(--gl);background:linear-gradient(160deg,rgba(78,62,26,.5),rgba(21,25,48,.96) 62%);box-shadow:var(--sh2),inset 0 0 24px -12px rgba(232,196,106,.35)}
+.lbl{color:#d9cfae;font-size:14px;font-weight:600;letter-spacing:.01em}
+.lbl::before{width:6px;height:6px;background:none;border:1px solid var(--gold);box-shadow:none;transform:rotate(45deg)}
+.lbl::after{background:linear-gradient(90deg,rgba(232,196,106,.32),transparent)}
+.li{border-bottom-color:rgba(255,255,255,.065)}
+.heart,.hp{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.heart i{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),linear-gradient(90deg,#ff7d95,#ffb4c3)}
+
+/* ── 단추 ── */
+.btn{position:relative;min-height:52px;border-radius:var(--r2);border:1px solid var(--edge);background:linear-gradient(180deg,#252b56 0%,#1a1f3f 100%);box-shadow:var(--sh1);transition:transform .1s ease-out,box-shadow .15s,border-color .15s,filter .15s}
+.btn:active:not([disabled]){transform:translateY(1px);filter:brightness(1.06);box-shadow:inset 0 2px 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.03)}
+@media (hover:hover){.btn:hover:not([disabled]){border-color:var(--edge2)}.btn.go:hover:not([disabled]){border-color:#f0d58e}}
+.btn b{font-weight:700;letter-spacing:-.005em}
+.btn small{color:#c3bfd9}
+.btn.go{border-color:rgba(232,196,106,.72);background:linear-gradient(180deg,#5f4a1f 0%,#3d2f13 52%,#2d220e 100%);
+ box-shadow:inset 0 1px 0 rgba(255,236,180,.30),inset 0 0 0 1px rgba(232,196,106,.10),inset 0 -2px 0 rgba(0,0,0,.25),0 10px 22px -12px rgba(232,196,106,.55)}
+.btn.go::after{content:'';position:absolute;left:1px;right:1px;top:1px;height:46%;border-radius:13px 13px 40% 40%/13px 13px 10px 10px;background:linear-gradient(180deg,rgba(255,240,200,.13),rgba(255,240,200,0));pointer-events:none}
+.btn.go b{color:#fde9b4}.btn.go small{color:#e6d7b0}
+.btn.go:active:not([disabled]){box-shadow:inset 0 2px 8px rgba(0,0,0,.5),inset 0 0 0 1px rgba(232,196,106,.2)}
+.btn.ghost{background:rgba(255,255,255,.025);border-color:rgba(160,170,230,.17);box-shadow:none}
+.btn[disabled]{opacity:.46;filter:saturate(.3);box-shadow:none}
+.btn .r{color:var(--gold2);font-weight:600}
+.btn.sel,.pick .btn.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),0 0 0 3px rgba(232,196,106,.12),0 10px 22px -12px rgba(232,196,106,.5)}
+.btn.ult{border-color:#7a5fd6;background:linear-gradient(180deg,#30285e 0%,#201a44 100%)}
+.btn.axrisk{border-color:rgba(255,125,149,.5)}
+.row>.btn.ghost[data-a=back],.row>.btn.ghost[data-a=sub]{min-height:44px;min-width:44px;border-radius:12px;justify-content:center}
+button.chip{border-color:var(--edge);background:rgba(255,255,255,.03);color:var(--dim)}
+button.chip.on{border-color:var(--gold);color:var(--gold2);background:rgba(232,196,106,.1)}
+
+/* ── 장소 카드 ── */
+.place{border-color:var(--edge);box-shadow:var(--sh2);transition:transform .1s ease-out,border-color .15s}
+.place::after{content:'';position:absolute;inset:4px;border-radius:14px;border:1px solid rgba(255,255,255,.06);pointer-events:none}
+.place:active{transform:translateY(1px) scale(.99)}
+@media (hover:hover){.place:hover{border-color:var(--edge2)}}
+.place b{font-weight:700;color:#f7efd8}
+.place .mark{border-color:var(--gl2);letter-spacing:.02em}
+
+/* ── 아래 탭(게임 메뉴 띠) ── */
+.tabs{padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top:0;backdrop-filter:none;
+ background:linear-gradient(180deg,rgba(20,24,48,.98) 0%,rgba(9,11,22,1) 100%);box-shadow:0 -1px 0 var(--gl),0 -16px 30px -14px rgba(0,0,0,.85)}
+.tabs::before{content:'';position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;transform:rotate(45deg);background:#141833;border:1px solid var(--gl2)}
+.tabs .in{gap:4px}
+.tabs button{min-height:54px;gap:4px;color:#a4a1c2;font-size:12.5px;font-weight:500;border-radius:14px;transition:color .15s}
+.tabs button svg{width:23px;height:23px;transition:transform .15s}
+.tabs button.on{color:var(--gold2);background:none;font-weight:700}
+.tabs button.on::before{top:3px;left:50%;right:auto;width:46px;height:32px;margin-left:-23px;border-radius:12px;background:radial-gradient(closest-side,rgba(232,196,106,.22),rgba(232,196,106,0));box-shadow:none}
+.tabs button.on svg{transform:translateY(-1px);filter:drop-shadow(0 0 5px rgba(232,196,106,.5))}
+.tabs button:active{transform:translateY(1px)}
+.tabs button.end{margin-left:2px;color:#231a08;font-weight:700;border:1px solid #f6e2a6;background:linear-gradient(180deg,#f6df9c 0%,#dcb357 55%,#b98e36 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.18),0 6px 16px -6px rgba(232,196,106,.65)}
+.tabs button.end:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.tabs .dot{top:5px;right:calc(50% - 17px);width:8px;height:8px;box-shadow:0 0 0 2px #121530}
+
+/* ── 사건 화면: 비주얼 노벨처럼 — 그림은 위에 크게, 글 판은 아래에 ── */
+body[data-view=event] #app{display:flex;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+body.axart[data-view=event] .hud{margin-bottom:clamp(64px,15vh,170px);background:linear-gradient(180deg,rgba(9,11,22,.88) 0%,rgba(19,23,48,.72) 100%)}
+body.axart[data-view=event] .ev.box{margin-top:auto!important}
+body[data-view=event] #axbg i{inset:0 0 auto;height:clamp(300px,58vh,560px);background-position:center 38%;filter:saturate(1.02) brightness(.92);transform:none}
+body[data-view=event] #axbg::after{background:linear-gradient(180deg,rgba(9,11,22,.5) 0%,rgba(9,11,22,0) 20%,rgba(9,11,22,0) 34%,rgba(12,14,24,.6) 48%,var(--bg) 60%)}
+body.axevimg[data-view=event] .evimg{display:none}
+.ev.box{position:relative;padding:22px 18px 18px;border-color:var(--gl);background:linear-gradient(180deg,rgba(23,27,56,.96) 0%,rgba(13,15,31,.985) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,236,180,.09),0 -18px 40px -22px rgba(0,0,0,.95)}
+.ev.box::before{content:'';position:absolute;inset:7px;background:var(--orn);background-repeat:no-repeat;pointer-events:none;opacity:.9}
+.ev.box>*{position:relative}
+.ev h2{font-size:23px;line-height:1.35;color:#f8edcf;padding-bottom:11px;margin-bottom:14px;background:linear-gradient(90deg,var(--gl2),rgba(232,196,106,0)) left bottom/72% 1px no-repeat}
+.ev .lines p{color:#eeeaf8;line-height:1.85;margin-bottom:12px}
+.ev .lines p.say{padding:10px 14px 11px;border:1px solid rgba(157,130,255,.26);border-radius:14px;background:linear-gradient(180deg,rgba(157,130,255,.11),rgba(157,130,255,.05))}
+.ev .lines p.say em{display:inline-block;margin-bottom:4px;padding:1px 9px;border-radius:99px;background:rgba(157,130,255,.2);color:#e0d6ff;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.evimg{border-radius:16px 16px 0 0}
+.gain span{font-weight:600}
+.axmore{grid-template-columns:3fr 2fr;gap:9px;margin-top:8px}
+
+/* ── 싸움 ── */
+.foe{border-color:var(--edge2);box-shadow:var(--sh2)}
+.hp{height:10px}
+.hp i{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),linear-gradient(90deg,#ff6b6b,#ff9f6b)}
+.hp.me i{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),linear-gradient(90deg,#33b384,#8ef0c6)}
+.hp.mp i{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),linear-gradient(90deg,#5b7cff,#9db3ff)}
+.dlog p.now{padding:7px 11px;border:1px solid rgba(232,196,106,.28);border-left-width:1px;border-radius:12px;background:rgba(232,196,106,.07)}
+.res b{text-shadow:0 0 18px currentColor}
+
+/* ── 고르기·얼굴 그림 ── */
+.face{border:1px solid var(--gl);box-shadow:var(--sh2),0 0 0 4px rgba(12,14,24,.6),0 0 0 5px rgba(232,196,106,.14)}
+.who-card{position:relative}
+.btn .spth{border-color:rgba(255,255,255,.12)}
+
+/* ── 미니게임·시험 ── */
+.mgbox,.box.mgbox{border-color:var(--gl)}
+.nd{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px -4px rgba(0,0,0,.8)}
+
+/* ── 메뉴 판(시트) ── */
+.axs-in{border-color:var(--gl);background:linear-gradient(180deg,#1d2347 0%,#121531 38%,#0e1127 100%);box-shadow:0 -24px 50px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,236,180,.08)}
+.axs-in::before{content:'';position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.18)}
+.axs-h{padding:16px 12px 10px;border-bottom:0;box-shadow:inset 0 -1px 0 rgba(232,196,106,.16)}
+.axs-h b{color:#f7efd8;font-size:21px}
+.axs-bg{background:rgba(4,5,12,.68);backdrop-filter:none}
+.axnow{border-color:var(--gl);background:linear-gradient(90deg,rgba(232,196,106,.08),rgba(255,255,255,.02))}
+.axfont button,.axseg button{border-color:var(--edge);background:linear-gradient(180deg,#232953,#1a1f3f);box-shadow:var(--sh1)}
+.axfont button.sel,.axseg button.sel{background:linear-gradient(180deg,#4a3b18,#2b2211);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.axstat div{border-color:var(--edge);background:var(--pnl);box-shadow:var(--hi)}
+.axa{border-color:rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
+.axa.on{border-color:var(--gl)}
+.axslot{border-color:var(--edge);background:var(--pnl);box-shadow:var(--sh1)}
+.axslot.me{border-color:var(--gl2)}
+body .sndb{min-height:44px;font-size:14px;padding:8px 16px;border-color:var(--edge);color:var(--dim)}
+body .sndb.on{border-color:var(--gl2);color:var(--gold2)}
+.axtut{border-color:var(--gl2);background:linear-gradient(180deg,#262c56,#181c3a)}
+.toast{border-color:var(--gl);background:linear-gradient(180deg,rgba(32,37,74,.98),rgba(20,23,47,.98))}
+
+/* ── 엔딩 카드 ── */
+.axcard{position:relative}
+.axcard::before{content:'';position:absolute;inset:7px;background:var(--orn);background-repeat:no-repeat;pointer-events:none;--oc:color-mix(in srgb,var(--wc) 70%,transparent)}
+.endart{border:1px solid var(--gl)}
+
+/* ── 탭 화면: 아래쪽에 장소 그림을 은은하게 ── */
+body[data-view=note] #axbg i,body[data-view=spells] #axbg i,body[data-view=bonds] #axbg i,body[data-view=stat] #axbg i{inset:auto 0 0;height:56vh;background-position:center 60%;filter:saturate(.85) brightness(.55);transform:none}
+body[data-view=note] #axbg::after,body[data-view=spells] #axbg::after,body[data-view=bonds] #axbg::after,body[data-view=stat] #axbg::after{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 44%,rgba(12,14,24,.7) 66%,rgba(12,14,24,.45) 100%)}
+
+/* 첫 화면 부제 읽히게 */
+.axtitle .logo .k3{color:#ddd3ff;font-size:13px;font-weight:600;letter-spacing:.3em}
+.axtitle .logo .k1{color:#efe6cf}
+/* 싸움·미니게임·시험 중엔 금화·명성·성적 줄을 접어 화면을 넓게 쓴다 */
+body[data-view=duel] .axh3,body[data-view=mg] .axh3,body[data-view=exam] .axh3{display:none}
+.ev.box{padding-bottom:22px}
+/* ── 좁은 폰(320) ── */
+@media (max-width:360px){.axday .day{font-size:21px}.hud .ap{gap:4px}.hud .ap i{width:11px;height:11px}.axh2{gap:10px}.axh3>span{gap:4px;font-size:12px}.axh3 svg{width:14px;height:14px}.axh3 b{font-size:14px}.ev.box{padding:20px 15px 16px}.tabs button{font-size:12px}}
+html.axrm .tabs button.on svg{transform:none}
+/* ═══════════ 고급 다듬기 끝 ═══════════ */
 </style>
 </head>
 <body>
@@ -507,7 +690,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blast_f", "sp_blast_m", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_inferno_f", "sp_inferno_m", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blast_f", "sp_blast_m", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_inferno_f", "sp_inferno_m", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -5512,7 +5695,12 @@ Object.assign(IC,{
  warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.1"/>',
  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/>',
  sword:'<path d="M18.5 3.5h2v2L9 17l-2-2z"/><path d="M5 13.5l5.5 5.5M4 20l2.5-2.5"/>',
- heartf:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>'
+ heartf:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',
+ /* 12/15 위 띠 자원 아이콘 */
+ coin:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.6"/><path d="M12 9.6v4.8"/>',
+ fame:'<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+ scroll:'<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8.5A2.5 2.5 0 0 1 6 17.5V5"/><path d="M6 5a1.5 1.5 0 0 0-3 0v1.5h3M10 9h6M10 12.5h6M10 16h3.5"/>',
+ ihelp:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1" stroke-width="2.2"/>'
 });
 
 /* ── 그림: 성별 맞춤 ── 키_m / 키_f 가 있으면 주인공 성별 것을 쓴다 */
@@ -5555,7 +5743,12 @@ function axBgKey(v){try{const r=run;const plk=p=>p&&imgU('pl_'+p)?'pl_'+p:null;
   if(v==='exam')return 'pl_lib';
   if(v==='place'||v==='person'||v.startsWith('sub-'))return plk(r.place);
   return null}catch(_){return null}}
-function axBg(v){let el=document.getElementById('axbg');const k=axBgKey(v),u=k?imgG(k):'';
+/* 12/15 탭 화면(수첩·주문·인연·나)은 아래쪽에 장소 그림을 은은하게 깐다 — 짧은 화면이 텅 비어 보이지 않게 */
+const AXTABBG={note:'pl_dorm',spells:'pl_lib',bonds:'pl_garden',stat:'pl_train'};
+function axBg(v){let el=document.getElementById('axbg');let k=axBgKey(v);if(!k&&AXTABBG[v]&&imgU(AXTABBG[v]))k=AXTABBG[v];
+ /* 사건 그림이 있으면 그 그림을 무대(위쪽 배경)로 크게 보여 준다 */
+ const evu=v==='event'&&ui.ev&&ui.ev.img?ui.ev.img:'';const u=evu||(k?imgG(k):'');
+ try{document.body.classList.toggle('axart',!!u);document.body.classList.toggle('axevimg',!!evu)}catch(_){}
   if(!el){el=document.createElement('div');el.id='axbg';el.innerHTML='<i></i>';document.body.insertBefore(el,document.body.firstChild)}
   if(el.dataset.k!==(u||'')){el.dataset.k=u||'';const i=el.firstChild;i.style.backgroundImage=u?`url(${u})`:'none';el.classList.toggle('on',!!u)}
   el.dataset.v=v}
@@ -5873,15 +6066,19 @@ AXA.tutre=()=>{meta.tut=0;meta.tutDuel=0;tutS=null;save();axClose();render();toa
    긴 글은 두 줄씩(계속 · 끝까지), 대답은 글을 다 본 뒤에 · 위험한 상대 미리 알림 */
 function axGoalTxt(){try{const r=run,P=pathOf(),ch=P&&P.chs[r.pch];if(r.goalDone)return '뜻을 이뤘다. 균열의 날을 준비하자.';if(!ch)return '';
  if(r.day<ch.open)return `${ch.open}일에 ${r.pch+1}장 ${jo('「'+ch.n+'」','이','가')} 열린다`;if(r.pst<ch.steps.length){const s=ch.steps[r.pst];return `${PL[pk(s.p)].n} · ${s.a}`}return `조건 · ${chapterNeed()}`}catch(_){return ''}}
-hud=(o=>function(){let h=o.apply(this,arguments);if(!AX.dom)return h;try{const r=run,v=axView(),W=WHOX[r.who];
- h=h.replace('</span></div>',`</span><button class="axmenu" data-x="menu" aria-label="메뉴 열기">${svg('menu')}</button></div>`);
- h=h.replace(/<span class="left">([^<·]+?) · /,(m,c)=>`<span class="left"><button class="axterm" data-x="term:서클">${c}</button> · `);
- h=h.replace('<div class="bar">기혈 ','<div class="bar"><button class="axterm" data-x="term:기혈">기혈</button> ').replace('<div class="bar">의심 ','<div class="bar"><button class="axterm" data-x="term:의심">의심</button> ');
+/* 12/15 위 띠를 게임 화면처럼 새로 짠다(화면이 있을 때만 · 글은 그대로)
+   1줄: 날짜(크게)·서클·균열까지 | 행동 동그라미 · 메뉴   2줄: 기혈·의심 막대   3줄: 금화·명성·성적 */
+const axT=(k,label)=>`<button class="axterm" data-x="term:${k}" aria-label="${label} · 뜻 보기">${label}<span class="axq">${svg('ihelp')}</span></button>`;
+hud=(o=>function(){if(!AX.dom)return o.apply(this,arguments);let h='';try{const r=run,mh=maxHp(),v=axView(),W=WHOX[r.who],am=apMax();
+ const pc=x=>Math.max(0,Math.min(100,x)).toFixed(1);
+ const ap=`<span class="ap" role="img" aria-label="남은 행동 ${r.ap}/${am}">${Array.from({length:am},(_,i)=>`<i class="${i<r.ap?'on':''}"></i>`).join('')}</span>`;
+ h=`<div class="hud axhud"><div class="axh1"><div class="axday"><b class="day">${dayName(r.day)}</b><span class="left">${axT('서클',CIRCLE[r.circle])}<i class="axdot"></i>균열까지 <em>${120-r.day}</em>일</span></div>${ap}<button class="axmenu" data-x="menu" aria-label="메뉴 열기">${svg('menu')}</button></div>
+ <div class="axh2"><div class="axm axm-hp"><div class="axm-t">${axT('기혈','기혈')}<b>${r.hp}<small>/${mh}</small></b></div><u><i style="width:${pc(r.hp/mh*100)}%"></i></u></div><div class="axm axm-sus${r.sus>=70?' hi':''}"><div class="axm-t">${axT('의심','의심')}<b>${r.sus}<small>/100</small></b></div><u><i style="width:${pc(r.sus)}%"></i></u></div></div>
+ <div class="axh3"><span>${svg('coin')}<small>금화</small><b class="gold">${r.gold}</b></span><span>${svg('fame')}<small>명성</small><b>${r.fame}</b></span><span>${svg('scroll')}<small>성적</small><b>${r.grade}</b></span></div>`;
  const calm=['day','place','note','spells','bonds','stat','person'].includes(v)||v.startsWith('sub-');
- let add='';
- if(calm&&W)add+=`<button class="axwho" data-x="who" style="--wc:${W.c}"><span class="axseal sm">${W.n.slice(0,1)}</span><span class="axwho-t"><b>${W.n}</b> · 숨은 힘 「${W.passive.n}」</span><em class="${r.awake?'on':''}">${r.awake?'깨어남':'잠듦'}</em></button>`;
- if(calm&&v!=='day'&&v!=='note'){const g=axGoalTxt();if(g)add+=`<div class="axgoal"><small>다음 할 일</small><span>${g}</span></div>`}
- if(add)h=h.replace(/<\/div>\s*$/,add+'</div>')}catch(e){console.error(e)}return h})(hud);
+ if(calm&&W)h+=`<button class="axwho" data-x="who" style="--wc:${W.c}"><span class="axseal sm">${W.n.slice(0,1)}</span><span class="axwho-t"><b>${W.n}</b> · 숨은 힘 「${W.passive.n}」</span><em class="${r.awake?'on':''}">${r.awake?'깨어남':'잠듦'}</em></button>`;
+ if(calm&&v!=='day'&&v!=='note'){const g=axGoalTxt();if(g)h+=`<div class="axgoal">${svg('guide')}<div><small>다음 할 일</small><span>${g}</span></div></div>`}
+ h+='</div>'}catch(e){console.error(e);return o.apply(this,arguments)}return h})(hud);
 AXA.who=()=>{ui.scr='note';ui.sub=null;if(run)run.place=null;render();try{window.scrollTo(0,0)}catch(_){}};
 
 /* ── 긴 글은 두 줄씩 · 대답은 글을 다 본 뒤 ── */
