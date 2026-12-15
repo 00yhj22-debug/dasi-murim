@@ -636,6 +636,14 @@ html.axrm .tabs button.on svg{transform:none}
 /* ═══════════ 고급 다듬기 끝 ═══════════ */
 /* 12/15 학원 탭 추가: 6칸 */
 .tabs .in{grid-template-columns:repeat(5,1fr) 1.15fr;gap:2px}.tabs button{font-size:11.5px}
+/* 12/15 주문 화면 단순하게 */
+.btn.speq{border-color:rgba(232,196,106,.55);background:linear-gradient(180deg,rgba(232,196,106,.10),rgba(232,196,106,.03))}
+.btn.spbag{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.10)}
+.btn.speq,.btn.spbag{min-height:0;padding-top:10px;padding-bottom:10px}
+.btn.speq b,.btn.spbag b{font-size:16px}
+.btn .spd{display:block;margin-top:2px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.btn.speq .r{color:var(--dim);font-size:13px;font-weight:500}.btn.spbag .r{color:var(--gold);font-size:13px}
+.btn.speq>span:first-child,.btn.spbag>span:first-child{min-width:0;flex:1}
 </style>
 </head>
 <body>
@@ -692,7 +700,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blade", "sp_blast_f", "sp_blast_m", "sp_crystal", "sp_earth_fort", "sp_earth_last", "sp_earth_wall", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_bird5", "sp_fire_bird6", "sp_fire_bird7", "sp_fire_dash", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_flash_step", "sp_frost1", "sp_frost2", "sp_frost3", "sp_frost4", "sp_frost5", "sp_frost6", "sp_frost_touch", "sp_gale", "sp_giant1", "sp_giant2", "sp_giant3", "sp_giant4", "sp_giant5", "sp_ice_mirror", "sp_icelance", "sp_inferno_f", "sp_inferno_m", "sp_iron_rain", "sp_mud", "sp_pebble", "sp_quake", "sp_sand", "sp_spark", "sp_stone", "sp_storm", "sp_thunder", "sp_thunder_big", "sp_tide", "sp_titan", "sp_veil", "sp_water_bolt", "sp_water_chain", "sp_water_deep", "sp_water_flow", "sp_water_mind", "sp_water_spring", "sp_water_whirl", "sp_wind_dance1", "sp_wind_dance2", "sp_wind_dance3", "sp_wind_dance4", "sp_wind_dance5", "sp_wind_feather", "sp_wind_last", "sp_wind_mind", "sp_wind_push", "sp_wind_step", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blade", "sp_blast_f", "sp_blast_m", "sp_crystal", "sp_dawn1", "sp_earth_dive", "sp_earth_fort", "sp_earth_last", "sp_earth_mind", "sp_earth_wall", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_bird5", "sp_fire_bird6", "sp_fire_bird7", "sp_fire_dash", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_flash_burst", "sp_flash_step", "sp_frost1", "sp_frost2", "sp_frost3", "sp_frost4", "sp_frost5", "sp_frost6", "sp_frost_touch", "sp_gale", "sp_giant1", "sp_giant2", "sp_giant3", "sp_giant4", "sp_giant5", "sp_ice_mirror", "sp_icelance", "sp_inferno_f", "sp_inferno_m", "sp_iron_rain", "sp_light_arrow", "sp_mud", "sp_pebble", "sp_quake", "sp_sand", "sp_spark", "sp_spear", "sp_stone", "sp_storm", "sp_thunder", "sp_thunder_big", "sp_tide", "sp_titan", "sp_veil", "sp_water_bolt", "sp_water_chain", "sp_water_deep", "sp_water_flow", "sp_water_mind", "sp_water_spring", "sp_water_whirl", "sp_wind_dance1", "sp_wind_dance2", "sp_wind_dance3", "sp_wind_dance4", "sp_wind_dance5", "sp_wind_feather", "sp_wind_last", "sp_wind_mind", "sp_wind_push", "sp_wind_step", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -4427,9 +4435,10 @@ function spellState(k){const r=run;if(k in r.spells)return 'have';const q=questO
  if(q.req.some(x=>x.t==='who')&&!reqOk(q.req.find(x=>x.t==='who')))return 'hide';
  const reqs=q.req.every(reqOk);if(!reqs)return 'lock';
  if(q.task&&!(r.qdone||[]).includes(k))return 'quest';return 'ok'}
-const lpCost=k=>{const s=SPELLS[k];return 2+s.rq*2+(s.t==='ult'?2:0)};
+const lpCost=k=>{const s=SPELLS[k];return 4+s.rq*3+(s.t==='ult'?4:0)}; /* 12/15 너무 쉽다 → 값 올림 · 하루 한 주문 */
+const learnedToday=()=>run&&run.learnDay===run.day;
 function learnSpell(k,free){const r=run,s=SPELLS[k];if(k in r.spells)return false;
- if(!free){if(spellState(k)!=='ok'){toast('아직 익힐 수 없다.');return false}const c=lpCost(k);if(r.lp<c){toast(`학습점이 ${c} 필요하다.`);return false}r.lp-=c}
+ if(!free){if(spellState(k)!=='ok'){toast('아직 익힐 수 없다.');return false}if(learnedToday()){toast('새 주문은 하루에 하나만 익힐 수 있다. 내일 다시 오자.');return false}const c=lpCost(k);if(r.lp<c){toast(`학습점이 ${c} 필요하다.`);return false}r.lp-=c;r.learnDay=r.day}
  r.spells[k]=0;if(r.eq.length<eqMax())r.eq.push(k);/* 금지 주문 의심 +6 · 어둠 주문 의심 +3 — 처음 받는 주문(뜻 정하기 전)·금서 연구자(깨어난 뒤)·금지의 길은 빼고 */
  if(r.path&&!(r.who==='tome'&&r.awake)&&r.mode!=='forbid'){const up=s.sch==='forbid'?6:s.sch==='dark'?3:0;if(up)r.sus=clamp(r.sus+up,0,100)}
  achk&&achk();return true}
@@ -5519,11 +5528,11 @@ function shopHtml(){const r=run;const day=r.day;const gifts=shuffle.call?GIFTS.f
 function learnList(){const r=run;const f=ui.sf||'all';
  const ks=Object.keys(SPELLS).filter(k=>!(k in r.spells)&&(f==='all'||SPELLS[k].sch===f)).map(k=>[k,spellState(k)]).filter(([k,s])=>s!=='hide');
  const ord={ok:0,quest:1,lock:2};ks.sort((a,b)=>ord[a[1]]-ord[b[1]]||SPELLS[a[0]].rq-SPELLS[b[0]].rq);
- return `<p class="sub">학습점 <b class="gold">${r.lp}</b> · 기본 주문은 바로, 나머지는 길을 따라 열린다. 과제는 한 번에 하나.${r.q?` 지금 과제 · ${r.q.d} (${r.q.have}/${r.q.n})`:''}</p>
+ return `<p class="sub">학습점 <b class="gold">${r.lp}</b> · 새 주문은 하루에 하나만 익힌다.${learnedToday()?' <b class="gold">오늘은 이미 익혔다.</b>':''} 기본 주문은 바로, 나머지는 길을 따라 열린다. 과제는 한 번에 하나.${r.q?` 지금 과제 · ${r.q.d} (${r.q.have}/${r.q.n})`:''}</p>
  <div class="chips" style="margin:8px 0">${['all'].concat(SCHO).map(s=>`<button class="chip ${f===s?'on':''}" data-a="sf" data-v="${s}">${s==='all'?'전부':SCH[s]}</button>`).join('')}</div>
  <div class="stack">${ks.slice(0,40*(ui.lmore||1)).map(([k,s])=>{const S=SPELLS[k],q=questOf(k);const el=ELEM[S.e]||{c:'#cfd3ff'};const susW=(S.sch==='forbid'||S.sch==='dark')&&!(r.who==='tome'&&r.awake)&&r.mode!=='forbid'?`<br>익히면 의심 +${S.sch==='forbid'?6:3}`:'';
   const why=(s==='ok'?S.d:s==='quest'?`${S.d}<br>과제 · ${q.task.d}`:`${S.d}<br>열리는 길 · ${(q.req||[]).filter(x=>!reqOk(x)).map(x=>x.d).join(' · ')||S.how}`)+susW;
-  return B(s==='ok'?'learn':s==='quest'?'qtake':'noop',k,`<span class="ebadge" style="background:${el.c}"></span>${S.n} <span class="faint" style="font-size:12px">${TYN[S.t]}</span>`,why,s==='ok'?'go':'',s==='lock'||(s==='ok'&&r.lp<lpCost(k))||(s==='quest'&&r.q&&r.q.k!==k),s==='ok'?`학습점 ${lpCost(k)}`:s==='quest'?(r.q&&r.q.k===k?'진행 중':'과제 받기'):'')}).join('')}${ks.length>40*(ui.lmore||1)?B('lmore','',`나머지 ${ks.length-40*(ui.lmore||1)}개 더 보기`,'','ghost'):''}</div>`}
+  return B(s==='ok'?'learn':s==='quest'?'qtake':'noop',k,`<span class="ebadge" style="background:${el.c}"></span>${S.n} <span class="faint" style="font-size:12px">${TYN[S.t]}</span>`,why,s==='ok'?'go':'',s==='lock'||(s==='ok'&&(r.lp<lpCost(k)||learnedToday()))||(s==='quest'&&r.q&&r.q.k!==k),s==='ok'?`학습점 ${lpCost(k)}`:s==='quest'?(r.q&&r.q.k===k?'진행 중':'과제 받기'):'')}).join('')}${ks.length>40*(ui.lmore||1)?B('lmore','',`나머지 ${ks.length-40*(ui.lmore||1)}개 더 보기`,'','ghost'):''}</div>`}
 
 /* 탭 화면 */
 function vNote(){const r=run,P=pathOf(),W=WHOX[r.who];const ch=P&&P.chs[r.pch];
@@ -5537,8 +5546,13 @@ function vNote(){const r=run,P=pathOf(),W=WHOX[r.who];const ch=P&&P.chs[r.pch];
 function vSpells(){const r=run;const aw=(r.apexWait||[])[0];
  if(aw){const s=SPELLS[aw],A=APEX[s.t]||APEX.atk;return hud()+`<div class="box"><h3>극의 각성 · ${s.n}</h3><p class="sub">숙련이 끝에 닿았다. 둘 중 하나를 고른다. 바꿀 수 없다.</p></div><div class="stack" style="margin-top:10px">${A.map((x,i)=>B('apex',i,x[0],x[1],i===0?'go':'')).join('')}</div>${tabs('spells')}`}
  const ks=Object.keys(r.spells);
- return hud()+`<div class="lbl">장착 ${r.eq.length}/${eqMax()} · 학습점 ${r.lp} · 눌러서 넣고 빼기</div><div class="stack">${ks.map(k=>{const s=SPELLS[k],v=r.spells[k],on=r.eq.includes(k);const el=ELEM[s.e]||{c:'#cfd3ff'};
-  return B('eq',k,`<span class="ebadge" style="background:${el.c}"></span>${s.n}${r.apex[k]!=null?` · ${(APEX[s.t]||APEX.atk)[r.apex[k]][0]}`:''}`,`${SCH[s.sch]} ${TYN[s.t]} · ${MASTN[mastLv(v)]} ${v}${s.mp?` · 마나 ${s.mp}`:''}<br>${s.d}`,on?'go':'',false,on?'장착':'')}).join('')}</div>${tabs('spells')}`}
+ /* 12/15 주문 화면 단순하게: 들고 가는 주문 / 가방 속 주문 두 칸, 한 줄 설명 */
+ const row=(k,on)=>{const s=SPELLS[k],v=r.spells[k];const el=ELEM[s.e]||{c:'#cfd3ff'};
+  return B('eq',k,`<span class="ebadge" style="background:${el.c}"></span>${s.n}${r.apex[k]!=null?` · ${(APEX[s.t]||APEX.atk)[r.apex[k]][0]}`:''}`,`${TYN[s.t]} · ${MASTN[mastLv(v)]} ${v}${s.mp?` · 마나 ${s.mp}`:''}<span class="spd">${s.d}</span>`,on?'speq':'spbag',false,on?'빼기':'넣기')};
+ const on=r.eq.filter(k=>k in r.spells),bag=ks.filter(k=>!r.eq.includes(k));
+ return hud()+`<div class="lbl">싸움에 들고 가는 주문 ${r.eq.length}/${eqMax()}</div><p class="sub" style="margin:-2px 0 8px">누르면 가방으로 뺀다. 싸울 때는 이 주문만 쓴다.</p><div class="stack">${on.map(k=>row(k,1)).join('')||'<p class="sub">아직 없다. 아래에서 넣자.</p>'}</div>
+ ${bag.length?`<div class="lbl">가방 속 주문 ${bag.length}</div><p class="sub" style="margin:-2px 0 8px">누르면 싸움에 들고 간다.</p><div class="stack">${bag.map(k=>row(k,0)).join('')}</div>`:''}
+ <p class="sub" style="margin-top:12px">학습점 <b class="gold">${r.lp}</b> · 새 주문은 도서관 「주문 익히기」에서 하루에 하나</p>${tabs('spells')}`}
 function vBonds(){const r=run;const ks=Object.keys(r.met||{}).concat(Object.keys(r.npcM||{})).filter((k,i,a)=>a.indexOf(k)===i);
  return hud()+`<div class="lbl">인연 · 연인이거나 호감 70이 넘으면 균열의 날에 함께 싸운다(최대 세 명, 연인 먼저)</div><div class="box">${ks.length?ks.map(k=>{const L=LOVERS[k],N=NPCS[k];const a=r.aff[k]||0;return `<div class="li"><span class="d" style="color:${(L||N).c}">${(L||N).n}</span><span class="c"><b>${L?lstName(k,a):'만남 '+((r.npcM||{})[k]||0)+'/3'}${(r.lovers||[]).includes(k)?' · 연인':''}</b><small>${(L||N).who}</small><div class="heart"><i style="width:${a}%"></i></div></span></div>`}).join(''):'<p class="sub">아직 만난 사람이 없다. 장소에 있는 사람을 눌러 보자.</p>'}</div>${tabs('bonds')}`}
 function vStat(){const r=run,W=WHOX[r.who];const cr=circleReady();
