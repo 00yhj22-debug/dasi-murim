@@ -434,6 +434,11 @@ html.axrm *,html.axrm *::before,html.axrm *::after{animation:none!important;tran
 @media (prefers-reduced-motion:reduce){.axtbg,.axldbg,.axldsp i,.tut-hi{animation:none!important}}
 @media (max-width:340px){.axfont{grid-template-columns:1fr 1fr}.axcard-g{grid-template-columns:1fr 1fr}.hud .left{font-size:12.5px}.axslot{flex-wrap:wrap}.axslot-b{flex-direction:row;width:100%}.axslot-b .btn{flex:1;width:auto}}
 /* ═══════════ 디자인 다듬기 끝 ═══════════ */
+
+/* 12/15 주문 작은 그림 */
+.btn.hasth{gap:10px}.btn .spth{flex:0 0 56px;width:56px;height:42px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.btn.hasth>span:not(.r){flex:1;min-width:0}
+.who-card .whoface{width:46%;max-width:200px}
 </style>
 </head>
 <body>
@@ -490,7 +495,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_pio", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_vera", "npc_yurian", "npc_zed", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_dorm", "pl_dun", "pl_lib", "pl_mkt", "pl_train", "who_drop_f", "who_drop_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -5516,16 +5521,16 @@ function axView(){try{if(AX.boot)return 'loading';if(ui.scr==='title'||ui.scr===
   if(['note','spells','bonds','stat'].includes(ui.scr))return ui.scr;if(run.place)return ui.sub?(String(ui.sub).startsWith('p:')?'person':'sub-'+ui.sub):'place';return 'day'}catch(_){return ''}}
 
 /* ── 배경 그림: 화면마다 맞는 그림을 뒤에 깐다 ── */
-const AXTITLE=['fx_final','pl_lib','fx_tour','pl_dorm','fx_rift','pl_train'].filter(k=>imgU(k));
+const AXTITLE=['load_gate','load_tower','load_night','fx_final','pl_lib','fx_tour','pl_dorm','fx_rift','pl_train'].filter(k=>imgU(k));
 let axTitleK=null;
 function axTitleImg(){if(axTitleK)return axTitleK;let n=0;try{n=+(localStorage.getItem('dasi_academy_ld')||0)}catch(_){}axTitleK=AXTITLE.length?AXTITLE[Math.max(0,n-1)%AXTITLE.length]:null;return axTitleK}
 const AXMG={study:'pl_lib',job:'pl_mkt',ctrl:'pl_train',work:'pl_mkt',dice:'pl_mkt'};
 function axBgKey(v){try{const r=run;const plk=p=>p&&imgU('pl_'+p)?'pl_'+p:null;
   if(v==='title'||v==='meta'||v==='intro')return axTitleImg();
-  if(v==='end')return ui.end&&ui.end.win?'fx_final':'fx_rift';
+  if(v==='end'){const w=ui.end&&ui.end.win;return imgU(w?'end_win':'end_bad')?(w?'end_win':'end_bad'):(w?'fx_final':'fx_rift')}
   if(!r)return null;
   if(v==='duel'){const c=r.duel.ctx||{};if(c.k==='rift'||c.k==='boss')return 'fx_rift';if(c.k==='tour')return 'fx_tour';if(c.k==='fixed'){const F=FIXED[r.day];if(F&&imgU('fx_'+F.id))return 'fx_'+F.id}
-   if(c.k==='dun'||r.place==='dun'||r.place==='deep')return 'pl_dun';return plk(r.place)||'pl_train'}
+   if(c.k==='dun'||r.place==='dun'||r.place==='deep')return 'pl_dun';return imgU('duel_arena')&&(c.k==='spar'||c.k==='duel'||r.place==='train'||!r.place)?'duel_arena':(plk(r.place)||'pl_train')}
   if(v==='event'){const e=ui.ev;if(e&&e.img)return null;if(e&&(e.title==='균열의 날'||e.title==='지난 생의 마지막'))return 'fx_rift';return plk(r.place)||'pl_dorm'}
   if(v==='mg')return plk(r.place)||AXMG[r.mg.act]||null;
   if(v==='exam')return 'pl_lib';
@@ -5886,6 +5891,14 @@ AXH.push(v=>{
  /* 싸움: 상대가 얼마나 센지 · 뒤에 장소 그림 */
  if(v==='duel'){const d=run.duel,f=d&&d.f,foe=app.querySelector('.foe');if(f&&foe&&!foe.querySelector('.axdg')){const rel=f.boss?3:f.lv-run.circle*1.5;const t=rel>=2.5?['나보다 훨씬 강하다','hi']:rel>=1.5?['나보다 강하다','mid']:rel<=-1.5?['나보다 약하다','lo']:['비슷한 상대','eq'];
    foe.insertAdjacentHTML('beforeend',`<span class="axdg ${t[1]}">${t[1]==='hi'||t[1]==='mid'?svg('warn'):''}${t[0]}</span>`);const k=axBgKey('duel');if(k)foe.insertAdjacentHTML('afterbegin',`<div class="axfoebg" style="background-image:url(${imgG(k)})"></div>`)}}
+});
+
+/* ── 12/15 새 그림 연결: 주문 작은 그림·회귀자 얼굴 (그림이 없으면 아무것도 안 붙음) ── */
+AXH.push(v=>{
+ app.querySelectorAll('button[data-a=eq],button[data-a=learn]').forEach(b=>{const k=b.dataset.v;if(!k||b.querySelector('.spth'))return;const u=imgG('sp_'+k);if(!u)return;
+  b.classList.add('hasth');b.insertAdjacentHTML('afterbegin',`<img class="spth" src="${u}" alt="" loading="lazy">`)});
+ const wc=app.querySelector('.who-card');if(wc&&!wc.querySelector('.whoface')){const d=ui.draft||{};const k=d.who||(typeof run!=='undefined'&&run&&run.who);const g=d.g||(run&&run.g)||'m';
+  const u=k?(imgU('who_'+k+'_'+g)||(k==='saint'?imgU('who_saint_f'):'')):'';if(u)wc.insertAdjacentHTML('afterbegin',`<img class="face whoface" src="${u}" alt="">`)}
 });
 
 /* ───────── 소리 1 (12/14): 바탕 · 진짜 녹음 효과음 · 화면 소리 ─────────
