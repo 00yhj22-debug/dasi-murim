@@ -634,6 +634,8 @@ body[data-view=duel] .axh3,body[data-view=mg] .axh3,body[data-view=exam] .axh3{d
 @media (max-width:360px){.axday .day{font-size:21px}.hud .ap{gap:4px}.hud .ap i{width:11px;height:11px}.axh2{gap:10px}.axh3>span{gap:4px;font-size:12px}.axh3 svg{width:14px;height:14px}.axh3 b{font-size:14px}.ev.box{padding:20px 15px 16px}.tabs button{font-size:12px}}
 html.axrm .tabs button.on svg{transform:none}
 /* ═══════════ 고급 다듬기 끝 ═══════════ */
+/* 12/15 학원 탭 추가: 6칸 */
+.tabs .in{grid-template-columns:repeat(5,1fr) 1.15fr;gap:2px}.tabs button{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -690,7 +692,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blade", "sp_blast_f", "sp_blast_m", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_bird5", "sp_fire_bird6", "sp_fire_bird7", "sp_fire_dash", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_frost1", "sp_frost2", "sp_frost3", "sp_frost4", "sp_frost5", "sp_frost6", "sp_frost_touch", "sp_ice_mirror", "sp_icelance", "sp_inferno_f", "sp_inferno_m", "sp_spark", "sp_storm", "sp_thunder", "sp_thunder_big", "sp_tide", "sp_veil", "sp_water_bolt", "sp_water_chain", "sp_water_deep", "sp_water_flow", "sp_water_mind", "sp_water_spring", "sp_water_whirl", "sp_wind_dance1", "sp_wind_dance2", "sp_wind_dance3", "sp_wind_dance4", "sp_wind_dance5", "sp_wind_push", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_blade", "sp_blast_f", "sp_blast_m", "sp_crystal", "sp_earth_last", "sp_ember_f", "sp_ember_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_bird5", "sp_fire_bird6", "sp_fire_bird7", "sp_fire_dash", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_flash_step", "sp_frost1", "sp_frost2", "sp_frost3", "sp_frost4", "sp_frost5", "sp_frost6", "sp_frost_touch", "sp_gale", "sp_giant1", "sp_giant2", "sp_giant3", "sp_giant4", "sp_giant5", "sp_ice_mirror", "sp_icelance", "sp_inferno_f", "sp_inferno_m", "sp_iron_rain", "sp_mud", "sp_pebble", "sp_quake", "sp_sand", "sp_spark", "sp_stone", "sp_storm", "sp_thunder", "sp_thunder_big", "sp_tide", "sp_titan", "sp_veil", "sp_water_bolt", "sp_water_chain", "sp_water_deep", "sp_water_flow", "sp_water_mind", "sp_water_spring", "sp_water_whirl", "sp_wind_dance1", "sp_wind_dance2", "sp_wind_dance3", "sp_wind_dance4", "sp_wind_dance5", "sp_wind_feather", "sp_wind_last", "sp_wind_mind", "sp_wind_push", "sp_wind_step", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -5454,13 +5456,14 @@ function startRun(){const d=ui.draft,W=WHOX[d.who];const st={mana:3,int:3,body:3
  const again=meta.runs>1?[`……또다. 벌써 ${meta.runs}번째로 눈을 뜬다.`,meta.lastEnd?`지난번 삶은 ${jo('「'+meta.lastEnd+'」','으로','로')} 끝났다.`:'']:[];
  showEvent({title:'지난 생의 마지막',lines:W.death.concat(again).filter(Boolean),choices:[{t:'…종소리',go:()=>{ui.ev=null;showEvent({title:'입학식 아침',lines:[`눈을 떴다. ${W.now.replace(/ · /g,', ')}.`,'오늘이 첫째 날. 학원 축제의 밤, 균열의 날은 120일째다.',W.past],choices:[{t:'이번 생의 뜻을 정한다',go:()=>{ui.ev=null;ui.scr='path';render()}}]})}}]})}
 function choosePath(k){const r=run,P=PATHS[k];r.path=k;r.pch=0;r.pst=0;save();
- showEvent({title:`이번 생의 뜻 · ${P.n}`,lines:(P.vow||[P.promise]).map(fill),choices:[{t:'수첩을 펼친다',go:()=>{ui.ev=null;ui.scr='note';dayStart()}}]})}
+ showEvent({title:`이번 생의 뜻 · ${P.n}`,lines:(P.vow||[P.promise]).map(fill),choices:[{t:'학원으로 나간다',go:()=>{ui.ev=null;ui.scr='day';dayStart()}}]})}
 
 /* ── 화면 조각 ── */
 function hud(){const r=run,mh=maxHp();return `<div class="hud"><div class="t"><span class="day">${dayName(r.day)}</span><span class="left">${CIRCLE[r.circle]} · 균열까지 ${120-r.day}일</span></div>
  <div class="t" style="margin-top:6px"><span class="ap">${Array.from({length:apMax()},(_,i)=>`<i class="${i<r.ap?'on':''}"></i>`).join('')}</span><span class="sub">금화 <b class="gold">${r.gold}</b> · 명성 ${r.fame} · 성적 ${r.grade}</span></div>
  <div class="bars"><div class="bar">기혈 ${r.hp}/${mh}<u><i style="width:${r.hp/mh*100}%;background:linear-gradient(90deg,#4fd1a1,#8ef0c6)"></i></u></div><div class="bar">의심 ${r.sus}/100<u><i style="width:${r.sus}%;background:linear-gradient(90deg,#c58bff,#ff7d95)"></i></u></div></div></div>`}
-function tabs(on){const T=[['note','수첩','note'],['spells','주문','spell'],['bonds','인연','heart'],['stat','나','stat']];return `<nav class="tabs"><div class="in">${T.map(([k,n,ic])=>`<button class="${on===k?'on':''}" data-a="tab" data-v="${k}">${svg(ic)}${n}${k==='stat'&&run.tp?`<em class="dot"></em>`:''}${k==='spells'&&(run.apexWait||[]).length?`<em class="dot"></em>`:''}</button>`).join('')}<button class="end" data-a="endday">${svg('moon')}하루 끝</button></div></nav>`}
+IC.map='<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>';
+function tabs(on){if(on===undefined)on='day';const T=[['day','학원','map'],['note','수첩','note'],['spells','주문','spell'],['bonds','인연','heart'],['stat','나','stat']];return `<nav class="tabs"><div class="in">${T.map(([k,n,ic])=>`<button class="${on===k?'on':''}" data-a="tab" data-v="${k}">${svg(ic)}${n}${k==='stat'&&run.tp?`<em class="dot"></em>`:''}${k==='spells'&&(run.apexWait||[]).length?`<em class="dot"></em>`:''}</button>`).join('')}<button class="end" data-a="endday">${svg('moon')}하루 끝</button></div></nav>`}
 const backRow=(t,sub)=>`<div class="row" style="margin:4px 0 12px;gap:10px"><button class="btn ghost" style="width:auto;padding:10px" data-a="${sub?'sub':'back'}" data-v="">${svg('back')}</button><h2 style="font-size:22px">${t}</h2></div>`;
 
 function vTitle(){const cont=run&&run.path;const ne=Object.keys(meta.ends).length;return `<div class="title"><div class="logo"><div class="k1">다시,</div><div class="k2">아카데미</div><div class="k3">회귀 · 마법 학원 · 120일</div>${SIGIL}</div>
@@ -5578,7 +5581,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!
  if(a==='begin'){if(ui.draft.who&&ui.draft.pick)startRun();return}
  if(!run)return;
  if(a==='path'){choosePath(v);return}
- if(a==='tab'){ui.scr=ui.scr===v?'day':v;ui.sub=null;render();return}
+ if(a==='tab'){if(v==='day'){ui.scr='day';run.place=null;ui.sub=null;save();render();try{scrollTo(0,0)}catch(_){}return}ui.scr=ui.scr===v?'day':v;ui.sub=null;render();return}
  if(a==='endday'){if(run.duel||run.mg||run.exam||run.ep)return;if(run.ap>0&&!ui.endAsk){ui.endAsk=1;toast('행동이 남았다. 한 번 더 누르면 하루를 끝낸다.');setTimeout(()=>ui.endAsk=0,2500);return}ui.endAsk=0;ui.scr='day';endDay();return}
  if(a==='go'){ui.scr='day';enterPlace(v);return}
  if(a==='back'){run.place=null;ui.sub=null;save();render();return}
@@ -6026,15 +6029,18 @@ const AXGLOSS=[
    첫 판에 '지금 눌러야 할 곳'을 금빛으로 반짝이고, 옆에 짧은 말풍선을 띄운다.
    meta.tut = 지금 단계(끝나면 99) · meta.tutDuel = 첫 싸움 귀띔을 봤는지. 메뉴에서 다시 볼 수 있다. */
 function tutNext(){try{const r=run,P=pathOf(),ch=P&&P.chs[r.pch];if(ch&&r.day>=ch.open&&r.pst<ch.steps.length)return pk(ch.steps[r.pst].p)}catch(_){}return null}
+const TUT_TABV=['note','spells','bonds','stat'];
 const TUT=[
  {show:v=>v==='path',el:()=>'[data-a=path].go,[data-a=path]',t:()=>'이번 생의 목표를 고른다. 금빛 단추가 내 회귀자에게 잘 어울리는 길이다.',done:r=>!!r.path},
- {show:v=>v==='day',el:()=>{const p=tutNext();return p?`[data-a=go][data-v=${p}]`:'[data-a=go]'},t:()=>{const p=tutNext();return p?`${jo(PL[p].n,'으로','로')} 가 보자. 다음 할 일이 그곳에 있다.`:'갈 곳을 하나 눌러 보자.'},done:r=>!!r.place},
- {show:v=>v==='place',el:()=>'[data-a=do].go,[data-a=do]',t:()=>'할 일을 하나 골라 보자. 하면 행동 동그라미가 하나 줄어든다.',done:(r,S)=>r.ap<S.ap||r.day>S.day},
+ {show:v=>v==='day'||TUT_TABV.includes(v),el:()=>{if(ui.scr!=='day')return '[data-a=tab][data-v=day]';const p=tutNext();return p?`[data-a=go][data-v=${p}]`:'[data-a=go]'},t:()=>{if(ui.scr!=='day')return '아래 「학원」을 누르면 오늘 갈 수 있는 곳이 나온다.';const p=tutNext();return p?`${jo(PL[p].n,'으로','로')} 가 보자. 다음 할 일이 그곳에 있다. 「이야기」 표시가 붙은 곳이다.`:'갈 곳을 하나 눌러 보자.'},done:r=>!!r.place},
+ {show:v=>v==='place',el:()=>'[data-a=do].go,[data-a=do]',t:()=>'할 일을 하나 골라 보자. 하루에 행동은 세 번이다. 오른쪽 위 금빛 동그라미가 남은 행동이다. 다른 곳으로 가려면 아래 「학원」을 누른다.',done:(r,S)=>r.ap<S.ap||r.day>S.day},
  {show:(v,r)=>(v==='day'||v==='place')&&r.ap<=0,el:()=>'[data-a=endday]',t:()=>'행동을 다 썼다. 하루를 끝내면 내일 다시 찬다.',done:(r,S)=>r.day>S.day},
  {show:(v,r)=>v==='day'&&r.tp>0,el:()=>'[data-a=tab][data-v=stat]',t:()=>'특성점이 있다. 나 탭에서 원하는 특성을 올리자.',done:()=>ui.scr==='stat',ok:1}];
 const TUT_DUEL='주문을 눌러 싸운다. 잘 듣는다고 적힌 주문이 세다. 마나가 모자라면 지팡이 타격이나 명상으로 채우자.';
 let tutS=null,tutEl=null,tutBub=null;
-function tutInit(){if(meta.tut==null){const old=(meta.runs||0)>1||(run&&run.day>3);meta.tut=old?99:0;meta.tutDuel=old?1:0}}
+function tutInit(){if(meta.tut==null){const old=(meta.runs||0)>1||(run&&run.day>3);meta.tut=old?99:0;meta.tutDuel=old?1:0}
+ /* 12/15 길잡이를 한 번도 못 본 사람: 새 판 첫 사흘이면 다시 켠다(직접 끈 사람은 그대로) */
+ if(meta.tutV!==2){meta.tutV=2;if(!meta.tutOff&&run&&run.day<=3){meta.tut=0;meta.tutDuel=0;tutS=null}}}
 function tutClear(){document.querySelectorAll('.tut-hi').forEach(e=>e.classList.remove('tut-hi'));const b=document.getElementById('axtut');if(b)b.remove();tutBub=null;tutEl=null}
 function tutPos(){const b=tutBub;if(!b||!b.isConnected)return;const e=tutEl,H=innerHeight;
  if(!e||!e.isConnected){b.style.top='auto';b.style.bottom='96px';b.dataset.side='';return}
@@ -6056,7 +6062,7 @@ function tutPaint(v){tutClear();try{if(!meta||!run||AXP.v||AX.boot)return;tutIni
  tutBubble(s.t(r),el,`길잡이 ${meta.tut+1}/${TUT.length}`,s.ok?'tutok':'')}catch(e){console.error(e)}}
 AXH.push(v=>tutPaint(v));
 if(AX.dom)try{addEventListener('scroll',()=>{if(tutBub)requestAnimationFrame(tutPos)},{passive:true});addEventListener('resize',()=>{if(tutBub)tutPos()})}catch(_){}
-AXA.tutskip=()=>{meta.tut=99;meta.tutDuel=1;save();tutClear();toast('길잡이를 껐다. 메뉴에서 다시 볼 수 있다.')};
+AXA.tutskip=()=>{meta.tutOff=1;meta.tut=99;meta.tutDuel=1;save();tutClear();toast('길잡이를 껐다. 메뉴에서 다시 볼 수 있다.')};
 AXA.tutok=()=>{meta.tut=99;save();tutClear()};
 AXA.tutduel=()=>{meta.tutDuel=1;save();tutClear()};
 AXA.tutre=()=>{meta.tut=0;meta.tutDuel=0;tutS=null;save();axClose();render();toast('길잡이를 다시 켰다.')};
