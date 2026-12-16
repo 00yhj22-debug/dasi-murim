@@ -1269,6 +1269,38 @@ body[data-view=mg] .btn[data-a=mgnext]>span:first-child{flex:0 1 auto}
 .axtile>em{font-size:12px!important}
 .omk button{min-height:38px}
 [data-a=exa],[data-a=mga],[data-a=mgr],[data-a=mgs],[data-a=mgt],[data-a=mgd]{min-height:38px}
+/* ═══════════ 12/16 재점검 수리 (스킨·손맛·고급화가 서로 부딪힌 곳) ═══════════ */
+/* +N 숫자: 처음부터 숫자 위에서 떠오른다(숫자를 덮지 않게) */
+@keyframes axflt{0%{opacity:0;transform:translate(-50%,-8px) scale(.8)}15%{opacity:1;transform:translate(-50%,-18px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-42px) scale(1)}}
+/* 위 띠 낱말: 점선 밑줄과 (i) 표시가 겹쳐 있던 것 → (i) 하나만 */
+.hud .axterm{text-decoration:none}
+/* 회귀자 띠: 좁은 폰에서 「숨은 힘」 이름이 … 으로 잘리던 것 → 두 줄까지 */
+.axwho-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.axwho-t .axnw{display:inline-block}
+/* 장소 할 일 판: 값 딱지가 없을 땐 이름 오른쪽 빈칸을 쓰지 않는다 */
+.placts .btn.axhasico:not(:has(>.r)) b{padding-right:0}
+/* 좁은 폰(360 아래): 메달 옆엔 이름만, 딱지는 판 너비 전체로(딱지가 한 칸씩 세로로 쌓이던 것) */
+@media (max-width:360px){
+ .placts .btn.axhasico{grid-template-columns:28px minmax(0,1fr);column-gap:8px;row-gap:3px;padding:10px 9px 10px 8px}
+ .placts .btn.axhasico .axico{width:28px;height:28px}.placts .btn.axhasico .axico svg{width:15px;height:15px}
+ .placts .btn.axhasico>span:not(.r){display:contents}
+ .placts .btn.axhasico>span>b{grid-column:2;grid-row:1;align-self:center;min-width:0}
+ .placts .btn.axhasico>span>small{grid-column:1/-1;grid-row:2;min-width:0}
+ .lbl.axlblg .axgems{display:none}
+}
+/* 상점: 잠긴 물건 이름 위로 자물쇠가 겹치던 것 */
+.axshop .btn:has(>.axlk) b{padding-right:22px}
+/* 주문 익히기: 배울 수 있는 카드마다 금빛이 번져 산만하던 것 → 금 테두리만 */
+.btn.axspc.axrec{border-color:rgba(232,196,106,.8);box-shadow:inset 0 0 0 1px rgba(232,196,106,.35),0 3px 0 #070914}
+/* 싸움 주문 단추: 둥근 그림이 납작한 타원으로 눌리던 것 · 긴 장 이름이 단추 밖으로 나가던 것 */
+.axorbs .btn.dsp>.axorb{flex:0 0 auto}
+.axorbs .btn.dsp .dsn em{white-space:normal;word-break:keep-all;max-width:100%;overflow:visible}
+/* 시험 결과 등수 도장이 첫 줄 숫자를 덮던 것 */
+.gain.axsettle:has(>.axstamp){padding-top:22px}
+/* 하트 줄: 빈 하트가 거의 안 보이던 것 */
+.axhearts i{color:rgba(255,255,255,.32)}
+/* 뜻 이름: 어두운 보라 글씨가 판 위에서 잘 안 읽히던 것 */
+.btn.axflag b>span[style*="color"]{filter:brightness(1.3)}
 </style>
 </head>
 <body>
@@ -6593,7 +6625,7 @@ AXA.slot=v=>{const i=v.indexOf(':'),k=i<0?v:v.slice(0,i),id=i<0?'':v.slice(i+1);
  if(k==='del'){if(axArm('del:'+id,'한 번 더 누르면 지운다. 되돌릴 수 없다.')){axPaint();return}slotsPut(L.filter(s=>s.id!==id));if(run&&run.slotId===id)delete run.slotId;save();toast('지웠다.');axPaint();if(ui.scr==='title')render();return}
  if(k==='load'){const s=L.find(x=>x.id===id);if(!s||s.over||!s.run)return;if(run&&run.slotId!==id&&!slotStash()){toast('하던 판을 보관할 칸이 없다. 칸을 하나 지우고 다시 하자.');return}
   run=JSON.parse(JSON.stringify(s.run));run.slotId=id;try{EVX={};EVENTS.forEach(e=>EVX[e.id]=e)}catch(_){}try{gearCalc()}catch(_){}
-  ui.ev=null;ui.sub=null;ui.end=null;AX.last=null;ui.scr=run.path?'day':'path';save();axClose();toast(`${slotWho(s).n} · 불러왔다.`);render()}};
+  ui.ev=null;ui.sub=null;ui.end=null;AX.last=null;ui.scr=run.path?'day':'path';save();axClose();toast(`${slotWho(s).n} · 불러왔다.`);try{window.scrollTo(0,0)}catch(_){}render()}};
 
 /* ═════════ 12/14 메뉴 (ac_menu.js) ═════════
    화면 위에 덮는 판(시트). 저장 칸 · 저장 코드 · 설정 · 용어 사전 · 업적과 기록 · 길잡이 · 만든 이.
@@ -6873,7 +6905,7 @@ hud=(o=>function(){if(!AX.dom)return o.apply(this,arguments);let h='';try{const 
  <div class="axh2"><div class="axm axm-hp"><div class="axm-t">${axT('기혈','기혈')}<b>${r.hp}<small>/${mh}</small></b></div><u><i style="width:${pc(r.hp/mh*100)}%"></i></u></div><div class="axm axm-sus${r.sus>=70?' hi':''}"><div class="axm-t">${axT('의심','의심')}<b>${r.sus}<small>/100</small></b></div><u><i style="width:${pc(r.sus)}%"></i></u></div></div>
  <div class="axh3"><span>${svg('coin')}<small>금화</small><b class="gold">${r.gold}</b></span><span>${svg('fame')}<small>명성</small><b>${r.fame}</b></span><span>${svg('scroll')}<small>성적</small><b>${r.grade}</b></span></div>`;
  const calm=['day','place','note','spells','bonds','stat','person'].includes(v)||v.startsWith('sub-');
- if(calm&&W)h+=`<button class="axwho" data-x="who" style="--wc:${W.c}"><span class="axseal sm">${W.n.slice(0,1)}</span><span class="axwho-t"><b>${W.n}</b> · 숨은 힘 「${W.passive.n}」</span><em class="${r.awake?'on':''}">${r.awake?'깨어남':'잠듦'}</em></button>`;
+ if(calm&&W)h+=`<button class="axwho" data-x="who" style="--wc:${W.c}"><span class="axseal sm">${W.n.slice(0,1)}</span><span class="axwho-t"><b>${W.n}</b> · 숨은 힘 <span class="axnw">「${W.passive.n}」</span></span><em class="${r.awake?'on':''}">${r.awake?'깨어남':'잠듦'}</em></button>`;
  if(calm&&v!=='day'&&v!=='note'){const g=axGoalTxt();if(g)h+=`<div class="axgoal">${svg('guide')}<div><small>다음 할 일</small><span>${g}</span></div></div>`}
  h+='</div>'}catch(e){console.error(e);return o.apply(this,arguments)}return h})(hud);
 AXA.who=()=>{ui.scr='note';ui.sub=null;if(run)run.place=null;render();try{window.scrollTo(0,0)}catch(_){}};
@@ -7563,6 +7595,7 @@ AXH.push(v=>{try{
  if(!run){AXFL.pv=null;AXFL.day=null;return}
  const key=(run.slotId||'')+'|'+(run.runNo||0)+'|'+run.who;
  const now={gold:run.gold,fame:run.fame,grade:run.grade,hp:run.hp};
+ if(AXFL.pk&&AXFL.pk!==key){AXFL.log=[];AXFL.evk=null}/* 12/16 재점검: 다른 판·칸을 열면 이야기 기록을 비운다(섞임 방지) */
  const h=app.querySelector('.axhud');
  if(AXFL.pv&&AXFL.pk===key&&h&&!calm){
   [['gold','.axh3 > span:nth-child(1) b'],['fame','.axh3 > span:nth-child(2) b'],['grade','.axh3 > span:nth-child(3) b'],['hp','.axm-hp .axm-t b']].forEach(([k,sel])=>{
@@ -7576,11 +7609,14 @@ AXH.push(v=>{try{
  /* 이야기: 처음 열린 사건은 줄을 차례로 */
  const e=ui.ev;
  if(v==='event'&&e&&AXFL.evk!==e){AXFL.evk=e;if(!calm)[...app.querySelectorAll('.ev .lines > *')].forEach((p,i)=>{p.classList.add('axnew');p.style.animationDelay=(i*0.16)+'s'});
-  try{const L=(e.lines||[]).map(l=>{const m=/^([^|]{1,10})\|(.*)$/.exec(l);return m?{n:m[1],t:m[2]}:{t:String(l)}});if(L.length)AXFL.log.unshift({t:String(e.title||'').replace(/<[^>]+>/g,''),d:run?dayName(run.day):'',L});AXFL.log=AXFL.log.slice(0,30)}catch(_){}}
+  try{const cl=x=>{let t=String(x==null?'':x);try{if(typeof fill==='function')t=fill(t)}catch(_){}return t.replace(/<[^>]+>/g,'')};const L=(e.lines||[]).map(l=>{l=cl(l);const m=/^([^|]{1,10})\|(.*)$/.exec(l);return m?{n:m[1],t:m[2]}:{t:String(l)}});if(L.length)AXFL.log.unshift({t:cl(e.title),d:run?dayName(run.day):'',L});AXFL.log=AXFL.log.slice(0,30)}catch(_){}}
  if(v!=='event')AXFL.evk=null;
+ if(v==='event'){const sg=(e&&e.title)+'|'+app.querySelectorAll('.ev [data-a=evc]').length+'|'+!!app.querySelector('.axmore');if(sg!==AXFL.evsg){AXFL.evsg=sg;AXFL.evT=Date.now()}}else AXFL.evsg=null;
  if(v==='event'){const ev0=app.querySelector('.ev');if(ev0)ev0.classList.toggle('axtap',!!(app.querySelector('.axmore')||axTapNext()))}
  if(v==='event'){const ev=app.querySelector('.ev');const h2=ev&&ev.querySelector('h2');if(h2&&!ev.querySelector('.axlogb')&&AXFL.log.length>1)h2.insertAdjacentHTML('beforeend',`<button class="axlogb" data-x="pan:log" aria-label="이야기 기록 보기">${svg('scroll')}<span>기록</span></button>`)}
 }catch(err){console.error(err)}});
+/* 12/16 재점검: 화면이 막 바뀐 0.35초 안의 선택지 누름은 버린다(글을 빨리 두 번 누르다 선택지가 눌리는 일 방지) */
+if(AX.dom)window.addEventListener('click',ev=>{try{const t=ev.target;if(!t||!t.closest||!AXFL.evT||Date.now()-AXFL.evT>350)return;if(t.closest('#app .ev [data-a=evc],#app .axmore [data-x]')){ev.preventDefault();ev.stopPropagation()}}catch(_){}},true);
 /* 글 상자를 눌러도 다음 글 */
 document.addEventListener('click',ev=>{try{if(!AX.dom)return;const t=ev.target;if(!t.closest||!t.closest('.ev .lines'))return;if(t.closest('button,a'))return;if(app.querySelector('.axmore [data-x=more]')&&typeof AXA.more==='function'){AXA.more();return}const one=axTapNext();if(one)one.click()}catch(_){}});
 function axTapNext(){const bs=app.querySelectorAll('.ev .stack > .btn');if(bs.length!==1)return null;const b=bs[0];if(b.disabled)return null;return /^(계속|다음)/.test((b.textContent||'').trim())?b:null}
