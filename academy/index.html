@@ -967,6 +967,15 @@ body[data-view=mg] #app .acts .btn,body[data-view=exam] #app .stack .btn:not([da
 body[data-view=mg] #app .acts .btn>span:first-child,body[data-view=exam] #app .stack .btn>span:first-child,.btn.axrdo>span:first-child{flex:0 1 auto}
 body[data-view=mg] #app .acts .btn b,body[data-view=exam] #app .stack .btn b,.btn.axrdo b{font-size:15.5px;letter-spacing:.02em}
 @media (max-width:360px){body[data-view=mg] #app .acts .btn b{font-size:14px;white-space:nowrap}body[data-view=mg] #app .acts .btn{padding-left:6px;padding-right:6px}}
+.placts>.btn:last-child:nth-child(odd){grid-column:1/-1}
+.toast{border:1px solid #c9a24f;border-radius:8px;color:#f7efd8;font-weight:700;letter-spacing:.02em;box-shadow:inset 0 0 0 3px rgba(8,10,24,.55),inset 0 0 0 4px rgba(232,196,106,.32),0 12px 30px rgba(0,0,0,.6)}
+/* 싸움 소제목도 가운데 금선 · 저장 칸 지우기 단추 작게 */
+.dsec{justify-content:center;font-family:var(--serif);color:#ecdcae;font-size:13.5px}
+.dsec::before{content:'';flex:1;height:1px;background:linear-gradient(270deg,rgba(232,196,106,.45),transparent)}
+.dsec::after{background:linear-gradient(90deg,rgba(232,196,106,.45),transparent)}
+.axslot{border-radius:var(--r3);background:var(--orn2),var(--cardg)}
+.axslot-b .btn{min-width:0;min-height:38px;padding:7px 12px}
+.axslot-b .btn b{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -5483,7 +5492,7 @@ function examAns(v){const r=run,e=r.exam,q=e.qs[e.i];if(e.fb){e.fb=null;e.i++;e.
 function examHint(){const e=run.exam,q=e.qs[e.i];if(e.hint<=0||e.cut.length>=2)return;e.hint--;e.cut=shuffle(q.opts.map((_,i)=>i).filter(i=>i!==q.a)).slice(0,2);save();render()}
 function examEnd(){const r=run,e=r.exam;r.exam=null;const n=e.qs.length;const sc=Math.round(e.ok/n*70+(e.id==='mid'?r.st.int*1.2+r.grade/5:(r.st.int+r.st.mana)*.7+r.grade/6));
  const rank=sc>=95?1:sc>=75?3:sc>=55?10:sc>=40?30:80;const add=Math.round(sc/2);r.grade+=add;if(rank<=3)r.fame+=8;
- showEvent({title:FIXED[r.day].n+' 결과',lines:[`${n}문제 중 ${e.ok}개 맞혔다. 점수 ${sc}점 · 학년 ${rank}등쯤.`,rank===1?(r.who==='drop'?'게시판 맨 위에 내 이름이 걸렸다. 지난 생엔 맨 아래였는데.':'게시판 맨 위에 내 이름이 걸렸다.'):rank<=10?'꽤 좋은 성적이다.':'아쉽다. 더 공부해야 한다.'],gain:[[`성적 +${add}`]].concat(rank<=3?[['명성 +8']]:[]),choices:[{t:'계속',go:()=>{ui.ev=null;save();render()}}]});save()}
+ showEvent({title:(FIXED[r.day]?FIXED[r.day].n:'시험')+' 결과',lines:[`${n}문제 중 ${e.ok}개 맞혔다. 점수 ${sc}점 · 학년 ${rank}등쯤.`,rank===1?(r.who==='drop'?'게시판 맨 위에 내 이름이 걸렸다. 지난 생엔 맨 아래였는데.':'게시판 맨 위에 내 이름이 걸렸다.'):rank<=10?'꽤 좋은 성적이다.':'아쉽다. 더 공부해야 한다.'],gain:[[`성적 +${add}`]].concat(rank<=3?[['명성 +8']]:[]),choices:[{t:'계속',go:()=>{ui.ev=null;save();render()}}]});save()}
 function vExam(){const r=run,e=r.exam,q=e.qs[e.i];return hud()+`<div class="box"><div class="row" style="justify-content:space-between"><h2>${FIXED[r.day]?FIXED[r.day].n:'시험'}</h2><span class="sub">${e.i+1}/${e.qs.length}</span></div><p style="font-family:var(--serif);font-size:17px;margin:10px 0">${q.t}</p>${q.vis||''}</div>
  ${e.fb?`<div class="box" style="margin-top:10px;text-align:center"><b class="${e.fb.ok?'gold':''}" style="font-size:17px;${e.fb.ok?'':'color:var(--rose)'}">${e.fb.ok?'맞았다':'틀렸다'}</b>${q.rune?`<div style="margin-top:6px">${q.opts[q.a]}</div>`:''}<p class="sub" style="margin:6px 0 0">${e.fb.why}</p></div><div class="stack" style="margin-top:10px">${B('exa',-1,e.i+1>=e.qs.length?'결과 보기':'다음 문제','','go')}</div>`:`<div class="${q.rune?'ropt':'stack'}" style="margin-top:10px">${q.opts.map((o,i)=>e.cut.includes(i)?'':`<button class="btn" data-a="exa" data-v="${i}">${q.rune?o:`<span><b>${o}</b></span>`}</button>`).join('')}</div>
  <div class="stack" style="margin-top:12px">${B('exh','','지성으로 둘 지우기',`지성 8마다 한 번 · ${e.hint}번 남음`,'ghost',e.hint<=0||e.cut.length>=2)}</div>`}`}
