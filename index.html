@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/16 00:05';
+const BUILD='12/16 20:23';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2557,7 +2557,7 @@ function talkTopic(t){const r=run,k=r.talk.k,L=LOVERS[k],fav=FAVT[k]===t;r.talk.
   r.talk.react=fav?`${L.n}의 눈이 반짝였다. "${pick(FAVLINE[t])}"`:`${jo(L.n,'이','가')} ${pick(['고개를 끄덕였다.','적당히 맞장구쳤다.','잠깐 딴생각을 하는 것 같았다.'])}`;
   r.talk.q={warm:pick(QUOTE.warm),playful:pick(QUOTE.playful),cool:pick(QUOTE.cool)};if(fav)sfx.heart();save();render()}
 function talkView(){const r=run,T=r.talk,L=LOVERS[T.k];let main=artBox(lovArt(T.k),L.who,L.n,L.h,'person')+`<div class="saybox"><span class="spk">${L.n}</span><p class="line say">「${T.line.replace(/^"|"$/g,'')}」</p></div>`;
-  if(!T.topic){main+=`<p class="sub">정 ${hearts(r.love[T.k]||0)} · 무슨 이야기를 꺼낼까</p>`;return [main,'<div class="cbgrid">'+TOPICS.map(([k,ic,n,d])=>CB('topic',k,ic,n,d,'',''))+'</div>']}
+  if(!T.topic){main+=`<p class="sub">정 ${hearts(r.love[T.k]||0)} · 무슨 이야기를 꺼낼까</p>`;return [main,'<div class="cbgrid">'+TOPICS.map(([k,ic,n,d])=>CB('topic',k,ic,n,d,'','')).join('')+'</div>']}
   main+=`<p class="line" style="font-size:16px">${T.react}</p>`;
   const foot='<div class="lbl">뭐라고 답할까</div><div class="qgrid">'+['warm','playful','cool'].map((t,i)=>`<button data-a="reply" data-v="${t}" class="qcard"><i>${['다정','장난','담담'][i]}</i><span>"${T.q[t]}"</span></button>`).join('')+'</div>';
   return [main,foot]}
@@ -7561,6 +7561,132 @@ function luxDecor(){try{const a=document.getElementById('app');if(!a)return;
   a.querySelectorAll('button.tiny').forEach(b=>{const t=b.lastChild;if(t&&t.nodeType===3&&/✕\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\s*✕\s*$/,' ');b.insertAdjacentHTML('beforeend',LUX_X)}})}catch(_){}}
 render=(o=>function(){const x=o.apply(this,arguments);luxDecor();return x})(render);
 (function(){try{const el=document.getElementById('app');if(!el||typeof MutationObserver==='undefined')return;let q=0;new MutationObserver(()=>{if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(()=>{q=0;luxDecor()})}).observe(el,{childList:true,subtree:true})}catch(_){}})();
+
+/* ═════════ 12/16 게임 화면 스킨(skin): 잘 나가는 게임 UI 공부(게임제작노트/공부_게임UI_1216.md)를 무림 색으로 ═════════
+   아카데미와 같은 규칙 — 두께감 있는 판 단추 · 주 단추만 붉은 인장 판(빛이 훑고 지나감) · 금 꺾쇠 상자 · 가운데 리본 소제목
+   · 이중 금 테두리 메뉴 창 + 머리 리본 · 첫 화면은 가운데 뾰족한 글자판 + 동그란 아이콘 줄 · 장소 할 일은 두 칸 판 · 선택지는 뾰족한 판
+   글·동작·data-a 는 그대로. CSS 는 lux 스타일(#luxui) 끝에 붙여 늘 마지막 층이 되게 한다. 끄려면 build.py 목록에서 murim_skin.js 를 뺀다. */
+const SKIN_CSS=`
+:root{--lx-r1:6px;--lx-r2:7px;--lx-r3:9px;--sk-oc:rgba(232,180,86,.55);
+ --sk-orn:linear-gradient(var(--sk-oc),var(--sk-oc)) 4px 4px/9px 1px no-repeat,linear-gradient(var(--sk-oc),var(--sk-oc)) 4px 4px/1px 9px no-repeat,linear-gradient(var(--sk-oc),var(--sk-oc)) right 4px top 4px/9px 1px no-repeat,linear-gradient(var(--sk-oc),var(--sk-oc)) right 4px top 4px/1px 9px no-repeat,linear-gradient(var(--sk-oc),var(--sk-oc)) left 4px bottom 4px/9px 1px no-repeat,linear-gradient(var(--sk-oc),var(--sk-oc)) left 4px bottom 4px/1px 9px no-repeat,linear-gradient(var(--sk-oc),var(--sk-oc)) right 4px bottom 4px/9px 1px no-repeat,linear-gradient(var(--sk-oc),var(--sk-oc)) right 4px bottom 4px/1px 9px no-repeat}
+/* ── 판 단추: 아래로 두께 3px, 누르면 내려앉음 ── */
+button{border-radius:var(--lx-r2);box-shadow:inset 0 1px 0 rgba(255,232,196,.10),inset 0 0 0 1px rgba(0,0,0,.32),0 3px 0 #0b0806,0 8px 14px -8px rgba(0,0,0,.9)}
+button:hover:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,232,196,.12),inset 0 0 0 1px rgba(0,0,0,.32),0 3px 0 #0b0806,0 8px 14px -8px rgba(0,0,0,.9)}
+button:active:not(:disabled){transform:translateY(2px);filter:brightness(.95);box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 #0b0806}
+button.ghost{box-shadow:none}
+/* 잠긴 주 단추: 흐린 붉은 판 대신 또렷한 어두운 판(글은 읽히게) */
+button.go:disabled{opacity:.85;background:linear-gradient(180deg,#2a221b,#1b1611);border:1px solid rgba(214,170,98,.22);color:#a8987f;box-shadow:inset 0 1px 0 rgba(255,232,196,.05),0 3px 0 #0b0806;animation:none}
+button.go:disabled small{color:#8f8170}
+button.go:not(:disabled){background:linear-gradient(105deg,transparent 40%,rgba(255,226,190,.30) 50%,transparent 60%) -160% 0/260% 100% no-repeat,linear-gradient(180deg,#b5432a 0%,#922f1b 52%,#741f11 100%);
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),inset 0 0 0 2px rgba(232,180,86,.55),inset 0 1px 0 3px rgba(255,190,150,.1),0 3px 0 #3a0f08,0 0 20px -6px rgba(204,68,49,.6);animation:skshine 4.4s ease-in-out infinite}
+@keyframes skshine{0%,55%{background-position:-160% 0,0 0}85%,100%{background-position:160% 0,0 0}}
+/* ── 상자: 각진 모서리 + 금 꺾쇠 ── */
+.box,.danbox{background:var(--sk-orn),var(--lx-tex) 0 0/160px 160px,var(--lx-panel)}
+body.heuk .box,body.heuk .danbox{background:var(--sk-orn),var(--lx-tex) 0 0/160px 160px,linear-gradient(180deg,#25110d,#170a08)}
+/* ── 소제목: 가운데 리본(양옆 금줄) ── */
+.box>.lbl:first-child:not(summary):not(:has(*)),.ash{justify-content:center;text-align:center;font-family:var(--title);font-weight:var(--tw);font-size:calc(15.5px * var(--ts));letter-spacing:.06em;color:#ecd3a0;border-image:none;border-bottom:0;padding-bottom:4px}
+.box>.lbl:first-child:not(summary):not(:has(*))::before,.ash::before,.box>.lbl:first-child:not(summary):not(:has(*))::after,.ash::after{content:"";flex:1 1 0;min-width:14px;height:7px;border:0;transform:none;margin:0;
+ background:linear-gradient(90deg,transparent,rgba(232,180,86,.55)) center/100% 1px no-repeat}
+.box>.lbl:first-child:not(summary):not(:has(*))::after,.ash::after{background:linear-gradient(270deg,transparent,rgba(232,180,86,.55)) center/100% 1px no-repeat}
+.ash>i{display:none}
+/* ── 장소 할 일: 두 칸 판 ── */
+.actsec:not(.today):not(.pathsec){display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.actsec:not(.today):not(.pathsec)>.ash{grid-column:1/-1}
+.actsec:not(.today):not(.pathsec)>.row{flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;margin:0;padding:12px 11px 11px;border-radius:var(--lx-r2);
+ border:1px solid rgba(214,170,98,.24);background:var(--sk-orn),linear-gradient(180deg,#2a221b,#1a1511);box-shadow:inset 0 1px 0 rgba(255,232,196,.07),0 3px 0 #0b0806,0 8px 14px -8px rgba(0,0,0,.9)}
+.actsec:not(.today):not(.pathsec)>.row+.row{border-top:1px solid rgba(214,170,98,.24);padding-top:12px}
+.actsec:not(.today):not(.pathsec)>.row .grow b{font-family:var(--title);font-weight:var(--tw);font-size:calc(16px * var(--ts));line-height:1.3}
+.actsec:not(.today):not(.pathsec)>.row .grow small{font-size:12.5px;line-height:1.45}
+.actsec:not(.today):not(.pathsec)>.row .twob{display:flex;gap:6px}
+.actsec:not(.today):not(.pathsec)>.row .twob button{flex:1;min-height:40px;padding:6px 4px}
+.actsec:not(.today):not(.pathsec)>button{grid-column:1/-1}
+.actsec:not(.today):not(.pathsec)>.ash+.row:last-child{grid-column:1/-1}
+.actsec:not(.today):not(.pathsec)>.ash+.row:last-child .twob{max-width:260px}
+/* ── 이야기: 말하는 사람 이름표 · 고르는 판 ── */
+.spk{border-radius:0;padding:3px 16px 3px 12px;background:linear-gradient(180deg,#a83a24,#7d2515);box-shadow:inset 0 1px 0 rgba(240,200,120,.7),inset 0 -1px 0 rgba(240,200,120,.7);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);letter-spacing:.08em}
+.spk.low,.saybox .spk.low{background:linear-gradient(180deg,#5d544b,#433b33);box-shadow:inset 0 1px 0 rgba(240,200,120,.45),inset 0 -1px 0 rgba(240,200,120,.45)}
+/* 고를 차례엔 이야기 줄이 없어 빈 대화 판만 남던 것 */
+#app[data-view=ep] .eplines:empty,.vnbox:empty{display:none}
+/* 고르는 판(이야기·대화·손님·대결·길에서 만난 일): 가운데 맞춘 양끝 뾰족한 판 */
+.cbgrid button.cb{border-radius:0;border:0;align-items:center;justify-content:center;text-align:center;padding:12px 30px!important;min-height:56px!important;
+ clip-path:polygon(0 50%,16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%)}
+.cbgrid button.cb:not(.go):not(.hi){background:linear-gradient(180deg,#2e261e,#1c1712);box-shadow:inset 0 1px 0 rgba(232,180,86,.42),inset 0 -1px 0 rgba(232,180,86,.42)}
+.cbgrid button.cb.go:not(:disabled),.cbgrid button.cb.hi{box-shadow:inset 0 1px 0 rgba(255,220,160,.65),inset 0 -1px 0 rgba(255,220,160,.5)}
+.cbgrid button.cb.hi{background:linear-gradient(180deg,#3d3020,#251c12)}
+.cbgrid button.cb .cbt{align-items:center;text-align:center;width:100%}
+.cbgrid button.cb .cbg{justify-content:center}
+.cbgrid button.cb>i{display:none}
+.cbgrid button.cb::before,.cbgrid button.cb::after{display:none}
+.cbgrid button.cb:disabled{opacity:.5}
+/* 놀이·시험 답 단추: 글을 가운데로 */
+#app[data-view=mg] button:not(.ghost):not(.tiny):not(.pill):not(.backbtn){justify-content:center;text-align:center}
+#app[data-view=mg] button:not(.ghost):not(.tiny):not(.pill):not(.backbtn)>span,#app[data-view=mg] button:not(.ghost):not(.tiny):not(.pill):not(.backbtn)>small{text-align:center;align-self:center}
+/* ── 메뉴 창: 이중 금 테두리 + 머리 리본 ── */
+.menu-in{padding:14px 14px 18px;border:1px solid rgba(232,180,86,.55);border-radius:10px;background:var(--lx-tex) 0 0/160px 160px,linear-gradient(180deg,#201a14,#14100c);
+ box-shadow:0 0 0 3px #0a0806,0 0 0 4px rgba(232,180,86,.3),0 30px 60px -20px rgba(0,0,0,.9)}
+.menu-h{position:relative;justify-content:center;padding:2px 0 6px}
+.menu-h b{padding:6px 34px 7px;font-size:calc(24px * var(--ts));letter-spacing:.12em;color:#f6deaa;background:linear-gradient(180deg,#3a2b1d,#21180f);
+ box-shadow:inset 0 1px 0 rgba(232,180,86,.6),inset 0 -1px 0 rgba(232,180,86,.6);clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%)}
+.menu-h button.skx{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(232,180,86,.5);background:radial-gradient(circle at 35% 30%,#3a2d20,#17120d);color:var(--gold)}
+.menu-h button.skx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.shop-in{border:1px solid rgba(232,180,86,.55)!important;border-radius:10px!important;background:var(--lx-tex) 0 0/160px 160px,linear-gradient(180deg,#201a14,#14100c)!important;box-shadow:0 0 0 3px #0a0806,0 0 0 4px rgba(232,180,86,.3),0 30px 60px -20px rgba(0,0,0,.9)!important}
+.shop-in>.lbl:first-child{align-self:center;padding:6px 34px 7px;font-family:var(--title);font-weight:var(--tw);font-size:calc(20px * var(--ts));letter-spacing:.12em;color:#f6deaa;background:linear-gradient(180deg,#3a2b1d,#21180f);
+ box-shadow:inset 0 1px 0 rgba(232,180,86,.6),inset 0 -1px 0 rgba(232,180,86,.6);clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%)}
+/* 수첩 전투 의뢰: 잠긴 '간다'(기력이 없다 · 내일)가 옆으로 퍼져 글 칸을 누르던 것 → 작게 세로로 */
+.cqbox .row .grow{min-width:0;flex:1 1 auto}
+.cqbox .row>button{flex:0 0 auto;width:auto;min-width:64px;max-width:92px;min-height:44px;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 9px;text-align:center}
+.cqbox .row>button small{font-size:11px;line-height:1.3;white-space:normal;text-align:center;margin:0}
+/* 붉은 판(고르는 판) 위 작은 딱지: 붉은 글이 묻히지 않게 어두운 바탕 */
+.cbgrid button.cb.go .cbg em,.cbgrid button.cb.hi .cbg em{background:rgba(20,8,4,.55);color:#ffe0cf;border-color:rgba(255,220,180,.25)}
+/* 무공 갈래 줄(관아 · 공격 · …): 갈래 색이 어두우면 안 보이던 것 → 색은 살리고 밝게 */
+.ainfo .as,.acard .as{color:color-mix(in srgb,var(--c) 55%,#f3e6cf)}
+/* ── 첫 화면: 가운데 뾰족한 글자판 + 동그란 아이콘 줄 ── */
+.title .tbtns{display:flex;flex-direction:column;align-items:center;gap:12px}
+.title .tbtns>button{position:relative;width:84%;max-width:340px;min-height:56px;padding:10px 46px;border:0;border-radius:0;text-align:center;flex-direction:column;justify-content:center;align-items:center;
+ background:linear-gradient(90deg,rgba(14,11,8,.2),rgba(22,17,12,.92) 18%,rgba(22,17,12,.92) 82%,rgba(14,11,8,.2));
+ box-shadow:inset 0 1px 0 rgba(232,180,86,.5),inset 0 -1px 0 rgba(232,180,86,.5);clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%)}
+.title .tbtns>button>span{display:block;width:100%;text-align:center;font-family:var(--title);font-weight:var(--tw);font-size:calc(20px * var(--ts));letter-spacing:.1em;color:#f6ead2;text-shadow:0 1px 0 #000,0 0 8px rgba(0,0,0,.8)}
+.title .tbtns>button>small{display:none}
+.title .tbtns>button.go:not(:disabled){background:linear-gradient(105deg,transparent 40%,rgba(255,226,190,.30) 50%,transparent 60%) -160% 0/260% 100% no-repeat,linear-gradient(180deg,#b5432a 0%,#922f1b 52%,#741f11 100%)}
+.title .tbtns>button.go>small{display:block;width:100%;text-align:center!important;align-self:center!important;margin-top:2px;font-size:12.5px;color:#ffe2c2;letter-spacing:.02em}
+.title .tbtns>button::before,.title .tbtns>button::after{content:"";position:absolute;top:50%;left:30px;right:auto;bottom:auto;width:7px;height:7px;margin-top:-3.5px;border:0;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 8px rgba(232,180,86,.8)}
+.title .tbtns>button::after{left:auto;right:30px}
+.title .tbtns>button.go:not(:disabled){min-height:68px;box-shadow:inset 0 1px 0 rgba(255,220,160,.7),inset 0 -1px 0 rgba(255,220,160,.5)}
+.title .tbtns>button.go>span{font-size:calc(22px * var(--ts));color:#fff4e2}
+.title .tbtns>button.go::before,.title .tbtns>button.go::after{background:#f3cf86}
+.title .tbtns>button[data-a=heuk]{background:linear-gradient(90deg,rgba(40,8,6,.2),rgba(74,16,12,.92) 18%,rgba(74,16,12,.92) 82%,rgba(40,8,6,.2))}
+.title .tbtns>button:disabled{opacity:.62}
+/* 붓글씨가 작은 폰에서도 읽히게: 획을 살짝 굵게 */
+.title .tbtns>button>span{-webkit-text-stroke:.35px currentColor;paint-order:stroke fill}.title .tbtns>button:disabled::before,.title .tbtns>button:disabled::after{background:#8a7d6a;box-shadow:none}
+.mtics{display:flex;justify-content:center;gap:22px;margin-top:8px}
+.mtics button.mtic{all:unset;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:#efe2c8;font-family:var(--body);font-size:13.5px;font-weight:700;text-shadow:0 1px 4px #000}
+.mtics .o{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(232,180,86,.7);background:radial-gradient(circle at 35% 30%,#3d2f22,#15100c);box-shadow:0 0 0 3px rgba(8,6,4,.6),0 6px 14px -4px rgba(0,0,0,.85)}
+.mtics .o svg{width:23px;height:23px;fill:none;stroke:#f3cf86;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mtics button.mtic:active .o{transform:translateY(2px)}
+.mtics button.mtic:focus-visible .o{outline:2px solid var(--gold);outline-offset:2px}
+/* ── 좁은 화면 손질(320~375) ── */
+@media (max-width:400px){.hud .hrow .nm{flex:1 1 0;font-size:calc(21px * var(--ts))}.hud .hrow .tiny.ui3sleep{padding:6px 9px!important;font-size:12.5px!important}.hud .hrow .tiny.hmenu{padding:6px 8px!important}
+ .box>.lbl:first-child:not(summary):not(:has(*)),.ash{font-size:calc(14px * var(--ts));letter-spacing:.02em}
+ .hud .time{gap:6px}.hud .time .segs{flex:1 1 0;min-width:6px}.hud .tiny.dday{font-size:11.5px;white-space:nowrap}.hud .time .apn{font-size:11.5px}.hud .time .apn .lx-day{font-size:calc(17px * var(--ts))}}
+@media (max-width:360px){.title .tbtns>button{width:92%}.title .tbtns>button>span{letter-spacing:.14em}.actsec:not(.today):not(.pathsec){gap:7px}}
+@media (prefers-reduced-motion:reduce){button.go:not(:disabled){animation:none}}
+`;
+(function(){try{const lx=document.getElementById('luxui');if(lx){lx.textContent+=SKIN_CSS}else{const st=document.createElement('style');st.id='skinui';st.textContent=SKIN_CSS;document.head.appendChild(st)}}catch(_){}})();
+const SKIN_IC={menu:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+ pshop:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'};
+const SKIN_N={menu:'설정',pshop:'상점'};
+/* 첫 화면: 설정·상점 단추를 아래 동그란 아이콘 줄로 옮긴다(같은 단추·같은 data-a) */
+function skinDecor(){try{if(window.__skinOff)return;const a=document.getElementById('app');if(!a)return;
+  /* 메뉴 창 닫기: 글자 대신 동그란 ✕ 단추(같은 data-a) */
+  const x=a.querySelector('.menu-h>button.tiny[data-a="menu"]');if(x&&!x.classList.contains('skx')){x.className='tiny skx';x.setAttribute('aria-label','닫기');x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'}
+  const t=a.querySelector('.title .tbtns');if(!t)return;
+  const mv=[...t.querySelectorAll(':scope>button[data-a="menu"],:scope>button[data-a="pshop"]')];if(!mv.length)return;
+  let row=a.querySelector('.title .mtics');if(!row){row=document.createElement('div');row.className='mtics';t.insertAdjacentElement('afterend',row)}
+  mv.forEach(b=>{const k=b.dataset.a;b.className='mtic';b.setAttribute('aria-label',SKIN_N[k]);b.innerHTML=`<span class="o"><svg viewBox="0 0 24 24" aria-hidden="true">${SKIN_IC[k]}</svg></span><span>${SKIN_N[k]}</span>`;row.appendChild(b)})}catch(_){}}
+render=(o=>function(){const x=o.apply(this,arguments);skinDecor();return x})(render);
+renderTitle=(o=>function(){const x=o.apply(this,arguments);skinDecor();return x})(renderTitle);
+(function(){try{const el=document.getElementById('app');if(!el||typeof MutationObserver==='undefined')return;let q=0;new MutationObserver(()=>{if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(()=>{q=0;skinDecor()})}).observe(el,{childList:true,subtree:true})}catch(_){}})();
+/*@@skintest@@*/
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
