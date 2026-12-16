@@ -1301,6 +1301,7 @@ body[data-view=mg] .btn[data-a=mgnext]>span:first-child{flex:0 1 auto}
 .axhearts i{color:rgba(255,255,255,.32)}
 /* 뜻 이름: 어두운 보라 글씨가 판 위에서 잘 안 읽히던 것 */
 .btn.axflag b>span[style*="color"]{filter:brightness(1.3)}
+body[data-view=path]:has(#axtut) #app{padding-bottom:170px}
 </style>
 </head>
 <body>
@@ -6741,6 +6742,7 @@ function tutInit(){if(meta.tut==null){const old=(meta.runs||0)>1||(run&&run.day>
 function tutClear(){document.querySelectorAll('.tut-hi').forEach(e=>e.classList.remove('tut-hi'));const b=document.getElementById('axtut');if(b)b.remove();tutBub=null;tutEl=null}
 function tutPos(){const b=tutBub;if(!b||!b.isConnected)return;const e=tutEl,H=innerHeight;
  if(!e||!e.isConnected){b.style.top='auto';b.style.bottom='96px';b.dataset.side='';return}
+ if(document.body.dataset.view==='path'){b.style.top='auto';b.style.bottom='12px';b.dataset.side='';return}
  const R=e.getBoundingClientRect(),mid=R.top+R.height/2;
  if(mid>H*.55){b.style.top='auto';b.style.bottom=Math.max(8,Math.min(H-140,H-R.top+14))+'px';b.dataset.side='up'}
  else{b.style.bottom='auto';b.style.top=Math.max(8,Math.min(H-160,R.bottom+14))+'px';b.dataset.side='down'}
