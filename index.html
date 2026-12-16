@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/16 22:42';
+const BUILD='12/16 23:10';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7806,6 +7806,13 @@ const MFL_CSS=`
 @media (prefers-reduced-motion:reduce){.mflflt,.mflday,.mflbump,#app main.stage .mflnew,#app main.stage .mflnew .line,#app main.stage .eplines.mfltap::after,#app main.stage .vnbox.mfltap::after{animation:none!important}.mflday,.mflflt{display:none}}
 `;
 (function(){try{const lx=document.getElementById('luxui');if(lx){lx.textContent+=MFL_CSS}else{const st=document.createElement('style');st.id='mflui';st.textContent=MFL_CSS;document.head.appendChild(st)}}catch(_){}})();
+/* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면(home)에서만 새로 고침 */
+let MRNEW=false;
+function mflVerCheck(){try{if(!BUILD||location.protocol!=='https:')return;
+ fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const BUILD='([^']+)'/.exec(t||'');if(!m||m[1]===BUILD)return;
+  const k='mrreload_'+m[1];if(sessionStorage.getItem(k))return;MRNEW=k;mflVerGo()}).catch(()=>{})}catch(_){}}
+function mflVerGo(){try{if(!MRNEW)return;if(!(typeof showTitle!=='undefined'&&showTitle))return;sessionStorage.setItem(MRNEW,'1');location.reload()}catch(_){}}
+setTimeout(mflVerCheck,1500);setInterval(mflVerGo,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')mflVerCheck()});
 
 /* ═════════ 12/16 고급화(게임 화면처럼) — 글·숫자·조건·data-a 는 그대로, 배치와 모양만 ═════════
    1) 회귀자 고르기: 카드 이름 한 줄 맞춤 · 이야기 줄은 카드 바닥 · 꽃잎이 글 위에 비치지 않게 · '상점' 잠금 딱지를 금·먹색으로
