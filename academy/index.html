@@ -7626,6 +7626,14 @@ function axTapNext(){const bs=app.querySelectorAll('.ev .stack > .btn');if(bs.le
 AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
+/* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
+const AXBUILD='1797430268';let AXNEW=false;
+function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
+ fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
+  const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
+function axVerGo(){try{if(!AXNEW)return;const v=document.body.dataset.view||'';if(v&&v!=='title'&&v!=='loading')return;sessionStorage.setItem(AXNEW,'1');location.reload()}catch(_){}}
+AXH.push(v=>{if(AXNEW&&v==='title')setTimeout(axVerGo,50)});
+setTimeout(axVerCheck,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')axVerCheck()});
 
 /* ═════════ 12/16 고급화 3 (ac_skin.js) — "웹 페이지 티" 빼기 ═════════
    줄글 목록·왼쪽 이름 칸 표·회색 설명줄 단추를 게임 판·카드·딱지·막대로 바꾼다.
