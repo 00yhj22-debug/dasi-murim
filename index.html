@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/16 21:08';
+const BUILD='12/16 21:40';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7944,6 +7944,230 @@ const GY_CSS=`
 (function(){try{const c=`@media (max-width:360px){.menu-in button[data-a=slot],.menu-in button[data-a=totitle],.menu-in button[data-a=quit],.menu-in button[data-a=tutre],.menu-in button[data-a=svexp],.menu-in button[data-a=svimp]{padding-left:50px!important}
 .menu-in button[data-a=slot]::before,.menu-in button[data-a=totitle]::before,.menu-in button[data-a=quit]::before,.menu-in button[data-a=tutre]::before,.menu-in button[data-a=svexp]::before,.menu-in button[data-a=svimp]::before{left:9px!important;width:30px!important;height:30px!important;margin-top:-15px!important}.menu-in button[data-a=slot]::after,.menu-in button[data-a=totitle]::after,.menu-in button[data-a=quit]::after,.menu-in button[data-a=tutre]::after,.menu-in button[data-a=svexp]::after,.menu-in button[data-a=svimp]::after{left:16px!important;width:16px!important;height:16px!important;margin-top:-8px!important}}`;
  const lx=document.getElementById('luxui');if(lx)lx.textContent+=c;else{const s=document.createElement('style');s.textContent=c;document.head.appendChild(s)}}catch(_){}})();
+
+/* ═════════ 12/16 게임 UI 2차 — 보이는 모양만 (규칙·숫자·글·data-a 는 그대로) ═════════
+   공통: 희귀도 5색 · 알림 들어오고 줄어드는 띠 · 글 속 낱말(용어 사전에 있는 것만) 누르면 뜻
+   ④ 정산 줄이 하나씩 · 합계는 도장   ⑤⑥ 특성 고지 막대 · 경지 사다리 막대 · 경지 오를 때 도장
+   ③ 대결: 놈이 고른 수(이미 정해진 것)를 얼굴 옆 표시 · 갈래 단추 모양
+   ⑨ 무공 올리기 전 '지금 → 다음' 나란히   ⑩ 정 하트 줄 · 장소 카드 위 얼굴
+   ⑫ 할 일 줄 다듬기 · ⑭ 돈 모자라면 값 빨강 + 흔들림 · 가진 물건 도장
+   ⑰⑱ 생의 기록 카드 · 이번 생 비록   ① 타이틀 엔딩 도장 줄 · 이어 하기 회차
+   ② 선택지 판정 칩 모양
+   이 파일을 build.py 목록에서 빼면 전부 원래대로 돌아간다. */
+const GZ={rev:null,gyRun:null,gy:-1,ach:{run:null,l:[]},pop:null};
+const gzCalm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches||!!(meta&&(meta.still||meta.lowfx))}catch(_){return false}};
+const GZ_SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const GZ_INT={heavy:'<path d="M12 3v13M6 10l6 6 6-6M5 21h14"/>',quick:'<path d="M3 12h15M13 6l6 6-6 6"/>',
+  charge:'<path d="M12 2.5l2.4 6.2 6.6.4-5.1 4.2 1.7 6.5L12 16.2l-5.6 3.6 1.7-6.5L3 9.1l6.6-.4z"/>',
+  feint:'<path d="M4 8.5c4-4 12-4 16 0M20 15.5c-4 4-12 4-16 0"/><path d="M16.5 4.5 20 8.5l-4.5.8M7.5 19.5 4 15.5l4.5-.8"/>',
+  open:'<path d="M12 3a9 9 0 1 1-6.4 2.6"/><path d="M12 8v5"/><path d="M12 16.6v.1"/>',
+  unk:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>'};
+const GZ_ARR=GZ_SV('<path d="M4 12h14M13 6l6 6-6 6"/>');
+
+/* ── 글 속 낱말 → 뜻 (용어 사전 GLOSS 에 있는 낱말만, 화면마다 세 개까지) ── */
+function gzGlossList(){try{const su=!run||!run.path||run.path==='su';return GLOSS.filter(([t])=>su||t!=='청운문 방어')}catch(_){return []}}
+function gzGloss(){if(window.__skinOff)return;const L=gzGlossList();if(!L.length)return;
+  const box=app.querySelectorAll('main.stage .eplines .line, main.stage .vnbox p, main.stage .story p, main.stage .cap p.line, main.stage>p.line, main.stage .saybox .line');if(!box.length)return;
+  const used={};let n=0;const terms=L.map(x=>x[0]).sort((a,b)=>b.length-a.length);
+  for(const el of box){if(n>=3)break;if(el.closest('button,summary,.gl,.mflog,.wdinfo'))continue;
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    for(const t of nodes){if(n>=3)break;if(!t.parentNode||t.parentNode.closest('button,.gzw,u'))continue;const s=t.nodeValue;let best=null;
+      for(const w of terms){if(used[w])continue;const i=s.indexOf(w);if(i>=0&&(!best||i<best[1]))best=[w,i]}
+      if(!best)continue;const [w,i]=best;used[w]=1;n++;
+      const a=t.splitText(i);a.splitText(w.length);const sp=document.createElement('span');sp.className='gzw';sp.dataset.gl=w;sp.setAttribute('role','button');sp.tabIndex=0;a.parentNode.replaceChild(sp,a);sp.appendChild(a)}}}
+function gzPopClose(){try{if(GZ.pop){GZ.pop.remove();GZ.pop=null}}catch(_){}}
+function gzPopOpen(sp){gzPopClose();const w=sp.dataset.gl,e=gzGlossList().find(x=>x[0]===w);if(!e)return;
+  const d=document.createElement('div');d.className='gzpop';d.setAttribute('role','dialog');d.innerHTML=`<b>${e[0]}</b><p>${e[1]}</p>`;document.body.appendChild(d);GZ.pop=d;
+  const R=sp.getBoundingClientRect(),W=Math.min(300,innerWidth-24),H=d.offsetHeight;d.style.width=W+'px';
+  const x=Math.max(12,Math.min(innerWidth-W-12,R.left+R.width/2-W/2));let y=R.bottom+8;if(y+H>innerHeight-12)y=Math.max(12,R.top-H-8);d.style.left=x+'px';d.style.top=y+'px'}
+try{window.addEventListener('click',e=>{const sp=e.target&&e.target.closest&&e.target.closest('.gzw');
+  if(sp){e.stopPropagation();e.preventDefault();if(GZ.pop&&GZ.pop.dataset.w===sp.dataset.gl){gzPopClose();return}gzPopOpen(sp);if(GZ.pop)GZ.pop.dataset.w=sp.dataset.gl;return}
+  if(GZ.pop){const inPop=e.target.closest&&e.target.closest('.gzpop');gzPopClose();if(inPop){e.stopPropagation();e.preventDefault()}}},true);
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')gzPopClose();if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('gzw')){e.preventDefault();gzPopOpen(e.target)}});
+  window.addEventListener('scroll',gzPopClose,{passive:true})}catch(_){}
+
+/* ── ④ 정산: 줄이 하나씩 들어오고 합계는 도장 (같은 정산을 다시 그릴 땐 안 움직인다) ── */
+function gzReveal(){const r=run;let key=null,rows=[],stamp=null;
+  if(r&&r.over&&!showTitle){key=r.end;const pg=app.querySelector('.page');if(pg){pg.querySelectorAll('.lifebox .score>div').forEach(x=>rows.push(x));pg.querySelectorAll('.box .score:not(.lifebox .score)>div').forEach(x=>{if(x.classList.contains('tot'))stamp=x;else rows.push(x)})}}
+  else if(r&&!showTitle&&r.view==='res'){key=r.res;app.querySelectorAll('main.stage .cap .deltas>*').forEach(x=>rows.push(x))}
+  else if(r&&!showTitle&&r.view==='monthend'){key=r.monthLog;const b=app.querySelector('main.stage>.box');if(b)[...b.children].forEach(x=>rows.push(x))}
+  if(!key||(!rows.length&&!stamp))return;const fresh=GZ.rev!==key;GZ.rev=key;
+  if(stamp)stamp.classList.add('gzstamp');if(!fresh||gzCalm())return;
+  rows.forEach((x,i)=>{x.classList.add('gzrow');x.style.setProperty('--gzi',Math.min(i,14))});if(stamp){stamp.classList.add('gzstampin');stamp.style.setProperty('--gzi',Math.min(rows.length,14))}}
+
+/* ── ⑤⑥ 특성 고지 막대 · 경지 사다리 막대 · 경지 오를 때 도장 ── */
+function gzStat(){if(typeof wellNext!=='function')return;app.querySelectorAll('main.stage .statbox .stats .st').forEach(st=>{if(st.querySelector('.gzwell'))return;
+  const b=st.querySelector('button[data-a=statup]'),s=b&&b.dataset.v;if(!s||!run.stat||run.stat[s]==null)return;const v=run.stat[s]||0,T=[8,12,16],nx=wellNext(s),pv=[0,...T].filter(t=>t<=v).pop()||0;
+  const pct=nx?Math.max(0,Math.min(100,(v-pv)/(nx-pv)*100)):100;
+  st.insertAdjacentHTML('beforeend',`<span class="gzwell${nx?'':' max'}" aria-hidden="true"><span class="gzpips">${T.map(t=>`<i class="${v>=t?'on':''}"></i>`).join('')}</span><u><s style="width:${pct.toFixed(0)}%"></s></u></span>`)})}
+function gzLadder(){const now=app.querySelector('main.stage .ladder>div.now');if(!now||now.querySelector('.gzlad')||typeof QI==='undefined')return;const r=run,g=r.gy;
+  const pct=g<5?Math.max(0,Math.min(100,(r.qi-QI[g])/(QI[g+1]-QI[g])*100)):100;now.insertAdjacentHTML('beforeend',`<u class="gzlad" aria-hidden="true"><s style="width:${pct.toFixed(0)}%"></s></u>`)}
+function gzRankUp(){const r=run;if(!r||r.over||showTitle||(typeof slotView!=='undefined'&&slotView)){return}
+  if(GZ.gyRun!==r){GZ.gyRun=r;GZ.gy=r.gy;return}if(r.gy>GZ.gy&&!r.duel&&!gzCalm()&&typeof RANK!=='undefined'){
+    const n=RANK[r.gy];setTimeout(()=>{try{document.querySelectorAll('.gzrank').forEach(e=>e.remove());const d=document.createElement('div');d.className='gzrank';d.setAttribute('aria-hidden','true');
+      d.innerHTML=`<small>경지</small><b>${n}</b>`;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}catch(_){}},120)}GZ.gy=r.gy}
+
+/* ── ③ 대결: 놈이 이미 고른 수 · 갈래 단추 ── */
+function gzDuel(){const r=run,d=r&&r.duel;if(!d||d.over||app.dataset.view!=='duel')return;const foe=app.querySelector('main.stage .vsbar .vs.foe');if(!foe||foe.querySelector('.gzint'))return;
+  const ib=app.querySelector('footer .intentbox:not(.me)'),ic=ib&&ib.querySelector(':scope>i');if(d.phase!=='def'||!ib||!ic||!ic.textContent.trim()||!INTENT[d.intent])return;
+  const hid=d.intent==='feint'&&typeof canRead==='function'&&!canRead(d),k=hid?'unk':d.intent;
+  foe.insertAdjacentHTML('beforeend',`<span class="gzint gzi-${k}" aria-hidden="true">${GZ_SV(GZ_INT[k])}</span>`)}
+
+/* ── ⑨ 무공 한 단계 올리기 전: 지금 → 다음 (숙련 표에 이미 있는 값만 옮겨 보인다) ── */
+function gzUpPrev(){const btn=app.querySelector('main.stage button[data-a=alv]:not([disabled])');if(!btn||app.querySelector('.gzcmp'))return;
+  const now=app.querySelector('main.stage .mtable>div.now'),nx=now&&now.nextElementSibling;if(!now||!nx)return;
+  const col=(el,ref)=>{const nm=el.querySelector('b'),sm=[...el.querySelectorAll('small:not(.pk)')];return `<b>${nm?nm.textContent:''}</b>${sm.map((s,i)=>`<small class="${ref&&ref[i]!==s.textContent?'up':''}">${s.textContent}</small>`).join('')}`};
+  const a=[...now.querySelectorAll('small:not(.pk)')].map(s=>s.textContent);
+  btn.insertAdjacentHTML('beforebegin',`<div class="gzcmp" aria-hidden="true"><div class="gzc-a">${col(now)}</div><i>${GZ_ARR}</i><div class="gzc-b">${col(nx,a)}</div></div>`)}
+
+/* ── ⑩ 정 하트 줄 · 장소 카드 위 얼굴 ── */
+function gzHearts(){app.querySelectorAll('main.stage .hearts:not(.gzhd), main.stage .qch:not(.gzhd)').forEach(h=>{const s=h.textContent;if(!/^[♥♡]+$/.test(s.trim()))return;let nx=0;
+  h.innerHTML=[...s.trim()].map(c=>{if(c==='♥')return '<i class="gzh on">♥</i>';const k=nx?'':' nx';nx=1;return `<i class="gzh${k}">♡</i>`}).join('');h.classList.add('gzhd')})}
+function gzFaces(){const r=run;if(!r||typeof PL==='undefined')return;app.querySelectorAll('main.stage .tile[data-a=go]').forEach(t=>{const p=t.dataset.v,box=t.querySelector('.npcs');if(!box||box.querySelector('.gzface'))return;
+  const seals=[...box.querySelectorAll('i.seal')];if(!seals.length)return;try{
+    const lvs=Object.entries(LOVERS).filter(([k,L])=>L.p===p&&r.lfound[k]),nps=Object.entries(NPC).filter(([k,n])=>n.p===p&&r.found[k]&&(r.npc[k]||0)<3&&!(k==='senior'&&seniorGone()));
+    const L=[...lvs.map(([k,L])=>({k,n:L.n,src:art(lovArt(k),L.h,1),lv:1,lover:!!r.lovers[k]})),...nps.map(([k,n])=>({k,n:n.n,src:IMG['npc_'+k]||'',lv:0}))];
+    if(seals.length<L.length)return;L.forEach((x,i)=>{const sl=seals[i];if(!sl||sl.textContent!==x.n[0]||!x.src||/^</.test(x.src))return;
+      sl.classList.add('gzfc');if(x.lv)sl.classList.add(x.lover?'gzlov':'gzlv');sl.insertAdjacentHTML('beforeend',`<img class="gzface" alt="" src="${x.src}">`)})}catch(_){}})}
+
+/* ── ⑭ 가게: 돈 모자라면 값 빨강 · 누르면 살짝 흔들림 · 가진 장비는 도장 ── */
+function gzShop(){app.querySelectorAll('.row button[data-a=buy][disabled]').forEach(b=>{const t=b.textContent.trim();if(/냥$/.test(t))b.classList.add('gzshort');else b.classList.add('gzown')})}
+try{document.addEventListener('pointerdown',e=>{const row=e.target&&e.target.closest&&e.target.closest('#app .row');if(!row||!row.querySelector('button.gzshort'))return;
+  if(gzCalm())return;row.classList.remove('gzshake');void row.offsetWidth;row.classList.add('gzshake');setTimeout(()=>row.classList.remove('gzshake'),450)},{passive:true})}catch(_){}
+
+/* ── 희귀도: 보물 = 다섯째 색(금) · 시작 희귀 무공 = 넷째 색 ── */
+function gzRare(){app.querySelectorAll('.row').forEach(rw=>{if(rw.classList.contains('gzr5'))return;const sm=rw.querySelector('.grow small');if(sm&&/【보물】/.test(sm.textContent))rw.classList.add('gzr5')})}
+
+/* ── ⑰⑱ 생의 기록 카드 · 이번 생에 이룬 비록 ── */
+try{if(typeof achGive==='function')achGive=(o=>function(a){let had=true;try{had=!!achD()[a.id]}catch(_){}const x=o.apply(this,arguments);try{if(!had&&run){if(GZ.ach.run!==run)GZ.ach={run,l:[]};if(!GZ.ach.l.includes(a))GZ.ach.l.push(a)}}catch(_){}return x})(achGive)}catch(_){}
+function gzEnd(){const r=run;if(!r||!r.over||showTitle)return;const pg=app.querySelector('.page');if(!pg||pg.querySelector('.gzlife'))return;const big=pg.querySelector(':scope>.big');const lb=pg.querySelector(':scope>.lbl');if(!big||!lb)return;
+  const card=document.createElement('div');card.className='gzlife';const n=Math.max(1,Math.min(12,meta.runs||1));
+  lb.parentNode.insertBefore(card,lb);card.appendChild(lb);card.appendChild(big);const nw=card.nextElementSibling;if(nw&&nw.matches('p.sub')&&/처음 본 엔딩/.test(nw.textContent))card.appendChild(nw);
+  card.insertAdjacentHTML('beforeend',`<div class="gzchron" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i===n-1?'now':''}"></i>`).join('<b></b>')}</div>`);
+  const A=GZ.ach.run===r?GZ.ach.l:[];if(A.length){const lf=pg.querySelector('.lifebox');(lf||card).insertAdjacentHTML('afterend',`<div class="box gzbadges"><div class="lbl">무림 비록</div><div class="gzbg">${A.slice(0,6).map(a=>`<span class="gzbadge"><i></i>${a.n}</span>`).join('')}</div></div>`)}}
+
+/* ── ① 타이틀: 본 엔딩만큼 도장 · 이어 하기에 회차 ── */
+function gzTitle(){if(!showTitle)return;const t=app.querySelector('section.title');if(!t||t.querySelector('.gzseals'))return;try{
+  const ks=ENDKEYS(),got=ks.filter(k=>meta.codex.end[k]).length,lg=t.querySelector('.tlogo');
+  if(lg&&got)lg.insertAdjacentHTML('afterend',`<div class="gzseals" aria-hidden="true">${Array.from({length:Math.min(got,12)},()=>'<i class="on"></i>').join('')}</div>`);
+  const c=t.querySelector('button[data-a=tcont]');if(c&&run&&!run.over&&!t.querySelector('.gzrno'))c.insertAdjacentHTML('beforebegin',`<em class="gzrno" aria-hidden="true">제 ${meta.runs+1} 회차</em>`)}catch(_){}}
+
+function gzAll(){if(window.__skinOff)return;
+  for(const f of [gzReveal,gzStat,gzLadder,gzRankUp,gzDuel,gzUpPrev,gzHearts,gzFaces,gzShop,gzRare,gzEnd,gzTitle,gzGloss])try{f()}catch(_){}}
+render=(o=>function(){gzPopClose();const x=o.apply(this,arguments);gzAll();return x})(render);
+
+(function(){try{const css=`
+:root{--r1:#8a8f9e;--r2:#5fae6e;--r3:#4f8fd8;--r4:#b072d6;--r5:var(--gold)}
+/* 희귀도 */
+#app .row.gzr5{position:relative;overflow:hidden;border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--r5) 22%,#16110d),#16110d 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--r5) 60%,transparent)}
+#app .row.gzr5::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,240,200,.16) 50%,transparent 60%);background-size:250% 100%;animation:gzshine 3.2s infinite}
+#app .sart.rare{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--r4) 70%,transparent),0 0 10px color-mix(in srgb,var(--r4) 30%,transparent)}
+@keyframes gzshine{from{background-position:120% 0}to{background-position:-120% 0}}
+/* 알림: 남은 시간 띠가 줄어든다 */
+.achtoast{overflow:hidden}
+.achtoast::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ffe3a3,#c8933f);transform-origin:left;animation:gzdrain 2.6s linear forwards}
+@keyframes gzdrain{to{transform:scaleX(0)}}
+/* 낱말 뜻 */
+.gzw{border-bottom:1.5px dotted color-mix(in srgb,var(--gold) 80%,transparent);cursor:help;color:inherit;border-radius:2px}
+.gzw:hover,.gzw:focus-visible{background:rgba(232,180,86,.14);outline:none}
+.gzpop{position:fixed;z-index:9998;padding:11px 13px 12px;border-radius:12px;border:1px solid rgba(232,180,86,.55);background:linear-gradient(180deg,#2a2016,#17110c);box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,230,170,.08);animation:gzpop .18s ease-out both}
+.gzpop b{display:block;font-family:var(--title);font-weight:var(--tw);font-size:calc(20px * var(--ts));color:var(--gold);margin-bottom:3px}
+.gzpop p{margin:0;font-size:14px;line-height:1.55;color:#eadcc4}
+@keyframes gzpop{from{opacity:0;transform:translateY(4px)}}
+/* ④ 정산 줄 · 도장 */
+.gzrow{animation:gzrow .4s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--gzi) * .13s + .15s)}
+@keyframes gzrow{from{opacity:0;transform:translateX(-14px)}}
+.score .tot.gzstamp{position:relative;border:2px solid rgba(214,74,58,.85)!important;border-radius:10px!important;background:radial-gradient(circle at 50% 45%,rgba(214,74,58,.22),rgba(60,14,10,.35))!important;box-shadow:0 0 0 3px rgba(20,8,6,.6),0 0 18px rgba(214,74,58,.3)}
+.score .tot.gzstamp b{color:#ffd9c9!important;font-family:var(--title);font-size:calc(24px * var(--ts))!important;letter-spacing:.04em}
+.score .tot.gzstampin{animation:gzstamp .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--gzi) * .13s + .35s)}
+@keyframes gzstamp{from{opacity:0;transform:scale(2.1) rotate(-8deg)}60%{opacity:1}}
+/* ⑤ 특성 고지 막대 */
+.statbox .st .gzwell{display:flex;flex-direction:column;align-items:center;gap:3px;width:78%;margin-top:4px}
+.gzwell .gzpips{display:flex;gap:4px}.gzwell .gzpips i{width:6px;height:6px;transform:rotate(45deg);background:#3a2f24;box-shadow:inset 0 0 0 1px rgba(232,180,86,.35)}
+.gzwell .gzpips i.on{background:linear-gradient(135deg,#ffe3a3,#c8933f);box-shadow:0 0 6px rgba(232,180,86,.6)}
+.gzwell u,.ladder .gzlad{display:block;width:100%;height:4px;border-radius:3px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(232,180,86,.2);overflow:hidden;text-decoration:none}
+.gzwell u s,.ladder .gzlad s{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#8a6a2e,#f0c56e);text-decoration:none;transition:width .5s}
+.gzwell.max u s{background:linear-gradient(90deg,#f0c56e,#fff0c0)}
+.ladder>div.now{position:relative}.ladder .gzlad{margin-top:4px;width:86%}
+/* ⑥ 경지 도장 */
+.gzrank{position:fixed;left:50%;top:38%;z-index:95;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:14px 26px 12px;border:3px double rgba(232,180,86,.9);border-radius:14px;background:radial-gradient(circle,rgba(40,24,12,.94),rgba(16,10,6,.94));box-shadow:0 0 40px rgba(232,180,86,.35);transform:translate(-50%,-50%);animation:gzrk 2s ease both}
+.gzrank small{font-size:13px;letter-spacing:.3em;color:#d8b77a}.gzrank b{font-family:var(--title);font-weight:var(--tw);font-size:calc(46px * var(--ts));color:var(--gold);text-shadow:0 0 18px rgba(232,180,86,.6);line-height:1.1}
+@keyframes gzrk{0%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}14%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1)}}
+/* ③ 놈이 고른 수 */
+#app .vsbar .vs.foe{position:relative}
+.gzint{position:absolute;right:-4px;top:-8px;z-index:2;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#ffe9e2;background:radial-gradient(circle at 40% 35%,#d4553f,#6b1a12);box-shadow:0 0 0 2px #1a110c,0 0 12px rgba(214,74,58,.65);animation:gzint 1.2s ease-in-out infinite}
+.gzint svg{width:15px;height:15px}
+.gzint.gzi-charge{background:radial-gradient(circle at 40% 35%,#ff7a3c,#7a1208);box-shadow:0 0 0 2px #1a110c,0 0 16px rgba(255,110,50,.85)}
+.gzint.gzi-feint{background:radial-gradient(circle at 40% 35%,#c99a4a,#5a3a12);box-shadow:0 0 0 2px #1a110c,0 0 12px rgba(232,180,86,.55)}
+.gzint.gzi-open{background:radial-gradient(circle at 40% 35%,#5fbf8e,#14513a);box-shadow:0 0 0 2px #1a110c,0 0 12px rgba(111,203,154,.65)}
+.gzint.gzi-unk{background:radial-gradient(circle at 40% 35%,#5a4a3c,#241a12);box-shadow:0 0 0 2px #1a110c;animation:none}
+@keyframes gzint{50%{transform:scale(1.12)}}
+/* 대결 갈래 단추: 가운데 모인 패 + 오른쪽 동그란 개수 딱지 */
+#app[data-view=duel] .dcats{gap:6px}
+#app[data-view=duel] .dcats button[data-a]{position:relative;border-radius:12px!important;padding:0 30px 0 14px!important;border:1px solid rgba(214,170,98,.35)!important;background:linear-gradient(180deg,#2c231a,#18120d)!important;box-shadow:inset 0 1px 0 rgba(255,230,170,.08),0 2px 0 #0b0806!important}
+#app[data-view=duel] .dcats button[data-a] small{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-width:19px;height:19px;padding:0 4px;border-radius:50%;display:grid;place-items:center;font-size:11px!important;font-weight:800;line-height:1;color:#1a1206;background:linear-gradient(180deg,#d9b46a,#9c7434);opacity:1!important}
+#app[data-view=duel] .dcats button[data-a].sel{border-color:var(--gold)!important;background:linear-gradient(180deg,#4a3720,#22180f)!important;box-shadow:inset 0 0 0 1px rgba(255,220,150,.35),0 0 12px rgba(232,180,86,.35),0 2px 0 #0b0806!important}
+#app[data-view=duel] .dcats button[data-a].sel small{background:linear-gradient(180deg,#fff0c0,#e0a94a)}
+#app[data-view=duel] .dcats button[data-a].sel::after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:#22180f;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+#app[data-view=duel] .dcats button[data-a].dim small{filter:grayscale(1);opacity:.6!important}
+/* ⑨ 지금 → 다음 */
+.gzcmp{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:stretch;gap:4px;margin:10px 0 8px}
+.gzcmp>div{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:10px;border:1px solid rgba(232,180,86,.22);background:linear-gradient(180deg,rgba(40,31,22,.9),rgba(20,15,11,.9))}
+.gzcmp>div b{font-family:var(--title);font-weight:var(--tw);font-size:16px;color:#d8c7a8}.gzcmp>div small{font-size:12.5px;color:#b9a888}
+.gzcmp .gzc-b{border-color:rgba(111,203,154,.45);box-shadow:0 0 12px rgba(111,203,154,.12)}.gzcmp .gzc-b b{color:var(--gold)}
+.gzcmp .gzc-b small.up{color:#9dffc4;font-weight:700}
+.gzcmp>i{display:grid;place-items:center;color:var(--gold)}.gzcmp>i svg{width:20px;height:20px}
+/* ⑩ 하트 줄 */
+.gzhd{display:inline-flex;gap:2px;vertical-align:middle;letter-spacing:0}
+.gzh{font-style:normal;color:rgba(255,170,185,.32);font-size:1.12em;line-height:1}
+.gzh.on{color:#ff6f86;text-shadow:0 0 6px rgba(255,111,134,.55)}
+.gzh.nx{position:relative;color:#ffb3c0;text-shadow:0 0 6px rgba(255,140,160,.6);animation:gzhb 1.6s ease-in-out infinite}
+@keyframes gzhb{50%{transform:scale(1.18)}}
+/* ⑪ 장소 카드 위 얼굴 */
+.tile .npcs .seal.gzfc{position:relative;width:26px!important;height:26px!important;border-radius:50%!important;overflow:hidden;padding:0;box-shadow:0 0 0 2px #1a110c,0 0 0 3px rgba(232,180,86,.75),0 2px 6px rgba(0,0,0,.6)!important}
+.tile .npcs .seal.gzfc .gzface{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tile .npcs .seal.gzfc.gzlv{box-shadow:0 0 0 2px #1a110c,0 0 0 3px rgba(255,143,159,.8),0 2px 6px rgba(0,0,0,.6)!important}
+.tile .npcs .seal.gzfc.gzlov{box-shadow:0 0 0 2px #1a110c,0 0 0 3px #ff6f86,0 0 10px rgba(255,111,134,.7)!important}
+/* ⑫ 할 일 줄 */
+.goalbar{position:relative;background:linear-gradient(180deg,rgba(44,33,22,.95),rgba(22,17,13,.95))!important;box-shadow:inset 0 1px 0 rgba(255,230,170,.06),0 4px 14px rgba(0,0,0,.35)}
+.goalbar .gb-row:first-child .gb-k{color:#1a1206;background:linear-gradient(180deg,#f0c56e,#c8933f);border-color:transparent;box-shadow:0 0 10px rgba(232,180,86,.35)}
+.goalbar .gb-row:first-child{position:relative;margin:0 -10px;padding:10px 10px;border-radius:13px 13px 0 0;background:linear-gradient(90deg,rgba(232,180,86,.15),rgba(232,180,86,0) 75%)}
+.goalbar .gb-row:first-child::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#ffe3a3,#c8933f);box-shadow:0 0 8px rgba(232,180,86,.6)}
+.goalbar .gb-row:first-child .gb-t b{color:#ffe7b8}
+.goalbar .gb-k{border-radius:6px!important;position:relative}
+.goalbar .gb-row+.gb-row{border-top:1px dashed rgba(232,180,86,.16)!important}
+/* ⑭ 가게 */
+#app .row button.gzshort{pointer-events:none;color:#ff8a7a!important;border-color:rgba(214,74,58,.55)!important;opacity:1!important;background:rgba(60,16,12,.45)!important}
+#app .row.gzshake{animation:gzshake .42s ease both}
+@keyframes gzshake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+#app .row button.gzown{transform:rotate(-8deg);border:2px solid rgba(214,74,58,.8)!important;border-radius:8px!important;color:#ff9a86!important;background:transparent!important;font-family:var(--title);letter-spacing:.1em;opacity:.95!important;box-shadow:inset 0 0 0 2px rgba(20,8,6,.6)}
+/* ⑰ 생의 기록 카드 */
+.gzlife{position:relative;margin:4px 0 12px;padding:18px 16px 14px;border-radius:16px;text-align:center;border:1px solid rgba(232,180,86,.5);background:radial-gradient(ellipse at 50% 0%,rgba(232,180,86,.16),transparent 60%),linear-gradient(180deg,#241a12,#120d09);box-shadow:inset 0 0 0 4px rgba(10,7,4,.6),inset 0 0 0 5px rgba(232,180,86,.25),0 10px 26px rgba(0,0,0,.45)}
+.gzlife>.lbl{justify-content:center;margin:0 0 4px!important}
+.gzlife>.big{margin:2px 0 6px}
+.gzlife>p.sub{margin:0 0 6px}
+.gzchron{display:flex;align-items:center;justify-content:center;gap:0;margin-top:8px;flex-wrap:wrap;row-gap:6px}
+.gzchron i{width:9px;height:9px;transform:rotate(45deg);background:#4a3a28;box-shadow:inset 0 0 0 1px rgba(232,180,86,.4)}
+.gzchron i.now{width:13px;height:13px;background:linear-gradient(135deg,#ffe3a3,#c8933f);box-shadow:0 0 10px rgba(232,180,86,.7)}
+.gzchron b{width:14px;height:1px;background:rgba(232,180,86,.35)}
+/* ⑱ 이번 생 비록 */
+.gzbg{display:flex;flex-wrap:wrap;gap:6px}
+.gzbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:999px;font-size:13px;font-weight:700;color:#ffe3a3;border:1px solid rgba(232,180,86,.5);background:linear-gradient(180deg,#3a2a18,#1c140d)}
+.gzbadge i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3a3,#a87a32);box-shadow:0 0 0 2px #1a110c,0 0 0 3px rgba(232,180,86,.6)}
+/* ① 타이틀 */
+.gzseals{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:260px;margin:-6px auto 2px}
+.gzseals i{width:10px;height:10px;border-radius:2px;transform:rotate(45deg);background:rgba(30,22,15,.7);box-shadow:inset 0 0 0 1px rgba(232,180,86,.35)}
+.gzseals i.on{background:radial-gradient(circle at 40% 35%,#e0604a,#7a1a10);box-shadow:0 0 0 1px rgba(255,200,170,.4),0 0 8px rgba(214,74,58,.55)}
+.gzrno{display:block;align-self:center;width:max-content;margin:0 auto -4px;padding:2px 12px;border-radius:99px;white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#ffe3a3;background:rgba(26,17,12,.85);border:1px solid rgba(232,180,86,.65);box-shadow:0 2px 6px rgba(0,0,0,.5);pointer-events:none}
+#app[data-view=monthend] main.stage>.box>p{margin:0;padding:7px 0;border-bottom:1px dashed rgba(232,180,86,.14)}#app[data-view=monthend] main.stage>.box>p:last-child{border-bottom:0}
+/* ② 판정 칩 */
+.cbg em{display:inline-flex;align-items:center;gap:4px;border:1px solid transparent}
+.cbg em.gn{border-color:rgba(111,203,154,.35)}.cbg em.ls{border-color:rgba(240,124,99,.35)}
+.cbg em.nt{border-color:rgba(232,180,86,.28);color:#e8d2a6!important}
+.cbg em.gn::before{content:"";width:8px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-1px)}
+.cbg em.ls::before{content:"";width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+@media (prefers-reduced-motion: reduce){.gzrow,.score .tot.gzstampin,.gzpop,.gzint,.gzh.nx,#app .row.gzr5::after,#app .row.gzshake{animation:none!important}.achtoast::after{display:none}}
+`;const st=document.getElementById('luxui');if(st)st.textContent+=css;else{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
