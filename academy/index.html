@@ -815,6 +815,145 @@ html.axrm .tabs button.on svg{transform:none}
 .ing.bm.no{opacity:.38;filter:grayscale(.6)}
 .fbn b{font:700 12.5px system-ui,sans-serif;margin-left:6px}.fbn .k{color:#5fd3a6}.fbn .n{color:#ffd36b}
 .brow span:has(.bm){gap:15px;padding-left:5px}
+/* ═══════════ 12/16 게임 화면 스킨 (잘 나가는 게임 UI 공부 → 게임제작노트/공부_게임UI_1216.md) ═══════════
+   웹앱 냄새 빼기: 둥근 모서리 줄이기 · 두께감 있는 판 · 세리프 단추 글씨 · 금 판은 주 버튼만 · 가운데 리본 소제목 · 꺾쇠 창 틀 */
+:root{--r1:6px;--r2:7px;--r3:9px;
+ --plate:linear-gradient(180deg,#2c3366 0%,#1d2247 50%,#161a39 100%);--plb:#454e8f;
+ --oc2:rgba(232,196,106,.55);
+ --orn2:linear-gradient(var(--oc2),var(--oc2)) 4px 4px/9px 1px no-repeat,linear-gradient(var(--oc2),var(--oc2)) 4px 4px/1px 9px no-repeat,linear-gradient(var(--oc2),var(--oc2)) right 4px top 4px/9px 1px no-repeat,linear-gradient(var(--oc2),var(--oc2)) right 4px top 4px/1px 9px no-repeat,linear-gradient(var(--oc2),var(--oc2)) left 4px bottom 4px/9px 1px no-repeat,linear-gradient(var(--oc2),var(--oc2)) left 4px bottom 4px/1px 9px no-repeat,linear-gradient(var(--oc2),var(--oc2)) right 4px bottom 4px/9px 1px no-repeat,linear-gradient(var(--oc2),var(--oc2)) right 4px bottom 4px/1px 9px no-repeat}
+/* ── 판 단추 ── */
+.btn{border-radius:var(--r2);border:1px solid var(--plb);background:var(--plate);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(8,10,24,.55),0 3px 0 #070914,0 8px 14px -8px rgba(0,0,0,.7)}
+.btn:active:not([disabled]){transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 #070914}
+.btn b{font-family:var(--serif);font-weight:700;letter-spacing:.01em}
+.btn small{font-size:13px;color:#b8b4d3}
+.btn.ghost{background:rgba(14,16,34,.55);border-color:rgba(150,160,230,.22);box-shadow:none}
+.btn.go{border-color:#f6dc95;background:linear-gradient(180deg,#fbeab6 0%,#ecc970 42%,#c99838 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,78,18,.35),0 3px 0 #5b4114,0 0 22px -4px rgba(232,196,106,.55)}
+.btn.go b{color:#2b1d05}.btn.go small{color:#4d3812}.btn.go .r,.btn.go .r svg,.btn.go svg{color:#3c2a09}
+.btn.go::after{content:'';position:absolute;inset:0;height:auto;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%) -160% 0/260% 100% no-repeat;animation:axshine 4.2s ease-in-out infinite}
+@keyframes axshine{0%,55%{background-position:-160% 0}85%,100%{background-position:160% 0}}
+.btn.go:active:not([disabled]){box-shadow:inset 0 2px 6px rgba(90,60,10,.45),0 1px 0 #5b4114}
+.btn.sel,.pick .btn.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),0 3px 0 #070914,0 0 18px -4px rgba(232,196,106,.55)}
+.btn[disabled]{box-shadow:none}
+/* ── 상자: 각진 모서리 + 금 꺾쇠 ── */
+.box{border-radius:var(--r3);background:var(--orn2),var(--pnl)}
+.ev.box{border-radius:var(--r3)}
+/* ── 소제목: 가운데 리본 ── */
+.lbl{justify-content:center;text-align:center;font-family:var(--serif);font-size:15px;font-weight:700;color:#ecdcae;letter-spacing:.06em;gap:10px}
+.lbl::before,.lbl::after{content:'';flex:1 1 0;min-width:16px;height:7px;border:0;box-shadow:none;transform:none;
+ background:linear-gradient(90deg,transparent,rgba(232,196,106,.55)) center/100% 1px no-repeat}
+.lbl::after{background:linear-gradient(270deg,transparent,rgba(232,196,106,.55)) center/100% 1px no-repeat}
+/* ── 아래 메뉴 판(시트): 이중 금 테두리 + 머리 리본 ── */
+.axs-in{border-radius:10px 10px 0 0;border:1px solid var(--gl2);border-bottom:0;
+ box-shadow:0 0 0 3px #0b0d1a,0 0 0 4px rgba(232,196,106,.28),0 -24px 50px -12px rgba(0,0,0,.85)}
+.axs-in::before{display:none}
+.axs-h{justify-content:space-between}
+.axs-h b{flex:0 1 auto;margin:0 auto;padding:7px 34px 8px;font-size:19px;letter-spacing:.16em;color:#f7ebc6;
+ background:linear-gradient(180deg,#2d335f,#1a1e3e);box-shadow:inset 0 1px 0 var(--gl2),inset 0 -1px 0 var(--gl2);
+ clip-path:polygon(0 50%,14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%)}
+.axs-h .axi,.axs-h .axs-mark{border-radius:50%}
+.axnow{border-radius:var(--r3)}
+/* 메뉴 아이콘 칸 */
+.axtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.btn.axtile{flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:92px;padding:12px 4px 10px;text-align:center}
+.btn.axtile .o{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(232,196,106,.55);
+ background:radial-gradient(circle at 35% 30%,#3c4585,#161b39)}
+.btn.axtile .o svg{width:22px;height:22px;color:var(--gold2)}
+.btn.axtile b{font-size:14px;line-height:1.2;white-space:nowrap}
+.btn.axtile em{position:absolute;top:6px;right:6px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold2);padding:1px 6px;border-radius:99px;background:rgba(232,196,106,.14);border:1px solid rgba(232,196,106,.35)}
+#axs .stack+.axtiles,.axtiles+.stack{margin-top:10px}
+/* ── 첫 화면: 가운데 글자판 메뉴 + 아이콘 줄 ── */
+.axtm{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:auto}
+.axtm-i{position:relative;width:82%;max-width:330px;min-height:58px;padding:10px 40px;border:0;color:#f1ecfb;text-align:center;
+ background:linear-gradient(90deg,rgba(14,17,38,.15),rgba(18,22,48,.9) 18%,rgba(18,22,48,.9) 82%,rgba(14,17,38,.15));
+ box-shadow:inset 0 1px 0 rgba(232,196,106,.45),inset 0 -1px 0 rgba(232,196,106,.45);
+ clip-path:polygon(0 50%,22px 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,22px 100%);transition:transform .1s,filter .15s}
+.axtm-i b{display:block;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.22em;text-shadow:0 1px 0 #000,0 0 8px rgba(0,0,0,.8)}
+.axtm-i b em{font-style:normal;font-size:13px;letter-spacing:0;color:var(--gold2);margin-left:2px;vertical-align:2px}
+.axtm-i small{display:block;margin-top:3px;font-size:13px;letter-spacing:.02em;color:#d8d0b4}
+.axtm-i::before,.axtm-i::after{content:'';position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 8px rgba(232,196,106,.8)}
+.axtm-i::before{left:30px}.axtm-i::after{right:30px}
+.axtm-i.go{min-height:70px;background:linear-gradient(180deg,#fbeab6 0%,#ecc970 45%,#c39234 100%);box-shadow:none}
+.axtm-i.go b{color:#2a1c05;font-size:22px;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.axtm-i.go small{color:#4a3510}
+.axtm-i.go::before,.axtm-i.go::after{background:#5a3f10;box-shadow:none}
+.axtm-i.arm{background:linear-gradient(180deg,#6d2233,#3c1220);box-shadow:inset 0 1px 0 var(--rose),inset 0 -1px 0 var(--rose)}
+.axtm-i:active:not([disabled]){transform:translateY(2px);filter:brightness(1.12)}
+.axtm-i[disabled]{opacity:.45}
+.axtm-i[disabled]::before,.axtm-i[disabled]::after{background:#7d7a96;box-shadow:none}
+.axtics{display:flex;justify-content:center;gap:16px;margin-top:20px}
+.axtic{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;color:#ece6d2;padding:0;min-width:58px}
+.axtic .o{position:relative;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(232,196,106,.7);
+ background:radial-gradient(circle at 35% 30%,#3c4585,#141936);box-shadow:0 0 0 3px rgba(9,10,20,.55),0 6px 14px -4px rgba(0,0,0,.8)}
+.axtic .o svg{width:23px;height:23px;color:var(--gold2)}
+.axtic b{font-size:12.5px;font-weight:600;text-shadow:0 1px 4px #000}
+.axtic:active .o{transform:translateY(2px)}
+.axtdot{position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 2px #10132a}
+.axtitle .axtfoot{margin-top:14px}
+.axtitle .logo .k2{font-size:64px;letter-spacing:.04em}
+/* ── 이야기 장면: 말하는 사람 이름표 ── */
+.ev .lines p.say{border:0;border-left:2px solid rgba(232,196,106,.55);border-radius:0;background:linear-gradient(90deg,rgba(232,196,106,.07),transparent 70%);padding:6px 12px 8px}
+.ev .lines p.say em{display:table;margin:0 0 6px -2px;padding:3px 14px 3px 12px;border-radius:0;background:linear-gradient(180deg,#2e3466,#1c2045);color:#f6e7bd;font-family:var(--serif);font-size:13.5px;
+ box-shadow:inset 0 1px 0 var(--gl2),inset 0 -1px 0 var(--gl2);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+/* 이야기 선택지 = 가운데 양끝 뾰족한 판 */
+.ev .stack .btn{justify-content:center;text-align:center;border:0;border-radius:0;padding:12px 30px;min-height:54px;
+ clip-path:polygon(0 50%,16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%);
+ box-shadow:inset 0 1px 0 rgba(232,196,106,.38),inset 0 -1px 0 rgba(232,196,106,.38)}
+.ev .stack .btn.go{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,78,18,.35)}
+.ev .stack .btn>span:first-child{flex:0 1 auto}
+.ev .stack .btn small{margin-top:3px}
+/* ── 아래 탭 ── */
+.tabs button.end{border-radius:var(--r2)}
+@media (max-width:360px){.axtm-i{width:90%}.axtm-i b{font-size:18px;letter-spacing:.16em}.axtics{gap:10px}.axtic .o{width:46px;height:46px}.axtiles{gap:6px}.btn.axtile{min-height:84px}}
+/* 장소: 할 일 2칸 판 · 사람은 얼굴 카드 */
+.placts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.placts .btn{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-height:84px;padding:12px 12px 11px}
+.placts .btn.wide{grid-column:1/-1;min-height:64px}
+.placts .btn>span:first-child{width:100%}
+.placts .btn b{font-size:16px;line-height:1.3}
+.placts .btn small{font-size:12.5px;line-height:1.45}
+.placts .btn .r{position:absolute;top:8px;right:9px;font-size:12px}
+.placts .btn.go{order:-1}
+.axppl{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.axpc{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid color-mix(in srgb,var(--pc) 55%,#3a4278);border-radius:var(--r2);overflow:hidden;background:#12152c;color:var(--ink);text-align:center;
+ box-shadow:0 3px 0 #070914,0 8px 14px -8px rgba(0,0,0,.7);transition:transform .1s}
+.axpc img,.axpc .axpc-n{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%}
+.axpc .axpc-n{display:grid;place-items:center;font:700 34px var(--serif);font-style:normal;color:var(--pc);background:radial-gradient(circle at 50% 35%,#2c3366,#12152c)}
+.axpc-t{position:absolute;left:0;right:0;bottom:0;padding:20px 4px 7px;background:linear-gradient(180deg,transparent,rgba(8,9,20,.92) 45%)}
+.axpc-t b{display:block;font-family:var(--serif);font-size:15px;color:#fff;text-shadow:0 1px 3px #000}
+.axpc-t small{display:block;font-size:11.5px;color:color-mix(in srgb,var(--pc) 55%,#fff);line-height:1.3;margin-top:1px}
+.axpc::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--pc)}
+.axpc:active{transform:translateY(2px)}
+@media (max-width:360px){.axppl{gap:6px}.placts{gap:7px}}
+/* 나: 능력치 두 칸 판 */
+.axstats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.axstats .btn{flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:92px;padding:11px 12px}
+.axstats .btn>span:first-child{width:100%}
+.axstats .btn b{font-size:15px}
+.axstats .btn b .gold{display:block;font-family:var(--serif);font-size:26px;line-height:1.1;margin-top:2px;color:var(--gold2)}
+.axstats .btn small{font-size:12px;line-height:1.4}
+.axstats .btn .r{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:13px;font-weight:800;color:#2b1d05;
+ background:radial-gradient(circle at 35% 30%,#fff0bf,#e0b65a 60%,#a97c2c);box-shadow:0 2px 0 #5b4114,0 0 10px rgba(232,196,106,.5)}
+.axstats .btn[disabled] .r{display:none}
+/* 추천(어울림) 카드: 금 판 대신 금 테두리 */
+.btn.axrec{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(232,196,106,.55),0 3px 0 #070914,0 0 22px -4px rgba(232,196,106,.6)}
+.btn.go b span[style*="color"],.btn.go .faint{filter:brightness(.42) saturate(1.5)}
+.btn.go .chip{background:rgba(60,40,8,.18);border-color:rgba(60,40,8,.4);color:#3c2a09}
+/* 기억 조각: 두 칸 판 · 엔딩 제목 가운데 */
+body[data-view=meta] #app>.stack{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+body[data-view=meta] #app>.stack .btn{flex-direction:column;align-items:flex-start;min-height:96px;padding:12px}
+body[data-view=meta] #app>.stack .btn>span:first-child{width:100%}
+body[data-view=meta] #app>.stack .btn .r{margin-top:auto;align-self:flex-end}
+body[data-view=end] #app>h1{text-align:center;font-family:var(--serif);letter-spacing:.08em;text-shadow:0 0 24px currentColor}
+/* 처음 장면·회귀 시작·엔딩 끝 단추 = 가운데 뾰족한 판 */
+body[data-view=intro] #app .btn,body[data-view=draft] #app .btn[data-a=begin],body[data-view=end] #app .btn[data-a=home],body[data-view=duel] .dres+.stack .btn{
+ justify-content:center;text-align:center;border:0;border-radius:0;min-height:56px;padding:12px 34px;
+ clip-path:polygon(0 50%,18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%)}
+body[data-view=intro] #app .btn>span:first-child,body[data-view=draft] #app .btn[data-a=begin]>span:first-child,body[data-view=end] #app .btn[data-a=home]>span:first-child{flex:0 1 auto}
+body[data-view=intro] #app .btn b,body[data-view=draft] #app .btn[data-a=begin] b,body[data-view=end] #app .btn[data-a=home] b{font-size:17px;letter-spacing:.16em}
+body[data-view=intro] #app .btn .r,body[data-view=end] #app .btn[data-a=home] .r{display:none}
 </style>
 </head>
 <body>
@@ -871,7 +1010,7 @@ const ELEM_RULE='상성: 불은 바람을, 바람은 땅을, 땅은 물을, 물�
 const BEATS={fire:'wind',wind:'earth',earth:'water',water:'fire',light:'dark',dark:'light'};
 const eMul=(a,d)=>BEATS[a]===d?1.5:BEATS[d]===a&&a!=='light'&&a!=='dark'?0.75:1;
 
-const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_abyss", "sp_arc_bolt", "sp_arc_burst", "sp_arc_crash", "sp_arc_cut", "sp_arc_double", "sp_arc_mind", "sp_arc_shield", "sp_blade", "sp_blast_f", "sp_blast_m", "sp_blink", "sp_crystal", "sp_curse", "sp_dark_bind", "sp_dark_eat", "sp_dark_last", "sp_dark_mind", "sp_dark_step", "sp_dawn1", "sp_dawn2", "sp_dawn3", "sp_dawn4", "sp_dawn5", "sp_earth_dive", "sp_earth_fort", "sp_earth_last", "sp_earth_mind", "sp_earth_wall", "sp_ember_f", "sp_ember_m", "sp_fb_life", "sp_fb_mind", "sp_fb_plague", "sp_fb_star", "sp_fb_steal", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird4", "sp_fire_bird5", "sp_fire_bird6", "sp_fire_bird7", "sp_fire_dash", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_flash_burst", "sp_flash_step", "sp_frost1", "sp_frost2", "sp_frost3", "sp_frost4", "sp_frost5", "sp_frost6", "sp_frost_touch", "sp_gale", "sp_giant1", "sp_giant2", "sp_giant3", "sp_giant4", "sp_giant5", "sp_heal", "sp_ice_mirror", "sp_icelance", "sp_inferno_f", "sp_inferno_m", "sp_iron_rain", "sp_light_arrow", "sp_light_bless", "sp_light_last", "sp_light_mind", "sp_light_shield", "sp_moonless1", "sp_moonless2", "sp_moonless3", "sp_moonless4", "sp_moonless5", "sp_mud", "sp_pact1", "sp_pact2", "sp_pact3", "sp_pact4", "sp_pact5", "sp_pebble", "sp_quake", "sp_sanct", "sp_sand", "sp_seal1", "sp_seal2", "sp_seal3", "sp_seal4", "sp_seal5", "sp_shadow", "sp_spark", "sp_spear", "sp_star1", "sp_star2", "sp_star3", "sp_star4", "sp_star5", "sp_star6", "sp_stone", "sp_storm", "sp_sum_bees", "sp_sum_dragon", "sp_sum_knight", "sp_sum_mount", "sp_sum_owl", "sp_sum_slime", "sp_sum_spirit", "sp_thunder", "sp_thunder_big", "sp_tide", "sp_titan", "sp_veil", "sp_ward1", "sp_ward2", "sp_ward3", "sp_ward4", "sp_ward5", "sp_ward_crush", "sp_ward_gate", "sp_ward_mind", "sp_ward_reflect", "sp_ward_rest", "sp_water_bolt", "sp_water_chain", "sp_water_deep", "sp_water_flow", "sp_water_mind", "sp_water_spring", "sp_water_whirl", "sp_wind_dance1", "sp_wind_dance2", "sp_wind_dance3", "sp_wind_dance4", "sp_wind_dance5", "sp_wind_feather", "sp_wind_last", "sp_wind_mind", "sp_wind_push", "sp_wind_step", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
+const IMGB=(typeof IMGBASE!=='undefined'?IMGBASE:'img/');const IMGS=new Set(["duel_arena", "end_bad", "end_win", "ev_auction", "ev_bully", "ev_cult", "ev_debt", "ev_dream", "ev_golem", "ev_hlab", "ev_kaeltrap", "ev_leak", "ev_libfire", "ev_omen", "ev_poison", "ev_smallrift", "ev_spring", "ev_thief", "ev_tome2", "fx_field", "fx_final", "fx_mid", "fx_prac", "fx_rift", "fx_tour", "load_gate", "load_night", "load_tower", "npc_adel", "npc_bas", "npc_bona", "npc_bram", "npc_ciel", "npc_dor", "npc_evan", "npc_gren", "npc_greta", "npc_hale", "npc_irene", "npc_kael", "npc_kaspar", "npc_leon", "npc_luka", "npc_lumi", "npc_mariel", "npc_marta", "npc_moro", "npc_nina", "npc_noah", "npc_orel", "npc_orna", "npc_oswin", "npc_pio", "npc_riko", "npc_rina", "npc_rok", "npc_selene", "npc_serin", "npc_thea", "npc_theo", "npc_tom", "npc_valen", "npc_vera", "npc_viola", "npc_yurian", "npc_zed", "pl_cloister", "pl_deep", "pl_dorm", "pl_dun", "pl_garden", "pl_hall", "pl_lib", "pl_mkt", "pl_tavern", "pl_tower", "pl_train", "pl_vault", "sp_abyss", "sp_abyss_f", "sp_abyss_m", "sp_arc_bolt", "sp_arc_bolt_f", "sp_arc_bolt_m", "sp_arc_burst", "sp_arc_burst_f", "sp_arc_burst_m", "sp_arc_crash", "sp_arc_crash_f", "sp_arc_crash_m", "sp_arc_cut", "sp_arc_cut_f", "sp_arc_cut_m", "sp_arc_double", "sp_arc_double_f", "sp_arc_double_m", "sp_arc_mind", "sp_arc_mind_f", "sp_arc_mind_m", "sp_arc_shield", "sp_arc_shield_f", "sp_arc_shield_m", "sp_blade", "sp_blade_f", "sp_blade_m", "sp_blast_f", "sp_blast_m", "sp_blink", "sp_blink_f", "sp_blink_m", "sp_crystal", "sp_crystal_f", "sp_crystal_m", "sp_curse", "sp_curse_f", "sp_curse_m", "sp_dark_bind", "sp_dark_bind_f", "sp_dark_bind_m", "sp_dark_eat", "sp_dark_eat_f", "sp_dark_eat_m", "sp_dark_last", "sp_dark_last_f", "sp_dark_last_m", "sp_dark_mind", "sp_dark_mind_f", "sp_dark_mind_m", "sp_dark_step", "sp_dark_step_f", "sp_dark_step_m", "sp_dawn1", "sp_dawn1_f", "sp_dawn1_m", "sp_dawn2", "sp_dawn2_f", "sp_dawn2_m", "sp_dawn3", "sp_dawn3_f", "sp_dawn3_m", "sp_dawn4", "sp_dawn4_f", "sp_dawn4_m", "sp_dawn5", "sp_dawn5_f", "sp_dawn5_m", "sp_earth_dive", "sp_earth_dive_f", "sp_earth_dive_m", "sp_earth_fort", "sp_earth_fort_f", "sp_earth_fort_m", "sp_earth_last", "sp_earth_last_f", "sp_earth_last_m", "sp_earth_mind", "sp_earth_mind_f", "sp_earth_mind_m", "sp_earth_wall", "sp_earth_wall_f", "sp_earth_wall_m", "sp_ember_f", "sp_ember_m", "sp_fb_life", "sp_fb_life_m", "sp_fb_mind", "sp_fb_plague", "sp_fb_plague_f", "sp_fb_plague_m", "sp_fb_star", "sp_fb_star_f", "sp_fb_star_m", "sp_fb_steal", "sp_fb_steal_f", "sp_fb_steal_m", "sp_fire_ball_f", "sp_fire_ball_m", "sp_fire_bird1_f", "sp_fire_bird1_m", "sp_fire_bird2_f", "sp_fire_bird2_m", "sp_fire_bird3", "sp_fire_bird3_f", "sp_fire_bird3_m", "sp_fire_bird4", "sp_fire_bird4_f", "sp_fire_bird4_m", "sp_fire_bird5", "sp_fire_bird5_f", "sp_fire_bird5_m", "sp_fire_bird6", "sp_fire_bird6_f", "sp_fire_bird6_m", "sp_fire_bird7", "sp_fire_bird7_f", "sp_fire_bird7_m", "sp_fire_dash", "sp_fire_dash_f", "sp_fire_dash_m", "sp_fire_edge_f", "sp_fire_edge_m", "sp_fire_lance_f", "sp_fire_lance_m", "sp_fire_mind", "sp_fire_mind_f", "sp_fire_mind_m", "sp_fire_rain_f", "sp_fire_rain_m", "sp_fire_sun_f", "sp_fire_sun_m", "sp_fire_whip_f", "sp_fire_whip_m", "sp_flash_burst", "sp_flash_burst_f", "sp_flash_burst_m", "sp_flash_step", "sp_flash_step_f", "sp_flash_step_m", "sp_frost1", "sp_frost1_f", "sp_frost1_m", "sp_frost2", "sp_frost2_f", "sp_frost2_m", "sp_frost3", "sp_frost3_f", "sp_frost3_m", "sp_frost4", "sp_frost4_f", "sp_frost4_m", "sp_frost5", "sp_frost5_f", "sp_frost5_m", "sp_frost6", "sp_frost6_f", "sp_frost6_m", "sp_frost_touch", "sp_frost_touch_f", "sp_frost_touch_m", "sp_gale", "sp_gale_f", "sp_gale_m", "sp_giant1", "sp_giant1_f", "sp_giant1_m", "sp_giant2", "sp_giant2_f", "sp_giant2_m", "sp_giant3", "sp_giant3_f", "sp_giant3_m", "sp_giant4", "sp_giant4_f", "sp_giant4_m", "sp_giant5", "sp_giant5_f", "sp_giant5_m", "sp_heal", "sp_heal_f", "sp_heal_m", "sp_ice_mirror", "sp_ice_mirror_f", "sp_ice_mirror_m", "sp_icelance", "sp_icelance_f", "sp_icelance_m", "sp_inferno_f", "sp_inferno_m", "sp_iron_rain", "sp_iron_rain_f", "sp_iron_rain_m", "sp_light_arrow", "sp_light_arrow_f", "sp_light_arrow_m", "sp_light_bless", "sp_light_bless_f", "sp_light_bless_m", "sp_light_last", "sp_light_last_f", "sp_light_last_m", "sp_light_mind", "sp_light_mind_f", "sp_light_mind_m", "sp_light_shield", "sp_light_shield_f", "sp_light_shield_m", "sp_moonless1", "sp_moonless1_f", "sp_moonless1_m", "sp_moonless2", "sp_moonless2_f", "sp_moonless2_m", "sp_moonless3", "sp_moonless3_f", "sp_moonless3_m", "sp_moonless4", "sp_moonless4_f", "sp_moonless4_m", "sp_moonless5", "sp_moonless5_f", "sp_moonless5_m", "sp_mud", "sp_mud_f", "sp_mud_m", "sp_pact1", "sp_pact1_f", "sp_pact1_m", "sp_pact2", "sp_pact2_f", "sp_pact2_m", "sp_pact3", "sp_pact3_f", "sp_pact3_m", "sp_pact4", "sp_pact4_f", "sp_pact4_m", "sp_pact5", "sp_pact5_f", "sp_pact5_m", "sp_pebble", "sp_pebble_f", "sp_pebble_m", "sp_quake", "sp_quake_f", "sp_quake_m", "sp_sanct", "sp_sanct_f", "sp_sanct_m", "sp_sand", "sp_sand_f", "sp_sand_m", "sp_seal1", "sp_seal1_f", "sp_seal1_m", "sp_seal2", "sp_seal2_f", "sp_seal2_m", "sp_seal3", "sp_seal3_f", "sp_seal3_m", "sp_seal4", "sp_seal4_f", "sp_seal4_m", "sp_seal5", "sp_seal5_f", "sp_seal5_m", "sp_shadow", "sp_shadow_f", "sp_shadow_m", "sp_spark", "sp_spark_f", "sp_spark_m", "sp_spear", "sp_spear_f", "sp_spear_m", "sp_star1", "sp_star1_f", "sp_star1_m", "sp_star2", "sp_star2_f", "sp_star2_m", "sp_star3", "sp_star3_f", "sp_star3_m", "sp_star4", "sp_star4_f", "sp_star4_m", "sp_star5", "sp_star5_f", "sp_star5_m", "sp_star6", "sp_star6_f", "sp_star6_m", "sp_stone", "sp_stone_f", "sp_stone_m", "sp_storm", "sp_storm_f", "sp_storm_m", "sp_sum_bees", "sp_sum_bees_f", "sp_sum_bees_m", "sp_sum_dragon", "sp_sum_dragon_f", "sp_sum_dragon_m", "sp_sum_knight", "sp_sum_knight_f", "sp_sum_knight_m", "sp_sum_mount", "sp_sum_mount_f", "sp_sum_mount_m", "sp_sum_owl", "sp_sum_owl_f", "sp_sum_owl_m", "sp_sum_slime", "sp_sum_slime_f", "sp_sum_slime_m", "sp_sum_spirit", "sp_sum_spirit_f", "sp_sum_spirit_m", "sp_thunder", "sp_thunder_big", "sp_thunder_big_f", "sp_thunder_big_m", "sp_thunder_f", "sp_thunder_m", "sp_tide", "sp_tide_f", "sp_tide_m", "sp_titan", "sp_titan_f", "sp_titan_m", "sp_veil", "sp_veil_f", "sp_veil_m", "sp_ward1", "sp_ward1_f", "sp_ward1_m", "sp_ward2", "sp_ward2_f", "sp_ward2_m", "sp_ward3", "sp_ward3_f", "sp_ward3_m", "sp_ward4", "sp_ward4_f", "sp_ward4_m", "sp_ward5", "sp_ward5_f", "sp_ward5_m", "sp_ward_crush", "sp_ward_crush_f", "sp_ward_crush_m", "sp_ward_gate", "sp_ward_gate_f", "sp_ward_gate_m", "sp_ward_mind", "sp_ward_mind_f", "sp_ward_mind_m", "sp_ward_reflect", "sp_ward_reflect_f", "sp_ward_reflect_m", "sp_ward_rest", "sp_ward_rest_f", "sp_ward_rest_m", "sp_water_bolt", "sp_water_bolt_f", "sp_water_bolt_m", "sp_water_chain", "sp_water_chain_f", "sp_water_chain_m", "sp_water_deep", "sp_water_deep_f", "sp_water_deep_m", "sp_water_flow", "sp_water_flow_f", "sp_water_flow_m", "sp_water_mind", "sp_water_mind_f", "sp_water_mind_m", "sp_water_spring", "sp_water_spring_f", "sp_water_spring_m", "sp_water_whirl", "sp_water_whirl_f", "sp_water_whirl_m", "sp_wind_dance1", "sp_wind_dance1_f", "sp_wind_dance1_m", "sp_wind_dance2", "sp_wind_dance2_f", "sp_wind_dance2_m", "sp_wind_dance3", "sp_wind_dance3_f", "sp_wind_dance3_m", "sp_wind_dance4", "sp_wind_dance4_f", "sp_wind_dance4_m", "sp_wind_dance5", "sp_wind_dance5_f", "sp_wind_dance5_m", "sp_wind_feather", "sp_wind_feather_f", "sp_wind_feather_m", "sp_wind_last", "sp_wind_last_f", "sp_wind_last_m", "sp_wind_mind", "sp_wind_mind_f", "sp_wind_mind_m", "sp_wind_push", "sp_wind_push_f", "sp_wind_push_m", "sp_wind_step", "sp_wind_step_f", "sp_wind_step_m", "who_drop_f", "who_drop_m", "who_ghost_f", "who_ghost_m", "who_herald_f", "who_herald_m", "who_merc_f", "who_merc_m", "who_noble_f", "who_noble_m", "who_prof_f", "who_prof_m", "who_saint_f", "who_tome_f", "who_tome_m"]);
 const imgU=k=>IMGS.has(k)?IMGB+k+'.webp':'';
 
 /* 다시, 아카데미 — 주문 데이터 (설계_v2.md 3-1 틀 그대로)
@@ -5688,7 +5827,7 @@ function vDraft(){const d=ui.draft;const W=d.who?WHOX[d.who]:null;
  <div class="lbl">타고난 주문 하나</div><div class="stack">${d.sp.map(k=>{const s=SPELLS[k];return B('dsp',k,`<span class="ebadge" style="background:${(ELEM[s.e]||{c:"#cfd3ff"}).c}"></span>${s.n}`,s.d,d.pick===k?'go':'')}).join('')}${d.re?B('dre','','다시 뽑기','한 번','ghost'):''}</div>
  <div class="stack" style="margin-top:16px">${B('begin','','회귀한다',d.who&&d.pick?'지난 생의 마지막으로':'회귀자와 주문을 고르자','go',!(d.who&&d.pick))}${B('home','','돌아가기','','ghost')}</div>`}
 const whoRow=(k,v)=>`<div class="li"><span class="d" style="flex-basis:64px">${k}</span><span class="c" style="font-size:15px;line-height:1.6">${v}</span></div>`;
-function vPath(){const r=run,W=WHOX[r.who];return `<div class="lbl">이번 생의 뜻</div><p class="sub">한 번 고르면 바꿀 수 없다. 길마다 이야기 3장이 있다.</p><div class="stack" style="margin-top:10px">${PORDER2.filter(k=>OPENALL||!PATHS[k].mode||r.who==='tome'||r.who==='herald').map(k=>{const P=PATHS[k];return B('path',k,`<span style="color:${P.c}">${P.n}</span>${W.pref===k?' <span class="chip">어울림</span>':''}`,`${P.promise} — ${P.d}`,W.pref===k?'go':'')}).join('')}</div>`}
+function vPath(){const r=run,W=WHOX[r.who];return `<div class="lbl">이번 생의 뜻</div><p class="sub">한 번 고르면 바꿀 수 없다. 길마다 이야기 3장이 있다.</p><div class="stack" style="margin-top:10px">${PORDER2.filter(k=>OPENALL||!PATHS[k].mode||r.who==='tome'||r.who==='herald').map(k=>{const P=PATHS[k];return B('path',k,`<span style="color:${P.c}">${P.n}</span>${W.pref===k?' <span class="chip">어울림</span>':''}`,`${P.promise} — ${P.d}`,W.pref===k?'axrec':'')}).join('')}</div>`}
 function vDay(){const r=run;const P=pathOf();const ch=P&&P.chs[r.pch];
  const cards=PORDER.concat(['vault','deep','cloister'].filter(placeOpen)).map(p=>{const Pl=PL[p],ppl=peopleAt(p),x=r.inc.find(y=>y.day===r.day&&!y.done&&pk(y.p)===p&&(y.mine||y.known));const st=storyActs(p).length;const tr=r.todayRumor&&!r.todayRumor.done&&r.todayRumor.day===r.day&&pk(r.todayRumor.p)===p;
   const im=imgU('pl_'+p);return `<button class="place${im?' hasimg':''}" style="--pc:${Pl.c}${im?`;--bg:url(${im})`:''}" data-a="go" data-v="${p}">${x?'<span class="mark">수첩</span>':st?'<span class="mark">이야기</span>':tr?'<span class="mark">소문</span>':''}${svg(Pl.ic)}<b>${Pl.n}</b><small>${Pl.d}</small><span class="who">${ppl.slice(0,3).map(k=>`<i style="color:${(LOVERS[k]||NPCS[k]).c}">${pName(k).replace(/ (교수|신관|사감|아주머니|할머니)$/,"")}</i>`).join("")}${ppl.length>3?`<i>+${ppl.length-3}</i>`:""}</span></button>`}).join('');
@@ -5707,8 +5846,9 @@ function vPlace(){const r=run,p=r.place,P=PL[p];
  if(ui.sub&&ui.sub.startsWith('p:'))return hud()+personHtml(ui.sub.slice(2))+tabs();
  const ppl=peopleAt(p);
  const pim=imgU('pl_'+p);return hud()+`${pim?`<div class="plhero" style="background-image:url(${pim})"></div>`:''}<div class="row" style="margin:4px 0 12px;gap:10px"><button class="btn ghost" style="width:auto;padding:10px" data-a="back">${svg('back')}</button><div><h2 style="font-size:24px">${P.n}</h2><p class="sub" style="margin:0">${P.d}</p></div></div>
- <div class="stack">${placeActs(p).map(a=>B('do',a.id,a.n,a.d+(a.mg&&r.today&&r.today[a.id]!=null&&r.today[a.id]>=0?' · 아까 점수 그대로':''),a.cls||(r.lucky===a.id?'go':''),a.dis||(!a.free&&!a.open&&r.ap<=0),a.g?`금화 ${a.g}`:r.lucky===a.id?'길일':'')).join('')}</div>
- ${ppl.length?`<div class="lbl">여기 있는 사람</div><div class="stack">${ppl.map(k=>{const L=LOVERS[k],N=NPCS[k];const a=r.aff[k]||0;return B('sub','p:'+k,`<span style="color:${(L||N).c}">${(L||N).n}</span>${(r.lovers||[]).includes(k)?' ♥':''}`,L?`${(r.met||{})[k]?lstName(k,a):'처음 보는 얼굴'} · ${L.who.split('.')[0]}`:`${N.who.split('.')[0]} · 만남 ${(r.npcM||{})[k]||0}/3`,'',false,'만나기')}).join('')}</div>`:''}${tabs()}`}
+ <div class="stack placts">${placeActs(p).map(a=>B('do',a.id,a.n,a.d+(a.mg&&r.today&&r.today[a.id]!=null&&r.today[a.id]>=0?' · 아까 점수 그대로':''),(a.cls||(r.lucky===a.id?'go':''))+(String(a.n).length>9?' wide':''),a.dis||(!a.free&&!a.open&&r.ap<=0),a.g?`금화 ${a.g}`:r.lucky===a.id?'길일':'')).join('')}</div>
+ ${ppl.length?`<div class="lbl">여기 있는 사람</div><div class="axppl">${ppl.map(k=>{const L=LOVERS[k],N=NPCS[k],X=L||N;const a=r.aff[k]||0;const fim=imgU('npc_'+k);
+  return `<button class="axpc" data-a="sub" data-v="p:${k}" style="--pc:${X.c}">${fim?`<img src="${fim}" alt="" loading="lazy">`:`<i class="axpc-n">${X.n.slice(0,1)}</i>`}<span class="axpc-t"><b>${X.n}${(r.lovers||[]).includes(k)?' ♥':''}</b><small>${L?((r.met||{})[k]?lstName(k,a):'처음 보는 얼굴'):`만남 ${(r.npcM||{})[k]||0}/3`}</small></span></button>`}).join('')}</div>`:''}${tabs()}`}
 function personHtml(k){const r=run,L=LOVERS[k],N=NPCS[k];const a=r.aff[k]||0;
  if(N){const i=(r.npcM||{})[k]||0;const fim=imgU('npc_'+k);return backRow(N.n,1)+`${fim?`<img class="face" src="${fim}" alt="${N.n}">`:''}<div class="box"><p class="sub">${N.who}</p><div class="heart"><i style="width:${a}%"></i></div><small class="faint">만남 ${i}/3</small></div><div class="stack" style="margin-top:10px">${i<3?B('meet',k,i===2&&N.test?'세 번째 만남 · 시험':`${i+1}번째 만남`,npcWait(k)?`${npcWait(k)}일 뒤에 만날 수 있다`:'행동 1번','go',r.ap<=0||npcWait(k)>0):'<p class="sub">이제 서로 잘 안다.</p>'}${giftBtns(k)}</div>`}
  const love=canLove(k),met=(r.met||{})[k],isL=(r.lovers||[]).includes(k);
@@ -5728,7 +5868,7 @@ function learnList(){const r=run;const f=ui.sf||'all';
  <div class="chips" style="margin:8px 0">${['all'].concat(SCHO).map(s=>`<button class="chip ${f===s?'on':''}" data-a="sf" data-v="${s}">${s==='all'?'전부':SCH[s]}</button>`).join('')}</div>
  <div class="stack">${ks.slice(0,40*(ui.lmore||1)).map(([k,s])=>{const S=SPELLS[k],q=questOf(k);const el=ELEM[S.e]||{c:'#cfd3ff'};const susW=(S.sch==='forbid'||S.sch==='dark')&&!(r.who==='tome'&&r.awake)&&r.mode!=='forbid'?`<br>익히면 의심 +${S.sch==='forbid'?6:3}`:'';
   const why=(s==='ok'?S.d:s==='quest'?`${S.d}<br>과제 · ${q.task.d}`:`${S.d}<br>열리는 길 · ${(q.req||[]).filter(x=>!reqOk(x)).map(x=>x.d).join(' · ')||S.how}`)+susW;
-  return B(s==='ok'?'learn':s==='quest'?'qtake':'noop',k,`<span class="ebadge" style="background:${el.c}"></span>${S.n} <span class="faint" style="font-size:12px">${TYN[S.t]}</span>`,why,s==='ok'?'go':'',s==='lock'||(s==='ok'&&(r.lp<lpCost(k)||learnedToday()))||(s==='quest'&&r.q&&r.q.k!==k),s==='ok'?`학습점 ${lpCost(k)}`:s==='quest'?(r.q&&r.q.k===k?'진행 중':'과제 받기'):'')}).join('')}${ks.length>40*(ui.lmore||1)?B('lmore','',`나머지 ${ks.length-40*(ui.lmore||1)}개 더 보기`,'','ghost'):''}</div>`}
+  return B(s==='ok'?'learn':s==='quest'?'qtake':'noop',k,`<span class="ebadge" style="background:${el.c}"></span>${S.n} <span class="faint" style="font-size:12px">${TYN[S.t]}</span>`,why,s==='ok'?'axrec':'',s==='lock'||(s==='ok'&&(r.lp<lpCost(k)||learnedToday()))||(s==='quest'&&r.q&&r.q.k!==k),s==='ok'?`학습점 ${lpCost(k)}`:s==='quest'?(r.q&&r.q.k===k?'진행 중':'과제 받기'):'')}).join('')}${ks.length>40*(ui.lmore||1)?B('lmore','',`나머지 ${ks.length-40*(ui.lmore||1)}개 더 보기`,'','ghost'):''}</div>`}
 
 /* 탭 화면 */
 function vNote(){const r=run,P=pathOf(),W=WHOX[r.who];const ch=P&&P.chs[r.pch];
@@ -5753,7 +5893,7 @@ function vBonds(){const r=run;const ks=Object.keys(r.met||{}).concat(Object.keys
  return hud()+`<div class="lbl">인연 · 연인이거나 호감 70이 넘으면 균열의 날에 함께 싸운다(최대 세 명, 연인 먼저)</div><div class="box">${ks.length?ks.map(k=>{const L=LOVERS[k],N=NPCS[k];const a=r.aff[k]||0;return `<div class="li"><span class="d" style="color:${(L||N).c}">${(L||N).n}</span><span class="c"><b>${L?lstName(k,a):'만남 '+((r.npcM||{})[k]||0)+'/3'}${(r.lovers||[]).includes(k)?' · 연인':''}</b><small>${(L||N).who}</small><div class="heart"><i style="width:${a}%"></i></div></span></div>`}).join(''):'<p class="sub">아직 만난 사람이 없다. 장소에 있는 사람을 눌러 보자.</p>'}</div>${tabs('bonds')}`}
 function vStat(){const r=run,W=WHOX[r.who];const cr=circleReady();
  return hud()+`<div class="lbl">${W.n} · ${PATHS[r.path].n}</div><div class="box"><h3>${CIRCLE[r.circle]}</h3><p class="sub" style="margin:4px 0">마력 순도 ${r.core}${cr?`/${CORE[cr.c]} · 다음 관문: ${GATE[cr.c].d}`:''}</p>${r.circle?`<div class="chips">${CPERK.slice(1,r.circle+1).map(p=>`<span class="chip">${p.n}</span>`).join('')}</div>`:''}</div>
- <div class="lbl">특성 · 특성점 ${r.tp}</div><div class="stack">${STK.map(k=>B('tp',k,`${STN[k]} <b class="gold">${r.st[k]}</b>`,STD[k],'',!r.tp,r.tp?'+1':'')).join('')}</div>
+ <div class="lbl">특성 · 특성점 ${r.tp}</div><div class="stack axstats">${STK.map(k=>B('tp',k,`${STN[k]} <b class="gold">${r.st[k]}</b>`,STD[k],'',!r.tp,r.tp?'+1':'')).join('')}</div>
  <div class="lbl">기록</div><div class="box"><p class="sub" style="margin:0">${r.wins}승 · 의뢰 ${r.jobs} · 단서 ${r.clue} · 진실의 조각 ${r.keys.length}/5 · 물약 ${r.potion}</p><p class="sub" style="margin:4px 0 0">장비 · ${Object.values(r.gear||{}).map(k=>GEAR[k].n).join(', ')||'없음'}${r.trs.length?' · 보물 '+r.trs.join(', '):''}</p></div>
  <div class="stack" style="margin-top:14px">${B('home','','처음 화면으로','저절로 저장된다','ghost')}</div>${tabs('stat')}`}
 function vEvent(){const e=ui.ev;return (run?hud():'')+`<div class="ev box" style="margin-top:6px">${e.img?`<img class="evimg" src="${e.img}" alt="">`:''}<h2>${e.title}</h2>${e.pre||''}<div class="lines">${e.lines.map(lineHtml).join('')}</div>${gainHtml(e.gain)}<div class="stack">${e.choices.map((c,i)=>B('evc',i,c.t,c.sub||'',i===0?'go':'',c.dis)).join('')}</div></div>`}
@@ -6055,13 +6195,15 @@ render=(o=>function(){if(!axBooted){axBooted=1;if(AX.dom&&typeof Image!=='undefi
 
 /* ═════ 첫 화면 ═════ */
 vTitle=function(){const L=slotsGet().filter(s=>!s.over),live=!!run,ne=Object.keys(meta.ends).length,W=live?WHOX[run.who]:null;const k=axTitleImg();
- const newArm=AX.arm.new;
+ const newArm=AX.arm.new;let rd='';try{if(typeof rdState==='function')rd=rdState()?'':'<i class="axtdot"></i>'}catch(_){}
+ const TM=(a,v,t,sub,cls,dis)=>`<button class="axtm-i ${cls||''}" data-a="${a}" data-v="${v}" ${dis?'disabled':''}><b>${t}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+ const TX=(x,t,cls,dis)=>`<button class="axtm-i ${cls||''}" data-x="${x}" ${dis?'disabled':''}><b>${t}</b></button>`;
+ const TI=(attr,ic,t,extra)=>`<button class="axtic" ${attr}><span class="o">${svg(ic)}${extra||''}</span><b>${t}</b></button>`;
  return `${k?`<div class="axtbg" style="background-image:url('${imgU(k)}')"></div>`:''}<div class="title axtitle"><div class="logo"><div class="k1">다시,</div><div class="k2">아카데미</div><div class="k3">회귀 · 마법 학원 · 120일</div></div>
- <div class="stack axtbtn">${live?B('cont','','이어 하기',`${W.n} · ${run.path?PATHS[run.path].n:'뜻을 고르는 중'} · ${dayName(run.day)}`,'go',false,svg('next')):''}
- ${B('new','',newArm?'한 번 더 누르면 새로 시작':'새로 시작',live?'하던 판은 저장 칸에 저절로 보관된다':'입학식 아침으로 돌아간다',live?(newArm?'go':''):'go')}
- ${XB('pan:slots','불러오기',L.length?`저장한 판 ${L.length}개`:'저장한 판이 아직 없다','',!slotsGet().length,svg('load'))}
- ${B('meta','',`기억 · 조각 ${meta.mem}`,'지난 생에서 가져온 것 · 엔딩 도감','',false,svg('spell'))}
- ${XB('pan:menu','설정',`글씨체 · 소리 · 용어 사전 · 업적`,'ghost',false,svg('menu'))}</div>
+ <nav class="axtm">${live?TM('cont','','이어 하기',`${W.n} · ${dayName(run.day)}`,'go'):''}
+ ${TM('new','',newArm?'한 번 더 누르면 새로 시작':'새로 시작','',(!live||newArm)?(live?'arm':'go'):'')}
+ ${TX('pan:slots',L.length?`불러오기 <em>${L.length}</em>`:'불러오기','',!slotsGet().length)}</nav>
+ <div class="axtics">${TI('data-a="meta" data-v=""','spell','기억 '+meta.mem)}${typeof RIDDLES!=='undefined'?TI('data-x="pan:riddle"','quiz','수수께끼',rd):''}${TI('data-x="pan:ach"','trophy','업적')}${TI('data-x="pan:menu"','menu','설정')}</div>
  <p class="axtfoot">지금까지 ${meta.runs}번 회귀했다 · 엔딩 ${ne}/${Object.keys(ENDS).length}</p></div>`};
 AXA['@new']=()=>{if(run&&ui.scr==='title'&&axArm('new','하던 판은 저장 칸에 보관된다. 한 번 더 누르면 새로 시작한다.',4500)){render();return true}};
 
@@ -6163,18 +6305,14 @@ AXH.push(()=>{if(AXP.v)axPaint()});
 
 /* ═════ 판 내용 ═════ */
 const AXPV={
- menu(){const live=!!run;const L=slotsGet();return `${live?`<div class="axnow"><span class="axseal" style="--wc:${WHOX[run.who].c}">${WHOX[run.who].n.slice(0,1)}</span><div><b>${WHOX[run.who].n}</b><small>${run.path?PATHS[run.path].n+' · ':''}${dayName(run.day)} · ${CIRCLE[run.circle]}</small></div></div>`:''}
-  <div class="stack">${live?XB('slot:save','지금 저장',run.slotId?'지금 판을 이 칸에 덮어 저장한다':'빈 칸에 넣어 둔다','go',false,svg('save')):''}
-  ${XB('pan:slots','저장 칸',`${L.length}/${SLOTMAX}칸 · 불러오기와 지우기`,'',false,svg('load'))}
-  ${XB('pan:code','저장 코드','다른 폰에서 이어 하기','',false,svg('code'))}
-  ${XB('pan:set','설정','글씨체 · 글자 크기 · 움직임 · 소리','',false,svg('gear'))}
-  ${XB('pan:gloss','용어 사전','서클 · 마나 · 의심 같은 낱말 뜻','',false,svg('book'))}
-  ${XB('pan:ach','업적 · 기록',`업적 ${Object.keys(meta.ach||{}).length}/${Object.keys(ACH).length} · 지난 생 기록`,'',false,svg('trophy'))}
-  ${typeof RIDDLES!=='undefined'?XB('pan:riddle','오늘의 수수께끼','하루 한 문제 · 맞히면 작은 덤','',false,svg('quiz')):''}
-  ${XB('tutre','길잡이 다시 보기','처음 판에 나오던 안내를 다시 띄운다','',false,svg('guide'))}
-  ${typeof AXF!=='undefined'?XB('pan:fb','의견 보내기','어색하거나 어려운 곳을 알려 주기','',false,svg('chat')):''}
-  ${XB('pan:credit','만든 이 · 출처','','ghost',false,svg('info'))}
-  ${live&&ui.scr!=='title'?XB('totitle','처음 화면으로','저절로 저장된다 · 이어 하기로 돌아온다','ghost',false,svg('home')):''}</div>`},
+ menu(){const live=!!run;const L=slotsGet();
+  const T=(x,t,ic,em)=>`<button class="btn axtile" data-x="${x}"><span class="o">${svg(ic)}</span><b>${t}</b>${em?`<em>${em}</em>`:''}</button>`;
+  return `${live?`<div class="axnow"><span class="axseal" style="--wc:${WHOX[run.who].c}">${WHOX[run.who].n.slice(0,1)}</span><div><b>${WHOX[run.who].n}</b><small>${run.path?PATHS[run.path].n+' · ':''}${dayName(run.day)} · ${CIRCLE[run.circle]}</small></div></div>`:''}
+  ${live?`<div class="stack">${XB('slot:save','지금 저장',run.slotId?'이 칸에 덮어 저장':'빈 칸에 넣어 둔다','go',false,svg('save'))}</div>`:''}
+  <div class="axtiles">${T('pan:slots','저장 칸','load',`${L.length}/${SLOTMAX}`)}${T('pan:code','저장 코드','code')}${T('pan:set','설정','gear')}
+  ${T('pan:gloss','용어 사전','book')}${T('pan:ach','업적',"trophy",`${Object.keys(meta.ach||{}).length}/${Object.keys(ACH).length}`)}${typeof RIDDLES!=='undefined'?T('pan:riddle','수수께끼','quiz'):''}
+  ${T('tutre','길잡이','guide')}${typeof AXF!=='undefined'?T('pan:fb','의견 보내기','chat'):''}${T('pan:credit','만든 이','info')}</div>
+  ${live&&ui.scr!=='title'?`<div class="stack">${XB('totitle','처음 화면으로','저절로 저장된다','ghost',false,svg('home'))}</div>`:''}`},
  slots:()=>slotPanel(),
  code:()=>svPanel(),
  set(){const f=meta.font|0;return `<div class="lbl">글씨체</div><div class="axfont">${AXFONTS.map((F,i)=>`<button data-x="font:${i}" class="${f===i?'sel':''}" aria-pressed="${f===i}"><b style="font-family:${F.t.replace(/"/g,"'")}">아카데미</b><small style="font-family:${F.b.replace(/"/g,"'")}">${F.n}</small></button>`).join('')}</div>
@@ -6625,11 +6763,7 @@ AXPV.riddle=function(){const P=rdPick(),S=rdState();const done=!!S;
  const res=done?`<div class="axmsg ${S.ok?'':'bad'}"><b>${S.ok?'맞았다!':'아쉽다. 틀렸다.'}</b><br>${P.R.x}${S.ok&&S.g?`<br>${S.g}`:''}</div><p class="sub" style="text-align:center">내일 새 수수께끼가 나온다.</p>`:'';
  return head+`<div class="stack axrdopts">${opts}</div>`+res};
 AXA.rdans=v=>{if(rdState())return;const P=rdPick(),i=+v;if(!(i>=0&&i<4))return;const ok=i===P.a;meta.rd={d:rdToday(),p:i,ok:ok?1:0,g:''};if(ok)meta.rd.g=rdGive(P.gift);save();render()};
-/* 첫 화면에 작게 한 줄 */
-vTitle=(o=>function(){let h=o.apply(this,arguments);try{const S=rdState(),P=rdPick(),n=meta.rdNext;
- const sub=S?(S.ok?'오늘은 맞혔다 · 내일 또 나온다':'오늘은 풀었다 · 내일 또 나온다'):`풀어 보자 · 맞히면 ${rdGiftTxt(P.gift)}`;
- const row=`<div class="stack axrdrow">${XB('pan:riddle','오늘의 수수께끼',sub+(n&&!run?` · 다음 생 덤 ${[n.gold?`금화 +${n.gold}`:'',n.lp?`학습점 +${n.lp}`:''].filter(Boolean).join(' · ')}`:''),'ghost',false,svg('quiz'))}</div>`;
- const k='<p class="axtfoot">',i=h.indexOf(k);return i>=0?h.slice(0,i)+row+h.slice(i):h}catch(_){return h}})(vTitle);
+/* 첫 화면 수수께끼는 아래 아이콘 줄에 있다(ac_save.js vTitle) */
 
 /* ───────── 소리 1 (12/14): 바탕 · 진짜 녹음 효과음 · 화면 소리 ─────────
    - 첫 터치 때 소리 장치를 만든다(브라우저 규칙). 켬/끔은 meta.snd · meta.bgm (값이 없으면 켬).
