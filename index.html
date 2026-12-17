@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/16 23:10';
+const BUILD='12/17 10:08';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -8203,6 +8203,239 @@ render=(o=>function(){gzPopClose();const x=o.apply(this,arguments);gzAll();retur
 .cbg em.ls::before{content:"";width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
 @media (prefers-reduced-motion: reduce){.vnbox .bigrank,.gzrow,.score .tot.gzstampin,.gzpop,.gzint,.gzh.nx,#app .row.gzr5::after,#app .row.gzshake{animation:none!important}.achtoast::after{display:none}}
 `;const st=document.getElementById('luxui');if(st)st.textContent+=css;else{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}}catch(_){}})();
+
+/* ═════════ 12/17 놀이 기능 (murim_play2.js) ═════════
+   ① 문제 "↺ 지난 생에 틀림" — 틀린 문제를 회차를 넘어 기억(meta.qw17)
+   ② 엔딩: 이번 생 별명 2~3개(meta.nick17에 모음) + 다음 생에 가져가는 것(이미 넘어가는 것만)
+   ③ 장터·흑시·대장간: 오늘의 할인 1개 · 매진 도장
+   ④ 거처 맨 위: 지금 하는 무공 퀘스트 한 줄(n/m) · 다 하면 「받기」
+   ⑤ 무공 얻는 자리(나그네 고수·객잔 고수 가르침, 낡은 비급, 무공 퀘스트 보상): 3장 중 1장 고르기
+   ⑥ 작은 화면: 비록 알림이 위 줄을 안 가리게 · 320폭 대결 단추 설명 글씨 키움
+   새 값은 모두 meta/run 에 없으면 기본값으로 채운다(옛 저장 그대로 열림). */
+const P2={SALE:.3,OWN_P:.6,RE_MAX:3,APEX_MUL:1.15,QW_MAX:300};
+const p2strip=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+const p2hash=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
+
+/* ── ① 지난 생에 틀린 문제 ── */
+const p2qw=()=>{try{return meta.qw17=meta.qw17||{}}catch(_){return {}}};
+const p2qKey=(ty,txt)=>ty+':'+p2hash(p2strip(txt));
+const p2qPast=k=>{const v=p2qw()[k];return v!=null&&v<(meta.runs||0)};
+/* 맞혔으면 지우고 '지난 생에 틀렸던 것'이었는지 돌려준다 · 틀렸으면 처음 틀린 회차를 적는다 */
+function p2qMark(k,ok){const W=p2qw(),past=p2qPast(k);
+  if(ok){if(k in W)delete W[k];return past}
+  if(!(k in W)){W[k]=meta.runs||0;const ks=Object.keys(W);if(ks.length>P2.QW_MAX)ks.slice(0,ks.length-P2.QW_MAX).forEach(x=>delete W[x])}return false}
+const P2CHIP='<em class="p2rw">↺ 지난 생에 틀림</em>';
+/* 놀거리 문제(수 읽기·약초·시세·시·숨 고르기·물줄기…) */
+mgTap=(o=>function(v){const r=run,g=r&&r.mg;let fix=false;
+  try{if(g&&g.ty&&g.ty[0]==='q'&&g.q){const k=p2qKey(g.ty,g.q.p);fix=p2qMark(k,+v===g.q.ans)}}catch(_){}
+  const x=o.apply(this,arguments);
+  try{if(fix){if(run.mg===g&&g.last)g.last.fx17=1;else run.toast=(run.toast?run.toast+' · ':'')+'지난 생에 틀린 문제, 이번엔 맞혔다';save();holdY=1;render()}}catch(_){}return x})(mgTap);
+mgView=(o=>function(){const res=o.apply(this,arguments);try{const g=run.mg;if(!g||!g.ty||g.ty[0]!=='q'||!g.q||!Array.isArray(res))return res;
+  let m=res[0];if(p2qPast(p2qKey(g.ty,g.q.p)))m=m.replace('<div class="box mgq">','<div class="box mgq">'+P2CHIP);
+  if(g.last&&g.last.fx17&&g.last.ok)m=m.replace('<b style="color:var(--jade)">맞았다!</b>','<b style="color:var(--jade)">맞았다!</b> <span class="p2fix">이번엔 맞혔다</span>');
+  return [m,res[1]]}catch(_){return res}})(mgView);
+/* 싸움 속 수 싸움 */
+const p2zKey=q=>p2qKey('qz'+(q.kind||''),q.core||q.sit);
+duelView=(o=>function(){const res=o.apply(this,arguments);try{const d=run.duel;if(!d||!d.qz||d.over||!Array.isArray(res))return res;
+  if(p2qPast(p2zKey(d.qz)))return [res[0].replace('<p class="qzsit">',P2CHIP+'<p class="qzsit">'),res[1]]}catch(_){}return res})(duelView);
+duelAct=(o=>function(k){const d=run&&run.duel;let fix=false;
+  try{if(d&&!d.over&&d.qz&&typeof k==='string'&&k.indexOf('qz:')===0){const op=d.qz.opts[+k.slice(3)];if(op)fix=p2qMark(p2zKey(d.qz),!!op.ok)}}catch(_){}
+  const x=o.apply(this,arguments);
+  try{if(fix&&d&&d.story&&d.story.length){const L=d.story[d.story.length-1].lines;if(L)L.splice(Math.min(1,L.length),0,'<span class="p2fix">↺ 지난 생에 틀린 수 · 이번엔 맞혔다</span>');save();holdY=1;render()}}catch(_){}return x})(duelAct);
+
+/* ── ② 엔딩: 이번 생 별명 · 다음 생에 가져가는 것 ── */
+const p2arts=r=>Object.keys(r.arts||{}).filter(k=>ARTS[k]&&!(typeof artGone==='function'&&artGone(k)));
+const p2top=r=>{try{return p2arts(r).filter(k=>artLv(k)>=5).length}catch(_){return 0}};
+const NICK17=[
+ ['apex','한 길의 끝','무공 하나를 극의(★5)까지',r=>p2top(r)>=1],
+ ['climb','벽을 부순 사람','경지를 두 단계 이상 올렸다',r=>r.gy0!=null&&r.gy-r.gy0>=2],
+ ['brawl','싸움꾼','싸움에서 15번 이상 이겼다',r=>(r.wins||0)>=15],
+ ['rich','큰손','돈을 1,000냥 이상 모았다',r=>(r.money||0)>=1000],
+ ['famous','이름난 사람','명성 150 이상',r=>(r.fame||0)>=150],
+ ['love','정 깊은 사람','인연과 이어졌다',r=>Object.keys(r.lovers||{}).length>=1],
+ ['friend','마당발','마음을 연 사람이 셋 이상',r=>{try{return closeFriends(r).length>=3}catch(_){return false}}],
+ ['many','무공 수집가','무공을 8가지 이상 익혔다',r=>p2arts(r).length>=8],
+ ['shop','가게 주인','내 가게를 열었다',r=>!!r.shop],
+ ['learn','많이 아는 사람','이번 생에 새로 안 일이 30개 이상',r=>(r.learned||[]).length>=30],
+ ['spar','대련광','대련을 20번 이상',r=>((r.cnt||{}).spar||0)>=20],
+ ['sus','눈총받던 사람','의심이 60 이상 쌓인 적 있다',r=>(r.maxSus||0)>=60],
+ ['calm','칼을 아낀 사람','한 번도 싸워 이기지 않았다',r=>(r.wins||0)===0],
+ ['lone','혼자 걷는 사람','곁에 둔 사람이 없다',r=>{try{return !Object.keys(r.lovers||{}).length&&!closeFriends(r).length}catch(_){return false}}],
+ ['full','끝까지 산 사람','한 해를 다 살았다',r=>(r.day||0)>=LASTDAY],
+ ['again','다시 올 사람','언제나 · 다음 생이 있다',r=>true]];
+const NICKM17={};NICK17.forEach(x=>NICKM17[x[0]]=x);
+function p2nickPick(r){const got=[];for(const N of NICK17){if(got.length>=3)break;if(N[0]==='full'||N[0]==='again')continue;try{if(N[3](r))got.push(N[0])}catch(_){}}
+  for(const k of ['full','again']){if(got.length>=2)break;try{if(NICKM17[k][3](r))got.push(k)}catch(_){}}return got}
+endRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&r.end){if(!r.nk17){r.nk17=p2nickPick(r);r.nkNew17=[];const M=meta.nick17=meta.nick17||{};r.nk17.forEach(k=>{if(!M[k])r.nkNew17.push(k);M[k]=(M[k]||0)+1})}r.end.nk17=r.nk17;r.end.nkNew17=r.nkNew17;save()}}catch(_){}return x})(endRun);
+function p2carry(){const r=run,e=r.end,L=[];
+  L.push(['기억 '+memCount()+'개','다음 생엔 수첩에 언제, 어디서인지 적힌다']);
+  L.push(['아래에서 고르는 것 하나','시작 돈 · 시작 내공 · 마음을 숨긴다 중에서']);
+  try{if(e.unl&&e.unl.length)L.push(['새로 깨어난 회귀자',e.unl.map(k=>WHO[k].n).join(', ')])}catch(_){}
+  try{const n=Object.keys(meta.legacy||{}).length;if(n)L.push([`전승 ${n}개`,'누구를 골라도 따라온다'])}catch(_){}
+  try{const n=Object.keys(meta.ach||{}).length;if(n)L.push([`무림 비록 ${n}개`,'시작할 때 덤을 준다'])}catch(_){}
+  try{const n=Object.keys(r.lfound||{}).length;if(n)L.push([`만난 인연 ${n}명`,'다음 생에 얼굴을 알아본다'])}catch(_){}
+  try{const K=clamp(meta.karma||0,0,KARMA_MAX);if(K)L.push([`업보 ${K}단계`,`적이 ${8*K}% 더 세다 · 내공이 ${5*K}% 덜 쌓인다`])}catch(_){}
+  try{const n=Object.keys(p2qw()).length;if(n)L.push([`틀린 문제 ${n}개`,'다시 나오면 「↺ 지난 생에 틀림」이 붙는다'])}catch(_){}
+  L.push(['도감','본 엔딩·만난 사람·무공·별명이 남는다']);
+  return L}
+function p2endBox(){const r=run,e=r&&r.end;if(!e)return '';const nk=e.nk17||[],nw=e.nkNew17||[];
+  return `<div class="box p2nick"><div class="lbl">이번 생 별명</div><div class="p2nk">${nk.map(k=>{const N=NICKM17[k];return N?`<span class="p2badge${nw.includes(k)?' new':''}"><b>${N[1]}</b><small>${N[2]}${nw.includes(k)?' · 처음 받은 별명':''}</small></span>`:''}).join('')}</div></div>
+  <div class="box p2carry"><div class="lbl">다음 생에 가져가는 것</div>${p2carry().map(([a,b])=>`<div class="p2cr"><b>${a}</b><small>${b}</small></div>`).join('')}</div>`}
+function p2nickBook(){const M=meta.nick17||{},got=NICK17.filter(N=>M[N[0]]);
+  return `<div class="box p2book"><div class="lbl">별명 도감 ${got.length}/${NICK17.length}</div><div class="p2nk">${NICK17.map(N=>M[N[0]]?`<span class="p2badge"><b>${N[1]}</b><small>${N[2]}${M[N[0]]>1?` · ${M[N[0]]}번`:''}</small></span>`:`<span class="p2badge off"><b>? ? ?</b><small>${N[2]}</small></span>`).join('')}</div></div>`}
+tabView=(o=>function(){const h=o.apply(this,arguments);try{if(typeof h==='string'&&h.indexOf('인물 도감')>=0)return h+p2nickBook()}catch(_){}return h})(tabView);
+
+/* ── ③ 오늘의 할인 · 매진 ── */
+const P2SHOPS=['market','blackmkt','smithy'];
+const p2stock=p=>{try{const r=run;return p==='market'?r.stock.market:p==='blackmkt'?r.stock.black:smithStock()}catch(_){return []}};
+const p2have=k=>{try{return (run.bag[k]||0)>0&&isGear(k)}catch(_){return false}};
+function p2sale(p){const r=run;if(!r||!P2SHOPS.includes(p))return null;
+  if(!r.sale17||r.sale17.d!==r.day){r.sale17={d:r.day,u:{}};P2SHOPS.forEach(q=>{const L=p2stock(q).filter(k=>ITEMS[k]&&!p2have(k));r.sale17[q]=L.length?L[Math.floor(rnd()*L.length)]:null})}
+  const k=r.sale17[p];return k&&!r.sale17.u[p]&&p2stock(p).includes(k)&&!p2have(k)?k:null}
+const p2price=(k,p)=>Math.round((ITEMS[k].price||200)*(p==='blackmkt'?1.3:1)*HMUL[honorLv()]);
+const p2saleP=(k,p)=>Math.round((ITEMS[k].price||200)*(1-P2.SALE)*(p==='blackmkt'?1.3:1)*HMUL[honorLv()]);
+buy=(o=>function(k){const r=run,p=r&&r.place,sk=p2sale(p),m0=r?r.money:0,it=ITEMS[k];let pr0;
+  if(sk===k&&it){pr0=it.price;it.price=(it.price||200)*(1-P2.SALE)}
+  try{return o.apply(this,arguments)}finally{if(pr0!==undefined||sk===k)it.price=pr0;
+    try{if(r&&r.money<m0){if(sk===k)r.sale17.u[p]=1;if(p==='market'||p==='blackmkt'){const S=r.sold17=r.sold17||{};(S[p]=S[p]||[]).push(k)}}}catch(_){}}})(buy);
+nextMonth=(o=>function(){try{if(run)run.sold17=null}catch(_){}return o.apply(this,arguments)})(nextMonth);
+function p2shopDom(){const r=run;if(!r||r.over||r.view!=='place'||!P2SHOPS.includes(r.place))return;const p=r.place;
+  const bs=[...app.querySelectorAll('.row button[data-a="buy"]')];if(!bs.length&&!((r.sold17||{})[p]||[]).length)return;
+  const box=(bs[0]&&bs[0].closest('.box'))||[...app.querySelectorAll('.box')].find(b=>/파는 물건|흑시 물건/.test((b.querySelector('.lbl')||{}).textContent||''));if(!box||box.dataset.p2)return;box.dataset.p2=1;
+  const sk=p2sale(p);if(sk){const b=bs.find(x=>x.dataset.v===sk&&(!x.disabled||x.classList.contains('gzshort')));
+    if(b){const np=p2saleP(sk,p),op=p2price(sk,p),sp=b.querySelector('span');if(sp)sp.innerHTML=`<s>${op}</s> ${np}냥`;const no=r.money<np;b.disabled=no;b.classList.toggle('gzshort',no);
+      const rw=b.closest('.row');if(rw){rw.classList.add('p2onsale');const nm=rw.querySelector('.grow b');if(nm)nm.insertAdjacentHTML('beforeend',` <em class="p2rib">오늘 ${Math.round(P2.SALE*100)}% 할인</em>`)}}}
+  bs.filter(b=>b.disabled&&!b.classList.contains('gzshort')&&p2have(b.dataset.v)).forEach(b=>{const rw=b.closest('.row');if(rw&&!rw.querySelector('.p2stamp')){rw.classList.add('p2out');rw.insertAdjacentHTML('beforeend','<em class="p2stamp">매진</em>')}});
+  const sold=((r.sold17||{})[p]||[]).filter(k=>ITEMS[k]);if(sold.length){const ex=box.querySelector(':scope>p.sub');
+    const h=sold.map(k=>`<div class="row p2out"><div class="grow"><b>${ITEMS[k].n}</b><small>${(()=>{try{return itemSub(k)}catch(_){return ITEMS[k].d||''}})()}</small></div><em class="p2stamp">매진</em></div>`).join('');
+    if(ex&&/다 팔렸다/.test(ex.textContent))ex.insertAdjacentHTML('beforebegin',h);else box.insertAdjacentHTML('beforeend',h)}}
+
+/* ── ④ 거처 맨 위: 지금 하는 무공 퀘스트 ── */
+let p2aqOrig=null;
+if(typeof aqStep==='function'){p2aqOrig=aqStep;
+  aqStep=function(type,p){const r=run,q=aqCur();if(!q)return;if(q.ready)return;
+    if(q.type===type&&q.c+1>=q.n&&!(type==='place'&&(q.p!==p||q.last===r.day))){if(type==='place')q.last=r.day;q.c=q.n;q.ready=1;
+      r.toast=(r.toast?r.toast+' · ':'')+`퀘스트를 다 했다 — ${aqName(q)} · 거처에서 「받기」`;try{sfx.gain()}catch(_){}return}
+    return p2aqOrig.apply(this,arguments)}}
+function p2aqClaim(){const r=run,q=aqCur();if(!q||!q.ready||!p2aqOrig)return false;delete q.ready;q.c=q.n-1;q.last=null;
+  if(q.k.indexOf('cat:')!==0&&ARTS[q.k]&&p2pickOk()){r.aq=null;p2pickOpen('aq',q.k);return true}
+  p2aqOrig(q.type,q.p);return true}
+aqBox=(o=>function(){const h=o.apply(this,arguments);try{const q=aqCur();if(h&&q&&q.ready)return h.replace(/(<div class="aq-bar">)/,`<p class="sub p2rdy">다 했다! 「받기」를 누르면 보상을 받는다.</p>$1`).replace(/<button data-a="aqdrop"[\s\S]*?<\/button>/,B('p2aq','','받기','','p2claim'))}catch(_){}return h})(aqBox);
+function p2qLine(){const r=run,q=aqCur();if(!q||!r||r.over)return '';const prog=q.type==='meet'?'':`${Math.min(q.c,q.n)}/${q.n}`;
+  return `<div class="p2q${q.ready?' ready':''}"><span class="p2q-k">퀘스트</span><div class="p2q-t"><b>${aqName(q)}</b><small>${q.ready?'다 했다 · 보상을 받자':aqTxt(q)}</small></div>${q.ready?B('p2aq','','받기','','p2claim'):prog?`<b class="p2q-n">${prog}</b>`:''}</div>`}
+homeView=(o=>function(){const h=o.apply(this,arguments);try{if(!tab&&typeof h==='string'){const l=p2qLine();if(l)return l+h}}catch(_){}return h})(homeView);
+
+/* ── ⑤ 무공 3장 중 1장 고르기 ── */
+/* 단계(경지)별 등급 확률(%) — 등급 = 무공이 요구하는 경지(rq): 0삼류 1이류 2일류 3절정 4초절정 5화경 · 내 경지보다 한 단계 위까지만 나온다 */
+const PK_TIER=[[75,25,0,0,0,0],[50,35,15,0,0,0],[25,35,27,13,0,0],[15,25,30,20,10,0],[10,15,25,25,25,0],[5,10,20,30,35,0]];/* 화경(5) 무공은 경지 각성 전용이라 후보에 없다 · 후보가 없는 등급의 몫은 나머지에 고르게 나뉜다 */
+const PK_GEN_WHY=/^(객잔에 묵던 고수가 한 수 가르쳐 주었다|나그네 고수가 가르쳐 주었다)$/;
+const p2rq=k=>Math.max(0,Math.min(5,(ARTS[k]&&ARTS[k].rq)||0));
+const p2rar=k=>Math.min(5,p2rq(k)+1);/* 희귀도 색 1~5 */
+function p2newPool(){const r=run;return Object.keys(ARTS).filter(k=>{const a=ARTS[k];if(!a||!a.t)return false;
+  if(/^(my_|aw_|cv_|mt_|qy)|_secret$|^dn_wake$/.test(k)||catOf(k)==='my')return false;
+  if(typeof lateArt==='function'&&lateArt(k))return false;if(typeof isDemonArt==='function'&&isDemonArt(k)&&!canDemon())return false;
+  if(knowArt(k)||(typeof unlOf==='function'&&unlOf(k))||(r.fusedAway||{})[k]||(r.myGone||{})[k])return false;
+  return p2rq(k)<=Math.min(5,(r.gy||0)+1)})}
+function p2ownPool(){const r=run;return p2arts(r).filter(k=>{if(k==='my_own'||k.indexOf('my_')===0||catOf(k)==='my')return false;const L=artLv(k);return L>=1&&L<5&&LVM[L]<=mCap()})}
+const p2pickOk=()=>{try{return p2newPool().length+p2ownPool().length>0}catch(_){return false}};
+function p2wpick(L,w){const t=L.reduce((s,x)=>s+w(x),0);if(t<=0)return null;let v=rnd()*t;for(const x of L){v-=w(x);if(v<=0)return x}return L[L.length-1]}
+function p2deal(must){const r=run,gy=clamp(r.gy||0,0,5),T=PK_TIER[gy],cards=[],used=new Set();
+  if(must&&ARTS[must]){cards.push({k:must,up:0});used.add(must)}
+  let nw=p2newPool().filter(k=>!used.has(k));const own=p2ownPool();
+  const slots=3-cards.length,ownN=own.length&&rnd()<P2.OWN_P?1:0;
+  const newOne=()=>{const tiers=[0,1,2,3,4,5].filter(t=>nw.some(k=>p2rq(k)===t));const t=p2wpick(tiers,x=>T[x])??(tiers.length?tiers[0]:null);if(t==null)return null;const L=nw.filter(k=>p2rq(k)===t),k=L[Math.floor(rnd()*L.length)];nw=nw.filter(x=>x!==k);return k};
+  for(let i=0;i<slots-ownN;i++){const k=newOne();if(!k)break;cards.push({k,up:0});used.add(k)}
+  /* 가진 무공 카드는 많아야 한 장 · 새 무공이 모자랄 때만 더 */
+  let ownL=own.filter(k=>!used.has(k));const ownW=k=>5-artLv(k);
+  while(cards.length<3&&ownL.length&&(ownN&&!cards.some(c=>c.up)||!nw.length)){const k=p2wpick(ownL,ownW);if(!k)break;cards.push({k,up:1,L:artLv(k)});used.add(k);ownL=ownL.filter(x=>x!==k)}
+  while(cards.length<3){const k=newOne();if(!k)break;cards.push({k,up:0})}
+  for(let i=cards.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}return cards}
+const PK_SRC={gen:'고수가 초식 몇 가지를 보여 준다',book:'낡은 비급에 초식 몇 가지가 적혀 있다',aq:'퀘스트 보상 · 비급 몇 장이 나왔다'};
+function p2pickOpen(src,must,why){const r=run;const cards=p2deal(must);if(!cards.length)return false;r.pk17={src,why:why||'',must:must||null,cards,sel:-1,re:0};holdY=0;save();return true}
+let p2pass=0;
+learnArt=(o=>function(k,why){try{const r=run;if(!p2pass&&r&&!r.over&&!r.pk17&&PK_GEN_WHY.test(why||'')&&FOE_GEN.includes(k)&&p2pickOk()){p2pickOpen('gen',null,why);return true}}catch(_){}return o.apply(this,arguments)})(learnArt);
+useItem=(o=>function(k){const r=run;try{if(k==='oldbook'&&r&&!r.pk17&&(r.bag[k]||0)>0&&p2pickOk()){r.bag[k]--;p2pickOpen('book',null,'낡은 비급을 밤새 읽었다');try{sfx.buy()}catch(_){}render();return}}catch(_){}return o.apply(this,arguments)})(useItem);
+function p2pickDo(){const r=run,P=r.pk17;if(!P||P.sel<0||!P.cards[P.sel])return;const c=P.cards[P.sel],a=ARTS[c.k];r.pk17=null;
+  if(c.up){const L=artLv(c.k);if(L>=1&&L<5){r.arts[c.k]=Math.max(r.arts[c.k]||0,LVM[L]);(r.celeb=r.celeb||[]).push({kind:'up',k:c.k,st:L});try{sfx.level()}catch(_){}try{artCheck()}catch(_){}
+      r.toast=(r.toast?r.toast+' · ':'')+(L+1>=5?`「${a.n}」 정점! 극의(★5)에 올랐다 · 세기 +${Math.round((P2.APEX_MUL-1)*100)}%`:`「${a.n}」 Lv${L}→${L+1}`);if(L+1>=5)r.apexFx17=c.k}}
+  else{const why=P.src==='aq'&&c.k===P.must?'퀘스트를 깨고 비급을 얻었다':P.src==='aq'?'퀘스트 보상으로 고른 비급':P.src==='book'?'낡은 비급에서 골라 읽었다':(P.why||'고수가 가르쳐 주었다');
+    p2pass=1;let ok=false;try{ok=learnArt(c.k,why)}finally{p2pass=0}
+    if(ok)r.toast=(r.toast?r.toast+' · ':'')+(knowArt(c.k)?`「${a.n}」${joP(a.n,'을','를')} 익혔다`:`「${a.n}」${joP(a.n,'을','를')} 배울 수 있게 됐다 (무공 탭)`);try{sfx.level()}catch(_){}}
+  save()}
+function p2pickView(){const r=run,P=r.pk17;const left=P2.RE_MAX-(r.pk17n||0);
+  const card=(c,i)=>{const a=ARTS[c.k],L=c.up?artLv(c.k):0,cm=CATM[catOf(c.k)]||{};
+    return `<button data-a="pk17" data-v="${i}" class="p2card rr${p2rar(c.k)}${P.sel===i?' sel':''}${c.up&&L+1>=5?' apex':''}"><em class="p2tag ${c.up?'up':'nw'}">${c.up?`Lv${L}→${L+1}`:'새것'}</em>${c.up&&L+1>=5?'<em class="p2tag ap">정점</em>':''}<b>${a.n}</b><small class="p2meta">${cm.n||''} · ${RANK[p2rq(c.k)]} 무공${c.up?` · 지금 ${stars(L)}`:''}</small><small class="p2d">${a.d||''}</small>${P.must===c.k?'<small class="p2must">퀘스트로 노리던 무공</small>':''}</button>`};
+  const main=`<div class="p2pk"><div class="lbl">무공 고르기 · 3장 중 1장</div><p class="sub">${PK_SRC[P.src]?PK_SRC[P.src]+'. ':''}하나만 고른다. 새것은 무공 탭에서 수련점으로 배운다. 가진 무공은 한 단계 오른다.</p><div class="p2cards">${P.cards.map(card).join('')}</div></div>`;
+  let foot=B('pk17ok','',P.sel>=0?`「${ARTS[P.cards[P.sel].k].n}」 고르기`:'카드를 한 장 누른다','','go',P.sel<0);
+  try{if(adOn())foot+=B('pk17re','','광고 보고 다시 뽑기',P.re?'이번 고르기엔 다 썼다':left>0?`같은 확률로 3장 새로 · 이번 생 ${left}번 남음`:'이번 생엔 다 썼다','ghost adbtn',!!P.re||left<=0)}catch(_){}
+  return [main,foot]}
+renderGame=(o=>function(){const r=run;try{if(r&&!r.over&&r.pk17&&r.pk17.cards&&r.pk17.cards.length){const [m,f]=p2pickView();app.innerHTML=hud()+`<main class="stage">${m}</main><footer class="foot">${f}</footer>`+(menuOpen?menuBox():'');return}}catch(e){try{r.pk17=null}catch(_){}}return o.apply(this,arguments)})(renderGame);
+askGate=(o=>function(a,v){const r=run;
+  if(a==='p2aq'){if(p2aqClaim()){save();holdY=1;render()}return true}
+  if((a==='aqtake'||a==='aqdrop')&&aqCur()&&aqCur().ready){p2aqClaim();save();if(a==='aqdrop'){holdY=1;render();return true}if(r.pk17){holdY=1;render();return true}}
+  if(a==='pk17'){const P=r&&r.pk17;if(P){P.sel=+v;holdY=1;render()}return true}
+  if(a==='pk17ok'){if(r&&r.pk17){p2pickDo();render()}return true}
+  if(a==='pk17re'){const P=r&&r.pk17;if(!P||P.re||(r.pk17n||0)>=P2.RE_MAX||!adOn())return true;
+    adReward('reroll_pick',()=>{try{const Q=run&&run.pk17;if(!Q||Q.re)return;Q.cards=p2deal(Q.must);Q.sel=-1;Q.re=1;run.pk17n=(run.pk17n||0)+1;try{drum(0,.4)}catch(_){}save();holdY=1;render()}catch(_){}});return true}
+  return o.apply(this,arguments)})(askGate);
+/* 정점(★5): 세기 +15% · 무공 목록에 금빛 '정점' */
+artBoost=(o=>function(k){let m=o.apply(this,arguments);try{if(knowArt(k)&&artLv(k)>=5)m*=P2.APEX_MUL}catch(_){}return m})(artBoost);
+function p2apexDom(){try{const r=run;if(!r||r.over)return;app.querySelectorAll('#app [data-a="artinfo"]').forEach(b=>{const k=b.dataset.v;if(k&&ARTS[k]&&knowArt(k)&&artLv(k)>=5&&!b.querySelector('.p2ap')){b.classList.add('p2apx');b.insertAdjacentHTML('beforeend','<em class="p2ap">정점</em>')}});
+  if(r.apexFx17&&!r.pk17){const k=r.apexFx17;r.apexFx17=null;if(ARTS[k]&&!(typeof mflCalm==='function'&&mflCalm())){const el=document.createElement('div');el.className='p2apfx';el.innerHTML=`<b>정점</b><span>${ARTS[k].n}</span>`;document.body.appendChild(el);setTimeout(()=>{try{el.remove()}catch(_){}},1800)}}}catch(_){}}
+
+/* ── 그린 뒤 손질 ── */
+render=(o=>function(){const x=o.apply(this,arguments);try{p2shopDom()}catch(_){}try{p2apexDom()}catch(_){}
+  try{const r=run;if(r&&r.over&&!showTitle){const pg=app.querySelector('.page');if(pg&&!pg.querySelector('.p2nick')){const lb=[...pg.querySelectorAll(':scope>.lbl')].find(e=>/다음 생에 하나만/.test(e.textContent));if(lb)lb.insertAdjacentHTML('beforebegin',p2endBox())}}}catch(_){}
+  return x})(render);
+/* ⑥-a 비록 알림: 위 줄(hud)이 보이면 그 아래에 띄운다 */
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1&&n.classList&&n.classList.contains('achtoast')){try{const h=document.querySelector('#app .hud');const b=h?h.getBoundingClientRect().bottom:0;if(b>0)n.style.top=Math.round(Math.max(14,b+8))+'px'}catch(_){}}}}).observe(document.body,{childList:true})}catch(_){}
+
+(function(){try{const s=document.createElement('style');s.textContent=`
+.p2rw{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#ffd9a0;background:rgba(232,180,86,.14);border:1px solid rgba(232,180,86,.5);border-radius:999px;padding:2px 9px;margin:0 0 6px}
+.qzbox .p2rw{margin:8px 0 0}
+.p2fix{color:var(--jade);font-weight:700;font-size:13px}
+.p2nk{display:flex;flex-wrap:wrap;gap:8px}
+.p2badge{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 140px;padding:9px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:linear-gradient(160deg,rgba(232,180,86,.16),rgba(0,0,0,.1))}
+.p2badge b{color:var(--gold);font-size:16px}.p2badge small{color:var(--dim);font-size:12.5px;line-height:1.4}
+.p2badge.new{box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(232,180,86,.3)}
+.p2badge.off{border-color:var(--line);background:rgba(255,255,255,.02)}.p2badge.off b{color:var(--faint)}
+.p2cr{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-top:1px solid var(--line)}.p2cr:first-of-type{border-top:0}
+.p2cr b{font-size:15px}.p2cr small{color:var(--dim);font-size:13px;line-height:1.4}
+#app .row.p2onsale{position:relative;border-radius:10px;padding-inline:10px;margin-inline:-4px;box-shadow:inset 0 0 0 1px rgba(232,180,86,.55);background:rgba(232,180,86,.07)}
+.p2rib{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:#2a1a08;background:var(--gold);border-radius:4px;padding:1px 6px;vertical-align:2px;white-space:nowrap}
+#app .row button[data-a="buy"] s{opacity:.6;font-size:.85em;margin-right:2px}
+#app .row.p2out{position:relative;opacity:.72}
+.p2stamp{flex:none;font-style:normal;font-size:13px;font-weight:800;letter-spacing:.2em;color:#e0614f;border:2px solid #e0614f;border-radius:6px;padding:2px 6px 2px 9px;transform:rotate(-8deg);margin-left:8px;pointer-events:none}
+.p2q{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.p2q-k{flex:none;font-size:12px;font-weight:700;color:#2a1a08;background:#ffd76a;border-radius:6px;padding:2px 7px}
+.p2q-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.p2q-t b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p2q-t small{color:var(--dim);font-size:12.5px;line-height:1.35}
+.p2q-n{flex:none;color:var(--gold);font-size:16px}
+.p2q.ready{border-color:var(--gold);background:rgba(232,180,86,.09)}
+button.p2claim{flex:none;width:auto!important;min-width:72px;padding:9px 14px!important;border:1.5px solid var(--gold)!important;border-radius:10px;background:rgba(232,180,86,.12)!important;color:var(--gold)!important;font-weight:800;animation:p2glow 1.4s ease-in-out infinite}
+.aqbox button.p2claim{width:100%!important}
+.p2rdy{color:var(--gold)!important}
+@keyframes p2glow{0%,100%{box-shadow:0 0 0 0 rgba(232,180,86,0)}50%{box-shadow:0 0 14px 2px rgba(232,180,86,.45)}}
+.p2pk .sub{margin:4px 0 10px}
+.p2cards{display:flex;flex-direction:column;gap:10px}
+button.p2card{position:relative;display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;padding:14px 14px 12px!important;border-radius:14px;border:2px solid var(--rc,var(--r1))!important;background:linear-gradient(160deg,color-mix(in srgb,var(--rc,var(--r1)) 16%,#17120d),#15110d 75%)!important}
+button.p2card.rr1{--rc:var(--r1)}button.p2card.rr2{--rc:var(--r2)}button.p2card.rr3{--rc:var(--r3)}button.p2card.rr4{--rc:var(--r4)}button.p2card.rr5{--rc:var(--r5)}
+button.p2card.sel{box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(232,180,86,.35);transform:translateY(-1px)}
+button.p2card.apex{border-color:var(--gold)!important}
+button.p2card b{font-size:17px;color:var(--fg,#f3e6cf)}
+button.p2card small{display:block!important;margin:0!important;text-align:left!important;align-self:stretch;width:auto!important}
+footer.foot:has(button[data-a="pk17ok"])>:not(button){display:none!important}
+#app:has(.p2pk) .hud button[data-a="sleep"]{visibility:hidden}
+.p2card .p2meta{color:var(--rc);font-size:12.5px;font-weight:700}.p2card .p2d{color:var(--dim);font-size:13px;line-height:1.45}.p2card .p2must{color:var(--gold);font-size:12.5px}
+.p2tag{font-style:normal;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-bottom:2px}
+.p2tag.nw{background:color-mix(in srgb,var(--rc) 30%,transparent);color:#fff}.p2tag.up{background:var(--jade);color:#0d1a12}.p2tag.ap{position:absolute;top:12px;right:12px;background:var(--gold);color:#2a1a08}
+.p2ap{font-style:normal;font-size:11px;font-weight:800;color:#2a1a08;background:var(--gold);border-radius:4px;padding:0 5px;margin-left:6px}
+#app .p2apx{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.p2apfx{position:fixed;inset:0;z-index:48;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(ellipse at center,rgba(232,180,86,.28),rgba(10,8,6,.7) 70%);animation:p2apfx 1.8s ease-out forwards}
+.p2apfx b{font-size:44px;color:var(--gold);letter-spacing:.3em;text-shadow:0 0 24px rgba(232,180,86,.7)}.p2apfx span{font-size:17px;color:#f3e6cf}
+@keyframes p2apfx{0%{opacity:0;transform:scale(1.08)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+@media (max-width:360px){#app[data-view=duel] .seg3.dcol button small,#app .seg3.dcol button small{font-size:12.5px!important;line-height:1.35!important}#app .seg3.dcol button{padding-inline:6px!important}}
+@media (prefers-reduced-motion: reduce){button.p2claim,.p2apfx{animation:none!important}}`;document.head.appendChild(s)}catch(_){}})();
+/* play2 끝 */
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
