@@ -1437,7 +1437,7 @@ ART_CAT.nb_bow='poison';
 const app=document.getElementById('app');
 const KEY='dasi_murim_v7';
 const RANK=['삼류','이류','일류','절정','초절정','화경'], GXP=[2,3,4,5,6];
-const QI=[0,10,20,40,60,120];  /* 경지마다 필요한 내공(년). 60년 = 1갑자 */
+const QI=[0,10,20,35,55,120];  /* 경지마다 필요한 내공(년). 60년 = 1갑자 · 12/17 승인: 절정 40→35, 초절정 60→55 */
 const CHN={1:'제1장 · 다시 깨어난 봄',2:'제2장 · 강호에 발을 딛다',3:'제3장 · 검은 바람',4:'제4장 · 청운의 밤'};
 const SN='청허 진인';
 const BT={
@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/17 13:53';
+const BUILD='12/17 15:35';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -6369,7 +6369,7 @@ function gateList(n){const r=run;return (GATE[n]||[]).map(([t,f])=>{let v=[0,1];
 function gateOk(){try{const r=run;if(!r||r.gy>=5)return true;if(gyRecall())return true;return gateList(r.gy+1).every(g=>g.ok)}catch(_){return true}}
 function gateBox(wall){const r=run;if(!r||r.gy>=5)return '';const n=r.gy+1;
   if(gyRecall())return `<div class="gate2 rc"><b>${RANK[n]}의 벽 · 넘어 본 벽</b><small>지난 생에 넘어 본 벽이다. 내공만 차면 된다. ${RANK[pastGy()]}까지는 내공이 1.5배로 쌓인다.</small></div>`;
-  const L=gateList(n);return `<div class="gate2"><b>${RANK[n]}의 관문${L.every(g=>g.ok)?' · 다 넘었다':''}</b>${L.map(g=>`<p class="${g.ok?'ok':''}"><i>${g.ok?'✓':'·'}</i>${g.t}<em>${g.now}/${g.need}</em></p>`).join('')}<small>${wall?'':'내공을 채우고 관문을 다 넘어야 벽에 도전할 수 있다.'}</small></div>`}
+  const L=gateList(n);return `<div class="gate2"><b>${RANK[n]}의 관문${L.every(g=>g.ok)?' · 다 넘었다':''}</b>${L.map(g=>`<p class="${g.ok?'ok':''}"><i>${g.ok?'✓':'·'}</i>${g.t}<em>${g.now}/${g.need}</em></p>`).join('')}<small>${wall?'':'내공을 채우고 관문을 다 넘어야 벽에 도전할 수 있다. 관문을 다 넘으면 내공이 조금 보태진다.'}</small></div>`}
 /* 오르면 얻는 것 */
 const GY_CAPN=['대성(★3)','화후(★4)','극의(★5)','극의(★5)','극의(★5)','극의(★5)'];
 function gyGain(n){const L=[`특성점 +${TP_BREAK}`,'공격 수련점 +4','무공 그릇 +2칸'];if(n<=2)L.push(`무공을 ${GY_CAPN[n]}까지 올릴 수 있다`);L.push(`명성 +${n*4}`,'전투 의뢰 보수 +20%');if((n%2)===0)L.push('하루 기력 +1');return L}
@@ -8362,9 +8362,17 @@ function p2pickDo(){const r=run,P=r.pk17;if(!P||P.sel<0||!P.cards[P.sel])return;
     p2pass=1;let ok=false;try{ok=learnArt(c.k,why)}finally{p2pass=0}
     if(ok)r.toast=(r.toast?r.toast+' · ':'')+(knowArt(c.k)?`「${a.n}」${joP(a.n,'을','를')} 익혔다`:`「${a.n}」${joP(a.n,'이','가')} 열렸다 · 카드 뽑기에 먼저 나온다`);try{sfx.level()}catch(_){}}
   save()}
+/* 12/17 카드에 실제 효과 한 줄(친구 의견: 설명이 없다) — 값은 ARTS 그대로 읽기만 */
+function p2fx(k){try{const a=ARTS[k],e=a.ef||{},T=(TYPE_INFO[a.t]||[''])[0],pc=v=>Math.round(v*100)+'%',x=[];
+  if(a.t==='mind')return `${T} · ${MIND_EF[k]||TYPE_INFO.mind[1]}`;
+  if(a.t==='def')x.push(`받는 피해 ${pc(e.guard||.5)} 막기`);else if(a.t==='step')x.push(`피할 확률 ${pc(e.dodge||.4)}`);else if(a.t==='heal')x.push(`몸 ${pc(e.heal||0)} 회복`);else x.push(`세기 ${a.pw||85}`);
+  if(a.mp)x.push(`기운 ${a.mp}`);
+  if(a.t!=='step'&&e.dodge)x.push(`피하기 ${pc(e.dodge)}`);if(a.t!=='def'&&e.guard)x.push(`막기 ${pc(e.guard)}`);
+  if(e.stun)x.push(`${efNm(k,'stun')} ${pc(e.stun)}`);if(e.bleed)x.push(`${efNm(k,'bleed')} ${e.bleed}`);if(e.poison)x.push(`중독 ${e.poison}`);if(e.pierce)x.push('방어 무시');if(e.drain)x.push('흡수');if(a.t!=='heal'&&e.heal)x.push(`몸 ${pc(e.heal)} 회복`);
+  return `${T} · ${x.join(' · ')}`}catch(_){return ''}}
 function p2pickView(){const r=run,P=r.pk17;const left=P2.RE_MAX-(r.pk17n||0);
   const card=(c,i)=>{const a=ARTS[c.k],L=c.up?artLv(c.k):0,cm=CATM[catOf(c.k)]||{};
-    return `<button data-a="pk17" data-v="${i}" class="p2card rr${p2rar(c.k)}${P.sel===i?' sel':''}${c.up&&L+1>=5?' apex':''}"><em class="p2tag ${c.up?'up':'nw'}">${c.up?`Lv${L}→${L+1}`:'새것'}</em>${c.up&&L+1>=5?'<em class="p2tag ap">정점</em>':''}<b>${a.n}</b><small class="p2meta">${cm.n||''} · ${RANK[p2rq(c.k)]} 무공${c.up?` · 지금 ${stars(L)}`:''}</small><small class="p2d">${a.d||''}</small>${P.must===c.k?'<small class="p2must">퀘스트로 노리던 무공</small>':''}</button>`};
+    return `<button data-a="pk17" data-v="${i}" class="p2card rr${p2rar(c.k)}${P.sel===i?' sel':''}${c.up&&L+1>=5?' apex':''}"><em class="p2tag ${c.up?'up':'nw'}">${c.up?`숙련 ${L}에서 ${L+1}`:'새것'}</em>${c.up&&L+1>=5?'<em class="p2tag ap">정점</em>':''}<b>${a.n}</b><small class="p2meta">${cm.n||''} · ${RANK[p2rq(c.k)]} 무공${c.up?` · 지금 ${stars(L)}`:''}</small>${p2fx(c.k)?`<small class="p2fx">${p2fx(c.k)}</small>`:''}<small class="p2d">${a.d||''}</small>${P.must===c.k?'<small class="p2must">퀘스트로 노리던 무공</small>':''}</button>`};
   const main=`<div class="p2pk"><div class="lbl">무공 고르기 · 3장 중 1장</div><p class="sub">${PK_SRC[P.src]?PK_SRC[P.src]+'. ':''}하나만 고른다. 새것은 무공 탭에서 수련점으로 배운다. 가진 무공은 한 단계 오른다.</p><div class="p2cards">${P.cards.map(card).join('')}</div></div>`;
   let foot=B('pk17ok','',P.sel>=0?`「${ARTS[P.cards[P.sel].k].n}」 고르기`:'카드를 한 장 누른다','','go',P.sel<0);
   try{if(adOn())foot+=B('pk17re','','광고 보고 다시 뽑기',P.re?'이번 고르기엔 다 썼다':left>0?`같은 확률로 3장 새로 · 이번 생 ${left}번 남음`:'이번 생엔 다 썼다','ghost adbtn',!!P.re||left<=0)}catch(_){}
@@ -8388,7 +8396,7 @@ function p2apexDom(){try{const r=run;if(!r||r.over)return;app.querySelectorAll('
    · 후보 = 예전에 '배운다/올린다'를 누를 수 있었을 무공(수련점만 넉넉하다 치고 whyNotBuy/whyNotLv 가 비는 것). 열린 무공이 있으면 한 장은 꼭 열린 무공.
    · 새것을 고르면 바로 익히고(buyArt), 가진 것을 고르면 한 단계 오른다(lvArt) — 둘 다 낸 수련점은 미리 돌려놓고 불러서 이중으로 안 빠진다.
    · 수련점은 공격·막기 둘을 합쳐서 낸다(많은 쪽부터). */
-P2.DRAW=[2,2,2,2,2,2];P2.OWN_WB=6;P2.TOP_W=20;/* 근거: 새글_승인안_1217_2.md §2 — 뽑힌 카드의 옛 값 평균 1.2~3.0(가운데 약 2.2) · 관문 비용이 옛날의 1~1.7배가 되게 가장 높은 무공 ×20 */P2.RE_MAX=5;
+P2.DRAW=[2,2,2,3,3,3];/* 12/17 승인: 절정부터 3점 */P2.OWN_WB=6;P2.TOP_W=20;/* 근거: 새글_승인안_1217_2.md §2 — 뽑힌 카드의 옛 값 평균 1.2~3.0(가운데 약 2.2) · 관문 비용이 옛날의 1~1.7배가 되게 가장 높은 무공 ×20 */P2.RE_MAX=5;
 const p2cost=()=>{try{return P2.DRAW[clamp(run.gy||0,0,5)]}catch(_){return 3}};
 const p2pts=()=>{try{return (run.sp||0)+(run.spd||0)}catch(_){return 0}};
 function p2inf(f){const r=run,a=r.sp,b=r.spd;r.sp=1e6;r.spd=1e6;try{return f()}finally{r.sp=a;r.spd=b}}
@@ -8500,7 +8508,7 @@ button.p2card b{font-size:17px;color:var(--fg,#f3e6cf)}
 button.p2card small{display:block!important;margin:0!important;text-align:left!important;align-self:stretch;width:auto!important}
 footer.foot:has(button[data-a="pk17ok"])>:not(button){display:none!important}
 #app:has(.p2pk) .hud button[data-a="sleep"]{visibility:hidden}
-.p2card .p2meta{color:var(--rc);font-size:12.5px;font-weight:700}.p2card .p2d{color:var(--dim);font-size:13px;line-height:1.45}.p2card .p2must{color:var(--gold);font-size:12.5px}
+.p2card .p2fx{color:var(--fg,#f3e6cf);font-size:13px;font-weight:600;line-height:1.45;word-break:keep-all}.p2card .p2meta{color:var(--rc);font-size:12.5px;font-weight:700}.p2card .p2d{color:var(--dim);font-size:13px;line-height:1.45}.p2card .p2must{color:var(--gold);font-size:12.5px}
 .p2tag{font-style:normal;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-bottom:2px}
 .p2tag.nw{background:color-mix(in srgb,var(--rc) 30%,transparent);color:#fff}.p2tag.up{background:var(--jade);color:#0d1a12}.p2tag.ap{position:absolute;top:12px;right:12px;background:var(--gold);color:#2a1a08}
 .p2ap{font-style:normal;font-size:11px;font-weight:800;color:#2a1a08;background:var(--gold);border-radius:4px;padding:0 5px;margin-left:6px}
@@ -8548,6 +8556,10 @@ button.p2card.rr4::before,button.p2card.rr5::before{content:'';position:absolute
 @media (prefers-reduced-motion: reduce){button.p2drawbtn::after,.p2flip .p2card,.p2flip .p2bk,.p2flip .p2card::before{animation:none!important}.p2flip .p2bk{display:none}}
 .p2draw.calm button.p2drawbtn::after{animation:none;display:none}`;document.head.appendChild(s)}catch(_){}})();
 /* play2 끝 */
+
+/* 12/17 승인: 다음 경지의 관문을 처음 다 넘으면 그 경지 내공의 10%를 보탠다(경지마다 한 번 · 넘어 본 벽은 관문이 없으니 없음) */
+render=(o=>function(){try{const r=run;if(r&&!r.over&&r.gy<5&&typeof gateList==='function'&&!(typeof gyRecall==='function'&&gyRecall())){const n=r.gy+1;r.gq17=r.gq17||{};
+  if(!r.gq17[n]){const L=gateList(n);if(L.length&&L.every(g=>g.ok)){r.gq17[n]=1;const b=Math.max(1,Math.round(QI[n]*.1));r.qi=(r.qi||0)+b;r.toast=(r.toast?r.toast+' · ':'')+`${RANK[n]}의 관문을 다 넘었다. 내공 +${b}년`;try{save()}catch(_){}}}}}catch(_){}return o.apply(this,arguments)})(render);
 
 /* ═════════ 12/17 놀이마다 '처음 하는 법' 카드 · 첫 싸움 길잡이 (murim_guide.js) ═════════
    ① 놀이 안내 카드: 놀이 화면에 처음 들어가면 한 번만 뜬다(제목 + 두세 줄 + 실제 화면을 금빛으로 짚기 + 「알겠다」).
