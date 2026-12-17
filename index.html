@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/17 12:12';
+const BUILD='12/17 13:53';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5383,7 +5383,7 @@ askGate=(o=>function(a,v){
   if(a==='tutskip'){meta.tut=99;meta.tutDuel=1;save();holdY=1;render();return true}
   if(a==='tutok'){meta.tut=99;save();holdY=1;render();return true}
   if(a==='tutduel'){meta.tutDuel=1;save();holdY=1;render();return true}
-  if(a==='tutre'){meta.tut=0;meta.tutDuel=0;tutS=null;tutScr=-1;menuOpen=false;save();render();return true}
+  if(a==='tutre'){meta.tut=0;meta.tutDuel=0;meta.dt17={};tutS=null;tutScr=-1;menuOpen=false;save();render();return true}
   return o.apply(this,arguments)})(askGate);
 /* 첫 화면 '처음 하는 법'은 목표 한 가지만. 나머지는 길잡이가 그때그때 짚는다 */
 guideBox=function(){const g=guideGoal();return `<div class="box guide"><div class="lbl">처음 하는 법</div><div class="gl"><div><b>${g[1]}</b><p>${g[2]}</p></div></div><div class="gl"><div><b>나머지는 하면서</b><p>반짝이는 곳을 눌러 보자.</p></div></div>${B('guideok','','알겠다','','go')}</div>`};
@@ -7119,7 +7119,7 @@ function aqTake(v){const r=run;if(v.indexOf('cat:')===0){const ck=v.slice(4);if(
 function aqStep(type,p){const r=run,q=aqCur();if(!q||q.type!==type)return;if(type==='place'){if(q.p!==p||q.last===r.day)return;q.last=r.day}
   q.c++;if(q.c<q.n){r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 ${aqName(q)} ${q.c}/${q.n}`;return}
   const k=q.k;r.aq=null;learnArt(k,'퀘스트를 깨고 비급을 얻었다');
-  r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 완료! ${aqName({k})}${joP(ARTS[k].n+'」','이','가')} 열렸다 · 카드 뽑기에 먼저 나온다`;try{sfx.level()}catch(_){}}
+  r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 완료! ${aqName({k})}${joP(ARTS[k].n,'이','가')} 열렸다 · 카드 뽑기에 먼저 나온다`;try{sfx.level()}catch(_){}}
 /* 세는 곳 */
 endDuel=(o=>function(res){const r=run,d=r&&r.duel;let ok=false;try{ok=!!(d&&d.f&&res==='win'&&!(typeof isSmallFry==='function'&&isSmallFry(d)))}catch(_){}
   const x=o.apply(this,arguments);try{if(ok){aqStep('win');save()}}catch(_){}return x})(endDuel);
@@ -8380,7 +8380,7 @@ askGate=(o=>function(a,v){const r=run;
   return o.apply(this,arguments)})(askGate);
 /* 정점(★5): 세기 +15% · 무공 목록에 금빛 '정점' */
 artBoost=(o=>function(k){let m=o.apply(this,arguments);try{if(knowArt(k)&&artLv(k)>=5)m*=P2.APEX_MUL}catch(_){}return m})(artBoost);
-function p2apexDom(){try{const r=run;if(!r||r.over)return;app.querySelectorAll('#app [data-a="artinfo"]').forEach(b=>{const k=b.dataset.v;if(k&&ARTS[k]&&knowArt(k)&&artLv(k)>=5&&!b.querySelector('.p2ap')){b.classList.add('p2apx');b.insertAdjacentHTML('beforeend','<em class="p2ap">정점</em>')}});
+function p2apexDom(){try{const r=run;if(!r||r.over)return;app.querySelectorAll('#app [data-a="artinfo"]').forEach(b=>{const k=b.dataset.v;if(k&&ARTS[k]&&knowArt(k)&&artLv(k)>=5&&!b.querySelector('.p2ap')&&b.textContent.includes(ARTS[k].n)){b.classList.add('p2apx');b.insertAdjacentHTML('beforeend','<em class="p2ap">정점</em>')}});
   if(r.apexFx17&&!r.pk17){const k=r.apexFx17;r.apexFx17=null;if(ARTS[k]&&!(typeof mflCalm==='function'&&mflCalm())){const el=document.createElement('div');el.className='p2apfx';el.innerHTML=`<b>정점</b><span>${ARTS[k].n}</span>`;document.body.appendChild(el);setTimeout(()=>{try{el.remove()}catch(_){}},1800)}}}catch(_){}}
 
 /* ── ⑦ 12/17 무공 카드 뽑기: 무공 탭에서 수련점으로 직접 찍던 것(배우기·한 단계 올리기)을 카드 뽑기 하나로 ──
@@ -8483,7 +8483,7 @@ try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(
 .p2stamp{flex:none;font-style:normal;font-size:13px;font-weight:800;letter-spacing:.2em;color:#e0614f;border:2px solid #e0614f;border-radius:6px;padding:2px 6px 2px 9px;transform:rotate(-8deg);margin-left:8px;pointer-events:none}
 .p2q{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
 .p2q-k{flex:none;font-size:12px;font-weight:700;color:#2a1a08;background:#ffd76a;border-radius:6px;padding:2px 7px}
-.p2q-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.p2q-t b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p2q-t small{color:var(--dim);font-size:12.5px;line-height:1.35}
+.p2q-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.p2q-t b{font-size:15px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.p2q-t small{color:var(--dim);font-size:12.5px;line-height:1.35}
 .p2q-n{flex:none;color:var(--gold);font-size:16px}
 .p2q.ready{border-color:var(--gold);background:rgba(232,180,86,.09)}
 button.p2claim{flex:none;width:auto!important;min-width:72px;padding:9px 14px!important;border:1.5px solid var(--gold)!important;border-radius:10px;background:rgba(232,180,86,.12)!important;color:var(--gold)!important;font-weight:800;animation:p2glow 1.4s ease-in-out infinite}
@@ -8591,7 +8591,7 @@ function gdKind(){const r=run;if(!r||r.over||showTitle)return null;
   if(r.view==='mg'&&r.mg&&GD['mg:'+r.mg.ty])return 'mg:'+r.mg.ty;
   if(tab==='arts'&&!artSel&&!treeCat&&app.querySelector('.p2draw'))return 'drawbox';return null}
 function dtStep(){const r=run,d=r&&r.duel;if(!d||d.over||r.view!=='duel')return null;const S=dtSeen();
-  for(const s of DT){if(S[s.k])continue;if(s.k!=='bar'&&!S.bar)return null;if(s.need&&s.need.some(x=>!S[x]))continue;if(s.c(d))return s}return null}
+  for(const s of DT){if(S[s.k])continue;if(s.k!=='bar'&&!S.bar)return null;if(s.need&&s.need.some(x=>!S[x]))continue;if(s.c(d)&&gdFind(s.el()))return s}return null}
 function dtDone(k){const S=dtSeen();if(!S[k]){S[k]=1;try{save()}catch(_){}}}
 const gdFind=sel=>{const L=Array.isArray(sel)?sel:[sel];for(const q of L){const e=[...document.querySelectorAll('#app '+q)].find(x=>x.offsetParent!==null);if(e)return e}return null};
 let gdBub=null,gdEl=null,gdScr='';
@@ -8606,7 +8606,9 @@ function gdPos(){const b=gdBub;if(!b||!b.isConnected)return;const e=gdEl,H=inner
 function gdShow(lb,title,L,sel,btns,sig,dock){const el=sel?gdFind(sel):null;gdEl=el;
   if(el){el.classList.add('tut-hi');const R=el.getBoundingClientRect();if(gdScr!==sig&&(R.top<70||R.bottom>innerHeight-170)){gdScr=sig;try{el.scrollIntoView({block:'center'})}catch(_){}}else gdScr=sig}
   app.insertAdjacentHTML('beforeend',`<div class="tut gd17"${dock?' data-dock="1"':''} role="dialog" aria-label="${title}"><small>${lb}</small><b class="gd-t">${title}</b>${L.map(t=>`<p>${t}</p>`).join('')}<span>${btns}</span></div>`);
-  gdBub=app.querySelector('.gd17');gdPos();requestAnimationFrame(gdPos);setTimeout(gdPos,120);setTimeout(gdPos,450)}
+  gdBub=app.querySelector('.gd17');gdPos();requestAnimationFrame(gdPos);setTimeout(gdPos,120);setTimeout(gdPos,450);
+  /* 12/17 점검: 대결 화면은 그린 뒤 160ms에 스스로 아래·위로 옮긴다 → 짚은 곳이 화면 밖으로 밀리면 한 번만 다시 보인다 */
+  if(el)setTimeout(()=>{try{if(gdEl!==el||!el.isConnected||!gdBub)return;const R=el.getBoundingClientRect();if(R.bottom<4||R.top>innerHeight-4){el.scrollIntoView({block:'center'});gdPos()}}catch(_){}},420)}
 /* 「?」 다시 보기 단추 */
 function gdQ(){const r=run;if(!r||r.over)return;const add=(host,v)=>{if(host&&!host.querySelector(':scope>.gdq'))host.insertAdjacentHTML('beforeend',`<button class="gdq" data-a="gdre" data-v="${v}" aria-label="하는 법 다시 보기"><span>?</span></button>`)};
   if(r.view==='duel'&&r.duel&&!r.duel.over)add(app.querySelector('main.stage .vsbar'),'duel');
@@ -8639,7 +8641,8 @@ button.gdq{position:absolute!important;top:6px;right:6px;z-index:4;width:30px!im
 button.gdq span{display:block;line-height:1}
 main.stage .vsbar>button.gdq{top:4px;left:4px;right:auto;width:26px!important;height:26px!important;font-size:13px!important}
 .p2pk>.lbl>button.gdq{position:static!important;display:inline-flex!important;width:24px!important;height:24px!important;margin-left:8px;vertical-align:middle;font-size:13px!important}
-.p2draw>button.gdq{top:10px;right:10px}`;document.head.appendChild(s)}catch(_){}})();
+.p2draw>button.gdq{top:10px;right:10px}
+.mghead:has(>button.gdq)>small{padding-inline:30px}`;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
