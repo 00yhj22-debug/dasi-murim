@@ -1338,6 +1338,9 @@ body[data-view=path]:has(#axtut) #app{padding-bottom:170px}
 .axdeal.axsold .axlk{display:none}
 /* 5 능력치 단계 이름 */
 .axgrow .axstg{flex:0 0 auto;font:700 12.5px/1 var(--sans);color:var(--gold2);white-space:nowrap}
+/* 12/17 점검: 좁은 칸에서 단계 이름이 들어가면 막대가 0이 되거나 밖으로 넘침 → 막대·남은 수를 다음 줄로 */
+.axgrow:has(.axstg){flex-wrap:wrap;row-gap:5px}.axgrow:has(.axstg) u{flex:1 1 60%;min-width:24px}
+@media (max-width:360px){.lbl.axdeallbl{font-size:12.5px;white-space:nowrap;letter-spacing:0}}
 .axstg.axstgup{animation:axstgup .9s ease-out}
 @keyframes axstgup{0%{transform:scale(1.5);color:#fff;text-shadow:0 0 12px var(--gold)}100%{transform:scale(1)}}
 /* 6 주문 카드 */
@@ -7735,7 +7738,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797471412';let AXNEW=false;
+const AXBUILD='1797485521';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8054,7 +8057,7 @@ function dealGet(){const r=run;if(r.deal&&r.deal.day===r.day)return r.deal;const
  r.deal={day:r.day,a:x[0],k:x[1],n:x[2],p0:x[3],p:Math.max(1,Math.round(x[3]*(100-DEAL_OFF)/100)),d:x[4],sold:0};return r.deal}
 const dealOut=D=>!!D.sold||(D.a==='gear'&&Object.values(run.gear||{}).includes(D.k));
 function dealHtml(){const r=run,D=dealGet(),out=dealOut(D);const ic=D.a==='buy'?(D.k==='potion'?'flask':'gem'):D.a==='gear'?((GEAR[D.k]||{}).s==='w'?'wand':(GEAR[D.k]||{}).s==='r'?'robe':'ring'):'gift';
- return `<div class="lbl">오늘의 할인 · 날마다 바뀜 · 하루 한 번</div><div class="stack axdealst"><button class="btn axdeal axhasico${out?' axsold':''}${!out&&r.gold<D.p?' axpoor':''}" data-x="deal" ${out||r.gold<D.p?'disabled':''}><i class="axico" aria-hidden="true">${svg(ic)}</i><span><b>${esc(D.n)}</b><small>${D.d}</small></span><span class="r">${out?'매진':`${svg('coin')}금화 ${D.p} <s>${D.p0}</s>`}</span><i class="axribbon" aria-hidden="true">${DEAL_OFF}% 할인</i></button></div>`}
+ return `<div class="lbl axdeallbl">오늘의 할인 · 날마다 바뀜 · 하루 한 번</div><div class="stack axdealst"><button class="btn axdeal axhasico${out?' axsold':''}${!out&&r.gold<D.p?' axpoor':''}" data-x="deal" ${out||r.gold<D.p?'disabled':''}><i class="axico" aria-hidden="true">${svg(ic)}</i><span><b>${esc(D.n)}</b><small>${D.d}</small></span><span class="r">${out?'매진':`${svg('coin')}금화 ${D.p} <s>${D.p0}</s>`}</span><i class="axribbon" aria-hidden="true">${DEAL_OFF}% 할인</i></button></div>`}
 shopHtml=(o=>function(){const h=o.apply(this,arguments);try{return dealHtml()+h}catch(_){return h}})(shopHtml);
 AXA.deal=()=>{const r=run;if(!r||ui.sub!=='shop')return;const D=dealGet();if(dealOut(D))return;if(r.gold<D.p){toast('금화가 모자라다.');return}
  if(D.a==='gear'){const G=GEAR[D.k];if(!G||(G.rq||0)>r.circle)return}
@@ -8119,7 +8122,7 @@ function spCard(k,i){const r=run,s=SPELLS[k],own=k in r.spells,t=spTier(k),el=EL
 vEvent=(o=>function(){const e=ui.ev;if(!e||!e.spk||!run||!run.spPick)return o.apply(this,arguments);const P=run.spPick,sel=ui.spSel;
  const used=run.spAd||0,ad=adOn()?`<div class="stack axspad">${XB('spad','광고 보고 다시 뽑기',P.rr?'이번 고르기에선 이미 다시 뽑았다':used>=SP_AD_RUN?'이번 생에는 다 썼다':`세 장을 새로 뽑는다 · 이번 생 ${SP_AD_RUN-used}번 남음`,'ghost',!!P.rr||used>=SP_AD_RUN,svg('redo'))}</div>`:'';
  const sig=P.c.join()+'|'+(P.rr|0);const fl=sig!==SPFX.sig&&AX.dom&&!axCalm();SPFX.sig=sig;
- return hud()+`<div class="box axspkhd"><h2>주문 카드</h2><p class="sub">${P.lp?`학습점 ${P.lp}을 들여 뽑았다. `:''}세 장 가운데 한 장을 고른다. 카드를 누른 뒤 「고르기」를 누른다.</p></div>
+ return hud()+`<div class="box axspkhd"><h2>주문 카드</h2><p class="sub">${P.lp?`${jo('학습점 '+P.lp,'을','를')} 들여 뽑았다. `:''}세 장 가운데 한 장을 고른다. 카드를 누른 뒤 「고르기」를 누른다.</p></div>
  <div class="axspks${fl?' axflip':''}">${P.c.map(spCard).join('')}</div>
  <div class="stack" style="margin-top:12px"><button class="btn go" data-a="evc" data-v="3" ${sel==null?'disabled':''}><span><b>고르기</b><small>${sel==null?'카드를 먼저 누른다':esc(SPELLS[P.c[sel]].n)}</small></span></button></div>${ad}`})(vEvent);
 AXA.spad=()=>{const r=run,P=r&&r.spPick;if(!adOn()||!P||P.rr||(r.spAd||0)>=SP_AD_RUN)return;
@@ -8194,6 +8197,7 @@ const GDS=[
  {t:'기본 행동',l:['지팡이는 약하지만 마나를 3 채운다. 방벽은 받는 피해를 절반으로 줄인다.','명상은 마나를 크게 채우고, 물약은 기혈을 채운다.','하나 눌러 보자.'],el:'.dbase',act:['staff','guard','medit','potion'],ok:1},
  {t:'기세',l:['영창 간파나 마력핵 찾기를 맞히면 기세가 한 칸 찬다.','세 칸이 다 차면 다음 주문이 증폭된다.','틀리면 상대의 기세가 올라 더 세게 친다.'],el:'.dmom',ok:1}];
 let GDF=null; /* 「?」로 다시 보기 중인 열쇠 */
+let GDCUR=null; /* 12/17 점검: 지금 떠 있는 안내 {k, z(누르면 본 것으로 치는 곳)} */
 function gdInit(){if(!meta.gd)meta.gd={};if(meta.gdV)return;meta.gdV=1;
  const old=(meta.runs||0)>=2||(run&&run.day>=15);
  if(old){Object.keys(GD).forEach(k=>{if(k!=='learn'&&k!=='spk')meta.gd[k]=1});meta.dt=99}else if(meta.dt==null)meta.dt=0}
@@ -8207,18 +8211,23 @@ function gdWhich(v){const r=run,seen=k=>meta.gd[k]&&GDF!==k,auto=!meta.gdOff;
  if(v==='event'&&ui.ev&&ui.ev.spk)return one('spk');
  if(v==='sub-learn')return one('learn');
  if(v==='duel'&&r.duel&&!r.duel.over){const d=r.duel;
-  if(d.cq)return one('dcore');if(d.charge)return one('clash');
-  const kk=one(gdKind(d));if(kk)return kk;
+  if(d.cq)return one('dcore');
+  /* 12/17 점검: 첫 징조 문제엔 원래 「이렇게 푼다」 설명(ac_omen.js)이 판 안에 뜬다 → 그때는 겹쳐 띄우지 않는다 */
+  if(d.charge)return document.querySelector('#app .omtut')&&GDF!=='clash'?null:one('clash');
+  const kk=one(gdKind(d));if(kk)return Object.assign({},kk,{g:Object.assign({el:'.dfoe'},kk.g)}); /* 12/17 점검: 싸움 종류 안내는 상대 칸을 짚는다(아래 주문 단추를 가리지 않게) */
   const i=meta.dt|0;if(i<GDS.length&&(GDF==='duel'||auto))return {k:'d'+i,g:GDS[i],step:i};}
  return null}
-function gdPaint(v){try{if(!AX.dom||!meta||!run||AXP.v||AX.boot)return;gdInit();gdQmark(v);
+function gdPaint(v){GDCUR=null;try{if(!AX.dom||!meta||!run||AXP.v||AX.boot)return;gdInit();gdQmark(v);
  if(document.getElementById('axtut'))return; /* 길잡이 말풍선이 먼저 */
  const w=gdWhich(v);if(!w)return;const g=w.g;
- const el=g.el?gdQ(g.el,1):null;
+ let el=g.el?gdQ(g.el,1):null;
+ /* 12/17 점검: 놀이·시험·카드는 보기 하나만 반짝이면 '이게 답'처럼 보인다 → 보기 묶음 전체를 짚는다 */
+ if(el&&(/^mg_/.test(w.k)||w.k==='exam'||w.k==='spk')&&el.parentElement&&el.parentElement.id!=='app')el=el.parentElement;
  const lb=w.step!=null?`첫 싸움 ${w.step+1}/${GDS.length}`:/^dk_/.test(w.k)?'이 싸움은':'처음 하는 법';
  const okB=(w.step==null||g.ok||!el)?`<button class="go" data-x="gdok:${w.k}">알겠다</button>`:'';
  if(el){el.classList.add('tut-hi');tutEl=el;const R=el.getBoundingClientRect();if(R.top<60||R.bottom>innerHeight-180){try{el.scrollIntoView({block:'center'})}catch(_){}}}else tutEl=null;
- document.body.insertAdjacentHTML('beforeend',`<div id="axtut" class="axtut axgd" role="status"><small>${lb}</small><b class="axgdt">${g.t}</b><p>${g.l.join('<br>')}</p><span><button data-x="gdoff">안내 그만 보기</button>${okB}</span></div>`);
+ GDCUR=w.step==null&&el?{k:w.k,z:el.closest('.dq')||el}:null;
+ document.body.insertAdjacentHTML('beforeend',`<div id="axtut" class="axtut axgd" role="status"><small>${lb}</small><b class="axgdt">${g.t}</b><p>${gdNb(g.l.join('<br>'))}</p><span><button data-x="gdoff">안내 그만 보기</button>${okB}</span></div>`);
  tutBub=document.getElementById('axtut');tutPos();requestAnimationFrame(tutPos);setTimeout(tutPos,150);setTimeout(tutPos,480)}catch(e){console.error(e)}}
 /* 화면 구석 「?」 */
 function gdQmark(v){const r=run,put=(sel,key)=>{const h=app.querySelector(sel);if(h&&!h.querySelector('.axgdq'))h.insertAdjacentHTML('beforeend',`<button type="button" class="axgdq" data-x="gdre:${key}" aria-label="하는 법 다시 보기">?</button>`)};
@@ -8239,7 +8248,19 @@ tutInit=(o=>function(){o.apply(this,arguments);meta.tutDuel=1})(tutInit);
 AXA.tutre=(o=>function(){meta.gd={};meta.dt=0;meta.gdOff=0;GDF=null;return o.apply(this,arguments)})(AXA.tutre);
 /* 안내 카드는 길잡이 말풍선보다 키가 크다 → 화면 밖으로 나가지 않게 한 번 더 맞춘다 */
 tutPos=(o=>function(){o.apply(this,arguments);try{const b=tutBub;if(!b||!b.isConnected||!b.classList.contains('axgd'))return;const R=b.getBoundingClientRect(),H=innerHeight;
- if(R.bottom>H-8){b.style.bottom='auto';b.style.top=Math.max(8,H-R.height-8)+'px'}else if(R.top<8){b.style.bottom='auto';b.style.top='8px'}}catch(_){}})(tutPos);
+ if(R.bottom>H-8){b.style.bottom='auto';b.style.top=Math.max(8,H-R.height-8)+'px'}else if(R.top<8){b.style.bottom='auto';b.style.top='8px'}
+ /* 12/17 점검: 그래도 짚은 곳을 가리면 위·아래 중 들어가는 쪽으로 옮긴다(보기 묶음처럼 키가 큰 것) */
+ const e=tutEl;if(!e||!e.isConnected)return;const B=b.getBoundingClientRect(),E=e.getBoundingClientRect();if(B.bottom<=E.top||B.top>=E.bottom)return;
+ const z=1,h=B.height;
+ if(E.top-h-14>=8){b.style.bottom='auto';b.style.top=((E.top-h-14)/z)+'px';b.dataset.side='up'}
+ else if(H-E.bottom-h-14>=8){b.style.bottom='auto';b.style.top=((E.bottom+14)/z)+'px';b.dataset.side='down'}}catch(_){}})(tutPos);
+/* 12/17 점검: 판 안 징조 설명(ac_omen.js)을 「알겠다」로 닫으면 영창 간파 안내도 본 것으로 친다 */
+if(AX.dom)document.addEventListener('click',e=>{try{if(e.target&&e.target.closest&&e.target.closest('.omok')&&meta&&meta.gd){meta.gd.clash=1;save()}}catch(_){}});
+/* 12/17 점검: 짚은 곳(보기 묶음·뽑기 단추·징조 판)을 실제로 누르면 그 안내는 본 것으로 친다 → 다음 문제에서 또 뜨지 않는다 */
+if(AX.dom)addEventListener('click',e=>{try{const C=GDCUR,t=e.target;if(!C||!t||!t.closest||!C.z||!C.z.isConnected)return;const b=t.closest('button[data-a]');if(b&&C.z.contains(b)&&!b.disabled){gdDone(C.k);GDCUR=null;save()}}catch(_){}},true);
+/* 12/17 점검: 「고르기」를 같은 낱말은 줄이 바뀌어도 조사와 떨어지지 않게(글자는 그대로) */
+function gdNb(h){return String(h).replace(/「[^」<]{1,14}」[가-힣]{0,3}/g,m=>`<span style="display:inline;white-space:nowrap">${m}</span>`)}
+tutBubble=(o=>function(t){const a=[...arguments];a[0]=gdNb(t);return o.apply(this,a)})(tutBubble);
 
 load();render();
 window.__ac={get run(){return run},get meta(){return meta},get ui(){return ui}};
