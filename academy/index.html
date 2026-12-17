@@ -1357,6 +1357,8 @@ body[data-view=path]:has(#axtut) #app{padding-bottom:170px}
 .axspk-e{display:grid;place-items:center;background:rgba(8,10,22,.6)}.axspk-e .ebadge{width:16px;height:16px;margin:0}
 .axspk-n{font-family:var(--serif);font-size:14.5px;line-height:1.3;color:var(--ink);word-break:keep-all}
 .axspk-t{font-size:11px;color:var(--dim);line-height:1.35;word-break:keep-all}
+.axspk-fx{display:block;font-size:12px;font-weight:600;color:#e6e3f7;line-height:1.4;word-break:keep-all}
+.spfx{display:block;margin-top:4px;color:#e6e3f7;font-weight:600;white-space:normal;font-size:13px;line-height:1.45;word-break:keep-all}
 .axspk-d{font-size:11.5px;line-height:1.45;color:var(--dim);word-break:keep-all}
 .axspk-u{font-size:11.5px;font-weight:700;color:var(--gold2);line-height:1.35;word-break:keep-all}
 @media (max-width:360px){.axspks{gap:6px}.btn.axspk{padding:9px 4px 10px}.axspk-n{font-size:13.5px}.axspk-i{width:44px;height:44px}}
@@ -6342,7 +6344,7 @@ function vSpells(){const r=run;const aw=(r.apexWait||[])[0];
  const ks=Object.keys(r.spells);
  /* 12/15 주문 화면 단순하게: 들고 가는 주문 / 가방 속 주문 두 칸, 한 줄 설명 */
  const row=(k,on)=>{const s=SPELLS[k],v=r.spells[k];const el=ELEM[s.e]||{c:'#cfd3ff'};
-  return B('eq',k,`<span class="ebadge" style="background:${el.c}"></span>${s.n}${r.apex[k]!=null?` · ${(APEX[s.t]||APEX.atk)[r.apex[k]][0]}`:''}`,`${TYN[s.t]} · ${MASTN[mastLv(v)]} ${v}${s.mp?` · 마나 ${s.mp}`:''}<span class="spd">${s.d}</span>`,on?'speq':'spbag',false,on?'빼기':'넣기')};
+  return B('eq',k,`<span class="ebadge" style="background:${el.c}"></span>${s.n}${r.apex[k]!=null?` · ${(APEX[s.t]||APEX.atk)[r.apex[k]][0]}`:''}`,`${TYN[s.t]} · ${MASTN[mastLv(v)]} ${v}${s.mp?` · 마나 ${s.mp}`:''}${typeof spFx==='function'&&spFx(s)?`<span class="spfx">${spFx(s)}</span>`:''}<span class="spd">${s.d}</span>`,on?'speq':'spbag',false,on?'빼기':'넣기')};
  const on=r.eq.filter(k=>k in r.spells),bag=ks.filter(k=>!r.eq.includes(k));
  return hud()+`<div class="lbl">싸움에 들고 가는 주문 ${r.eq.length}/${eqMax()}</div><p class="sub" style="margin:-2px 0 8px">누르면 가방으로 뺀다. 싸울 때는 이 주문만 쓴다.</p><div class="stack">${on.map(k=>row(k,1)).join('')||'<p class="sub">아직 없다. 아래에서 넣자.</p>'}</div>
  ${bag.length?`<div class="lbl">가방 속 주문 ${bag.length}</div><p class="sub" style="margin:-2px 0 8px">누르면 싸움에 들고 간다.</p><div class="stack">${bag.map(k=>row(k,0)).join('')}</div>`:''}
@@ -7738,7 +7740,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797485521';let AXNEW=false;
+const AXBUILD='1797489346';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -7995,14 +7997,14 @@ const NICK=[
  {n:'징조 박사',d:'영창 간파를 8번 성공한다',s:r=>(r.flags.clashOk||0)>=8?(r.flags.clashOk||0)/8:0},
  {n:'핵 사냥꾼',d:'마력핵 찾기를 6번 성공한다',s:r=>(r.flags.coreOk||0)>=6?(r.flags.coreOk||0)/6:0},
  {n:'게시판 붙박이',d:'의뢰를 12건 끝낸다',s:r=>r.jobs>=12?r.jobs/12:0},
- {n:'금화 부자',d:'금화를 400 넘게 가진 채 끝난다',s:r=>r.gold>=400?r.gold/400:0},
- {n:'소문난 이름',d:'명성 120을 넘긴다',s:r=>r.fame>=120?r.fame/120:0},
- {n:'시험지 맨 윗줄',d:'성적 150을 넘긴다',s:r=>r.grade>=150?r.grade/150:0},
+ {n:'금화 부자',d:'금화를 400 이상 가진 채 끝난다',s:r=>r.gold>=400?r.gold/400:0},
+ {n:'소문난 이름',d:'명성 120 이상',s:r=>r.fame>=120?r.fame/120:0},
+ {n:'시험지 맨 윗줄',d:'성적 150 이상',s:r=>r.grade>=150?r.grade/150:0},
  {n:'다섯 고리 마법사',d:'5서클에 오른다',s:r=>r.circle>=4?1+(r.circle-4)*.3:0},
  {n:'주문 책장',d:'주문을 14개 익힌다',s:r=>Object.keys(r.spells).length>=14?Object.keys(r.spells).length/14:0},
  {n:'끝까지 판 손',d:'주문 하나를 극의까지 올린다',s:r=>Object.keys(r.apex||{}).length?1.1+Object.keys(r.apex).length*.1:0},
  {n:'누군가의 연인',d:'누군가와 연인이 된다',s:r=>(r.lovers||[]).length?1.2:0},
- {n:'친구 부자',d:'호감 50이 넘는 사람이 다섯 명',s:r=>{const n=Object.values(r.aff||{}).filter(v=>v>=50).length;return n>=5?n/5:0}},
+ {n:'친구 부자',d:'호감 50 이상인 사람이 다섯 명',s:r=>{const n=Object.values(r.aff||{}).filter(v=>v>=50).length;return n>=5?n/5:0}},
  {n:'진실을 좇는 사람',d:'진실의 조각 셋 또는 단서 12를 모은다',s:r=>r.keys.length>=3||r.clue>=12?Math.max(r.keys.length/3,r.clue/12):0},
  {n:'끝까지 버틴 사람',d:'균열의 날까지 버틴다',s:r=>r.day>=120?.95:0},
  {n:'짧았던 봄',d:'40일이 되기 전에 끝난다',s:r=>r.day<40?.95:0},
@@ -8112,12 +8114,18 @@ function spEv(){const ev={spk:1,title:'주문 카드',lines:['세 장 가운데 
  [0,1,2].forEach(i=>ev.choices.push({t:'카드 '+(i+1),go:()=>{if(AX.dom){ui.spSel=i;render();return}spCommit(i)}}));
  ev.choices.push({t:'고르기',get dis(){return ui.spSel==null},go:()=>{if(ui.spSel!=null)spCommit(ui.spSel)}});return ev}
 render=(o=>function(){try{const r=run;if(r&&r.spPick&&!ui.ev&&r.path&&!r.duel&&!r.mg&&!r.exam&&!r.ep&&!['title','intro','draft','meta','end'].includes(ui.scr)){ui.spSel=null;ui.ev=spEv()}}catch(_){}return o.apply(this,arguments)})(render);
+/* 12/17 주문이 실제로 하는 일 한 줄(친구 의견: 설명이 없다) — 값은 SPELLS 그대로 읽기만 */
+function spFx(s){try{const e=s.ef||{},pc=v=>Math.round(v*100)+'%',x=[];if(!s||s.t==='mind')return '';
+ if(s.t==='atk'||s.t==='ult')x.push(`위력 ${s.pw||100}`);else if(s.t==='def')x.push(`두 합 동안 피해 ${pc(e.guard||.4)} 막기`);else if(s.t==='step')x.push(`두 합 동안 피할 확률 ${pc(Math.min(.85,e.dodge||.4))}`);else if(s.t==='heal')x.push(`기혈 ${pc(e.heal||.2)} 회복`);
+ if(s.t!=='heal'&&e.heal)x.push(`기혈 ${pc(e.heal)} 회복`);if(s.t!=='step'&&e.dodge)x.push(`피하기 ${pc(e.dodge)}`);if(s.t!=='def'&&e.guard)x.push(`막기 ${pc(e.guard)}`);
+ if(e.stun)x.push(`굳게 함 ${pc(e.stun)}`);if(e.burn)x.push(`화상 ${e.burn}`);if(e.decay)x.push(`부식 ${e.decay}`);if(e.pierce)x.push('방어 무시');if(e.drain)x.push(`흡수 ${pc(e.drain)}`);if(e.self)x.push(`내 기혈 ${pc(e.self)} 깎임`);
+ return x.join(' · ')}catch(_){return ''}}
 function spCard(k,i){const r=run,s=SPELLS[k],own=k in r.spells,t=spTier(k),el=ELEM[s.e]||{c:'#cfd3ff'},lv=own?mastLv(r.spells[k]):-1,sel=ui.spSel===i;
  const u=typeof imgG==='function'?imgG('sp_'+k):'';
  return `<button class="btn axspk r${t+1}${own?' own':''}${sel?' sel':''}" data-a="evc" data-v="${i}" style="--sc:${el.c}" aria-pressed="${sel?'true':'false'}">
- <span class="axspk-h"><i class="axspk-r">${SP_RAR[t]}</i>${own?`<em class="axspb up">Lv${lv+1}<i>➜</i>${lv+2}</em>`:'<em class="axspb new">새것</em>'}</span>
+ <span class="axspk-h"><i class="axspk-r">${SP_RAR[t]}</i>${own?`<em class="axspb up">숙련 ${lv+1}에서 ${lv+2}</em>`:'<em class="axspb new">새것</em>'}</span>
  ${u?`<img class="axspk-i" src="${u}" alt="" loading="lazy">`:`<span class="axspk-i axspk-e"><span class="ebadge" style="background:${el.c}"></span></span>`}
- <b class="axspk-n">${s.n}</b><small class="axspk-t">${SCH[s.sch]||''} · ${TYN[s.t]}${s.mp?` · 마나 ${s.mp}`:''}</small><span class="axspk-d">${s.d}</span>
+ <b class="axspk-n">${s.n}</b><small class="axspk-t">${SCH[s.sch]||''} · ${TYN[s.t]}${s.mp?` · 마나 ${s.mp}`:''}</small>${spFx(s)?`<span class="axspk-fx">${spFx(s)}</span>`:''}<span class="axspk-d">${s.d}</span>
  ${own?`<span class="axspk-u">${MASTN[lv]}에서 ${jo(MASTN[lv+1],'으로','로')}${lv+1===4?` · 정점 세기 +${SP_PEAK}%`:''}</span>`:''}</button>`}
 vEvent=(o=>function(){const e=ui.ev;if(!e||!e.spk||!run||!run.spPick)return o.apply(this,arguments);const P=run.spPick,sel=ui.spSel;
  const used=run.spAd||0,ad=adOn()?`<div class="stack axspad">${XB('spad','광고 보고 다시 뽑기',P.rr?'이번 고르기에선 이미 다시 뽑았다':used>=SP_AD_RUN?'이번 생에는 다 썼다':`세 장을 새로 뽑는다 · 이번 생 ${SP_AD_RUN-used}번 남음`,'ghost',!!P.rr||used>=SP_AD_RUN,svg('redo'))}</div>`:'';
