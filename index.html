@@ -1630,7 +1630,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/17 10:08';
+const BUILD='12/17 12:12';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5318,7 +5318,7 @@ askGate=(o=>function(a,v){
    이미 하고 있는 판도 한 번 채워 준다. */
 const SP_PER_GY=6;
 startRun=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&!r.spBoost){const g=r.gy0!=null?r.gy0:(r.gy||0);r.sp=(r.sp||0)+SP_PER_GY*g;r.spBoost=1;save()}}catch(_){}return x})(startRun);
-render=(o=>function(){try{const r=run;if(r&&!r.over&&!r.spBoost&&r.gy0!=null){r.spBoost=1;const n=SP_PER_GY*r.gy0;if(n>0){r.sp=(r.sp||0)+n;r.toast=`${ro(RANK[r.gy0])} 시작해서 수련점 +${n}. 무공 탭에서 배우고 올린다.`}save()}}catch(_){}return o.apply(this,arguments)})(render);
+render=(o=>function(){try{const r=run;if(r&&!r.over&&!r.spBoost&&r.gy0!=null){r.spBoost=1;const n=SP_PER_GY*r.gy0;if(n>0){r.sp=(r.sp||0)+n;r.toast=`${ro(RANK[r.gy0])} 시작해서 수련점 +${n}. 무공 탭에서 카드를 뽑는다.`}save()}}catch(_){}return o.apply(this,arguments)})(render);
 
 /* ── 12/5 '이거 왜 알림 계속 떠' ──
    '배울 수 있게 열린 무공' 상자가 무공창 맨 위에 늘 펼쳐져 있어 알림처럼 보였다.
@@ -7119,7 +7119,7 @@ function aqTake(v){const r=run;if(v.indexOf('cat:')===0){const ck=v.slice(4);if(
 function aqStep(type,p){const r=run,q=aqCur();if(!q||q.type!==type)return;if(type==='place'){if(q.p!==p||q.last===r.day)return;q.last=r.day}
   q.c++;if(q.c<q.n){r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 ${aqName(q)} ${q.c}/${q.n}`;return}
   const k=q.k;r.aq=null;learnArt(k,'퀘스트를 깨고 비급을 얻었다');
-  r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 완료! ${aqName({k})}${joP(ARTS[k].n+'」','을','를')} 배울 수 있게 됐다 (무공 탭)`;try{sfx.level()}catch(_){}}
+  r.toast=(r.toast?r.toast+' · ':'')+`퀘스트 완료! ${aqName({k})}${joP(ARTS[k].n+'」','이','가')} 열렸다 · 카드 뽑기에 먼저 나온다`;try{sfx.level()}catch(_){}}
 /* 세는 곳 */
 endDuel=(o=>function(res){const r=run,d=r&&r.duel;let ok=false;try{ok=!!(d&&d.f&&res==='win'&&!(typeof isSmallFry==='function'&&isSmallFry(d)))}catch(_){}
   const x=o.apply(this,arguments);try{if(ok){aqStep('win');save()}}catch(_){}return x})(endDuel);
@@ -7140,7 +7140,7 @@ artInfo=(o=>function(k){let h=o.apply(this,arguments);try{const a=ARTS[k];if(typ
   const q=aqCur(),mine=q&&q.k===k,no=aqWhyNot(k);let box;
   if(no)box=`<div class="box aqbox"><div class="lbl">퀘스트</div><p class="sub">${no}</p></div>`;
   else if(mine)box=aqBox();
-  else{const P=aqPlan(k);box=`<div class="box aqbox"><div class="lbl">퀘스트로 연다</div><p class="sub" style="color:var(--fg)">${P.txt(P.n)}</p><p class="sub">깨면 이 무공을 수련점으로 배울 수 있게 된다. 퀘스트는 한 번에 하나만.</p>${B('aqtake',k,q?'이 퀘스트로 바꾼다':'퀘스트 받기',q?`지금 하던 ${aqName(q)} 퀘스트는 내려놓는다`:'','go')}</div>`}
+  else{const P=aqPlan(k);box=`<div class="box aqbox"><div class="lbl">퀘스트로 연다</div><p class="sub" style="color:var(--fg)">${P.txt(P.n)}</p><p class="sub">깨면 이 무공이 열린다. 열린 무공은 카드 뽑기에 먼저 나온다. 퀘스트는 한 번에 하나만.</p>${B('aqtake',k,q?'이 퀘스트로 바꾼다':'퀘스트 받기',q?`지금 하던 ${aqName(q)} 퀘스트는 내려놓는다`:'','go')}</div>`}
   return h+box}catch(_){return h}})(artInfo);
 shutPage=(o=>function(k){let h=o.apply(this,arguments);try{if(!JQ[k])return h;const q=aqCur(),mine=q&&q.k==='cat:'+k;
   const box=mine?aqBox():`<div class="box aqbox"><div class="lbl">퀘스트로 연다</div><p class="sub" style="color:var(--fg)">${PL[JQ[k].p].n}에 가서 ${JQ[k].who}${joP(JQ[k].who,'을','를')} 찾는다</p><p class="sub">퀘스트를 받으면 그곳에 갈 때 반드시 만난다.</p>${B('aqtake','cat:'+k,q?'이 퀘스트로 바꾼다':'퀘스트 받기',q?`지금 하던 ${aqName(q)} 퀘스트는 내려놓는다`:'','go')}</div>`;
@@ -8360,7 +8360,7 @@ function p2pickDo(){const r=run,P=r.pk17;if(!P||P.sel<0||!P.cards[P.sel])return;
       r.toast=(r.toast?r.toast+' · ':'')+(L+1>=5?`「${a.n}」 정점! 극의(★5)에 올랐다 · 세기 +${Math.round((P2.APEX_MUL-1)*100)}%`:`「${a.n}」 Lv${L}→${L+1}`);if(L+1>=5)r.apexFx17=c.k}}
   else{const why=P.src==='aq'&&c.k===P.must?'퀘스트를 깨고 비급을 얻었다':P.src==='aq'?'퀘스트 보상으로 고른 비급':P.src==='book'?'낡은 비급에서 골라 읽었다':(P.why||'고수가 가르쳐 주었다');
     p2pass=1;let ok=false;try{ok=learnArt(c.k,why)}finally{p2pass=0}
-    if(ok)r.toast=(r.toast?r.toast+' · ':'')+(knowArt(c.k)?`「${a.n}」${joP(a.n,'을','를')} 익혔다`:`「${a.n}」${joP(a.n,'을','를')} 배울 수 있게 됐다 (무공 탭)`);try{sfx.level()}catch(_){}}
+    if(ok)r.toast=(r.toast?r.toast+' · ':'')+(knowArt(c.k)?`「${a.n}」${joP(a.n,'을','를')} 익혔다`:`「${a.n}」${joP(a.n,'이','가')} 열렸다 · 카드 뽑기에 먼저 나온다`);try{sfx.level()}catch(_){}}
   save()}
 function p2pickView(){const r=run,P=r.pk17;const left=P2.RE_MAX-(r.pk17n||0);
   const card=(c,i)=>{const a=ARTS[c.k],L=c.up?artLv(c.k):0,cm=CATM[catOf(c.k)]||{};
@@ -8382,6 +8382,81 @@ askGate=(o=>function(a,v){const r=run;
 artBoost=(o=>function(k){let m=o.apply(this,arguments);try{if(knowArt(k)&&artLv(k)>=5)m*=P2.APEX_MUL}catch(_){}return m})(artBoost);
 function p2apexDom(){try{const r=run;if(!r||r.over)return;app.querySelectorAll('#app [data-a="artinfo"]').forEach(b=>{const k=b.dataset.v;if(k&&ARTS[k]&&knowArt(k)&&artLv(k)>=5&&!b.querySelector('.p2ap')){b.classList.add('p2apx');b.insertAdjacentHTML('beforeend','<em class="p2ap">정점</em>')}});
   if(r.apexFx17&&!r.pk17){const k=r.apexFx17;r.apexFx17=null;if(ARTS[k]&&!(typeof mflCalm==='function'&&mflCalm())){const el=document.createElement('div');el.className='p2apfx';el.innerHTML=`<b>정점</b><span>${ARTS[k].n}</span>`;document.body.appendChild(el);setTimeout(()=>{try{el.remove()}catch(_){}},1800)}}}catch(_){}}
+
+/* ── ⑦ 12/17 무공 카드 뽑기: 무공 탭에서 수련점으로 직접 찍던 것(배우기·한 단계 올리기)을 카드 뽑기 하나로 ──
+   · 수련점 N(경지마다 다름, P2.DRAW)을 내고 3장 고르기를 연다. 같은 확률표·가진 카드 많아야 1장(60%)·레벨 높을수록 덜·정점 +15%·광고 다시 뽑기.
+   · 후보 = 예전에 '배운다/올린다'를 누를 수 있었을 무공(수련점만 넉넉하다 치고 whyNotBuy/whyNotLv 가 비는 것). 열린 무공이 있으면 한 장은 꼭 열린 무공.
+   · 새것을 고르면 바로 익히고(buyArt), 가진 것을 고르면 한 단계 오른다(lvArt) — 둘 다 낸 수련점은 미리 돌려놓고 불러서 이중으로 안 빠진다.
+   · 수련점은 공격·막기 둘을 합쳐서 낸다(많은 쪽부터). */
+P2.DRAW=[2,2,2,2,2,2];P2.OWN_WB=6;P2.TOP_W=20;/* 근거: 새글_승인안_1217_2.md §2 — 뽑힌 카드의 옛 값 평균 1.2~3.0(가운데 약 2.2) · 관문 비용이 옛날의 1~1.7배가 되게 가장 높은 무공 ×20 */P2.RE_MAX=5;
+const p2cost=()=>{try{return P2.DRAW[clamp(run.gy||0,0,5)]}catch(_){return 3}};
+const p2pts=()=>{try{return (run.sp||0)+(run.spd||0)}catch(_){return 0}};
+function p2inf(f){const r=run,a=r.sp,b=r.spd;r.sp=1e6;r.spd=1e6;try{return f()}finally{r.sp=a;r.spd=b}}
+const p2isMind=k=>ARTS[k]&&ARTS[k].t==='mind';
+function p2drawNew(){const r=run;return p2inf(()=>Object.keys(ARTS).filter(k=>{const a=ARTS[k];if(!a||!a.t||knowArt(k)||artGone(k)||k==='my_own')return false;
+  if(!a.base&&!unlOf(k))return false;return !whyNotBuy(k)}))}
+function p2drawOwn(){const r=run;return p2inf(()=>p2arts(r).filter(k=>!p2isMind(k)&&artLv(k)>=1&&artLv(k)<5&&!whyNotLv(k)))}
+const p2drawWhy=()=>{if(p2drawNew().length+p2drawOwn().length)return '';return '지금 뽑기에 나올 무공이 없다. 특성을 올리거나 경지를 높이면 다시 생긴다.'};
+function p2payPts(n){const r=run;let a=r.sp||0,b=r.spd||0;if(a+b<n)return false;const t1=b>a?'spd':'sp',t2=t1==='sp'?'spd':'sp';const x=Math.min(r[t1]||0,n);r[t1]=(r[t1]||0)-x;r[t2]=(r[t2]||0)-(n-x);return true}
+/* 돌려놓고 원래 함수로 익히기·올리기 */
+function p2viaReal(k,up){const r=run,c=up?lvCost(k):buyCost(k),L0=artLv(k),kn=knowArt(k);spPay(k,-c);
+  try{up?lvArt(k):buyArt(k)}catch(_){}const ok=up?artLv(k)>L0:(!kn&&knowArt(k));if(!ok)spPay(k,c);return ok}
+p2deal=(o=>function(must,src){if(src!=='draw')return o.apply(this,arguments);
+  const r=run,gy=clamp(r.gy||0,0,5),T=PK_TIER[gy],cards=[],used=new Set();let nw=p2drawNew();const own=p2drawOwn();
+  const ul=nw.filter(k=>unlOf(k));if(ul.length){const k=ul[Math.floor(rnd()*ul.length)];cards.push({k,up:0,ul:1});used.add(k);nw=nw.filter(x=>x!==k)}
+  const ownN=own.length&&rnd()<P2.OWN_P?1:0;
+  const newOne=()=>{const tiers=[0,1,2,3,4,5].filter(t=>nw.some(k=>p2rq(k)===t));if(!tiers.length)return null;const t=p2wpick(tiers,x=>T[x]||1);const L=nw.filter(k=>p2rq(k)===t),k=L[Math.floor(rnd()*L.length)];nw=nw.filter(x=>x!==k);return k};
+  for(let i=cards.length;i<3-ownN;i++){const k=newOne();if(!k)break;cards.push({k,up:0});used.add(k)}
+  let ownL=own.filter(k=>!used.has(k));const top=own.slice().sort((x,y)=>artLv(y)-artLv(x))[0],ownW=k=>(P2.OWN_WB-artLv(k))*(k===top?P2.TOP_W:1);
+  while(cards.length<3&&ownL.length&&(ownN&&!cards.some(c=>c.up)||!nw.length)){const k=p2wpick(ownL,ownW);if(!k)break;cards.push({k,up:1,L:artLv(k)});used.add(k);ownL=ownL.filter(x=>x!==k)}
+  while(cards.length<3){const k=newOne();if(!k)break;cards.push({k,up:0})}
+  for(let i=cards.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}return cards})(p2deal);
+p2pickOpen=function(src,must,why){const r=run;const cards=p2deal(must,src);if(!cards.length)return false;r.pk17={src,why:why||'',must:must||null,cards,sel:-1,re:0,fx:1};holdY=0;save();return true};
+PK_SRC.draw='수련점을 들여 카드 석 장을 뒤집었다';
+function p2draw(){const r=run;if(!r||r.over||r.pk17)return false;const n=p2cost();if(p2pts()<n||p2drawWhy())return false;
+  const cards=p2deal(null,'draw');if(!cards.length)return false;p2payPts(n);r.pk17={src:'draw',why:'',must:null,cards,sel:-1,re:0,fx:1,pay:n};r.drawN17=(r.drawN17||0)+1;holdY=0;save();return true}
+/* 뽑은 카드 고르기 */
+p2pickDo=(o=>function(){const r=run,P=r.pk17;if(!P||P.src!=='draw')return o.apply(this,arguments);if(P.sel<0||!P.cards[P.sel])return;
+  const c=P.cards[P.sel],a=ARTS[c.k];r.pk17=null;const L=artLv(c.k);
+  if(c.up){if(p2viaReal(c.k,1)){const L2=artLv(c.k);r.toast=(r.toast?r.toast+' · ':'')+(L2>=5?`「${a.n}」 정점! 극의(★5)에 올랐다 · 세기 +${Math.round((P2.APEX_MUL-1)*100)}%`:`「${a.n}」 Lv${L}→${L2}`);if(L2>=5&&!r.apexNew)r.apexFx17=c.k}}
+  else if(p2viaReal(c.k,0))r.toast=(r.toast?r.toast+' · ':'')+`「${a.n}」${joP(a.n,'을','를')} 익혔다`;
+  save()})(p2pickDo);
+/* 고르기 화면: 뽑기용 글 · 열린 무공 표 · 뒤집기 */
+p2pickView=(o=>function(){const r=run,P=r.pk17;const R=o.apply(this,arguments);try{
+  let m=R[0];const fx=P.fx&&!(typeof mflCalm==='function'&&mflCalm());if(P.fx){P.fx=0}
+  if(P.src==='draw')m=m.replace('하나만 고른다. 새것은 무공 탭에서 수련점으로 배운다. 가진 무공은 한 단계 오른다.','하나만 고른다. 새것은 바로 익힌다. 가진 무공은 한 단계 오른다.').replace('무공 고르기 · 3장 중 1장',`무공 카드 뽑기 · 수련점 ${P.pay||p2cost()}점`);
+  else m=m.replace('새것은 무공 탭에서 수련점으로 배운다.','새것은 열려서 다음 카드 뽑기에 먼저 나온다.');
+  P.cards.forEach((c,i)=>{if(c.ul)m=m.replace(new RegExp(`(data-v="${i}" class="p2card[^"]*">)<em class="p2tag nw">새것</em>`),'$1<em class="p2tag nw">열린 무공</em>')});
+  m=m.replace(/<button data-a="pk17" data-v="(\d)" class="p2card([^"]*)">([\s\S]*?)<\/button>/g,(s,i,cl,inner)=>{const c=P.cards[+i];const pic=c&&typeof artPic==='function'?artPic(c.k):'';
+    return `<button data-a="pk17" data-v="${i}" class="p2card${cl}" style="--i:${i}"><i class="p2bk" aria-hidden="true"></i>${pic?`<span class="p2pic" aria-hidden="true">${pic}</span>`:''}<span class="p2body">${inner}</span></button>`});
+  if(fx)m=m.replace('<div class="p2cards">','<div class="p2cards p2flip">');R[0]=m}catch(_){}return R})(p2pickView);
+/* 무공 탭 맨 위: 뽑기 상자 */
+function p2odds(){const r=run,gy=clamp(r.gy||0,0,5),T=PK_TIER[gy],nw=p2drawNew(),has=[0,1,2,3,4,5].filter(t=>nw.some(k=>p2rq(k)===t));const tot=has.reduce((s,t)=>s+(T[t]||1),0);
+  if(!tot)return '';return `<div class="p2odds">${has.map(t=>{const p=Math.round((T[t]||1)/tot*100);return `<span class="rr${Math.min(5,t+1)}" style="flex:${Math.max(p,8)}"><b>${RANK[t]}</b><small>${p}%</small></span>`}).join('')}</div>`}
+function p2drawBox(){const r=run;if(!r||r.over)return '';const n=p2cost(),have=p2pts(),why=p2drawWhy(),lack=have<n;
+  const sub=why?'':lack?`수련점이 ${n-have}점 모자라다`:`가진 수련점 ${have}점 · 공격·막기 합쳐서`;
+  return `<div class="box p2draw${typeof mflCalm==='function'&&mflCalm()?' calm':''}"><div class="p2dw-top"><span class="p2deck" aria-hidden="true"><i></i><i></i><i></i></span><div class="p2dw-t"><b>무공 카드 뽑기</b><small>석 장 중 한 장을 고른다. 새 무공은 바로 익히고, 가진 무공은 한 단계 오른다.</small></div></div>`
+   +p2odds()+`<p class="p2dw-n">가진 무공 카드는 많아야 한 장 · 숙련이 높을수록 덜 나온다${Object.keys(r.unl||{}).some(k=>unlOf(k))?' · 열린 무공이 한 장 먼저 나온다':''}</p>`
+   +B('p2draw','',`수련점 ${n} 들여 무공 카드 뽑기`,sub,why||lack?'':'go p2drawbtn',!!(why||lack))+(why?`<p class="p2dw-why">${why}</p>`:'')+`</div>`}
+treeView=(o=>function(){const x=o.apply(this,arguments);try{if(!treeCat&&typeof x==='string'&&!x.includes('p2draw'))return p2drawBox()+x}catch(_){}return x})(treeView);
+/* 직접 찍던 단추 자리 → 안내 */
+recBox=function(){return ''};spdBox=function(){return ''};
+const p2viaNote=k=>{const own=knowArt(k);if(p2isMind(k))return '';if(own&&artLv(k)>=5)return `<div class="p2via done"><b>극의</b><small>끝까지 올랐다</small></div>`;
+  const nb=p2inf(()=>own?whyNotLv(k):whyNotBuy(k));
+  return `<div class="p2via"><b>${own?'카드로 오른다':'카드로 익힌다'}</b><small>${nb?`지금은 뽑기에 안 나온다 · ${nb}`:own?'무공 카드 뽑기에서 이 카드를 고르면 한 단계 오른다':'무공 카드 뽑기에서 이 카드를 고르면 바로 익힌다'}</small></div>`};
+const p2stripBtn=(h,k)=>typeof h==='string'?h.replace(/<button data-a="(abuy|alv)" data-v="[^"]*"[^>]*>[\s\S]*?<\/button>/g,()=>p2viaNote(k)):h;
+artInfo=(o=>function(k){const h=o.apply(this,arguments);try{return p2stripBtn(h,k).replace('수련점을 들여 한 단계씩 올린다. 단계마다','무공 카드 뽑기로 한 단계씩 오른다. 단계마다').replace(/수련점을 써서 익힌다\./,'무공 카드 뽑기로 익힌다.')}catch(_){return h}})(artInfo);
+artCard=(o=>function(k){const h=o.apply(this,arguments);try{return p2stripBtn(h,k)}catch(_){return h}})(artCard);
+statPanel=(o=>function(){const h=o.apply(this,arguments);try{return h.replace(' 공격 무공과 절초를 배우고 올리는 데 쓴다.','').replace(' 막기, 보법, 회복, 심법을 배우고 올리는 데 쓴다.','').replace('<p>특성은 둘 중 많은 쪽 점수로 올린다.','<p>무공 카드를 뽑을 땐 두 점수를 합쳐서 낸다. 많은 쪽에서 먼저 빠진다.</p><p>특성은 둘 중 많은 쪽 점수로 올린다.')}catch(_){return h}})(statPanel);
+treeList=(o=>function(ck){const a=arguments;let h=p2inf(()=>o.apply(this,a));try{h=h.replace('지금 배울 수 있다','뽑기에 나올 수 있다').replace(/<em class="ar-tag">(공격|막기) \d+점<\/em>/g,'').replace(/<em class="ar-tag">올릴 수 있다<\/em>/g,'<em class="ar-tag">뽑기에 나온다</em>').replace('누르면 자세히 보인다. 거기서 배우거나 올린다.','누르면 자세히 보인다. 배우고 올리는 건 맨 위 「무공 카드 뽑기」로 한다.')}catch(_){}return h})(treeList);
+catCard=(o=>function(c){return p2inf(()=>o.apply(this,arguments))})(catCard);
+unlBox=(o=>function(){let h=p2inf(()=>o.apply(this,arguments));try{if(h)h=h.replace(/배울 수 있게 열린 무공/g,'열린 무공').replace(/지금 배울 수 있는 것 (\d+)/,'뽑기에 나올 것 $1').replace(/<em class="ar-tag">수련점 \d+<\/em>/g,'').replace('누르면 자세히 보고, 수련점을 써서 배운다','무공 카드를 뽑으면 이 가운데 한 장이 먼저 나온다')}catch(_){}return h})(unlBox);
+askGate=(o=>function(a,v){
+  if(a==='abuy'||a==='alv')return true;
+  if(a==='p2draw'){if(p2draw()){try{sfx.buy()}catch(_){}try{window.scrollTo(0,0)}catch(_){}}render();return true}
+  if(a==='pk17re'){const r=run,P=r&&r.pk17;if(!P||P.re||(r.pk17n||0)>=P2.RE_MAX||!adOn())return true;
+    adReward('reroll_pick',()=>{try{const Q=run&&run.pk17;if(!Q||Q.re)return;Q.cards=p2deal(Q.must,Q.src);Q.sel=-1;Q.re=1;Q.fx=1;run.pk17n=(run.pk17n||0)+1;try{drum(0,.4)}catch(_){}save();holdY=1;render()}catch(_){}});return true}
+  return o.apply(this,arguments)})(askGate);
 
 /* ── 그린 뒤 손질 ── */
 render=(o=>function(){const x=o.apply(this,arguments);try{p2shopDom()}catch(_){}try{p2apexDom()}catch(_){}
@@ -8434,8 +8509,137 @@ footer.foot:has(button[data-a="pk17ok"])>:not(button){display:none!important}
 .p2apfx b{font-size:44px;color:var(--gold);letter-spacing:.3em;text-shadow:0 0 24px rgba(232,180,86,.7)}.p2apfx span{font-size:17px;color:#f3e6cf}
 @keyframes p2apfx{0%{opacity:0;transform:scale(1.08)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
 @media (max-width:360px){#app[data-view=duel] .seg3.dcol button small,#app .seg3.dcol button small{font-size:12.5px!important;line-height:1.35!important}#app .seg3.dcol button{padding-inline:6px!important}}
-@media (prefers-reduced-motion: reduce){button.p2claim,.p2apfx{animation:none!important}}`;document.head.appendChild(s)}catch(_){}})();
+@media (prefers-reduced-motion: reduce){button.p2claim,.p2apfx{animation:none!important}}
+/* ⑦ 무공 카드 뽑기 */
+.p2draw{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--gold) 45%,var(--line))!important;background:radial-gradient(120% 90% at 85% 0%,rgba(232,180,86,.13),transparent 60%),linear-gradient(170deg,#1d1610,#140f0b 70%)!important}
+.p2draw::before{content:'';position:absolute;inset:5px;border:1px solid rgba(232,180,86,.16);border-radius:10px;pointer-events:none}
+.p2dw-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.p2deck{position:relative;flex:none;width:58px;height:70px}
+.p2deck i{position:absolute;top:4px;left:8px;width:40px;height:58px;border-radius:7px;border:1.5px solid rgba(232,180,86,.75);background:repeating-linear-gradient(45deg,rgba(232,180,86,.13) 0 3px,transparent 3px 8px),linear-gradient(160deg,#4a1d12,#2a120c);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.p2deck i:nth-child(1){transform:rotate(-12deg) translateX(-7px)}.p2deck i:nth-child(2){transform:rotate(-2deg)}.p2deck i:nth-child(3){transform:rotate(9deg) translateX(8px)}
+.p2deck i:nth-child(3)::after,.p2bk::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:1.5px solid var(--gold);transform:rotate(45deg);box-shadow:0 0 8px rgba(232,180,86,.5)}
+.p2dw-t{min-width:0;display:flex;flex-direction:column;gap:3px}.p2dw-t b{font-size:19px;color:var(--gold);letter-spacing:.04em}.p2dw-t small{color:var(--dim);font-size:13px;line-height:1.45}
+.p2odds{display:flex;gap:3px;margin:2px 0 6px;border-radius:8px;overflow:hidden}
+.p2odds span{min-width:0;display:flex;flex-direction:column;align-items:center;padding:4px 2px;background:color-mix(in srgb,var(--rc) 22%,#120e0a);border-top:2px solid var(--rc)}
+.p2odds span.rr1{--rc:var(--r1)}.p2odds span.rr2{--rc:var(--r2)}.p2odds span.rr3{--rc:var(--r3)}.p2odds span.rr4{--rc:var(--r4)}.p2odds span.rr5{--rc:var(--r5)}
+.p2odds b{font-size:12px;color:var(--rc);white-space:nowrap}.p2odds small{font-size:12px;color:var(--fg,#f3e6cf)}
+.p2dw-n{color:var(--dim);font-size:12.5px;line-height:1.45;margin:0 0 10px}
+.p2dw-why{color:var(--danger);font-size:13px;margin:6px 0 0}
+button.p2drawbtn{position:relative;overflow:hidden}
+button.p2drawbtn::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,236,200,.22),transparent);transform:skewX(-18deg);animation:p2shine 3.6s ease-in-out 1s infinite;pointer-events:none}
+@keyframes p2shine{0%,70%{left:-40%}100%{left:130%}}
+.p2via{display:flex;flex-direction:column;gap:2px;padding:10px 12px;margin-top:8px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent);background:rgba(232,180,86,.06)}
+.p2via b{color:var(--gold);font-size:15px}.p2via small{color:var(--dim);font-size:13px;line-height:1.45}.p2via.done{border-style:solid}
+button.p2card{overflow:hidden;transform-style:preserve-3d;white-space:normal!important}
+.p2card .p2pic{display:block!important;position:relative;align-self:stretch;width:auto!important;height:78px!important;margin:-14px -14px 6px!important;overflow:hidden;border-bottom:2px solid var(--rc);background:#0f0b08}
+.p2card .p2pic img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 40%!important;display:block;border-radius:0!important;margin:0!important;transform:none!important}
+.p2card .p2pic::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--rc) 22%,rgba(12,9,6,.85)))}
+.p2card .p2pic .mixseam,.p2card .p2pic img.mix2{display:none!important}
+.p2card .p2body{min-width:0;align-self:stretch;display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;width:auto!important;white-space:normal!important}
+.p2card .p2body small{align-self:stretch;white-space:normal!important}
+button.p2card.rr4::before,button.p2card.rr5::before{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--rc) 28%,transparent) 48%,transparent 62%);background-size:250% 100%;background-position:100% 0;opacity:.9}
+.p2bk{display:none}
+.p2flip .p2card{animation:p2flip .62s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.14s)}
+.p2flip .p2bk{display:block;position:absolute;inset:0;z-index:3;border-radius:12px;background:repeating-linear-gradient(45deg,rgba(232,180,86,.12) 0 3px,transparent 3px 9px),linear-gradient(160deg,#4a1d12,#25100b);animation:p2bk .62s both;animation-delay:calc(var(--i)*.14s)}
+.p2flip .p2card.rr4::before,.p2flip .p2card.rr5::before{animation:p2sweep 1.1s ease-out both;animation-delay:calc(var(--i)*.14s + .5s)}
+@keyframes p2flip{0%{transform:perspective(1600px) rotateY(180deg) scale(.96);opacity:.4}55%{opacity:1}100%{transform:perspective(1600px) rotateY(0) scale(1)}}
+@keyframes p2bk{0%,49%{opacity:1}50%,100%{opacity:0;visibility:hidden}}
+@keyframes p2sweep{0%{background-position:100% 0}100%{background-position:-60% 0}}
+@media (prefers-reduced-motion: reduce){button.p2drawbtn::after,.p2flip .p2card,.p2flip .p2bk,.p2flip .p2card::before{animation:none!important}.p2flip .p2bk{display:none}}
+.p2draw.calm button.p2drawbtn::after{animation:none;display:none}`;document.head.appendChild(s)}catch(_){}})();
 /* play2 끝 */
+
+/* ═════════ 12/17 놀이마다 '처음 하는 법' 카드 · 첫 싸움 길잡이 (murim_guide.js) ═════════
+   ① 놀이 안내 카드: 놀이 화면에 처음 들어가면 한 번만 뜬다(제목 + 두세 줄 + 실제 화면을 금빛으로 짚기 + 「알겠다」).
+      본 것은 meta.gd17[종류]=1. 놀이 화면 구석의 작은 「?」로 다시 본다.
+   ② 첫 싸움 길잡이: 첫 대결에서 한 번에 하나씩 짚는다(기혈 막대 → 초식 → 막기·피하기 → 수 싸움 → 흐름에 맡긴다).
+      실제로 그 단추를 누르면 다음으로 넘어간다. 본 것은 meta.dt17[단계]=1. 대결 막대 위 「?」로 처음부터 다시.
+      예전 한 줄 귀띔(TUT_DUEL)은 이것으로 갈음한다(meta.tutDuel=1).
+   · 옛 저장: 대결을 5번 넘게 한 기록(meta.duelN)이 있으면 싸움 길잡이는 건너뛴다. 수 싸움을 5번 넘게 맞힌 기록(meta.qzN)이 있으면 수 싸움 단계도.
+     놀이 안내는 놀이별 기록이 없어서 처음 한 번은 뜬다.
+   · 타이머 없음 · 흐림 없음 · 움직임 줄이기면 반짝임 없음(.tut-hi 규칙 그대로). */
+const GD_Q=['qbreath','qfall','qbeat','qfire','qhunt','qfish','qread','qherb','qtrade','qpoem'];
+const GD={};
+GD_Q.forEach(ty=>{GD['mg:'+ty]={t:()=>(MGT[ty]||{}).t||'문제 풀기',el:'.mghead p',
+  L:['문제 세 개를 푼다. 보기 넷 중 하나를 누른다.','위에 금빛으로 짚은 글이 단서다.','시간은 얼마든지 써도 된다. 많이 맞힐수록 얻는 것이 크다.']}});
+GD['mg:seq']={t:()=>(MGT.seq||{}).t||'초식 따라 하기',el:'.mgseq',L:['처음에 동작 순서가 나온다. 다 외웠으면 「다 외웠다」를 누른다.','그다음 순서대로 동작 단추를 누른다.','두 번 틀리면 끝난다. 시간은 얼마든지 써도 된다.']};
+GD['mg:order']={t:()=>(MGT.order||{}).t||'주문 외우기',el:'.mgseq',L:['처음에 손님 주문이 나온다. 다 외웠으면 「다 외웠다」를 누른다.','그다음 주문 순서대로 음식 단추를 누른다.','두 번 틀리면 끝난다. 시간은 얼마든지 써도 된다.']};
+GD['mg:find']={t:()=>(MGT.find||{}).t||'약초 고르기',el:'.mgfind',L:['풀 가운데 모양이 조금 다른 하나가 약초다.','그것을 찾아 누른다. 세 번 한다.','한 번에 맞힐수록 얻는 것이 크다.']};
+GD['mg:cards']={t:()=>(MGT.cards||{}).t||'투전',el:'.mgcards',L:['다음 패가 지금 패보다 높을지 낮을지 누른다.','연달아 세 번 맞히면 크게 딴다.','틀리면 그 자리에서 끝난다.']};
+GD.pick={t:()=>'무공 카드 고르기',el:'.p2cards',L:['카드 석 장 중 한 장을 누른다. 그다음 아래 단추로 고른다.','새 무공은 열린다. 열린 무공은 카드 뽑기에 먼저 나온다.','가진 무공 카드를 고르면 한 단계 오른다.']};
+GD.draw={t:()=>'무공 카드 뽑기',el:'.p2cards',L:['카드 석 장 중 한 장을 누른다. 그다음 아래 단추로 고른다.','새 무공은 바로 익힌다. 가진 무공은 한 단계 오른다.','테두리 색이 진할수록 귀한 무공이다.']};
+GD.drawbox={t:()=>'무공 카드 뽑기',el:'.p2draw button[data-a=p2draw]',L:['무공은 수련점을 들여 카드로 뽑는다.','석 장 중 한 장을 골라 익히거나 한 단계 올린다.','수련점은 수련·대련·싸움으로 쌓인다.']};
+/* 첫 싸움 길잡이 단계 */
+const DT=[
+ {k:'bar',t:'기혈 막대',ack:1,el:()=>'.vsbar',c:d=>!d.qz,L:['왼쪽 막대가 내 몸(기혈)이다. 오른쪽은 놈이다.','놈의 막대를 먼저 다 비우면 이긴다.']},
+ {k:'atk',t:'초식으로 친다',el:()=>['footer button[data-a=dk].sk.atk:not([disabled])','footer button[data-a=dk][data-v=basic]','footer button[data-a=dk]:not([disabled])'],c:d=>!d.qz&&d.phase==='atk',
+  L:['초식 단추를 누르면 친다. 초식마다 기운을 쓴다.','놈마다 잘 듣는 갈래가 다르다. 써 보면 알게 된다.','기운이 모자라면 「숨을 고른다」를 누른다.']},
+ {k:'def',t:'막고 피한다',el:()=>['footer .intentbox:not(.me)','footer button[data-a=dk].sk:not([disabled])'],c:d=>!d.qz&&d.phase==='def',
+  L:['놈의 차례다. 놈이 어떻게 올지 여기 나온다.','막기나 피하기 초식을 골라 누른다.','기운이 없으면 「버틴다」로 조금 되찾는다.']},
+ {k:'qz',t:'수 싸움',dock:1,el:()=>['.qzbox','footer .qzopt'],c:d=>!!d.qz,
+  L:['놈의 말과 몸짓에 단서가 있다. 알맞은 수를 고른다.','맞히면 크게 유리하다. 틀리면 놈의 기세가 오른다.','시간은 얼마든지 써도 된다.']},
+ {k:'auto',t:'흐름에 맡긴다',ack:1,el:()=>'footer button[data-a=dauto]:not([data-v=quick])',c:d=>!d.qz,need:['bar','atk','def'],
+  L:['어려우면 「흐름에 맡긴다」를 누른다.','끝날 때까지 알아서 싸운다.']},
+ {k:'quick',t:'한 번에 끝낸다',ack:1,el:()=>'footer button[data-a=dauto][data-v=quick]',c:d=>!d.qz,need:['bar','atk','def','auto'],extra:1,
+  L:['나보다 한참 약한 상대면 이 단추가 나온다.','누르면 싸움 없이 결과만 본다.']}];
+function gdInit(){try{if(!meta)return;if(meta.gd17&&meta.dt17)return;meta.gd17=meta.gd17||{};
+  if(!meta.dt17){meta.dt17={};if((meta.duelN||0)>=5)DT.forEach(s=>meta.dt17[s.k]=1);else if((meta.qzN||0)>=5)meta.dt17.qz=1}
+  meta.tutDuel=1}catch(_){}}
+const gdSeen=()=>(meta.gd17=meta.gd17||{}),dtSeen=()=>(meta.dt17=meta.dt17||{});
+function gdKind(){const r=run;if(!r||r.over||showTitle)return null;
+  if(r.pk17&&r.pk17.cards&&r.pk17.cards.length)return r.pk17.src==='draw'?'draw':'pick';
+  if(r.view==='mg'&&r.mg&&GD['mg:'+r.mg.ty])return 'mg:'+r.mg.ty;
+  if(tab==='arts'&&!artSel&&!treeCat&&app.querySelector('.p2draw'))return 'drawbox';return null}
+function dtStep(){const r=run,d=r&&r.duel;if(!d||d.over||r.view!=='duel')return null;const S=dtSeen();
+  for(const s of DT){if(S[s.k])continue;if(s.k!=='bar'&&!S.bar)return null;if(s.need&&s.need.some(x=>!S[x]))continue;if(s.c(d))return s}return null}
+function dtDone(k){const S=dtSeen();if(!S[k]){S[k]=1;try{save()}catch(_){}}}
+const gdFind=sel=>{const L=Array.isArray(sel)?sel:[sel];for(const q of L){const e=[...document.querySelectorAll('#app '+q)].find(x=>x.offsetParent!==null);if(e)return e}return null};
+let gdBub=null,gdEl=null,gdScr='';
+function gdPos(){const b=gdBub;if(!b||!b.isConnected)return;const e=gdEl,H=innerHeight;
+  if(!e||!e.isConnected){b.style.top='auto';b.style.bottom='16px';b.dataset.side='';return}
+  if(b.dataset.dock){b.style.bottom='auto';b.style.top='8px';b.dataset.side='';return}
+  const R=e.getBoundingClientRect(),mid=R.top+R.height/2;
+  if(mid>H*.55){b.style.top='auto';b.style.bottom=Math.max(8,Math.min(H-160,H-R.top+14))+'px';b.dataset.side='up'}
+  else{b.style.bottom='auto';b.style.top=Math.max(8,Math.min(H-200,R.bottom+14))+'px';b.dataset.side='down'}
+  const x=Math.max(24,Math.min(innerWidth-24,R.left+R.width/2))-b.getBoundingClientRect().left;b.style.setProperty('--ax',Math.max(18,Math.min(b.offsetWidth-18,x))+'px');
+  const Q=b.getBoundingClientRect();if(Q.bottom>H-6||Q.top<6){b.style.top='auto';b.style.bottom='8px';b.dataset.side=''}}
+function gdShow(lb,title,L,sel,btns,sig,dock){const el=sel?gdFind(sel):null;gdEl=el;
+  if(el){el.classList.add('tut-hi');const R=el.getBoundingClientRect();if(gdScr!==sig&&(R.top<70||R.bottom>innerHeight-170)){gdScr=sig;try{el.scrollIntoView({block:'center'})}catch(_){}}else gdScr=sig}
+  app.insertAdjacentHTML('beforeend',`<div class="tut gd17"${dock?' data-dock="1"':''} role="dialog" aria-label="${title}"><small>${lb}</small><b class="gd-t">${title}</b>${L.map(t=>`<p>${t}</p>`).join('')}<span>${btns}</span></div>`);
+  gdBub=app.querySelector('.gd17');gdPos();requestAnimationFrame(gdPos);setTimeout(gdPos,120);setTimeout(gdPos,450)}
+/* 「?」 다시 보기 단추 */
+function gdQ(){const r=run;if(!r||r.over)return;const add=(host,v)=>{if(host&&!host.querySelector(':scope>.gdq'))host.insertAdjacentHTML('beforeend',`<button class="gdq" data-a="gdre" data-v="${v}" aria-label="하는 법 다시 보기"><span>?</span></button>`)};
+  if(r.view==='duel'&&r.duel&&!r.duel.over)add(app.querySelector('main.stage .vsbar'),'duel');
+  const k=gdKind();if(!k)return;
+  if(k.indexOf('mg:')===0)add(app.querySelector('main.stage .mghead'),k);
+  else if(k==='pick'||k==='draw')add(app.querySelector('main.stage .p2pk>.lbl'),k);
+  else if(k==='drawbox')add(app.querySelector('main.stage .p2draw'),k);}
+function gdPaint(){gdBub=null;gdEl=null;try{gdInit();if(!run||showTitle||menuOpen||(typeof askBox!=='undefined'&&askBox))return;gdQ();
+  app.querySelectorAll('.tut button[data-a=tutduel]').forEach(b=>{const t=b.closest('.tut');if(t)t.remove()});if(app.querySelector('.tut:not(.gd17)'))return;
+  const s=dtStep();if(s){const i=DT.indexOf(s);gdShow(s.extra?'싸움 길잡이':`첫 싸움 길잡이 ${i+1}/${DT.filter(x=>!x.extra).length}`,s.t,s.L,s.el(),`<button data-a="dtoff">길잡이 끄기</button>${s.ack?`<button class="go" data-a="dtok" data-v="${s.k}">알겠다</button>`:''}`,'dt:'+s.k,s.dock);return}
+  if(run.view==='duel')return;
+  const k=gdKind();if(!k||gdSeen()[k])return;const G=GD[k];gdShow('처음 하는 법',G.t(),G.L,G.el,`<button class="go" data-a="gdok" data-v="${k}">알겠다</button>`,'gd:'+k)}catch(_){}}
+render=(o=>function(){const x=o.apply(this,arguments);gdPaint();return x})(render);
+try{addEventListener('scroll',()=>{if(gdBub)requestAnimationFrame(gdPos)},{passive:true});addEventListener('resize',()=>{if(gdBub)gdPos()})}catch(_){}
+askGate=(o=>function(a,v){
+  if(a==='gdok'){gdSeen()[v]=1;save();holdY=1;render();return true}
+  if(a==='dtok'){dtDone(v);holdY=1;render();return true}
+  if(a==='dtoff'){DT.forEach(s=>dtSeen()[s.k]=1);save();holdY=1;render();return true}
+  if(a==='gdre'){if(v==='duel')meta.dt17={};else delete gdSeen()[v];gdScr='';save();holdY=1;render();return true}
+  try{const d=run&&run.duel;if(d&&!d.over&&run.view==='duel'){if(a==='dk'){if(String(v||'').indexOf('qz:')===0)dtDone('qz');else if(!d.qz&&dtSeen().bar){if(d.phase==='atk')dtDone('atk');else if(d.phase==='def')dtDone('def')}}
+    else if(a==='dauto'&&dtSeen().bar)dtDone(v==='quick'?'quick':'auto')}}catch(_){}
+  return o.apply(this,arguments)})(askGate);
+(function(){try{const s=document.createElement('style');s.textContent=`
+.gd17{max-width:420px}
+.gd17 b.gd-t{display:block;font-size:17px;color:var(--gold);margin:2px 0 4px;letter-spacing:.02em}
+.gd17 p{margin:2px 0!important;font-size:14.5px!important;line-height:1.5!important}
+.gd17 p:last-of-type{margin-bottom:9px!important}
+.mghead,.p2pk,.p2draw,main.stage .vsbar{position:relative}
+button.gdq{position:absolute!important;top:6px;right:6px;z-index:4;width:30px!important;height:30px!important;min-height:0!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;background:rgba(20,15,10,.8)!important;border:1px solid rgba(232,180,86,.55)!important;color:var(--gold)!important;font-size:15px!important;font-weight:800;box-shadow:none!important}
+button.gdq span{display:block;line-height:1}
+main.stage .vsbar>button.gdq{top:4px;left:4px;right:auto;width:26px!important;height:26px!important;font-size:13px!important}
+.p2pk>.lbl>button.gdq{position:static!important;display:inline-flex!important;width:24px!important;height:24px!important;margin-left:8px;vertical-align:middle;font-size:13px!important}
+.p2draw>button.gdq{top:10px;right:10px}`;document.head.appendChild(s)}catch(_){}})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
