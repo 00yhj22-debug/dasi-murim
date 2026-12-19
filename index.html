@@ -732,6 +732,10 @@ body::before{background:#ecdfc2!important}
 .loading .ldtip b{color:#a3301f!important}
 .loading .ldbar{background:rgba(90,67,48,.2)!important;box-shadow:none!important;border-color:rgba(90,67,48,.35)!important}
 .loading .ldbar i{background:#5a4330!important;box-shadow:none!important}
+/* 12/19 점검: 흐림(blur) 없이 먹이 번지듯 나타나기 */
+@keyframes ppink{from{opacity:0;transform:scale(1.15);letter-spacing:.3em}to{opacity:1;transform:none;letter-spacing:0}}
+.ldlogo b{animation-name:ppink!important}
+.ldlogo b.big{animation-name:ppink,ldglow!important}
 </style>
 
 <div id="app"><section class="loading lux"><div class="ldbg" id="ldbg0"></div><div class="ldmist a"></div><div class="ldmist b"></div><div class="ldember"><i style="left:0%;animation-delay:0.00s;animation-duration:4.0s;--dx:-36px"></i><i style="left:53%;animation-delay:0.37s;animation-duration:4.8s;--dx:-24px"></i><i style="left:6%;animation-delay:0.74s;animation-duration:5.6s;--dx:-12px"></i><i style="left:59%;animation-delay:1.11s;animation-duration:6.4s;--dx:0px"></i><i style="left:12%;animation-delay:1.48s;animation-duration:7.2s;--dx:12px"></i><i style="left:65%;animation-delay:1.85s;animation-duration:4.0s;--dx:24px"></i><i style="left:18%;animation-delay:2.22s;animation-duration:4.8s;--dx:36px"></i><i style="left:71%;animation-delay:2.59s;animation-duration:5.6s;--dx:-36px"></i><i style="left:24%;animation-delay:2.96s;animation-duration:6.4s;--dx:-24px"></i><i style="left:77%;animation-delay:3.33s;animation-duration:7.2s;--dx:-12px"></i><i style="left:30%;animation-delay:3.70s;animation-duration:4.0s;--dx:0px"></i><i style="left:83%;animation-delay:0.07s;animation-duration:4.8s;--dx:12px"></i><i style="left:36%;animation-delay:0.44s;animation-duration:5.6s;--dx:24px"></i><i style="left:89%;animation-delay:0.81s;animation-duration:6.4s;--dx:36px"></i><i style="left:42%;animation-delay:1.18s;animation-duration:7.2s;--dx:-36px"></i><i style="left:95%;animation-delay:1.55s;animation-duration:4.0s;--dx:-24px"></i><i style="left:48%;animation-delay:1.92s;animation-duration:4.8s;--dx:-12px"></i><i style="left:1%;animation-delay:2.29s;animation-duration:5.6s;--dx:0px"></i></div><div class="ldvig"></div><div class="ldin"><div class="tlogo ldlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div><div class="ldfoot"><div class="ldbar"><i style="width:4%"></i></div><p class="ldtx">붓을 적시는 중…</p><p class="ldtip"><b>회귀자의 귀띔</b><span id="ldtip0"></span></p></div></div></section></div>
@@ -1657,7 +1661,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/19 17:36';
+const BUILD='12/19 19:02';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -8820,6 +8824,10 @@ body::before{background:#ecdfc2!important}
 .loading .ldtip b{color:#a3301f!important}
 .loading .ldbar{background:rgba(90,67,48,.2)!important;box-shadow:none!important;border-color:rgba(90,67,48,.35)!important}
 .loading .ldbar i{background:#5a4330!important;box-shadow:none!important}
+/* 12/19 점검: 흐림(blur) 없이 먹이 번지듯 나타나기 */
+@keyframes ppink{from{opacity:0;transform:scale(1.15);letter-spacing:.3em}to{opacity:1;transform:none;letter-spacing:0}}
+.ldlogo b{animation-name:ppink!important}
+.ldlogo b.big{animation-name:ppink,ldglow!important}
 `;
 /*paper0@@*/
 const PPSVG=(s,w,h)=>'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${w}' height='${h}'>${s}</svg>`)+'")';
@@ -9002,6 +9010,56 @@ button:disabled,#app button:disabled{opacity:1!important;background:#ece0c4!impo
 #app .foot .tabs{position:relative;border-color:transparent!important}
 #app .foot .tabs::before{content:"";position:absolute;inset:-1.6px;border:1.6px solid #5a4330;filter:url(#pprough);pointer-events:none;z-index:2}
 
+/* ══ 12/19 전수 점검 ══ */
+/* 모서리 구름무늬·테두리와 띄우기: 위 띠·아래 탭이 장식에 닿지 않게 */
+#app{padding-top:12px!important}
+footer.foot{padding-bottom:22px!important}
+.hkban{margin-top:2px}
+/* 떠 있는 판(길잡이 말풍선·비록 쪽지)도 #app 과 같은 20px 안쪽으로 */
+.tut{left:20px!important;right:20px!important}
+.tut[style*="top: 8px"]{translate:0 14px}
+.tut[style*="bottom: 8px"]{translate:0 -14px}
+.tut[style*="bottom: 16px"]{translate:0 -8px}
+.achtoast{top:24px!important;width:min(340px,calc(100vw - 48px))!important}
+.achtoast::after{background:#5a4330!important;border-radius:0!important;height:1.5px!important}
+/* 둥근 판 → 각진 종이(시안처럼 2~3px) */
+#app :is(.goalbar,.ladder,.gate2,.rc,.pnext,.mghead,.eplines,.blk.now,.foeinfo,.intentbox,.vsbar,.actsec,.wdinfo,.wdnow,.wdp,.wdwas,.p2onsale,.ainfo,.ainfo-img,.cathead,.epq,.gyperk,.p2via,.qzbox,.statgood p,.statgood,.mindon,.jqnow,.hmsg,.gzlife,.memo,.dcats button,.fchips button,.seg3 button,.mt-box,.hkban),.menu-in,.hkban{border-radius:3px!important}
+.goalbar .gb-row:first-child{border-radius:0!important}
+#app :is(.dside>div,.facts>div,.gfacts>div,.actsec .row,.p2bk,.dcats button,.pathist),#app .mgcards i,#app .mgseq i,#app[data-view] .dcats button[data-a]{border-radius:3px!important}
+#app :is(.chips>span,.gchips>span,.gzrno){border-radius:2px!important}
+#app :is(.intent,.gn,.wdchip,.sart,.ls,.nt,.p2badge,.crow-n,.ma-f,.ar-tag,.gb-k,.ss-t b i,.sk b em.wk){border-radius:2px!important}
+#app .statbox .st{border-radius:3px!important}
+@media (max-width:360px){#app .statbox .stats{gap:3px}#app .statbox .st{padding:8px 0}#app .statbox .st em{font-size:9.5px;letter-spacing:-.06em}#app .statbox .st button{white-space:nowrap;font-size:13px;padding-inline:0}}
+/* 남은 금빛 칩·번짐 → 먹 도장 · 먹 막대 */
+.statgood p b,.goalbar .gb-row:first-child .gb-k{background:#efe2c4!important;color:#2a1f17!important;border:1.5px solid #5a4330!important;box-shadow:none!important;font-family:var(--pp-head);font-weight:800}
+.statgood .sg-h::before,.statgood .sg-h::after,#app main.stage>.lbl:not(:has(*))::before,#app main.stage>.lbl:not(:has(*))::after,.wdsh::before,.wdsh::after,#app .page>.lbl::before,#app .page>.lbl::after{background:linear-gradient(90deg,transparent,rgba(90,67,48,.55))!important}
+.statgood .sg-h::after,#app main.stage>.lbl:not(:has(*))::after,.wdsh::after,#app .page>.lbl::after{background:linear-gradient(90deg,rgba(90,67,48,.55),transparent)!important}
+.goalbar .gb-row:first-child{background:rgba(163,48,31,.05)!important}
+.goalbar .gb-row:first-child::before{background:#a3301f!important;box-shadow:none!important;border-radius:0!important}
+.goalbar .glow,.dan .glow{display:none!important}
+.gzwell u s,.ladder .gzlad s,.gzwell.max u s{background:#5a4330!important;border-radius:0!important;box-shadow:none!important}
+.gzwell .gzpips i.on,.gzchron i.now{background:#a3301f!important;box-shadow:none!important}
+.mt-box{box-shadow:0 0 0 1.5px #a3301f!important}
+#app .p2rib{background:#a3301f!important;color:#f8ecd4!important;box-shadow:none!important;border-radius:0!important;text-shadow:none!important}
+/* 지도 '오늘' 점: 붉은 인장(크림 글) */
+.dot.td{background:#a3301f!important;color:#f8ecd4!important}
+/* 글자 대비(점검기 4.5 미만) */
+#app .p2onsale button:not(:disabled) s,.row.p2onsale s{color:#7e2216!important;opacity:1!important}
+#app .cbgrid button.cb:not(.go) .cbg em.ls,button.cb .cbg em.ls{color:#7e2216!important}
+.eplines p.line.old b.okc,.eplines .old .okc{color:#2f5a44!important}
+.eplines .old{opacity:.94!important}
+.wq2box .qrow.fin{opacity:1!important}
+.wq2box .qrow.fin :is(small,.qch,b){color:#67503a!important}
+.mtinfo button small{color:#5a4330!important}
+.mgcards i.back{background:var(--pp-grain),#a3301f!important;background-size:220px 220px,auto!important;color:#f8ecd4!important;text-shadow:none!important;font-weight:800;box-shadow:inset 0 0 0 3px #a3301f,inset 0 0 0 4px rgba(248,236,212,.6),2px 2px 0 rgba(60,40,20,.2)!important}
+
+/* 무공 이름 크게(시전) — 흐림 없이 */
+@keyframes ppcastzoom{0%{transform:scale(2.4);opacity:0}18%{transform:scale(1);opacity:1}75%{opacity:1}100%{transform:scale(.96);opacity:0}}
+.cast b,.cast span,.ahz-big{animation-name:ppcastzoom!important}
+/* 붉은 주 단추는 한 화면에 하나: 나머지는 붉은 테 종이 단추(ppPrimary 가 .ppalt 를 붙인다) */
+button.go.ppalt:not(:disabled),#app button.go.ppalt:not(:disabled),#app .box button.go.ppalt:not(:disabled){transition:none!important;background:#f6eedb!important;color:#7e2216!important;clip-path:none!important;border:1.5px solid #a3301f!important;border-radius:3px!important;box-shadow:inset 0 0 0 2px #f6eedb,inset 0 0 0 3px rgba(163,48,31,.35),2px 2px 0 rgba(60,40,20,.2)!important}
+#app button.go.ppalt:not(:disabled) :is(span,b,small,em,i),button.go.ppalt:not(:disabled) :is(span,b,small,em,i){color:#7e2216!important}
+
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
 `;
 (function(){try{
@@ -9023,6 +9081,16 @@ button:disabled,#app button:disabled{opacity:1!important;background:#ece0c4!impo
   (document.body||document.documentElement).appendChild(d)}catch(_){}
  /* ⑤ 기본 글씨(무협)의 본문은 고운바탕으로 — 다른 글씨를 고르면 그 글씨 그대로 */
  try{const o=setFont;setFont=function(){const x=o.apply(this,arguments);try{if(!meta||!meta.font)document.documentElement.style.setProperty('--body','"Gowun Batang","Noto Serif KR",serif')}catch(_){}return x}}catch(_){}
+ /* ⑥ 붉은 주 단추는 한 화면에 하나 — 덮개(묻기·메뉴·상점)가 떠 있으면 그 안의 것, 아니면 길잡이 말풍선 밖의 첫 것만 붉게 */
+ try{const red=b=>{const c=(getComputedStyle(b).backgroundColor.match(/[\d.]+/g)||[]).map(Number);return c.length>2&&c[0]>140&&c[1]<80&&c[2]<70&&(c[3]===undefined||c[3]>.5)};
+  const vis=b=>{try{return b.checkVisibility()}catch(_){return true}};
+  const ppPrimary=()=>{try{const L=[...document.querySelectorAll('button.go:not(:disabled)')].filter(b=>vis(b)&&(b.classList.contains('ppalt')||red(b)));
+   document.querySelectorAll('button.ppalt').forEach(b=>{if(!L.includes(b)||L.length<2)b.classList.remove('ppalt')});if(L.length<2)return;
+   const ov=[...document.querySelectorAll('.ask,.menu,.shopov')].filter(vis).pop();let keep=ov?L.find(b=>ov.contains(b)):null;
+   if(!keep)keep=L.find(b=>!b.closest('.tut'))||L[0];L.forEach(b=>{const on=b!==keep;if(b.classList.contains('ppalt')!==on)b.classList.toggle('ppalt',on)})}catch(_){}};
+  let ppT=0;const ppQ=()=>{if(ppT)return;ppT=requestAnimationFrame(()=>{ppT=0;ppPrimary()})};
+  if(typeof MutationObserver!=='undefined')new MutationObserver(ppQ).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','open']});ppQ();
+  ['animationend','transitionend','scroll'].forEach(ev=>addEventListener(ev,ppQ,{passive:true,capture:true}));setInterval(ppQ,700)}catch(_){}
  /* ④ 글 속 색 */
  PP.sweep(document.body);
  if(typeof MutationObserver!=='undefined')new MutationObserver(M=>{for(const m of M){if(m.type==='attributes'){if(m.attributeName==='style')PP.inline(m.target);else PP.svgattr(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)PP.sweep(n)})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke']});
