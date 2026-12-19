@@ -7762,7 +7762,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797669413';let AXNEW=false;
+const AXBUILD='1797674571';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8679,7 +8679,32 @@ button.go.ppalt:not(.btn):not(.axtm-i):not([disabled]){background:#f6ecd4!import
 
 /* ══ 알림·창 ══ */
 .toast{background:var(--pp-grain),#f6ecd4!important;border:1.5px solid #5b3f28!important;color:#2b1d13!important;border-radius:2px!important;box-shadow:3px 4px 0 rgba(70,45,20,.2)!important}
-@media (prefers-reduced-motion:reduce){.btn,.btn:active{transition:none!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.btn,.btn:active{transition:none!important;transform:none!important}}/* ══ 12/19 전수 점검 ══ */
+/* 위 덩굴 모서리에 제목·메뉴 단추가 닿지 않게 */
+#app{padding-top:26px!important}
+/* 아래 탭 줄: 덩굴 모서리 안쪽으로 */
+.tabs{padding-left:max(30px,calc(50% - 212px))!important;padding-right:max(30px,calc(50% - 212px))!important;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
+/* 길잡이 말풍선·아래 판도 테두리 안쪽으로 */
+.axtut{left:20px!important;right:20px!important}
+.axtut[style*="bottom: 12px"]{bottom:28px!important}
+#axs .axs-in{left:12px!important;right:12px!important}
+/* 장소 행동 카드: 값표(오른쪽 위)가 제목을 덮지 않게 */
+.placts:has(>.btn.axhasico>.r) .btn.axhasico{padding-top:30px!important}
+.placts .btn.axhasico b{padding-right:0!important}
+.placts .btn.axhasico .r{border-radius:0 2px 0 2px!important}
+/* 고른 주문 카드의 밀랍 도장: 카드 안쪽 위 */
+/* 좁은 화면: 머리 둘째 줄 '…119일'의 '일'만 따로 떨어지지 않게 */
+@media (max-width:360px){.axday .left{flex-wrap:nowrap!important;white-space:nowrap;font-size:12.5px!important;letter-spacing:-.03em}}
+/* 알림 띠: 위 덩굴에 닿지 않게 */
+.toast{top:calc(24px + env(safe-area-inset-top))!important;max-width:calc(100vw - 76px)!important}
+.btn.axspk.sel::after{top:-13px!important;right:3px!important;width:26px!important;height:26px!important}
+/* 마나가 모자란 주문: 흐리게가 아니라 연한 먹 + 점선 */
+.btn.dsp[disabled]{border-style:dashed!important}
+.btn.dsp[disabled] :is(.dsn b,.dsn em,.dty,.dgood){opacity:1!important;color:#6b5644!important}
+.btn.dsp[disabled] .dmp,.btn.dsp[disabled] .dmp *{opacity:1!important;color:#6b5644!important;border-color:#8c6c4c!important}
+.btn.dsp[disabled] .axorb img{filter:grayscale(1) sepia(.35) contrast(.9)!important;opacity:.7}
+/* 둥근 알약 모양 남은 것 → 종이 꼬리표 */
+:is(.axlogb,.axdg,.dmom,.dtag,.sndb,.chip,.axbond,.li.axbond,.qm,.rseq>span,.axstat>div,.axlpd-deck>i){border-radius:3px!important}
 `;
 (function(){try{
  if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function')return; /* 시험 기계(화면 없음)는 그냥 지나간다 */
