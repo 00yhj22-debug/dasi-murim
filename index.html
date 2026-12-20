@@ -1661,7 +1661,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/19 19:02';
+const BUILD='12/20 10:20';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -9011,6 +9011,12 @@ button:disabled,#app button:disabled{opacity:1!important;background:#ece0c4!impo
 #app .foot .tabs::before{content:"";position:absolute;inset:-1.6px;border:1.6px solid #5a4330;filter:url(#pprough);pointer-events:none;z-index:2}
 
 /* ══ 12/19 전수 점검 ══ */
+/* 12/20 사진 전수 확인: 사건 제목판 「기록」 단추가 세로로 접혀 글이 밖으로 나오던 것 */
+#app .mflb,#app .title .mflb{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;width:auto!important;max-width:none!important;letter-spacing:0!important;align-items:center!important;gap:4px!important;white-space:nowrap!important;height:28px!important;padding:0 10px!important;line-height:1!important}
+#app .mflb>span,#app .title .mflb>span{display:inline!important;letter-spacing:0!important;white-space:nowrap!important;margin:0!important;font-size:12px!important;line-height:1!important}
+.mflb svg{flex:0 0 auto}
+/* 늘 켜진 심법 줄: 보랏빛 → 쪽빛 먹 */
+#app .mindon{color:#2f3a63!important;border-color:rgba(47,58,99,.35)!important;border-left:2px solid #2f3a63!important}
 /* 모서리 구름무늬·테두리와 띄우기: 위 띠·아래 탭이 장식에 닿지 않게 */
 #app{padding-top:12px!important}
 footer.foot{padding-bottom:22px!important}
