@@ -7762,7 +7762,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797674571';let AXNEW=false;
+const AXBUILD='1797729639';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8402,13 +8402,14 @@ const PP={
    else if(pre.startsWith('@'))continue;
    else{if(/^\s*(:root|html)\s*$/.test(pre)&&!/background|color/.test(body.replace(/--[\w-]+\s*:[^;]*;?/g,'')))continue;const b=PP.block(body,pre);if(b)o+=pre+'{'+b+'}\n'}
   }catch(_){}}return o},
- inline(el){try{const s=el.getAttribute('style');if(!s||PAPER.seen.get(el)===s)return;
+ inline(el){try{const s=el.getAttribute('style');if(!s||PAPER.seen.get(el)===s)return;if(el.classList&&el.classList.contains('ing'))return;/* 물약 재료 점: 재료마다 고유 색이라 그대로 */
   const D=PP.decls(s);const bgv=D.filter(d=>/^background/.test(d[0])).map(d=>d[1]).join(' ');const ctx={acc:PP.accent(bgv),root:0};
   D.forEach(([p,v,imp])=>{if(/^background/.test(p)&&/url\(/.test(v))return;/* 그림 배경(장소·얼굴)은 색만 있는 줄이 아니면 그대로 */
    const n=PP.decl(p,v,ctx);if(n!=null)el.style.setProperty(p,n,imp?'important':'')});
   PAPER.seen.set(el,el.getAttribute('style'))}catch(_){}},
  svgattr(el){try{['fill','stroke'].forEach(a=>{const v=el.getAttribute(a);if(!v||!/^#|^rgb|^white$/i.test(v))return;const c=PP.parse(v);if(!c)return;const n=PP.str(PP.text(c,0));if(n!==PP.str(c))el.setAttribute(a,n)})}catch(_){}},
- sweep(root){try{if(!root||!root.querySelectorAll)return;if(root.hasAttribute&&root.hasAttribute('style'))PP.inline(root);root.querySelectorAll('[style]').forEach(PP.inline);if(root.matches&&root.matches('svg[fill],svg[stroke],svg [fill],svg [stroke]'))PP.svgattr(root);root.querySelectorAll('svg[fill],svg[stroke],svg [fill],svg [stroke]').forEach(PP.svgattr)}catch(_){}}
+ lseg(root){try{const L=root.matches&&root.matches('.lbl')?[root]:[...root.querySelectorAll('.lbl')];L.forEach(e=>{if(e.childElementCount||e.dataset.lseg)return;const t=e.textContent;if(t.indexOf(' · ')<0)return;e.dataset.lseg=1;const q=t.split(' · ');const o=document.createElement('span');o.className='lsegs';q.forEach((x,i)=>{const sp=document.createElement('span');sp.className='lseg';sp.textContent=x+(i<q.length-1?' ·':'');o.appendChild(sp);if(i<q.length-1)o.appendChild(document.createTextNode(' '))});e.textContent='';e.appendChild(o)})}catch(_){}},
+ sweep(root){try{if(!root||!root.querySelectorAll)return;PP.lseg(root);if(root.hasAttribute&&root.hasAttribute('style'))PP.inline(root);root.querySelectorAll('[style]').forEach(PP.inline);if(root.matches&&root.matches('svg[fill],svg[stroke],svg [fill],svg [stroke]'))PP.svgattr(root);root.querySelectorAll('svg[fill],svg[stroke],svg [fill],svg [stroke]').forEach(PP.svgattr)}catch(_){}}
 };
 /*@@paper0*/
 const PAPER0=`
@@ -8680,6 +8681,8 @@ button.go.ppalt:not(.btn):not(.axtm-i):not([disabled]){background:#f6ecd4!import
 /* ══ 알림·창 ══ */
 .toast{background:var(--pp-grain),#f6ecd4!important;border:1.5px solid #5b3f28!important;color:#2b1d13!important;border-radius:2px!important;box-shadow:3px 4px 0 rgba(70,45,20,.2)!important}
 @media (prefers-reduced-motion:reduce){.btn,.btn:active{transition:none!important;transform:none!important}}/* ══ 12/19 전수 점검 ══ */
+.lbl{line-height:1.45}.lbl .lsegs{text-align:center}.lbl .lseg{display:inline-block;text-wrap:balance}.lbl::before,.lbl::after{min-width:16px}
+.ing{box-shadow:inset 0 0 0 1.5px rgba(60,40,20,.38)!important}
 /* 위 덩굴 모서리에 제목·메뉴 단추가 닿지 않게 */
 #app{padding-top:26px!important}
 /* 아래 탭 줄: 덩굴 모서리 안쪽으로 */
