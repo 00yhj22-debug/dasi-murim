@@ -1661,7 +1661,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/21 22:27';
+const BUILD='12/21 22:41';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2570,7 +2570,7 @@ function menuBox(){return `<div class="menu"><div class="menu-in"><div class="me
   <details class="box fold"><summary class="lbl">처음 하는 법 · 눌러서 보기</summary>${[guideGoal(),...GUIDE.slice(1)].map(([h,t,d])=>`<div class="gl"><i>${h}</i><div><b>${t}</b><p>${d}</p></div></div>`).join('')}</details>${glossBox().replace('<div class="box"><div class="lbl">용어 사전</div>','<details class="box fold"><summary class="lbl">용어 사전 · 눌러서 보기</summary>').replace(/<\/div>$/,'</details>')}</div></div>`}
 function renderTitle(){app.innerHTML=`<section class="title"><div class="tlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div>
   <div class="tbtns">${run&&!run.over?B('tcont','','이어 하기',`${W().n} · ${dayName(Math.min(run.day,LASTDAY))} · ${RANK[run.gy]}`,'go'):''}${B('tnew','',run&&!run.over?'새로 회귀한다':'회귀한다',run&&!run.over?'지금 판은 사라진다':'','')}${B('menu','','설정','','ghost')}</div>
-  <p class="sub" style="text-align:center">지금까지 ${meta.runs}번 회귀했다 · 엔딩 ${Object.keys(meta.codex.end).length}종 · 무공 ${Object.keys(meta.codex.art||{}).length}종</p></section>`+(menuOpen?menuBox():'')}
+  <p class="sub" style="text-align:center">지금까지 ${meta.runs}번 회귀했다 · 엔딩 ${Object.keys(meta.codex.end).length}종<br>무공 ${Object.keys(meta.codex.art||{}).length}종</p></section>`+(menuOpen?menuBox():'')}
 /* ═════════ 계절 날림 ═════════ */
 function ambient(){try{let el=document.getElementById('amb');const se=run&&!run.over?Math.min(3,Math.floor((Math.min(run.day,LASTDAY)-1)/30)):0,cls=['spring','summer','autumn','winter'][se];
   if(!el){el=document.createElement('div');el.id='amb';el.innerHTML=Array.from({length:10},(_,i)=>`<i style="left:${(i*61)%100}%;animation-delay:${-(i*1.7)%14}s;animation-duration:${9+(i*7)%9}s"></i>`).join('');document.body.appendChild(el)}
@@ -4027,7 +4027,7 @@ render=(o=>function(){if(!booted){booted=1;if(typeof Image!=='undefined'&&typeof
 const titleBg=()=>{let k=ldPick&&ldPick.k;if(!k){const L=['load_cliff','load_bamboo','load_fire'].filter(x=>IMG[x]);let n=0;try{n=+(localStorage.getItem('dasi_murim_ld')||0)}catch(_){}k=L.length?L[Math.max(0,n-1)%L.length]:null}return k&&IMG[k]?`<div class="tbg" style="background-image:url('${IMG[k]}')"></div><div class="tbgv"></div>`:''};
 renderTitle=function(){const L=slotsGet(),live=run&&!run.over;app.innerHTML=titleBg()+`<section class="title"><div class="tlogo"><b>다시,</b><b class="big">무림</b><small>회귀 무협 · 성장 · 경영 · 연애</small></div>
   <div class="tbtns">${live?B('tcont','','이어 하기',`${W().n} · ${dayName(Math.min(run.day,LASTDAY))} · ${RANK[run.gy]}`,'go'):run&&run.over&&(run.view==='scene'||run.view==='final')?B('tcont','','엔딩 이어 보기',`${W().n} · 이번 생의 끝을 마저 본다`,'go'):''}${B('tnew','','새로 시작',live?'하던 판은 저장 칸에 저절로 보관된다':'새 회귀자로 시작한다',live?'':'go')}${B('slot','open:load','불러오기',L.length?`저장한 판 ${L.length}개`:'저장한 판이 없다','',!L.length)}${B('menu','','설정','','ghost')}</div>
-  <p class="sub" style="text-align:center">지금까지 ${meta.runs}번 회귀했다 · 엔딩 ${Object.keys(meta.codex.end).length}종 · 무공 ${Object.keys(meta.codex.art||{}).length}종</p></section>`+(menuOpen?menuBox():'')};
+  <p class="sub" style="text-align:center">지금까지 ${meta.runs}번 회귀했다 · 엔딩 ${Object.keys(meta.codex.end).length}종<br>무공 ${Object.keys(meta.codex.art||{}).length}종</p></section>`+(menuOpen?menuBox():'')};
 /* 메뉴에 저장하기 */
 menuBox=(o=>function(){const h=o.apply(this,arguments);if(!run||run.over)return h;return h.replace('<div class="lbl">진행</div>','<div class="lbl">진행</div>'+B('slot','open:save','저장하기',run.slotId?'지금 칸에 덮거나 새 칸에 따로 넣는다':'저장 칸에 넣어 두면 나중에 불러올 수 있다','go'))})(menuBox);
 /* 닷새마다 자기 칸이 있으면 그 칸도 함께 갱신(자동 저장) */
@@ -9121,41 +9121,46 @@ details.house>summary{white-space:nowrap}details.house>summary .hsum{white-space
    그림 조각은 img/game/mt_* (사용자 시안에서 잘라 냄 · _tools_mt_cut.py · 종이색은 _tools_mt_alpha.py 로 투명하게). */
 .tbg{display:none!important}
 #app:has(>.tbg)::after,#app:has(>.tbg)::before{opacity:0!important}
-.tbgv{display:block!important;pointer-events:none;z-index:0!important;
+.tbgv{display:block!important;pointer-events:none;z-index:0!important;position:absolute!important;inset:0!important;height:auto!important;min-height:100svh;
  background:url(img/game/mt_plum.png) left top/min(39vw,176px) auto no-repeat,url(img/game/mt_ctr.png) right top/min(10.6vw,48px) auto no-repeat,url(img/game/mt_cbl.png) left bottom/min(10.6vw,48px) auto no-repeat,url(img/game/mt_cbr.png) right bottom/min(10.6vw,48px) auto no-repeat,url(img/game/mt_cbk.png) center bottom/min(10.8vw,49px) auto no-repeat!important}
 .tbgv::before{content:"";position:absolute;inset:min(1.6vw,7px);border:1px solid rgba(146,104,48,.8);box-shadow:inset 0 0 0 min(.45vw,2px) transparent,inset 0 0 0 calc(min(.45vw,2px) + 1px) rgba(146,104,48,.45)}
-.tbg~.title{padding:max(26px,4vh) 18px 34px!important;gap:0!important}
+.tbg~.title{padding:max(14px,2.6vh) 18px 46px!important;gap:0!important;min-height:0!important}
+html.ppf0:has(.tbg){background-image:none!important}html.ppf0:has(.tbg)::before,html.ppf0:has(.tbg)::after{display:none!important}
 #app .title .tlogo b:not(.big){padding:8px 6px 8px 10px!important;font-family:"Noto Serif KR",serif!important;font-weight:700!important;font-size:21px!important;letter-spacing:.18em!important;transform:none!important;
  box-shadow:inset 0 0 0 2px #9e2b20,inset 0 0 0 3px rgba(246,238,221,.7)!important}
-#app .title .tlogo b.big{width:min(70vw,292px)!important;height:calc(min(70vw,292px) * .526)!important;margin:4px auto 0!important;padding:0!important;overflow:hidden;text-indent:-9999px;white-space:nowrap;
+#app .title .tlogo b.big{width:min(64vw,270px,30vh)!important;height:calc(min(64vw,270px,30vh) * .551)!important;margin:2px auto 0!important;padding:0!important;overflow:hidden;text-indent:-9999px;white-space:nowrap;
  background:url(img/game/mt_logo.png) center/contain no-repeat!important;color:transparent!important;text-shadow:none!important;font-size:20px!important;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
-#app .title .tlogo small{display:block!important;margin:6px auto 0!important;white-space:nowrap;font-family:"Noto Serif KR",serif!important;font-weight:700!important;font-size:16px!important;letter-spacing:.06em!important;color:#3a2e22!important;text-shadow:none!important}
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#app .title .tlogo small{display:block!important;margin:2px auto 0!important;white-space:nowrap;font-family:"Noto Serif KR",serif!important;font-weight:700!important;font-size:16px!important;letter-spacing:.06em!important;color:#3a2e22!important;text-shadow:none!important}
 #app .title .tlogo small::before{display:none!important}
-#app .title .tlogo small::after{content:""!important;display:block!important;width:min(62vw,250px)!important;height:calc(min(62vw,250px) * .08)!important;margin:8px auto 0;background:url(img/game/mt_div.png) center/100% 100% no-repeat!important}
-#app .title .tlogo::after{content:"";display:block;width:calc(100% + 26px);margin:-6px -13px 0;aspect-ratio:816/442;max-height:28vh;background:url(img/game/mt_scene.png) center 40%/cover no-repeat;
+#app .title .tlogo small::after{content:""!important;display:block!important;width:min(62vw,250px)!important;height:calc(min(62vw,250px) * .08)!important;margin:5px auto 0;background:url(img/game/mt_div.png) center/100% 100% no-repeat!important}
+#app .title .tlogo::after{content:"";display:block;width:calc(100% + 26px);margin:-6px -13px 0;aspect-ratio:816/442;max-height:22vh;background:url(img/game/mt_scene.png) center 40%/cover no-repeat;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent);mask-composite:intersect}
 #app .title .gzseals{display:none!important}
-#app .title .tbtns{margin-top:-4px!important;gap:10px!important;max-width:min(100%,340px)!important}
+#app .title .tbtns{margin-top:-6px!important;gap:min(9px,1.1vh)!important;max-width:min(100%,340px)!important}
 #app .title .tbtns>em.gzrno{grid-column:1/-1!important;width:100%!important;max-width:none!important;margin:0 0 2px!important;color:#7a5a2c!important;font-family:"Noto Serif KR",serif!important;font-weight:700!important;font-size:16px!important;letter-spacing:.14em!important}
 #app .title .tbtns>em.gzrno::before,#app .title .tbtns>em.gzrno::after{background:rgba(146,104,48,.7)!important;max-width:60px}
-#app .title .tbtns>button{justify-content:center!important;background:url(img/game/mt_bsub.jpg) center/100% 100% no-repeat!important;border:0!important;outline:0!important;box-shadow:none!important;min-height:54px!important;padding:8px 10px!important}
+#app .title .tbtns>button{justify-content:center!important;background:url(img/game/mt_bsub.jpg) center/100% 100% no-repeat!important;border:0!important;outline:0!important;box-shadow:none!important;min-height:min(52px,6.4vh)!important;padding:6px 10px!important}
 #app .title .tbtns>button>span{font-family:"Noto Serif KR",serif!important;font-weight:700!important;font-size:20px!important;letter-spacing:.08em!important;padding-left:.08em;color:#2a1f17!important}
 #app .title .tbtns>button>small{display:none!important}
 #app .title .tbtns>button:disabled{opacity:.6!important}
-#app .title .tbtns>button[data-a=heuk]{background:url(img/game/mt_bheuk.jpg) center/100% 100% no-repeat!important;border:0!important;min-height:50px!important}
+#app .title .tbtns>button[data-a=heuk]{background:url(img/game/mt_bheuk.jpg) center/100% 100% no-repeat!important;border:0!important;min-height:min(50px,6.2vh)!important}
 #app .title .tbtns>button[data-a=heuk]>span{color:#8e2318!important;font-size:20px!important}
-#app .title .tbtns>button.go:not(:disabled):not(.ppalt){min-height:80px!important;padding:8px 60px!important;background:url(img/game/mt_bgo.jpg) center/100% 100% no-repeat!important;border:0!important;outline:0!important;box-shadow:0 6px 14px -8px rgba(60,20,10,.6)!important}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt){min-height:min(76px,9.4vh)!important;padding:6px 60px!important;background:url(img/game/mt_bgo.jpg) center/100% 100% no-repeat!important;border:0!important;outline:0!important;box-shadow:0 6px 14px -8px rgba(60,20,10,.6)!important}
 #app .title .tbtns>button.go:not(:disabled):not(.ppalt)::before,#app .title .tbtns>button.go:not(:disabled):not(.ppalt)::after{display:none!important}
 #app .title .tbtns>button.go:not(:disabled):not(.ppalt)>span{font-size:29px!important;letter-spacing:.14em!important;padding-left:.14em;color:#f8ecd6!important}
 #app .title .tbtns>button.go:not(:disabled):not(.ppalt)>small{display:block!important;font-family:"Noto Serif KR",serif!important;font-weight:500!important;font-size:15px!important;letter-spacing:.04em!important;color:#f3dfc4!important;margin-top:2px}
-#app .title .mtics{margin-top:16px!important;gap:0!important;justify-content:center}
+#app .title .mtics{margin-top:min(10px,1.2vh)!important;gap:0!important;justify-content:center}
 #app .title .mtics button.mtic{min-width:120px;border:0!important;background:none!important}
 #app .title .mtics button.mtic+button.mtic{border-left:1px solid rgba(43,35,27,.45)!important}
 #app .title .mtics button.mtic span{font-family:"Noto Serif KR",serif!important;font-weight:700!important;font-size:17px!important;color:#2a1f17!important}
 #app .title .mtics button.mtic svg{width:22px!important;height:22px!important;stroke:#2a1f17!important}
-#app .title>p.sub{margin:12px auto 0!important;max-width:300px;font-size:14.5px!important;line-height:1.7!important;color:#3f3226!important;letter-spacing:0!important;text-shadow:none!important}
-#app .title>p.sub::before{content:"";display:block;width:min(70vw,280px);height:calc(min(70vw,280px) * .08);margin:0 auto 8px;background:url(img/game/mt_div.png) center/100% 100% no-repeat}
+#app .title>p.sub{margin:min(8px,1vh) auto 0!important;max-width:320px;text-wrap:balance;font-size:14.5px!important;line-height:1.7!important;color:#3f3226!important;letter-spacing:0!important;text-shadow:none!important}
+#app .title>p.sub::before{content:"";display:block;width:min(70vw,280px);height:calc(min(70vw,280px) * .08);margin:0 auto 6px;background:url(img/game/mt_div.png) center/100% 100% no-repeat}
+#app .title .mtics button.mtic{min-height:44px!important;padding:6px 14px!important;gap:8px!important}
+#app .title .mtics button.mtic span.o{width:auto!important;height:auto!important;background:none!important;border:0!important}
+@media (max-height:780px){#app .title .tlogo::after{max-height:17vh!important}#app .title .tlogo b.big{width:min(60vw,250px,27vh)!important;height:calc(min(60vw,250px,27vh) * .551)!important}#app .title .tlogo b:not(.big){font-size:18px!important;padding:5px 5px 5px 9px!important}}
+#app .title .tbtns:not(:has(>[data-a=tcont])) [data-a=slot]{grid-column:1/-1!important;background-image:url(img/game/mt_bheuk.jpg)!important;filter:grayscale(.85) sepia(.25) brightness(1.06)}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
