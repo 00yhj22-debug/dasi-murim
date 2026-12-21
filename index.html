@@ -1661,7 +1661,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/21 21:14';
+const BUILD='12/21 21:40';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -9088,6 +9088,13 @@ button.go.ppalt:not(:disabled),#app button.go.ppalt:not(:disabled),#app .box but
 button.go:not(:disabled),#app button.go:not(:disabled){clip-path:none!important;outline:1px solid rgba(246,238,221,.4);outline-offset:-6px;border:1px solid #6e1c15!important;background:var(--pp-grain),#9e2b20!important;background-size:220px 220px,auto!important;box-shadow:none!important}
 button.go:not(:disabled):active{box-shadow:none!important}
 .ppf0 #app button.go:not(:disabled):not(.ppalt)>span:only-child,.ppf0 #app button.go:not(:disabled):not(.ppalt)>b:only-child{font-family:"Song Myung","Nanum Myeongjo",serif!important;font-weight:400!important;letter-spacing:.2em!important}
+/* 고르는 판·메뉴 제목판·회차 표시도 네모·금줄로 */
+#app .cbgrid button.cb{clip-path:none!important;border-radius:0!important;outline:1px solid rgba(150,118,56,.32);outline-offset:-5px}
+.menu-h b,.shop-in>.lbl:first-child{clip-path:none!important;background:none!important;box-shadow:none!important;font-family:"Song Myung","Nanum Myeongjo",serif!important;font-weight:400!important;color:#1a1511!important;letter-spacing:.2em!important;padding:4px 10px 8px!important;border-bottom:1px solid rgba(150,118,56,.7)!important}
+#app .title em.gzrno{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px;width:220px;max-width:70%;margin:2px auto 8px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font-style:normal!important;font-family:"Song Myung","Nanum Myeongjo",serif!important;font-weight:400!important;font-size:15px!important;letter-spacing:.18em!important;color:#6b5228!important;text-shadow:none!important}
+#app .title em.gzrno::before,#app .title em.gzrno::after{content:""!important;display:block!important;flex:1;height:1px;background:rgba(150,118,56,.75)!important;border:0!important;position:static!important;width:auto!important}
+details.house>summary{white-space:nowrap}details.house>summary .hsum{white-space:normal;min-width:0;font-size:11.5px!important}
+.fontpick button[data-v="0"] b{font-family:"Song Myung","Nanum Myeongjo",serif!important}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
