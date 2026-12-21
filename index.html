@@ -1661,7 +1661,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/21 21:40';
+const BUILD='12/21 21:58';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -9095,6 +9095,28 @@ button.go:not(:disabled):active{box-shadow:none!important}
 #app .title em.gzrno::before,#app .title em.gzrno::after{content:""!important;display:block!important;flex:1;height:1px;background:rgba(150,118,56,.75)!important;border:0!important;position:static!important;width:auto!important}
 details.house>summary{white-space:nowrap}details.house>summary .hsum{white-space:normal;min-width:0;font-size:11.5px!important}
 .fontpick button[data-v="0"] b{font-family:"Song Myung","Nanum Myeongjo",serif!important}
+/* ══ 12/21 첫 화면 다시(「메인 화면이 구려」) : 붉은 낙관 · 먹 선 · 작고 가는 단추 ══ */
+#app .title .tlogo{position:relative;text-align:center}
+#app .title .tlogo b:not(.big){display:inline-block!important;margin:0 auto!important;padding:9px 6px 9px 9px!important;background:#9e2b20!important;color:#f6eedd!important;font-size:19px!important;letter-spacing:.3em!important;line-height:1!important;
+ box-shadow:inset 0 0 0 2px #9e2b20,inset 0 0 0 3px rgba(246,238,221,.55)!important;transform:rotate(-2deg);text-shadow:none!important}
+#app .title .tlogo b.big{display:block!important;margin-top:14px!important}
+#app .title .tlogo small{display:flex!important;align-items:center;justify-content:center;gap:12px;margin:16px auto 0!important;font-size:14px!important;letter-spacing:.24em!important;color:#4a3d30!important}
+#app .title .tlogo small::before,#app .title .tlogo small::after{content:"";width:34px;height:1px;background:rgba(43,35,27,.55)}
+#app .title .tbtns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;width:100%!important;max-width:312px!important;margin-left:auto!important;margin-right:auto!important}
+#app .title .tbtns>button{min-height:54px!important;padding:8px 6px!important;background:rgba(246,240,226,.86)!important;border:1px solid rgba(43,35,27,.55)!important;outline:1px solid rgba(43,35,27,.18)!important;outline-offset:-5px!important}
+#app .title .tbtns>button>span{font-size:18px!important;letter-spacing:.18em!important;padding-left:.18em}
+#app .title .tbtns>button>small{font-size:12px!important;line-height:1.35!important;color:#5e5245!important;margin-top:2px}
+#app .title .tbtns>button[data-a=tcont],#app .title .tbtns>button.go{grid-column:1/-1}
+#app .title .tbtns>button[data-a=heuk]{grid-column:1/-1;order:5;min-height:50px!important;background:transparent!important;border:1px solid rgba(158,43,32,.6)!important;outline:0!important}
+#app .title .tbtns>button[data-a=heuk]>span{color:#7e2219!important;font-size:17px!important}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt){position:relative;min-height:80px!important;padding:12px 40px!important}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt)::before,#app .title .tbtns>button.go:not(:disabled):not(.ppalt)::after{content:""!important;display:block!important;position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;background:#f0dcc2;transform:rotate(45deg)}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt)::before{left:18px}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt)::after{right:18px}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt)>span{font-size:25px!important;letter-spacing:.4em!important;padding-left:.4em}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt)>small{font-size:13px!important}
+#app .title .mtics{margin-top:18px!important;gap:10px!important}
+#app .title .mtics button.mtic{width:auto!important;min-width:96px;border:0!important;border-bottom:1px solid rgba(43,35,27,.4)!important;background:none!important}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
