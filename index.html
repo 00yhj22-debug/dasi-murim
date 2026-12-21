@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="dark">
 <title>다시, 무림</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=East+Sea+Dokdo&family=Ma+Shan+Zheng&family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@700;800&family=Noto+Serif+KR:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=East+Sea+Dokdo&family=Song+Myung&family=Ma+Shan+Zheng&family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap">
 <style>
 /* 레이아웃: 한 줄 상태 → 고을 지도(3×3) 또는 장소 한 곳 → 큰 선택지. 먹빛 밤, 주홍 인장 하나. */
 :root{
@@ -1661,7 +1661,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/20 10:20';
+const BUILD='12/21 21:14';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -9066,6 +9066,30 @@ footer.foot{padding-bottom:22px!important}
 button.go.ppalt:not(:disabled),#app button.go.ppalt:not(:disabled),#app .box button.go.ppalt:not(:disabled){transition:none!important;background:#f6eedb!important;color:#7e2216!important;clip-path:none!important;border:1.5px solid #a3301f!important;border-radius:3px!important;box-shadow:inset 0 0 0 2px #f6eedb,inset 0 0 0 3px rgba(163,48,31,.35),2px 2px 0 rgba(60,40,20,.2)!important}
 #app button.go.ppalt:not(:disabled) :is(span,b,small,em,i),button.go.ppalt:not(:disabled) :is(span,b,small,em,i){color:#7e2216!important}
 
+/* ══ 12/21 고급스럽게(클로드 디자인 시안 따름): 송명 제목 · 본명조 본문 · 얇은 두 줄 테 네모 단추 · 네모 칩 ══ */
+.ppf0 .tlogo b{font-family:"Song Myung","Nanum Myeongjo",serif!important;font-weight:400!important;font-size:26px!important;letter-spacing:.32em!important;padding-left:.32em;color:#3a3128!important;-webkit-text-stroke:0!important}
+.ppf0 .tlogo b.big{font-size:128px!important;letter-spacing:.02em!important;padding-left:0;color:#1a1511!important;margin-top:10px;line-height:1!important}
+.tlogo small,.tbg~.title .tlogo small{font-family:"Noto Serif KR",serif!important;font-weight:500!important;font-size:13px!important;letter-spacing:.22em!important;color:#5e5245!important;margin-top:20px!important}
+#app .title .tbtns{gap:12px!important;align-items:stretch!important;width:100%;max-width:340px;margin-left:auto;margin-right:auto}
+#app .title .tbtns>button{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;width:100%!important;max-width:none!important;clip-path:none!important;border-radius:0!important;min-height:56px!important;padding:8px 16px!important;background:rgba(246,240,226,.78)!important;border:1px solid rgba(43,35,27,.7)!important;box-shadow:none!important;animation:none!important}
+#app .title .tbtns>button::before,#app .title .tbtns>button::after{display:none!important}
+#app .title .tbtns>button[data-a=heuk]{border-color:rgba(158,43,32,.75)!important}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt){min-height:78px!important;background:#9e2b20!important;border:1px solid #6e1c15!important;outline:1px solid rgba(246,238,221,.38)!important;outline-offset:-6px!important}
+#app .title .tbtns>button>span{font-family:"Song Myung","Nanum Myeongjo",serif!important;font-weight:400!important;font-size:20px!important;letter-spacing:.26em!important;padding-left:.26em;color:#1f1a15!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt)>span{font-size:25px!important;letter-spacing:.3em!important;color:#f6eedd!important}
+#app .title .tbtns>button.go:not(:disabled):not(.ppalt)>small{font-family:"Noto Serif KR",serif!important;font-size:12.5px!important;letter-spacing:.08em!important;color:#efd9c4!important}
+#app .title .tbtns>button:disabled{opacity:.55!important;border-style:dashed!important}
+.mtics{gap:12px!important;margin-top:20px!important}
+.mtics button.mtic,#app .mtics button.mtic{flex-direction:row!important;gap:8px!important;width:112px!important;height:44px!important;justify-content:center!important;background:transparent!important;border:1px solid rgba(43,35,27,.45)!important;box-shadow:none!important;padding:0!important;clip-path:none!important;border-radius:0!important;color:#3a3128!important;text-shadow:none!important;font-family:"Noto Serif KR",serif!important;font-weight:500!important;font-size:14px!important;letter-spacing:.1em!important}
+.mtics button.mtic::before,.mtics button.mtic::after{display:none!important}
+.mtics .o{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.mtics .o svg{stroke:#3a3128!important;width:17px!important;height:17px!important;stroke-width:1.4!important}
+/* 주 단추(붉은 것)도 시안처럼: 깎은 모서리 대신 네모 + 안쪽 실선 한 줄 */
+button.go:not(:disabled),#app button.go:not(:disabled){clip-path:none!important;outline:1px solid rgba(246,238,221,.4);outline-offset:-6px;border:1px solid #6e1c15!important;background:var(--pp-grain),#9e2b20!important;background-size:220px 220px,auto!important;box-shadow:none!important}
+button.go:not(:disabled):active{box-shadow:none!important}
+.ppf0 #app button.go:not(:disabled):not(.ppalt)>span:only-child,.ppf0 #app button.go:not(:disabled):not(.ppalt)>b:only-child{font-family:"Song Myung","Nanum Myeongjo",serif!important;font-weight:400!important;letter-spacing:.2em!important}
+.ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
+
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
 `;
 (function(){try{
@@ -9085,8 +9109,8 @@ button.go.ppalt:not(:disabled),#app button.go.ppalt:not(:disabled),#app .box but
  try{const d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
   d.innerHTML='<svg width="0" height="0" focusable="false"><filter id="pprough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>';
   (document.body||document.documentElement).appendChild(d)}catch(_){}
- /* ⑤ 기본 글씨(무협)의 본문은 고운바탕으로 — 다른 글씨를 고르면 그 글씨 그대로 */
- try{const o=setFont;setFont=function(){const x=o.apply(this,arguments);try{if(!meta||!meta.font)document.documentElement.style.setProperty('--body','"Gowun Batang","Noto Serif KR",serif')}catch(_){}return x}}catch(_){}
+ /* ⑤ 12/21 기본 글씨(무협): 본문 본명조 · 제목 송명 — 다른 글씨를 고르면 그 글씨 그대로 */
+ try{const o=setFont;setFont=function(){const x=o.apply(this,arguments);try{const f0=!meta||!meta.font,ds=document.documentElement.style;document.documentElement.classList.toggle('ppf0',f0);if(f0){ds.setProperty('--body','"Noto Serif KR","Nanum Myeongjo",serif');ds.setProperty('--title','"Song Myung","Nanum Myeongjo",serif');ds.setProperty('--tw','400');ds.setProperty('--ts','1')}}catch(_){}return x}}catch(_){}
  /* ⑥ 붉은 주 단추는 한 화면에 하나 — 덮개(묻기·메뉴·상점)가 떠 있으면 그 안의 것, 아니면 길잡이 말풍선 밖의 첫 것만 붉게 */
  try{const red=b=>{const c=(getComputedStyle(b).backgroundColor.match(/[\d.]+/g)||[]).map(Number);return c.length>2&&c[0]>140&&c[1]<80&&c[2]<70&&(c[3]===undefined||c[3]>.5)};
   const vis=b=>{try{return b.checkVisibility()}catch(_){return true}};
