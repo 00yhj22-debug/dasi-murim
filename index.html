@@ -730,7 +730,7 @@ html:has(.loading)::before{background:rgba(90,67,48,.10)!important}html:has(.loa
  --lx-hi:inset 0 1px 0 rgba(255,252,242,.5);--lx-sh:3px 4px 0 rgba(70,45,20,.13);--lx-tex:var(--pp-grain);--sk-oc:rgba(90,67,48,.6);
  --r1:#5a5f6c;--r2:#2f6b3c;--r3:#2a5a99;--r4:#6c3a92;--r5:#7a5214;
  color-scheme:light}
-html{background:var(--pp-grain),var(--pp-stain),#ecdfc2!important;background-attachment:fixed!important}
+html{background:var(--pp-grain),var(--pp-stain),#ecdfc2!important}
 body{color:var(--fg)}
 body::before{background:#ecdfc2!important}
 /* 로딩 화면: 뒤 그림은 옅은 먹 판화로 */
@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/21 23:43';
+const BUILD='12/22 00:02';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5123,6 +5123,8 @@ function treeList(ck){const ks=Object.keys(ARTS).filter(k=>catOf(k)===ck&&!artGo
 treeView=(o=>function(){const x=o.apply(this,arguments);try{if(treeCat&&catOpen(treeCat)){const i=x.indexOf('<div class="car" data-k="arts_');if(i>=0)return x.slice(0,i)+treeList(treeCat)}}catch(_){}return x})(treeView);
 
 /* 엔딩 도감 접기 */
+/* 12/21 엔딩 도감: 본 엔딩은 '끝' 도장 대신 그 엔딩 그림 */
+codexEndBox=(o=>function(){let h=o.apply(this,arguments);try{const ks=ENDKEYS();let i=0;h=h.replace(/<div class="rc">([\s\S]*?)<\/div>/g,m=>{const k=ks[i++];if(!k||!meta.codex.end[k])return m;const w=k.startsWith('wedding_');const src=w?IMG['lover_'+k.slice(8)]:IMG['end_'+((ENDINGS[k]||{}).base||k)];if(!src)return m;return m.replace('<div class="rc">','<div class="rc got">').replace(/<i class="seal npc"[^>]*>[\s\S]*?<\/i>/,`<img class="endthumb" alt="" loading="lazy" src="${src}">`)})}catch(_){}return h})(codexEndBox);
 codexEndBox=(o=>function(){const h=o.apply(this,arguments);try{return h.replace('<div class="box"><div class="lbl">','<details class="box fold"><summary class="lbl">').replace('</div><div class="roster">',' · 눌러서 보기</summary><div class="roster">').replace(/<\/div>$/,'</details>')}catch(_){return h}})(codexEndBox);
 
 /* 대결 화면 */
@@ -8822,7 +8824,7 @@ const PAPER0=`
  --lx-hi:inset 0 1px 0 rgba(255,252,242,.5);--lx-sh:3px 4px 0 rgba(70,45,20,.13);--lx-tex:var(--pp-grain);--sk-oc:rgba(90,67,48,.6);
  --r1:#5a5f6c;--r2:#2f6b3c;--r3:#2a5a99;--r4:#6c3a92;--r5:#7a5214;
  color-scheme:light}
-html{background:var(--pp-grain),var(--pp-stain),#ecdfc2!important;background-attachment:fixed!important}
+html{background:var(--pp-grain),var(--pp-stain),#ecdfc2!important}
 body{color:var(--fg)}
 body::before{background:#ecdfc2!important}
 /* 로딩 화면: 뒤 그림은 옅은 먹 판화로 */
@@ -8852,7 +8854,7 @@ const PAPER_CSS=`
 /* ══ 바탕: 한지 · 가장자리 갈색 그늘 · 옅은 먹 산 · 거친 먹 테두리와 구름무늬 모서리 ══ */
 body{font-family:var(--body);color:var(--fg)}
 #app{padding-left:20px!important;padding-right:20px!important}
-#app::before,body.heuk #app::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:20!important;pointer-events:none!important;background:var(--pp-grain),var(--pp-stain),#ecdfc2!important;background-attachment:fixed!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 15px),transparent calc(max(6px,50% - 244px) + 15px),transparent calc(100% - max(6px,50% - 244px) - 15px),#000 calc(100% - max(6px,50% - 244px) - 15px));mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 15px),transparent calc(max(6px,50% - 244px) + 15px),transparent calc(100% - max(6px,50% - 244px) - 15px),#000 calc(100% - max(6px,50% - 244px) - 15px));animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+#app::before,body.heuk #app::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:20!important;pointer-events:none!important;mix-blend-mode:normal!important;background:var(--pp-grain),var(--pp-stain),#ecdfc2!important;will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 15px),transparent calc(max(6px,50% - 244px) + 15px),transparent calc(100% - max(6px,50% - 244px) - 15px),#000 calc(100% - max(6px,50% - 244px) - 15px));mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 15px),transparent calc(max(6px,50% - 244px) + 15px),transparent calc(100% - max(6px,50% - 244px) - 15px),#000 calc(100% - max(6px,50% - 244px) - 15px));animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
 html:has(.tbg) #app::before,html:has(.loading) #app::before{display:none!important}
 body::after,body.heuk::after{background:radial-gradient(140% 100% at 50% 45%,transparent 56%,rgba(110,74,38,.30) 100%)!important}
 html::before{background:linear-gradient(180deg,rgba(42,31,23,.10),rgba(42,31,23,.03))!important;height:34vh}
@@ -9031,7 +9033,7 @@ button:disabled,#app button:disabled{opacity:1!important;background:#ece0c4!impo
 /* 늘 켜진 심법 줄: 보랏빛 → 쪽빛 먹 */
 #app .mindon{color:#2f3a63!important;border-color:rgba(47,58,99,.35)!important;border-left:2px solid #2f3a63!important}
 /* 모서리 구름무늬·테두리와 띄우기: 위 띠·아래 탭이 장식에 닿지 않게 */
-#app{padding-top:calc(env(safe-area-inset-top,0px) + 22px)!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)!important;min-height:100svh;box-sizing:border-box}
+#app{padding-top:calc(env(safe-area-inset-top,0px) + 30px)!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)!important;min-height:100svh;box-sizing:border-box}
 footer.foot{padding-bottom:22px!important}
 .hkban{margin-top:2px}
 /* 떠 있는 판(길잡이 말풍선·비록 쪽지)도 #app 과 같은 20px 안쪽으로 */
@@ -9228,7 +9230,45 @@ html.ppf0:has(.tbg){background-image:none!important}html.ppf0:has(.tbg)::before,
 #app .epq{padding:15px 56px!important}
 #app .foot .tabs button[data-a=tab]{padding:8px 4px!important}
 #app .art+.vnbox{margin-top:10px!important;position:relative;z-index:5}
-#app .hud .hrow button.tiny.ui3sleep{background:none!important;border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;border-image:url(img/game/mp_sq.png) 52 fill/11px stretch!important;min-height:44px!important;height:44px!important;padding:0 16px!important;box-sizing:border-box!important;color:#2a1f17!important;filter:drop-shadow(1px 2px 1px rgba(60,40,20,.18))}
+#app .hud .hrow button.tiny.ui3sleep{background:none!important;border:0 solid transparent!important;border-radius:0!important;box-shadow:none!important;border-image:url(img/game/mp_sq.png) 52 fill/11px stretch!important;min-height:44px!important;height:44px!important;padding:0 16px!important;box-sizing:border-box!important;color:#2a1f17!important}
+/* 12/21 회귀자 고르는 화면도 부품으로 */
+#app button[data-a=gender],#app button[data-a=ssrec],#app button[data-a=ssclr],#app button[data-a=reroll]{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mt_bsub.png) 56 fill/17px stretch!important;padding:14px 24px!important;color:#3a2e22!important}
+#app button[data-a=gender]:not(.sel){opacity:.6}
+#app button[data-a=gender].sel{color:#8c2a1c!important;font-weight:800!important}
+#app button.ss-b[data-a=sst]{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_sq.png) 52 fill/11px stretch!important}
+#app button.ss-b[data-a=sst]:disabled{border-image:url(img/game/mp_dis.png) 52 fill/12px stretch!important;opacity:.7}
+#app button[data-a=wake]:disabled,#app button[data-a=reroll]:disabled{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_dis.png) 52 fill/17px stretch!important;padding:16px 26px!important}
+#app button[data-a=wake]:not(:disabled){background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mt_bgo.png) 72 230 fill/21px 66px stretch!important;padding:16px 70px!important;color:#f8ecd6!important}
+#app button[data-a=wake]:not(:disabled) *{color:#f8ecd6!important}
+#app button.rc.rcb[data-a=pickwho]{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_card.png) 64 fill/14px stretch!important;padding:12px 8px 12px!important}
+#app button.rc.rcb[data-a=pickwho].sel{filter:none}
+#app .wdinfo{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_story.png) 70 fill/24px stretch!important;padding:26px 26px 24px!important}
+#app .wdwas{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_dis.png) 52 fill/14px stretch!important;padding:16px 20px!important}
+#app .wdnow,#app .wdp,#app .stage .rc:not(button),#app details .rc:not(button){background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_card.png) 64 fill/15px stretch!important;padding:16px 20px!important}
+
+#app details .rc:not(button),#app .stage .rc:not(button){padding:14px 8px!important}
+#app .wdchip,#app em.shop-lk{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_plate.png) 30 fill/9px stretch!important;padding:6px 16px!important}
+#app em.shop-lk{padding:4px 10px!important}
+#app button.rc.rcb[data-a=pickwho]:not(.sel){opacity:.62}
+#app .art .cap .title{white-space:normal!important;max-width:calc(100% - 16px)!important;overflow:visible!important;word-break:keep-all}
+#app .art .cap .title:has(.mflb){font-size:clamp(19px,6vw,28px)!important;padding-right:88px!important}
+#app .art .cap .title .mflb{top:50%!important;transform:translateY(-50%)!important}
+#app .roster .rc img.endthumb{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 35%;border-radius:2px;box-shadow:0 0 0 1px rgba(90,67,48,.7),0 2px 3px rgba(60,40,20,.25);margin:0 0 8px}
+#app .roster .rc.got b{color:#2a1f17!important;font-family:"Noto Serif KR",serif!important;font-weight:800!important;line-height:1.35}
+#app .roster .rc .seal.off{width:100%!important;height:auto!important;aspect-ratio:1/1;border:0!important;border-radius:2px!important;margin:0 0 8px!important;background:radial-gradient(60% 55% at 50% 45%,rgba(90,67,48,.16),rgba(90,67,48,.05) 70%,transparent 72%),rgba(90,67,48,.06)!important;box-shadow:inset 0 0 0 1px rgba(90,67,48,.28)!important;color:rgba(90,67,48,.45)!important;font-family:"Noto Serif KR",serif!important;font-size:22px!important;font-style:normal;display:flex!important;align-items:center;justify-content:center}
+#app .roster .rc .endhint{color:#6b5640!important;line-height:1.4}
+/* 12/21 놀이(문제) 화면: 설명 글자 크기 고르게 · 보기 단추 부품 */
+#app .mghead p{font-size:15.5px!important;line-height:1.75!important;color:#3a2e22!important;text-wrap:balance;word-break:keep-all;margin-top:6px}
+#app .mghead p b{font-family:inherit!important;font-size:1.08em!important;font-weight:800!important;color:#8c2a1c!important;letter-spacing:0!important}
+#app .mghead small{letter-spacing:.04em!important;line-height:1.5!important;text-wrap:balance;word-break:keep-all;padding-inline:34px}
+#app .mghead{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mp_story.png) 70 fill/22px stretch!important;padding:22px 22px 20px!important}
+#app .mgq-o{gap:10px!important}
+#app .mgq-o button{background:none!important;border:0 solid transparent!important;border-radius:0!important;outline:0!important;box-shadow:none!important;border-image:url(img/game/mt_bsub.png) 56 fill/17px stretch!important;padding:14px 26px!important;text-align:center!important;color:#2a1f17!important;font-weight:700}
+#app .box.mgq{padding:22px 24px!important}
+#app .box.mgq small{display:block;margin-bottom:8px;color:#6b5640!important}
+/* 12/21 이야기 화면: 그림 테가 글상자 윗줄을 덮지 않게 */
+#app .art+.eplines,#app .art+.vnbox,#app .art+.box{margin-top:10px!important;position:relative;z-index:5}
+#app[data-view=ep] main.stage>.art.short:first-child .cap{padding-bottom:14px!important}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
