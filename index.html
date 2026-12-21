@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/22 00:02';
+const BUILD='12/22 00:23';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -8861,7 +8861,7 @@ html::before{background:linear-gradient(180deg,rgba(42,31,23,.10),rgba(42,31,23,
 html::after{background:linear-gradient(180deg,rgba(42,31,23,.13),rgba(42,31,23,.04))!important;height:30vh}
 #app::after,body.heuk #app::after{content:""!important;position:fixed!important;z-index:21!important;pointer-events:none!important;
  top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;left:max(6px,calc(50% - 244px))!important;right:max(6px,calc(50% - 244px))!important;inset:auto;
- border:2px solid #5a4330!important;outline:1px solid rgba(90,67,48,.5);outline-offset:-6px;filter:url(#pprough);
+ border:2px solid #5a4330!important;outline:1px solid rgba(90,67,48,.5);outline-offset:-6px;will-change:transform;
  background:${PP_CN('')} left 1px top 1px/24px no-repeat,${PP_CN('translate(26 0) scale(-1 1)')} right 1px top 1px/24px no-repeat,
   ${PP_CN('translate(0 26) scale(1 -1)')} left 1px bottom 1px/24px no-repeat,${PP_CN('translate(26 26) scale(-1 -1)')} right 1px bottom 1px/24px no-repeat!important;
  box-shadow:none!important;animation:none!important;opacity:1!important;mix-blend-mode:normal!important}
@@ -9269,6 +9269,8 @@ html.ppf0:has(.tbg){background-image:none!important}html.ppf0:has(.tbg)::before,
 /* 12/21 이야기 화면: 그림 테가 글상자 윗줄을 덮지 않게 */
 #app .art+.eplines,#app .art+.vnbox,#app .art+.box{margin-top:10px!important;position:relative;z-index:5}
 #app[data-view=ep] main.stage>.art.short:first-child .cap{padding-bottom:14px!important}
+/* 12/22 인생길 카드: 글자가 모서리 장식에 붙지 않게 */
+#app .pcard{padding:24px 24px 20px!important}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
