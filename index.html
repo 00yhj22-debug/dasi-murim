@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/22 21:39';
+const BUILD='12/22 21:50';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -5431,7 +5431,8 @@ askGate=(o=>function(a,v){
   if(a==='tutre'){meta.tut=0;meta.tutDuel=0;meta.dt17={};tutS=null;tutScr=-1;menuOpen=false;save();render();return true}
   return o.apply(this,arguments)})(askGate);
 /* 첫 화면 '처음 하는 법'은 목표 한 가지만. 나머지는 길잡이가 그때그때 짚는다 */
-guideBox=function(){const g=guideGoal();return `<div class="box guide"><div class="lbl">처음 하는 법</div><div class="gl"><div><b>${g[1]}</b><p>${g[2]}</p></div></div><div class="gl"><div><b>나머지는 하면서</b><p>반짝이는 곳을 눌러 보자.</p></div></div>${B('guideok','','알겠다','','go')}</div>`};
+/* 12/22 첫 화면 카드는 세 줄로(긴 풀이는 메뉴의 「처음 하는 법」에 그대로 있다) */
+guideBox=function(){const g=guideGoal(),r=run,P=r&&r.path&&r.path!=='su'&&PATHS[r.path];const body=P?`<p>이번 생의 뜻은 ${P.n}. “${P.vow}.”</p><p>한 해(120일) 안에 이룬다. 다음에 할 일은 수첩 맨 위에 나온다.</p>`:`<p>${g[2]}</p>`;return `<div class="box guide"><div class="lbl">처음 하는 법</div><div class="gl"><div><b>${g[1]}</b>${body}<p>나머지는 하면서 배운다. 반짝이는 곳을 눌러 보자.</p></div></div>${B('guideok','','알겠다','','go')}</div>`};
 menuBox=(o=>function(){const h=o.apply(this,arguments),k='<details class="box fold"><summary class="lbl">처음 하는 법';
   return h.includes(k)?h.replace(k,B('tutre','','길잡이 처음부터 다시 보기','첫 판에 나오던 안내를 다시 띄운다','ghost')+k):h})(menuBox);
 
