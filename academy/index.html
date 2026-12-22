@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797950691';let AXNEW=false;
+const AXBUILD='1797950834';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8410,15 +8410,15 @@ const GLIMPSE=[
  {d:50,p:'pl_dorm',t:'꺼지지 않는 창',lines:['밤중에 잠이 깼다. 창밖에 불 켜진 창이 하나 보인다.','부학원장실이다. 그림자 하나가 창가를 오간다.','그림자가 멈췄다. 이쪽을 보는 것 같다.','나는 커튼을 닫았다. 불빛은 새벽까지 꺼지지 않았다.']},
  {d:68,p:'pl_hall',t:'검은 꽃잎',lines:['계단 구석에 검은 꽃잎 한 장이 떨어져 있었다.','손끝에 닿은 꽃잎은 얼음처럼 차가웠다.','어제 이 계단에서 학생 하나가 굴러 다쳤다고 한다.','우연일까. 나는 꽃잎을 손수건에 쌌다.']},
  {d:83,p:'pl_garden',t:'온실 유리',lines:['정원 끝 온실. 유리가 안쪽부터 뿌옇게 흐려져 있다.','문틈으로 단 냄새가 샌다. 백합 냄새다. 너무 짙다.','유리에 손자국이 하나 찍혀 있었다. 안쪽에서 찍힌 자국이다.','문은 잠겨 있다. 오늘은 여기까지다.']},
- {d:97,p:'pl_hall',t:'따뜻한 돌',lines:['광장에 축제 무대가 올라가고 있다.','일꾼|이상하네. 여기 바닥 돌만 따뜻해.','무대는 광장 한가운데에 있지 않다. 한쪽으로 치우쳐 있다.','하늘이 찢어진 자리가 어디였는지, 나는 기억한다.']},
- {d:110,p:'pl_tower',t:'빈 무대',lines:['밤. 빈 축제 무대 위에 누군가 혼자 서 있다.','부학원장이다. 장갑 낀 손을 하늘로 뻗고 있다.','부학원장|…이번에는 꼭.','그가 돌아보기 전에 나는 어둠 속으로 물러났다.']}];
+ {d:97,p:null,t:'따뜻한 돌',lines:['광장에 축제 무대가 올라가고 있다.','일꾼|이상하네. 여기 바닥 돌만 따뜻해.','무대는 광장 한가운데에 있지 않다. 한쪽으로 치우쳐 있다.','하늘이 찢어진 자리가 어디였는지, 나는 기억한다.']},
+ {d:110,p:null,t:'빈 무대',lines:['밤. 빈 축제 무대 위에 누군가 혼자 서 있다.','부학원장이다. 장갑 낀 손을 하늘로 뻗고 있다.','부학원장|…이번에는 꼭.','그가 돌아보기 전에 나는 어둠 속으로 물러났다.']}];
 dayStart=(o=>function(){try{if(run&&run.opn===0)run.opn=1}catch(_){}
  const x=o.apply(this,arguments);
  try{const r=run;if(r&&!r.over&&!ui.ev&&ui.scr==='day'&&!r.ep&&!r.duel&&!r.mg&&!r.exam&&r.day<120){r.glm=r.glm||{};meta.glm=meta.glm||{};
    const i=GLIMPSE.findIndex((g,i)=>!r.glm[i]&&r.day>=g.d&&r.day<=g.d+3&&!(g.d>=91&&r.path==='seal'));
    if(i>=0){const g=GLIMPSE[i];r.glm[i]=1;const old=meta.glm[i]&&meta.glm[i]<meta.runs;if(!meta.glm[i])meta.glm[i]=meta.runs;
     r.log.push(`${r.day}일 · 본 것 — ${g.t}`);save();
-    showEvent({img:imgU(g.p),title:g.t,lines:g.lines.concat(old?['(지난번에도 여기서 이것을 봤다. 이번에는 그냥 넘기지 않는다.)']:[]),choices:[{t:'기억해 둔다',go:()=>{ui.ev=null;render()}}]})}}}catch(e){console.error(e)}
+    showEvent({img:g.p?imgU(g.p):undefined,title:g.t,lines:g.lines.concat(old?['(지난번에도 여기서 이것을 봤다. 이번에는 그냥 넘기지 않는다.)']:[]),choices:[{t:'기억해 둔다',go:()=>{ui.ev=null;render()}}]})}}}catch(e){console.error(e)}
  return x})(dayStart);
 
 /* ═════════ 12/21 밤하늘 마법서(night) — 아카데미만의 판 (ac_night.js) ═════════
