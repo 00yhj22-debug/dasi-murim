@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797951563';let AXNEW=false;
+const AXBUILD='1797955481';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8421,6 +8421,56 @@ dayStart=(o=>function(){try{if(run&&run.opn===0)run.opn=1}catch(_){}
     showEvent({img:g.p?imgU(g.p):undefined,title:g.t,lines:g.lines.concat(old?['(지난번에도 여기서 이것을 봤다. 이번에는 그냥 넘기지 않는다.)']:[]),choices:[{t:'기억해 둔다',go:()=>{ui.ev=null;render()}}]})}}}catch(e){console.error(e)}
  return x})(dayStart);
 
+/* ═════════ 12/23 주문은 그림이 먼저 (ac_spview.js) ═════════
+   - 주문 목록(도서관 「주문 익히기」 아래 목록 · 「주문」 탭)을 그림 타일로 바꾼다.
+   - 그림을 누르면 판이 올라와 설명·과제·열리는 길을 보여 준다(data-x="spinfo:열쇠").
+   - 타일 아래 단추는 예전 그대로 data-a(qtake · eq)를 쓴다 → 게임 규칙·봇은 그대로.
+   - 글은 원래 있던 것을 그대로 옮겨 놓았다. 새 글은 「그림을 누르면 설명이 나온다.」뿐이다. */
+const SPV_LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+const spvImg=(k,c)=>{const u=typeof imgG==='function'?imgG('sp_'+k):'';return u?`<img class="${c}" src="${u}" alt="" loading="lazy" decoding="async">`:`<span class="${c} axsp-e"><span class="ebadge"></span></span>`};
+function spvTile(k,o){const s=SPELLS[k],el=ELEM[s.e]||{c:'#cfd3ff'};
+ return `<div class="axsp${o.lock?' lock':''}${o.on?' on':''}" style="--sc:${el.c}"><button class="axsp-p" data-x="spinfo:${k}" aria-label="${esc(s.n)} 설명 보기">${spvImg(k,'axsp-i')}${o.tag?`<i class="axsp-t">${o.tag}</i>`:''}${o.lock?`<i class="axsp-l">${SPV_LOCK}</i>`:''}<b>${s.n}</b></button>${o.st?`<span class="axsp-s">${o.st}</span>`:o.a?`<button class="axsp-b" data-a="${o.a}" data-v="${k}" ${o.dis?'disabled':''}><i class="spth" hidden></i>${o.bt}</button>`:''}</div>`}
+
+/* 도서관 「주문 익히기」 아래 목록 */
+learnList=(o=>function(){const h=o.apply(this,arguments);try{const at=h.indexOf('<div class="lbl">과제로 여는 주문');if(at<0)return h;
+ const r=run,f=ui.sf||'all';
+ const ks=Object.keys(SPELLS).filter(k=>!(k in r.spells)&&(f==='all'||SPELLS[k].sch===f)).map(k=>[k,spellState(k)]).filter(([k,s])=>s==='quest'||s==='lock');
+ const ord={quest:1,lock:2};ks.sort((a,b)=>ord[a[1]]-ord[b[1]]||SPELLS[a[0]].rq-SPELLS[b[0]].rq);
+ const n=40*(ui.lmore||1),sh=ks.slice(0,n),q=sh.filter(x=>x[1]==='quest'),l=sh.filter(x=>x[1]==='lock');
+ const tile=([k,s])=>{const mine=!!(r.q&&r.q.k===k);return spvTile(k,{tag:TYN[SPELLS[k].t],lock:s==='lock',on:mine,st:mine?'진행 중':'',a:s==='quest'?'qtake':'',dis:!!r.q,bt:'과제 받기'})};
+ return h.slice(0,at)+`<div class="lbl">과제로 여는 주문 · 아직 잠긴 주문</div><p class="sub">과제는 한 번에 하나. 과제를 끝낸 주문은 카드 뽑기에 나온다.${r.q?` 지금 과제 · ${r.q.d} (${r.q.have}/${r.q.n})`:''}</p><p class="sub axsp-hint">그림을 누르면 설명이 나온다.</p>
+ <div class="chips" style="margin:8px 0">${['all'].concat(SCHO).map(s=>`<button class="chip ${f===s?'on':''}" data-a="sf" data-v="${s}">${s==='all'?'전부':SCH[s]}</button>`).join('')}</div>
+ ${q.length?`<div class="axspg">${q.map(tile).join('')}</div>`:''}${l.length?`<div class="lbl axsp-lb">아직 잠긴 주문</div><div class="axspg">${l.map(tile).join('')}</div>`:''}${sh.length?'':'<p class="sub">남은 주문이 없다.</p>'}${ks.length>n?B('lmore','',`나머지 ${ks.length-n}개 더 보기`,'','ghost'):''}`}catch(e){console.error(e);return h}})(learnList);
+
+/* 「주문」 탭 */
+vSpells=(o=>function(){const r=run;try{if(!r||(r.apexWait||[])[0])return o.apply(this,arguments);
+ const ks=Object.keys(r.spells),on=r.eq.filter(k=>k in r.spells),bag=ks.filter(k=>!r.eq.includes(k));
+ const tile=(k,e)=>spvTile(k,{tag:MASTN[mastLv(r.spells[k])],on:e,a:'eq',bt:e?'빼기':'넣기'});
+ return hud()+`<div class="lbl">싸움에 들고 가는 주문 ${r.eq.length}/${eqMax()}</div><p class="sub" style="margin:-2px 0 8px">그림을 누르면 설명이 나온다. 싸울 때는 이 주문만 쓴다.</p>${on.length?`<div class="axspg">${on.map(k=>tile(k,1)).join('')}</div>`:'<p class="sub">아직 없다. 아래에서 넣자.</p>'}
+ ${bag.length?`<div class="lbl">가방 속 주문 ${bag.length}</div><div class="axspg">${bag.map(k=>tile(k,0)).join('')}</div>`:''}
+ <p class="sub" style="margin-top:12px">학습점 <b class="gold">${r.lp}</b> · 주문 카드는 도서관 「주문 익히기」에서 하루 한 번</p>${tabs('spells')}`}catch(e){console.error(e);return o.apply(this,arguments)}})(vSpells);
+
+/* 설명 판 */
+AXPN.sp='주문';
+AXPV.sp=function(){const k=AXP.term,s=SPELLS[k],r=run;if(!s||!r)return '<p class="sub">주문을 찾지 못했다.</p>';
+ const el=ELEM[s.e]||{c:'#cfd3ff'},own=k in r.spells,v=r.spells[k],st=own?'have':spellState(k),q=own?null:questOf(k);
+ const ap=own&&r.apex&&r.apex[k]!=null?` · ${(APEX[s.t]||APEX.atk)[r.apex[k]][0]}`:'';
+ const m=[SCH[s.sch],TYN[s.t],own?`${MASTN[mastLv(v)]} ${v}`:'',s.mp?`마나 ${s.mp}`:''].filter(Boolean).join(' · ');
+ const fx=typeof spFx==='function'?spFx(s):'';
+ const ds=String(s.d).replace(/([.!?])\s+/g,'$1\n').split('\n').map(x=>`<p>${x}</p>`).join('');
+ const row=(a,b)=>`<div class="axspv-q"><i>${a}</i><span>${b}</span></div>`;
+ let info='',btn='';
+ if(st==='quest'){const mine=!!(r.q&&r.q.k===k);info=row('과제',q.task.d);
+  btn=mine?`<p class="axspv-now">진행 중 · ${r.q.have}/${r.q.n}</p>`:XB('spdo:qtake|'+k,'과제 받기',r.q?`지금 과제 · ${r.q.d} (${r.q.have}/${r.q.n})`:'','go',!!r.q)}
+ else if(st==='lock')info=row('열리는 길',(q.req||[]).filter(x=>!reqOk(x)).map(x=>x.d).join(' · ')||s.how||'');
+ else if(own){const e=r.eq.includes(k);btn=XB('spdo:eq|'+k,e?'빼기':'넣기',e?'가방으로 뺀다':'싸움에 들고 간다','go')}
+ if(!own&&(s.sch==='forbid'||s.sch==='dark')&&!(r.who==='tome'&&r.awake)&&r.mode!=='forbid')info+=row('주의',`익히면 의심 +${s.sch==='forbid'?6:3}`);
+ return `<div class="axspv" style="--sc:${el.c}"><div class="axspv-p">${spvImg(k,'axspv-i')}</div><h3><span class="ebadge" style="background:${el.c}"></span>${s.n}${ap}</h3><p class="axspv-m">${m}</p>${fx?`<p class="axspv-fx">${fx}</p>`:''}<div class="axspv-d">${ds}</div>${info}${btn}</div>`};
+AXA.spinfo=v=>{if(SPELLS[v])axOpen('sp',v)};
+AXA.spdo=v=>{const i=v.indexOf('|'),a=v.slice(0,i),k=v.slice(i+1);axClose();try{const b=[...app.querySelectorAll('button[data-a]')].find(b=>b.dataset.a===a&&b.dataset.v===k);if(b&&!b.disabled)b.click()}catch(e){console.error(e)}};
+/* 이 판은 메뉴에서 온 것이 아니니 「메뉴로」 화살표를 뺀다 */
+axPaint=(o=>function(){const x=o.apply(this,arguments);try{if(AX.dom&&AXP.v==='sp'){const b=document.querySelector('#axs .axs-h [data-x="pan:menu"]');if(b)b.outerHTML=`<span class="axs-mark">${svg('spell')}</span>`}}catch(_){}return x})(axPaint);
+
 /* ═════════ 12/21 밤하늘 마법서(night) — 아카데미만의 판 (ac_night.js) ═════════
    클로드 디자인 시안 「다시, 아카데미 · 밤하늘 마법서」(첫 화면·학원·사건·약초 4장)를 따른다.
    깊은 남색 바탕 + 아껴 쓴 금박 선 + 별빛. 휴대폰 세로·한 손(글 15px 이상·누르는 곳 44px 이상).
@@ -8692,6 +8742,41 @@ html.ax-open #app .axhud :is(.axday,.ap){visibility:hidden!important}
 #app .btn.axsel{box-shadow:0 0 0 1px rgba(232,196,106,.75),0 0 18px rgba(232,196,106,.18)!important}
 /* 12/22 잘 읽히는 글: 마지막 줄에 낱말 하나만 떨어지지 않게 줄을 고르게 나눈다 */
 #app{text-wrap:pretty}
+/* 12/23 주문은 그림이 먼저: 그림 타일 + 눌러서 보는 설명 판 */
+#app .axspg{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin:8px 0 16px;align-items:start}
+#app .axsp{display:flex;flex-direction:column;gap:6px;min-width:0}
+#app .axsp-p{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;margin:0;border:1px solid rgba(201,169,97,.7);border-radius:0;background:#0A1024;overflow:hidden;cursor:pointer;font:inherit;color:#F5EEDB;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 1px #0A1024,0 2px 0 rgba(0,0,0,.35)}
+#app .axsp-p:active{transform:translateY(1px)}
+#app .axsp-i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#app .axsp-e,.axspv-p .axsp-e{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(120,130,200,.28),#0A1024 72%)}
+#app .axsp-e .ebadge,.axspv-p .axsp-e .ebadge{width:22px;height:22px;margin:0;background:var(--sc)}
+#app .axsp-p>b{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px 9px 8px;background:linear-gradient(180deg,rgba(6,10,26,0),rgba(6,10,26,.94) 64%);font-family:var(--nt-head);font-size:15.5px;font-weight:700;line-height:1.25;text-align:left;word-break:keep-all;text-wrap:balance;color:#F5EEDB;text-shadow:0 1px 2px #000}
+#app .axsp-t{position:absolute;z-index:2;left:0;top:0;padding:4px 8px 4px 7px;font-style:normal;font-size:12px;line-height:1.3;color:#F5EEDB;background:rgba(6,10,26,.82);border-right:1px solid rgba(201,169,97,.55);border-bottom:1px solid rgba(201,169,97,.55)}
+#app .axsp-t::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sc);margin-right:5px;vertical-align:1px}
+#app .axsp-l{position:absolute;z-index:2;right:6px;top:6px;width:28px;height:28px;display:grid;place-items:center;background:rgba(6,10,26,.84);border-radius:50%;color:#D8C9A0}
+#app .axsp-l svg{width:15px;height:15px}
+#app .axsp.lock .axsp-p::after{content:"";position:absolute;z-index:1;inset:0;background:rgba(7,10,24,.6)}
+#app .axsp.lock .axsp-p>b{color:#C9CCE0}
+#app .axsp.on .axsp-p{border-color:#E8C46A;box-shadow:0 0 0 1px rgba(232,196,106,.8),0 0 14px rgba(232,196,106,.16)}
+#app .axsp-b{min-height:44px;width:100%;margin:0;padding:6px 8px;font:inherit;font-family:var(--nt-head);font-size:15px;font-weight:700;letter-spacing:.02em;color:#F3DFA8;background:none;border:0 solid transparent;border-radius:0;border-image:${NP('bsub')} 42 fill/11px stretch;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app .axsp-b:active{transform:translateY(1px)}
+#app .axsp-b[disabled]{border-image:${NP('dis')} 42 fill/11px stretch;color:#9A9FB8;opacity:.8;cursor:default}
+#app .axsp-s{min-height:44px;display:grid;place-items:center;font-family:var(--nt-head);font-size:15px;font-weight:700;color:#E8C46A;border-top:1px solid rgba(232,196,106,.45);border-bottom:1px solid rgba(232,196,106,.45)}
+#app .axsp-hint{margin-top:2px!important}
+#app .lbl.axsp-lb{margin-top:4px}
+.axspv-p{position:relative;width:100%;aspect-ratio:4/3;max-height:40vh;border:1px solid rgba(201,169,97,.7);box-shadow:inset 0 0 0 1px #0A1024;background:#0A1024;overflow:hidden}
+.axspv-p>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.axspv h3{display:flex;align-items:center;gap:9px;margin:16px 0 4px;font-size:22px;line-height:1.3;color:#F5EEDB;word-break:keep-all}
+.axspv h3 .ebadge{flex:none;margin:0}
+.axspv-m{margin:0;font-size:14px;color:#B9BEDC}
+.axspv-fx{margin:8px 0 0;font-size:15px;font-weight:700;color:#E8C46A}
+.axspv-d{margin-top:10px}
+.axspv-d p{margin:5px 0 0;font-size:16.5px;line-height:1.6;color:#E9E6F4;word-break:keep-all;text-wrap:pretty}
+.axspv-q{display:flex;gap:12px;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,169,97,.3);font-size:15.5px;line-height:1.5;color:#E9E6F4;word-break:keep-all}
+.axspv-q+.axspv-q{margin-top:8px;padding-top:0;border-top:0}
+.axspv-q i{flex:none;min-width:4.4em;font-style:normal;font-size:14px;color:#E8C46A}
+.axspv-now{margin:16px 0 0;padding:11px 0;text-align:center;font-family:var(--nt-head);font-size:16px;font-weight:700;color:#E8C46A;border-top:1px solid rgba(232,196,106,.45);border-bottom:1px solid rgba(232,196,106,.45)}
+.axspv>.btn{margin-top:16px!important}
 `;
 (()=>{try{
  if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function')return; /* 시험 기계(화면 없음)는 그냥 지나간다 */
