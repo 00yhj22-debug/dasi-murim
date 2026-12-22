@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/22 23:39';
+const BUILD='12/22 23:59';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2596,10 +2596,10 @@ function ambient(){try{let el=document.getElementById('amb');const se=run&&!run.
   el.className=cls}catch(e){}}
 
 /* ═════════ 연인 대화: 화제 고르기 + 실제 대사 ═════════ */
-const TOPICS=[['arts','武','무공 이야기','검과 수련, 강호 이야기'],['daily','茶','소소한 일상','오늘 있었던 시시한 일'],['them','問','그 사람에 대해 묻는다','고향, 가족, 좋아하는 것'],['future','星','앞날 이야기','언젠가, 이 고을을 떠나면']];
+const TOPICS=[['arts','武','무공 이야기','검과 수련, 강호 이야기'],['daily','茶','소소한 일상','오늘 있었던 시시한 일'],['them','問','그 사람 이야기를 묻는다','고향, 가족, 좋아하는 것'],['future','星','앞날 이야기','언젠가, 이 고을을 떠나면']];
 const FAVT={seolhwa:'future',yeonhwa:'daily',soso:'daily',danghr:'them',seohyeon:'arts',hongmae:'arts',baeka:'them',mukran:'future',jinun:'arts',jegal:'future',kangho:'daily',yubaek:'them',danmok:'arts',socheon:'daily',hyeok:'arts',yayul:'them'};
 const FAVLINE={arts:['그 초식, 나한테도 한번 보여 줘요.','검 이야기라면 밤새도 좋아.','당신 검은… 오래 산 사람 같아.'],daily:['맞아요, 오늘 장터에서요—','그런 얘기 좋아요. 시시하고 따뜻한 거.','헤헤, 나도 그거 봤어!'],
- them:['…나에 대해 묻는 사람은 처음이에요.','궁금해요? 정말로?','어릴 적 얘기, 아무한테도 안 했는데.'],future:['언젠가 이 고을을 떠나면… 같이 갈래요?','앞날이라… 당신은 꼭 아는 사람처럼 말하네요.','내일 일은 몰라도, 내일도 당신이 오면 좋겠어요.']};
+ them:['…내 이야기를 묻는 사람은 처음이에요.','궁금해요? 정말로?','어릴 적 얘기, 아무한테도 안 했는데.'],future:['언젠가 이 고을을 떠나면… 같이 갈래요?','앞날이라… 당신은 꼭 아는 사람처럼 말하네요.','내일 일은 몰라도, 내일도 당신이 오면 좋겠어요.']};
 const QUOTE={warm:['그 말 들으니 좋네요.','오늘 하루는 어땠어요?','당신 얘기라면 언제든 들을게요.','힘든 일 있으면 나한테 말해요.'],
  playful:['에이, 설마요.','그럼 나한테 한 그릇 더 주는 거죠?','오늘따라 눈이 부신데요?','내가 이기면 소원 하나 들어주기.'],
  cool:['…그렇군요.','응. 듣고 있어.','알았어요.','…(말없이 곁에 앉는다)']};
@@ -3096,7 +3096,7 @@ Object.assign(EPS,{
   {n:[['','객잔을 나서는데 누군가 몰래 따라오는 느낌이 들었다.'],['','골목 모퉁이. 칼을 든 사내 둘이 길을 막았다.'],['사내','어디서 그 이름을 함부로 떠드나?']]},
   {c:'어떻게 할까?',o:[
    {l:'칼을 뽑는다',ic:'鬪',duel:{lv:'gy-1',n:'{K}의 졸개',hz:'卒'},win:{n:[['','둘 다 바닥에 나뒹굴었다. 그중 한 놈의 멱살을 잡았다.'],['졸개','나, 나는 심부름만 해! 물건은 다리 밑으로 넘긴다고!']],e:{pf:{clue:1},f:2}},lose:{n:[['','얻어맞고 쓰러졌다. 놈들이 침을 뱉고 사라졌다.'],['','그래도 놈들이 다리 밑 쪽으로 가는 건 봤다.']],e:{}}},
-   {l:'취한 척 비틀대다 지붕으로 뛴다',ic:'走',need:{agi:5},ok:{n:[['','비틀거리는 척하다가 단숨에 지붕 위로 뛰어올랐다.'],['','놈들이 나를 찾아 헤매는 동안, 지붕 위에서 놈들이 다리 밑으로 가는 걸 지켜봤다.']],e:{pf:{clue:1},st:{agi:1}}},ng:{n:[['','어깨를 잡혔다. 주먹 몇 대를 맞고서야 풀려났다.']],e:{}}}]},
+   {l:'취한 척 비틀대다 지붕으로 뛴다',ic:'走',need:{agi:5},ok:{n:[['','비틀거리는 척하다가 단숨에 지붕 위로 뛰어올랐다.'],['','놈들은 나를 찾아 헤맸다. 나는 지붕 위에서 놈들이 다리 밑으로 가는 걸 지켜봤다.']],e:{pf:{clue:1},st:{agi:1}}},ng:{n:[['','어깨를 잡혔다. 주먹 몇 대를 맞고서야 풀려났다.']],e:{}}}]},
   {n:[['','밤이 깊었다. 주먹을 너무 세게 쥐어서 손바닥에 손톱자국이 남았다.'],['나','찾았다. 이번 생의 너를.']]},
   {e:{sp:1}}]},
  rv1b:{t:'다리 밑의 장부',img:'bridge',beats:[
@@ -3494,7 +3494,7 @@ Object.assign(EPS,{
    {l:'"지기 싫어서입니다"',ic:'力',ok:{n:[['낭인','지기 싫은 놈은 결국 진다. 이기고 싶은 놈이 이기지.'],['','그 말이 오래 남았다.']],e:{st:{str:1},sp:1}}},
    {l:'말없이 검을 뽑는다',ic:'劍',duel:{lv:'gy+1',n:'늙은 낭인',hz:'浪',hp:.9},win:{n:[['낭인','하하! 됐다, 됐어. 너라면 천하제일도 꿈은 아니겠다.']],e:{f:4,sp:2}},lose:{n:[['낭인','급하다니까. 내일 다시 와라.'],['','그는 다음 날 오지 않았다. 대신 땅에 칼이 지나갈 길 하나를 그려 두었다.']],e:{sp:3}}}]},{e:{}}]},
  buS1:{t:'값 후려치기',img:'market',beats:[
-  {n:[['','황보 대인의 사람들이 장터를 돌며 내 물건과 같은 물건을 반값에 팔기 시작했다.'],['','손님이 반으로 줄었다.']]},
+  {n:[['','황보 대인의 사람들이 장터를 돈다. 내 것과 같은 물건을 반값에 팔기 시작했다.'],['','손님이 반으로 줄었다.']]},
   {c:'어떻게 맞설까?',o:[
    {l:'같이 값을 내린다',ic:'錢',ok:{n:[['','5일 동안 손해 보는 장사를 했다. 그래도 손님은 지켰다.']],e:{m:-20,f:2}}},
    {l:'더 좋은 물건으로 이긴다',ic:'質',need:{wis:6},ok:{n:[['','좋은 물건은 결국 다시 팔렸다. 단골이 생겼다.']],e:{m:25,f:3}},ng:{n:[['','손님들은 싼 쪽으로 갔다. 창고에 물건이 쌓였다.']],e:{m:-10}}},
@@ -4435,7 +4435,7 @@ const HK_EPS={
   {d:{lv:'stage+1',n:'무림맹 밀정',hz:'盟'},win:{n:[['','밀정이 쓰러졌다. 품에서 나온 명단을 불 속에 던졌다.'],['연락책','흑도 쪽에서 {형님} 이름을 모르는 놈이 없게 됐소.']],e:{m:'mission',f:10,sp:2,heat:6}},lose:{n:[['','독침이 팔을 타고 올라왔다. 겨우 빠져나왔다. 명단은 맹으로 갔다.']],e:{f:-3,heat:8}}},
   {e:{}}]},
  kiyeon:{t:'옛 무덤 털기',img:'cave',days:2,beats:[
-  {n:[['','지난 생에, 누군가 이 산 옛 고수의 무덤에서 엄청난 걸 파냈다는 이야기를 들었다.'],['','어디였더라. 폭포 뒤였나, 무너진 사당이었나.']]},
+  {n:[['','지난 생에 들은 이야기가 있다. 누군가 이 산 옛 고수의 무덤에서 큰 것을 파냈다고 했다.'],['','어디였더라. 폭포 뒤였나, 무너진 사당이었나.']]},
   {c:'어디를 팔까?',o:[
    {l:'폭포 뒤를 뒤진다',ic:'瀑',need:{str:5},ok:{n:[['','폭포를 거슬러 오르자 물줄기 뒤로 어두운 틈이 보였다.']],e:{kiyeon:'cave',st:{str:1}}},ng:{n:[['','물살에 떠밀려 내려왔다. 온몸이 젖었다.']],e:{kiyeon:'none'}}},
    {l:'무너진 사당 불상을 부순다',ic:'祠',need:{wis:5},ok:{n:[['','불상 머리를 깨자 기름 먹인 종이에 싼 책 한 권이 나왔다.']],e:{kiyeon:'book',st:{wis:1}}},ng:{n:[['','먼지와 쥐똥뿐이었다.']],e:{kiyeon:'none'}}},
@@ -7090,7 +7090,7 @@ const JQ_HINT={
  fist:'다리 밑에 사는 늙은 거지가 술에 취하면 주먹으로 바위를 깬다는 소문이다.',
  step:'나루의 뱃사공 하나가 장대 하나로 물 위를 걷듯 배를 몬다는 소문이다.',
  guard:'청운문 뒷방에 하루 종일 돌처럼 앉아 있는 사숙이 있다는 소문이다.',
- ice:'뒷산 얼음 굴에 한여름에도 몸에 서리가 낀 채 사는 노파가 있다는 소문이다.',
+ ice:'뒷산 얼음 굴에 노파가 산다는 소문이다. 한여름에도 몸에 서리가 낀단다.',
  fire:'객잔 부엌의 숙수가 맨손으로 불을 다룬다는 소문이다.',
  poison:'장터 약장수의 바늘에 찔린 사람은 3일을 못 움직인다는 소문이다.'};
 const jqHintPl=k=>{try{return JQ[k]&&PL[JQ[k].p]?PL[JQ[k].p].n:''}catch(_){return ''}};
@@ -9317,6 +9317,8 @@ html.ppf0:has(.tbg){background-image:none!important}html.ppf0:has(.tbg)::before,
 #app:has(:is(button[data-a=epn],button[data-a=ev],button.cb)) header.hud .pills>.pill:not(.money){display:none!important}
 /* 12/22 이야기 장면(서장·본편·속 이야기)에서는 위쪽을 비운다: 이름과 메뉴만 남긴다 */
 #app:has(button[data-a=snext]) header.hud .pills,#app:has(button[data-a=snext]) header.hud .time{display:none!important}
+/* 12/22 잘 읽히는 글: 마지막 줄에 낱말 하나만 떨어지지 않게 줄을 고르게 나눈다 */
+#app{text-wrap:pretty}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
