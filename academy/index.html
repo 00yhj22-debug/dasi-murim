@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797943177';let AXNEW=false;
+const AXBUILD='1797943835';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8273,6 +8273,47 @@ if(AX.dom)addEventListener('click',e=>{try{const C=GDCUR,t=e.target;if(!C||!t||!
 /* 12/17 점검: 「고르기」를 같은 낱말은 줄이 바뀌어도 조사와 떨어지지 않게(글자는 그대로) */
 function gdNb(h){return String(h).replace(/「[^」<]{1,14}」[가-힣]{0,3}/g,m=>`<span style="display:inline;white-space:nowrap">${m}</span>`)}
 tutBubble=(o=>function(t){const a=[...arguments];a[0]=gdNb(t);return o.apply(this,a)})(tutBubble);
+
+/* ═════════ 12/22 지난 생이 이번 생에 비친다 (ac_again.js) ═════════
+   · 지난 생에 만난 사람을 다시 처음 만나면, 그 사람이 잠깐 낯익어한다(대사 한 줄 + 내 속말 한 줄)
+   · 엔딩에 「이번 생에 알게 된 것」 — 이번 생에 처음 겪은 사건(다음 생 수첩에 「지난 생의 기억」으로 적힌다)
+   규칙·숫자는 건드리지 않는다. 글만 덧붙는다. 기록은 meta.past(없어도 됨). */
+const AGAIN={
+ serin:'세린|…잠깐. 너, 전에 본 적 있어? …아니야. 착각이겠지.',
+ lumi:'루미|어? 우리 처음 보는 거 맞지? 꿈에서 본 얼굴 같아서.',
+ pio:'피오|어라? 너 전에도 여기서 연기 뒤집어쓰지 않았어? 아닌가!',
+ rina:'리나|…이상해. 네 그림자는 낯이 익어.',
+ mariel:'마리엘|신기하다. 이 아이가 너를 아는 것처럼 구네.',
+ thea:'테아|어, 우리 어디서 뵌 적 있나요? 왠지 낯이 익어서요.',
+ ciel:'시엘|어? 안 놀라네. 꼭 내가 올 줄 알았던 사람 같아.',
+ vera:'베라|이상하네. 처음 보는 얼굴인데, 네 버릇을 아는 것 같아.',
+ kael:'카엘|…어? 근데 네 자세, 어디서 본 것 같다?',
+ noah:'노아|잠깐. 내 장부에 없는 얼굴인데 왜 낯이 익지?',
+ theo:'테오|저… 혹시 전에 뵌 적 있나요? 처음 같지가 않아서요.',
+ leon:'레온|…너, 낯이 익다. 같이 싸운 적이 있는 것처럼.',
+ yurian:'유리안|…이상하군. 처음 보는 얼굴인데, 낯설지가 않아.',
+ evan:'에반|실례지만, 전에 뵌 적이 있습니까? 이상하게 낯설지 않군요.',
+ zed:'제드|…너 어디서 봤더라. 됐어, 착각이야.',
+ luka:'루카|어? 내 정령이 너를 아는 척하네. 처음 보는 사람한테는 안 이러는데.'};
+let AGK=null;
+const againMine=p=>p.lv?'(어느 생에선가, 이 사람은 내 연인이었다. 지금은 나를 모른다.)':p.st>=2?'(지난 생에 가까웠던 사람이다. 나만 기억한다.)':'(나는 이 만남을 벌써 겪었다. 이 사람에게는 처음이다.)';
+/* 판이 끝날 때: 이번 생에 만난 사람·가장 가까웠던 사이를 적어 둔다 */
+function againRec(r){if(!r)return;meta.past=meta.past||{};Object.keys(r.met||{}).forEach(k=>{if(!LOVERS[k])return;const p=meta.past[k]||{n:0,st:0,lv:0};p.n++;p.st=Math.max(p.st||0,lst((r.aff||{})[k]||0));if((r.lovers||[]).includes(k))p.lv=(p.lv||0)+1;meta.past[k]=p})}
+function againLearn(r){if(!r||!Array.isArray(r.seen0))return [];const old=new Set(r.seen0);return Object.keys(meta.seenEv||{}).filter(k=>!old.has(k)&&typeof EVX!=='undefined'&&EVX[k]&&EVX[k].memo).map(k=>EVX[k].memo).slice(0,6)}
+startRun=(o=>function(){const x=o.apply(this,arguments);try{if(run&&!run.seen0)run.seen0=Object.keys(meta.seenEv||{})}catch(_){}return x})(startRun);
+let AGL=null; /* 엔딩 화면은 finish 안에서 바로 그려진다 → 그리기 전에 잠깐 들고 있는다 */
+finish=(o=>function(){const r=run;let learn=[];try{againRec(r);learn=againLearn(r)}catch(e){console.error(e)}AGL=learn.length?learn:null;const x=o.apply(this,arguments);try{if(ui.end&&learn.length){ui.end.learn=learn;save()}}catch(_){}AGL=null;return x})(finish);
+/* 첫 만남에 낯익어하는 한 줄 */
+showEvent=(o=>function(ev){try{const r=run;if(r&&ev&&Array.isArray(ev.lines)&&AGK){const k=AGK;AGK=null;const p=(meta.past||{})[k];if(p&&AGAIN[k])ev=Object.assign({},ev,{lines:ev.lines.concat([AGAIN[k],againMine(p)])})}}catch(e){console.error(e)}return o.call(this,ev)})(showEvent);
+talkTo=(o=>function(k){AGK=null;try{if(run&&LOVERS[k]&&!(run.met&&run.met[k])&&run.ap>0)AGK=k}catch(_){}const x=o.apply(this,arguments);AGK=null;return x})(talkTo);
+/* 엔딩: 이번 생에 알게 된 것 */
+vEnd=(o=>function(){let h=o.apply(this,arguments);try{const L=(ui.end&&ui.end.learn)||AGL;if(L&&L.length){const box=`<div class="lbl">이번 생에 알게 된 것</div><div class="box axlearn">${L.map(t=>`<p class="sub" style="margin:4px 0">${esc(t)}</p>`).join('')}<p class="sub" style="margin:8px 0 0;color:var(--gold2)">다음 생의 수첩에 「지난 생의 기억」으로 적힌다.</p></div>`;const at=h.indexOf('<div class="lbl">이번 생의 기록</div>');h=at>=0?h.slice(0,at)+box+h.slice(at):h+box}}catch(e){console.error(e)}return h})(vEnd);
+/* ── 한 걸음씩: 큰 사건 앞에 짧은 걸음 두 번(처음 겪을 때만 · 고르는 것과 결과는 그대로) ── */
+const AGSTEP={
+ poison:[{lines:['기숙사 휴게실 문 앞. 안에서 찻잔 놓는 소리가 난다.'],t:'문을 살짝 연다'},{lines:['세린이 책을 읽고 있다. 손이 찻잔 쪽으로 간다.','(시간이 없다.)'],t:'안으로 들어간다'}],
+ libfire:[{lines:['도서관 안쪽에서 타는 냄새가 난다. 아직 아무도 모른다.'],t:'냄새를 따라간다'},{lines:['금서 서가 쪽이다. 문틈으로 붉은 빛이 샌다.'],t:'문을 연다'}],
+ kaeltrap:[{lines:['던전 갈림길. 왼쪽 굴에서 돌 구르는 소리가 났다.'],t:'왼쪽 굴로 들어간다'},{lines:['굴이 좁아진다. 바닥에 나무 검 하나가 떨어져 있다.','(카엘의 것이다.)'],t:'더 깊이 들어간다'}]};
+openInc=(o=>function(x){try{const S=x&&AGSTEP[x.k],E=typeof EVX!=='undefined'&&EVX[x.k];if(S&&E&&!(meta.seenEv&&meta.seenEv[x.k])){const self=this,img=imgU('pl_'+(typeof pk==='function'?pk(x.p):x.p)); /* 걸음 장면엔 장소 그림(사건 그림은 결과가 미리 보인다) */let i=0;const step=()=>{if(i>=S.length){ui.ev=null;return o.call(self,x)}const s=S[i++];showEvent({img,title:(x.mine?'수첩 · ':'')+E.n,lines:s.lines.slice(),choices:[{t:s.t,go:step}]})};return step()}}catch(e){console.error(e)}return o.apply(this,arguments)})(openInc);
 
 /* ═════════ 12/21 밤하늘 마법서(night) — 아카데미만의 판 (ac_night.js) ═════════
    클로드 디자인 시안 「다시, 아카데미 · 밤하늘 마법서」(첫 화면·학원·사건·약초 4장)를 따른다.
