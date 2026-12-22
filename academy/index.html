@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797948964';let AXNEW=false;
+const AXBUILD='1797949115';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8342,6 +8342,31 @@ const LINEX={
  '마수의 마정석을 챙겼다.':['마수의 마정석을 챙겼다.','쓰러진 마수 곁에서 마정석이 빛났다. 주워 담았다.','마정석이 아직 따뜻하다. 가방에 넣었다.','숨을 고르고 마정석을 챙겼다. 손이 조금 떨렸다.'],
  '동기들이 웅성거린다.':['동기들이 웅성거린다.','구경하던 동기 몇이 박수를 쳤다.','훈련장이 잠깐 조용해졌다. 그리고 수군거림이 번졌다.','누군가 내 이름을 물었다.'],
  '다음엔 이긴다.':['다음엔 이긴다.','모래를 털고 일어났다. 어디서 밀렸는지는 알았다.','졌다. 그래도 한 수는 봤다.','분하다. 이 마음을 그대로 기억해 둔다.']};
+/* 다가오는 균열의 조짐(5일마다 한 줄 · 본편 장 흐름에 맞춤: 다시 울린 종 → 금 간 바닥 → 검은 백합 → 축제 전야) */
+const RIFTSIGN={
+ 6:'종탑의 종이 한 번 더 울린 것 같았다. 고개를 든 건 나뿐이었다.',
+ 11:'복도 창틀에 죽은 나방이 줄지어 있다. 청소부가 고개를 갸웃했다.',
+ 16:'밤하늘의 별 하나가 깜빡이다 꺼졌다. 아무도 못 본 것 같다.',
+ 21:'기숙사 고양이가 지하 계단 앞에서 털을 세웠다. 한참 뒤에야 물러났다.',
+ 26:'분수대 물이 잠깐 거꾸로 흘렀다. 다들 장난 마법이라며 웃었다.',
+ 31:'강의동 바닥 돌에 실금이 생겼다. 어제는 없던 금이다.',
+ 36:'밤에 침대가 아주 조금 흔들렸다. 물컵의 물이 동그랗게 떨렸다.',
+ 41:'도서관 지하 문 앞에 돌가루가 쌓여 있다. 쓸어도 다음 날 또 쌓인다.',
+ 46:'새들이 학원 지붕에 앉지 않는다. 탑을 크게 돌아서 날아간다.',
+ 51:'저녁 종소리가 반 박자 늦게 울렸다. 종지기는 제때 쳤다고 했다.',
+ 56:'봄학기가 끝나 간다. 남은 날을 세는 사람은 나뿐이다.',
+ 61:'가을학기 첫 주. 하늘 한쪽이 유난히 어둡다. 구름은 없는데.',
+ 66:'온실 쪽에서 단 냄새가 난다. 꽃 냄새인데 어딘가 썩은 것 같다.',
+ 71:'바닥의 실금이 복도 끝까지 이어졌다. 교수들은 건물이 낡아서 그렇다고 했다.',
+ 76:'밤마다 땅 밑에서 웅웅거리는 소리가 올라온다. 귀를 막아도 들린다.',
+ 81:'정원 연못의 물고기가 모두 한쪽 구석에 몰려 있다. 학원 한가운데에서 가장 먼 쪽이다.',
+ 86:'천문탑에서 본 별자리가 책과 조금 다르다. 하늘이 틀어지고 있다.',
+ 91:'축제 깃발이 걸리기 시작했다. 다들 들떠 있다. 나만 날짜를 센다.',
+ 96:'하늘에 머리카락 같은 줄이 하나 보였다. 눈을 비비니 사라졌다.',
+ 101:'축제 무대가 세워졌다. 웃음소리가 크다. 그 소리가 오히려 무섭다.',
+ 106:'밤마다 하늘의 줄이 조금씩 길어진다. 이제는 눈을 비벼도 남아 있다.',
+ 111:'학원이 등불로 가득하다. 그런데 그림자가 평소보다 길고 진하다.',
+ 116:'공기가 무겁다. 숨을 쉬면 쇠 냄새가 난다. 이제 며칠 남지 않았다.'};
 let TXK=null,TXI=0;
 const txPick=a=>a[(TXI++ + Math.floor(Math.random()*a.length))%a.length];
 talkTo=(o=>function(k,topic){let first=true;try{first=!(run.met&&run.met[k])}catch(_){}
@@ -8355,9 +8380,11 @@ showEvent=(o=>function(ev){try{const k=TXK;TXK=null;
     if(d){run.deep[k+d.st]=1;const key=k+d.st,old=meta.deepSeen[key]&&meta.deepSeen[key]<meta.runs;if(!meta.deepSeen[key])meta.deepSeen[key]=meta.runs;
      ev.title=P.n+' · '+d.title;ev.lines=d.lines.concat(old?['(이 이야기는 지난 생에도 들었다. 그래도 처음 듣는 것처럼 듣는다.)']:[]);save()}
     else{const pool=[ev.lines].concat(X.talk[idx]||[]),n=run.tv[k+idx]||0;run.tv[k+idx]=n+1;ev.lines=pool[n%pool.length];save()}}}
-  /* 5일 알림: 알릴 것(소문·변화)이 없으면 건너뛴다. 처음 두 번은 그대로 보여 준다(게시판이 5일마다 바뀐다는 것을 알리려고). */
-  if(ev&&ev.title==='5일이 지났다'&&Array.isArray(ev.lines)&&ev.lines.length===2&&!(ev.gain&&ev.gain.length)&&ev.choices&&ev.choices.length===1){
-   meta.wk5n=(meta.wk5n||0)+1;if(meta.wk5n>2){return ev.choices[0].go()}}
+  /* 5일 알림 → 다가오는 균열의 조짐 한 줄(날이 갈수록 세진다). 「의뢰 게시판」 줄은 처음 두 번만 보여 준다. */
+  if(ev&&ev.title==='5일이 지났다'&&Array.isArray(ev.lines)&&run&&RIFTSIGN[run.day]){
+   meta.wk5n=(meta.wk5n||0)+1;meta.omen=meta.omen||{};const old=meta.omen[run.day]&&meta.omen[run.day]<meta.runs;if(!meta.omen[run.day])meta.omen[run.day]=meta.runs;
+   const L=ev.lines.slice();L.splice(1,0,RIFTSIGN[run.day]);if(old&&run.day%15===1)L.splice(2,0,'(지난 생에도 같은 날, 같은 것을 봤다. 날짜가 맞아 간다.)');
+   ev.lines=meta.wk5n>2?L.filter(l=>l!=='의뢰 게시판이 새로 붙었다.'):L;try{save()}catch(_){}}
   if(ev&&Array.isArray(ev.lines)&&ev.lines.some(l=>LINEX[l]))ev.lines=ev.lines.map(l=>LINEX[l]?txPick(LINEX[l]):l)}catch(e){console.error(e)}
  return o.apply(this,arguments)})(showEvent);
 
