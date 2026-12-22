@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797945919';let AXNEW=false;
+const AXBUILD='1797948964';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8355,6 +8355,9 @@ showEvent=(o=>function(ev){try{const k=TXK;TXK=null;
     if(d){run.deep[k+d.st]=1;const key=k+d.st,old=meta.deepSeen[key]&&meta.deepSeen[key]<meta.runs;if(!meta.deepSeen[key])meta.deepSeen[key]=meta.runs;
      ev.title=P.n+' · '+d.title;ev.lines=d.lines.concat(old?['(이 이야기는 지난 생에도 들었다. 그래도 처음 듣는 것처럼 듣는다.)']:[]);save()}
     else{const pool=[ev.lines].concat(X.talk[idx]||[]),n=run.tv[k+idx]||0;run.tv[k+idx]=n+1;ev.lines=pool[n%pool.length];save()}}}
+  /* 5일 알림: 알릴 것(소문·변화)이 없으면 건너뛴다. 처음 두 번은 그대로 보여 준다(게시판이 5일마다 바뀐다는 것을 알리려고). */
+  if(ev&&ev.title==='5일이 지났다'&&Array.isArray(ev.lines)&&ev.lines.length===2&&!(ev.gain&&ev.gain.length)&&ev.choices&&ev.choices.length===1){
+   meta.wk5n=(meta.wk5n||0)+1;if(meta.wk5n>2){return ev.choices[0].go()}}
   if(ev&&Array.isArray(ev.lines)&&ev.lines.some(l=>LINEX[l]))ev.lines=ev.lines.map(l=>LINEX[l]?txPick(LINEX[l]):l)}catch(e){console.error(e)}
  return o.apply(this,arguments)})(showEvent);
 
