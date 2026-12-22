@@ -7020,7 +7020,7 @@ const axT=(k,label)=>`<button class="axterm" data-x="term:${k}" aria-label="${la
 hud=(o=>function(){if(!AX.dom)return o.apply(this,arguments);let h='';try{const r=run,mh=maxHp(),v=axView(),W=WHOX[r.who],am=apMax();
  const pc=x=>Math.max(0,Math.min(100,x)).toFixed(1);
  const ap=`<span class="ap" role="img" aria-label="남은 행동 ${r.ap}/${am}">${Array.from({length:am},(_,i)=>`<i class="${i<r.ap?'on':''}"></i>`).join('')}</span>`;
- h=`<div class="hud axhud"><div class="axh1"><div class="axday"><b class="day">${dayName(r.day)}</b><span class="left">${axT('서클',CIRCLE[r.circle])}<i class="axdot"></i>균열까지 <em>${120-r.day}</em>일</span></div>${ap}<button class="axmenu" data-x="menu" aria-label="메뉴 열기">${svg('menu')}</button></div>
+ h=`<div class="hud axhud axv-${String(v).replace(/[^a-z0-9-]/gi,"")}"><div class="axh1"><div class="axday"><b class="day">${dayName(r.day)}</b><span class="left">${axT('서클',CIRCLE[r.circle])}<i class="axdot"></i>균열까지 <em>${120-r.day}</em>일</span></div>${ap}<button class="axmenu" data-x="menu" aria-label="메뉴 열기">${svg('menu')}</button></div>
  <div class="axh2"><div class="axm axm-hp"><div class="axm-t">${axT('기혈','기혈')}<b>${r.hp}<small>/${mh}</small></b></div><u><i style="width:${pc(r.hp/mh*100)}%"></i></u></div><div class="axm axm-sus${r.sus>=70?' hi':''}"><div class="axm-t">${axT('의심','의심')}<b>${r.sus}<small>/100</small></b></div><u><i style="width:${pc(r.sus)}%"></i></u></div></div>
  <div class="axh3"><span>${svg('coin')}<small>금화</small><b class="gold">${r.gold}</b></span><span>${svg('fame')}<small>명성</small><b>${r.fame}</b></span><span>${svg('scroll')}<small>성적</small><b>${r.grade}</b></span></div>`;
  const calm=['day','place','note','spells','bonds','stat','person'].includes(v)||v.startsWith('sub-');
@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797941776';let AXNEW=false;
+const AXBUILD='1797943177';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8515,6 +8515,21 @@ body .btn .axtgs .axtg:not(.axchk):not(:last-child)::after{content:'\\00a0·';co
 body .btn .axtgs .axtg:not(.axchk){margin-left:0!important;word-break:keep-all}
 body .placts .btn b{word-break:keep-all}
 body .btn[disabled] .axtg:not(.axchk){color:#8F8BAA!important}
+
+/* ═════ 12/22 하루 화면 위쪽 줄이기: 장소 카드가 더 위에서 시작하게(글은 그대로) ═════
+   회귀자·숨은 힘 띠는 「나」 화면에서만 · 금화 줄은 띠 없이 가볍게 · 목표 상자는 낮게 */
+#app .axhud:not(.axv-stat) .axwho{display:none!important}
+#app .axhud .axh2{margin-top:10px!important}
+#app .axhud .axh3{margin-top:6px!important;padding:3px 0 0!important;background:none!important;border:0!important}
+#app .axhud .axgoal{margin-top:10px!important}
+body #app .box.goal{padding-top:13px!important;padding-bottom:12px!important;margin-bottom:0!important}
+body #app .hud+.box.goal+.lbl,body #app .hud+.lbl{margin-top:16px!important}
+
+/* ═════ 12/22 정보 상자는 가는 선, 누르는 것만 장식 테 ═════
+   읽기만 하는 상자(.box)와 누르는 단추(.btn)가 같은 금 모서리 테라 구분이 안 됐다 → 상자는 조용한 판.
+   목표 상자(.goal)·이야기 상자(.ev)는 "여기를 봐" 자리라 그대로 둔다. */
+body .box:not(.hrule):not(.goal):not(.ev){border-image:none!important;border:1px solid rgba(201,169,97,.24)!important;border-radius:3px!important;background:linear-gradient(180deg,rgba(24,30,66,.78),rgba(13,17,40,.84))!important;padding:17px 17px 15px!important}
+.axst{border-image:none!important;border:1px solid rgba(201,169,97,.2)!important;border-radius:2px!important;background:rgba(12,16,38,.55)!important}
 
 `;
 (()=>{try{
