@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/22 20:12';
+const BUILD='12/22 21:39';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -9276,6 +9276,12 @@ html.ppf0:has(.tbg){background-image:none!important}html.ppf0:has(.tbg)::before,
 #app[data-view=ep] main.stage>.art.short:first-child .cap{padding-bottom:14px!important}
 /* 12/22 인생길 카드: 글자가 모서리 장식에 붙지 않게 */
 #app .pcard{padding:24px 24px 20px!important}
+/* ═════ 12/22 선택지·할 일 밑 딱지: 테두리 친 알약 → 조용한 글(색과 표시는 그대로 뜻을 전한다) ═════ */
+#app button.cb .cbg{gap:1px 12px!important;margin-top:4px!important}
+#app button.cb .cbg em{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;font-size:13px!important;font-weight:700!important;line-height:1.5!important}
+#app button.cb:not(.go):not(.hi) .cbg em.gn{color:#2c6a45!important}
+#app button.cb:not(.go):not(.hi) .cbg em.nt{color:#5f4c30!important}
+#app button.cb:not(.go):not(.hi) .cbg em.ls{color:#8a2415!important}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
