@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/22 22:24';
+const BUILD='12/22 23:15';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -3769,6 +3769,12 @@ const MQ_BAIT=['지렁이','삶은 콩','개구리','작은 물고기'],MQ_SPOT=
 function mqPat(S,n){let p;do{p=Array.from({length:n},()=>S[MQ_R(S.length)])}while(new Set(p).size<2);return p}
 function mqGen(g){const R=g.round||0;
   if(g.ty==='qbreath'){const a=2+MQ_R(3),b=1+MQ_R(3),n=1+MQ_R(3),one=3*a+b,ans=n*one;
+    /* 12/22 문제 꼴 넷(한 놀이의 세 문제는 서로 다른 꼴) · 규칙은 그대로: 한 바퀴 = 들숨 + 멈춤 + 날숨, 날숨 = 들숨의 두 배 */
+    const u=g.bq=g.bq||[];let SL=[0,1,2,3].filter(x=>!u.includes(x));if(!SL.length){u.length=0;SL=[0,1,2,3]}const sh=SL[MQ_R(SL.length)];u.push(sh);
+    const mk=(p,an,wr,why)=>{const o=shuffle(mqOpts(an,wr.filter(x=>x>0&&x!==an)));return {p,o:o.map(x=>x+'박'),ans:o.indexOf(an),why}};
+    if(sh===1)return mk(`한 바퀴가 <b>${one}박</b>이다. 숨 멈춤은 <b>${b}박</b>.<br>들숨은 몇 박일까?`,a,[2*a,a+1,a-1,a+2,3*a,a+3],`들숨과 날숨을 더하면 ${one} - ${b} = ${3*a}박. 날숨이 들숨의 두 배이니 들숨은 ${3*a}÷3 = ${a}박.`);
+    if(sh===2)return mk(`들숨 <b>${a}박</b>, 숨 멈춤 <b>${b}박</b>.<br>${MQ_N[n-1]} 바퀴를 도는 동안 <b>날숨</b>은 모두 몇 박일까?`,2*a*n,[a*n,(2*a+b)*n,3*a*n,2*a*n+n,2*a*(n+1),2*a*n+b+1],`날숨은 들숨의 두 배라 한 바퀴에 ${2*a}박.${n>1?` ${MQ_N[n-1]} 바퀴면 ${2*a}×${n} = ${2*a*n}박.`:''}`);
+    if(sh===3)return mk(`날숨이 <b>${2*a}박</b>, 숨 멈춤이 <b>${b}박</b>이다.<br>한 바퀴는 모두 몇 박일까?`,one,[2*a+b,4*a+b,6*a+b,one+1,one-1,one+a],`날숨이 들숨의 두 배이니 들숨은 ${a}박. 한 바퀴 = 들숨 ${a} + 멈춤 ${b} + 날숨 ${2*a} = ${one}박.`);
     const o=shuffle(mqOpts(ans,[n*(2*a+b),n*3*a,n*(3*a+b+a),ans+n,ans-n,ans+2*n].filter(x=>x>0)));
     return {p:`들숨 <b>${a}박</b>, 숨 멈춤 <b>${b}박</b>, 날숨은 <b>들숨의 두 배</b>.<br>${MQ_N[n-1]} 바퀴를 돌면 모두 몇 박일까?`,o:o.map(x=>x+'박'),ans:o.indexOf(ans),
       why:`한 바퀴 = 들숨 ${a} + 멈춤 ${b} + 날숨 ${2*a} = ${one}박.${n>1?` ${MQ_N[n-1]} 바퀴면 ${one}×${n} = ${ans}박.`:''}`}}
