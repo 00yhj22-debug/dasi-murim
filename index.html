@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/22 00:23';
+const BUILD='12/22 20:12';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -8653,6 +8653,8 @@ function dtDone(k){const S=dtSeen();if(!S[k]){S[k]=1;try{save()}catch(_){}}}
 const gdFind=sel=>{const L=Array.isArray(sel)?sel:[sel];for(const q of L){const e=[...document.querySelectorAll('#app '+q)].find(x=>x.offsetParent!==null);if(e)return e}return null};
 let gdBub=null,gdEl=null,gdScr='';
 function gdPos(){const b=gdBub;if(!b||!b.isConnected)return;const e=gdEl,H=innerHeight;
+  /* 12/22 놀이 안내는 화면 안에 끼워 넣는다(보기·단추를 가리지 않게) → 자리 계산 없이 화살표만 맞춘다 */
+  if(b.classList.contains('gd-in')){b.dataset.side='down';if(e&&e.isConnected){const R=e.getBoundingClientRect(),x=R.left+R.width/2-b.getBoundingClientRect().left;b.style.setProperty('--ax',Math.max(18,Math.min(b.offsetWidth-18,x))+'px')}return}
   if(!e||!e.isConnected){b.style.top='auto';b.style.bottom='16px';b.dataset.side='';return}
   if(b.dataset.dock){b.style.bottom='auto';b.style.top='8px';b.dataset.side='';return}
   const R=e.getBoundingClientRect(),mid=R.top+R.height/2;
@@ -8662,8 +8664,10 @@ function gdPos(){const b=gdBub;if(!b||!b.isConnected)return;const e=gdEl,H=inner
   const Q=b.getBoundingClientRect();if(Q.bottom>H-6||Q.top<6){b.style.top='auto';b.style.bottom='8px';b.dataset.side=''}}
 function gdShow(lb,title,L,sel,btns,sig,dock){const el=sel?gdFind(sel):null;gdEl=el;
   if(el){el.classList.add('tut-hi');const R=el.getBoundingClientRect();if(gdScr!==sig&&(R.top<70||R.bottom>innerHeight-170)){gdScr=sig;try{el.scrollIntoView({block:'center'})}catch(_){}}else gdScr=sig}
-  app.insertAdjacentHTML('beforeend',`<div class="tut gd17"${dock?' data-dock="1"':''} role="dialog" aria-label="${title}"><small>${lb}</small><b class="gd-t">${title}</b>${L.map(t=>`<p>${t}</p>`).join('')}<span>${btns}</span></div>`);
-  gdBub=app.querySelector('.gd17');gdPos();requestAnimationFrame(gdPos);setTimeout(gdPos,120);setTimeout(gdPos,450);
+  const inflow=!!el&&String(sig).indexOf('gd:')===0,host=inflow?(el.closest('.mghead,.p2draw')||el):null;
+  (host||app).insertAdjacentHTML(host?'afterend':'beforeend',`<div class="tut gd17${host?' gd-in':''}"${dock?' data-dock="1"':''} role="dialog" aria-label="${title}"><small>${lb}</small><b class="gd-t">${title}</b>${L.map(t=>`<p>${t}</p>`).join('')}<span>${btns}</span></div>`);
+  gdBub=app.querySelector('.gd17');
+  if(host&&gdBub)setTimeout(()=>{try{const b=gdBub;if(!b||!b.isConnected)return;const Q=b.getBoundingClientRect();if(Q.bottom>innerHeight-12||Q.top<60)b.scrollIntoView({block:'nearest'})}catch(_){}},200);gdPos();requestAnimationFrame(gdPos);setTimeout(gdPos,120);setTimeout(gdPos,450);
   /* 12/17 점검: 대결 화면은 그린 뒤 160ms에 스스로 아래·위로 옮긴다 → 짚은 곳이 화면 밖으로 밀리면 한 번만 다시 보인다 */
   if(el)setTimeout(()=>{try{if(gdEl!==el||!el.isConnected||!gdBub)return;const R=el.getBoundingClientRect();if(R.bottom<4||R.top>innerHeight-4){el.scrollIntoView({block:'center'});gdPos()}}catch(_){}},420)}
 /* 「?」 다시 보기 단추 */
@@ -8690,6 +8694,7 @@ askGate=(o=>function(a,v){
   return o.apply(this,arguments)})(askGate);
 (function(){try{const s=document.createElement('style');s.textContent=`
 .gd17{max-width:420px}
+.tut.gd17.gd-in{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;translate:none!important;max-width:none!important;margin:16px 0 16px!important;z-index:6;scroll-margin:70px 0 24px}
 .gd17 b.gd-t{display:block;font-size:17px;color:var(--gold);margin:2px 0 4px;letter-spacing:.02em}
 .gd17 p{margin:2px 0!important;font-size:14.5px!important;line-height:1.5!important}
 .gd17 p:last-of-type{margin-bottom:9px!important}
