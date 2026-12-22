@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797867772';let AXNEW=false;
+const AXBUILD='1797937962';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8485,6 +8485,13 @@ button.axwho,.axgoal,.axnow{background:none!important;border:0 solid transparent
 #axbg i{filter:none!important}
 .tabs button.on svg,.axseals i,.axhearts i.on,.got .axes,.ev.axtap .lines::after{filter:none!important}
 @keyframes axink{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+
+/* ═════ 12/22 작은 글씨(12px 아래)·작은 누름 자리(44 아래) 키우기 ═════ */
+.axlpr>i,.axribbon,.dintent>small,.axnick>small{font-size:12px!important}
+.axterm::after{top:-14px!important;bottom:-14px!important}
+.axgdq{position:relative}
+.axgdq::after{content:'';position:absolute;left:-10px;right:-10px;top:-10px;bottom:-10px}
+button.chip{min-height:44px!important;min-width:44px!important;justify-content:center}
 
 `;
 (()=>{try{
