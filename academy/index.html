@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797999149';let AXNEW=false;
+const AXBUILD='1798004373';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -9033,6 +9033,163 @@ AXH.push(v=>{try{if(v!=='duel'||!run||!run.duel)return;const foe=app.querySelect
 #app .dfoe.lqfoe>.dshade{background:linear-gradient(180deg,rgba(10,12,24,.06) 0%,rgba(10,12,24,.2) 34%,rgba(10,12,24,.9) 68%,rgba(10,12,24,.96) 100%)}
 body[data-view=draft] #app .btn.hasth[data-a=dsp] .spth{width:84px!important;height:84px!important;border-radius:8px!important;object-fit:cover}
 `;document.head.appendChild(s)})();
+
+/* ═════════ 12/23-c 전투 세 가지 (ac_fix1223c.js) ═════════
+   사용자가 고른 것: ① 시작 주문 3개로 ② 상대 수 맞받아치기 ③ 때리고 맞는 느낌. (전투 길이는 일부러 늘리지 않는다)
+   ① 새 판은 고른 공격 주문에 더해 방벽 주문 하나·굳히는 주문 하나를 기본으로 받는다(모두 1서클 기본 주문). 예전 저장도 한 번만 채워 준다(run.kit3).
+   ② 「다음 수」를 읽고 맞는 수를 내면 이득을 본다. 새 주문은 없다. 가진 주문의 종류(방벽·회피·굳히는 공격)를 그대로 쓴다.
+      - 「센 공격」      ← 방벽(방벽 주문 · 기본 방벽)   : 이번 공격을 크게 막고, 다음 주문이 증폭된다
+      - 「두 번 공격」   ← 회피 주문                      : 둘 다 피하고, 다음 주문이 증폭된다
+      - 「큰 마법 모으기」← 굳히는 효과가 붙은 공격 주문  : 모으기를 끊고(징조 문제 없이 넘어감), 마력이 터져 상대가 다친다 · 기세 +1 (재앙급 상대는 못 끊는다)
+      「센 공격」은 새 예고다: 한 번 치는 공격의 33%가 센 공격(1.3배)이 되고, 나머지는 0.85배가 된다 → 평균 피해는 그대로.
+   ③ 겉모습만: 맞은 쪽이 흔들리고 번쩍이며, 피해 숫자가 떠오르고, 전투 글이 한 줄씩 나온다. 흐림 없음 · transform/opacity 만 · 움직임 줄이기를 켜면 흔들림·번쩍임 없이 숫자만 조용히.
+   - data-a 는 그대로(cast · guard …). 숫자는 바로 아래 C3 에 모았다. */
+const C3={HV_P:.33,HV_MUL:1.3,NM_MUL:.85,   /* 센 공격이 될 확률 · 센 공격 배수 · 보통 공격 배수 (.33×1.3+.67×.85≈1) */
+ BLK_SP:.85,BLK_BASE:.75,                    /* 센 공격을 막았을 때 그 한 번에 막는 비율: 방벽 주문 · 기본 방벽 */
+ CUT_MUL:1.5,                                /* 모으기를 끊었을 때 상대가 받는 피해 = 상대 공격력 × 이 값 */
+ KIT_DEF:'arc_shield',KIT_CUT:['frost_touch','wind_push','mud','flash_burst']};  /* 기본으로 받는 방벽 주문 · 굳히는 주문 후보(가진 주문과 다른 속성에서 하나) */
+
+/* ───── ① 시작 주문 3개 ───── */
+const c3Use=k=>!!SPELLS[k]&&SPELLS[k].t!=='mind';
+const c3IsCut=k=>{const s=SPELLS[k];return !!s&&(s.t==='atk'||s.t==='ult')&&!!(s.ef&&s.ef.stun)};
+function c3Kit(){const r=run;if(!r||r.kit3||!r.spells||!Array.isArray(r.eq))return [];r.kit3=1;const add=[];
+ const own=()=>Object.keys(r.spells).filter(c3Use);
+ const give=k=>{if(!SPELLS[k]||k in r.spells)return;r.spells[k]=0;if(r.eq.length<eqMax())r.eq.push(k);add.push(k)};
+ const cut=()=>{const el=new Set(own().map(k=>SPELLS[k].e));const c=C3.KIT_CUT.filter(k=>SPELLS[k]&&!(k in r.spells));const d=c.filter(k=>!el.has(SPELLS[k].e));const L=d.length?d:c;if(L.length)give(L[Math.floor(Math.random()*L.length)])};
+ if(!own().some(k=>SPELLS[k].t==='def'))give(C3.KIT_DEF);
+ if(!own().some(c3IsCut))cut();
+ if(own().length<3)cut();
+ return add}
+startRun=(o=>function(){const x=o.apply(this,arguments);try{if(run&&c3Kit().length)save()}catch(e){console.error(e)}return x})(startRun);
+load=(o=>function(){const x=o.apply(this,arguments);try{if(run)c3Kit()}catch(e){console.error(e)}return x})(load);
+startDuel=(o=>function(){try{if(run)c3Kit()}catch(e){console.error(e)}return o.apply(this,arguments)})(startDuel);
+
+/* ───── ② 상대 수 맞받아치기 ───── */
+/* 다음 수를 뽑을 때 '센 공격'인지도 함께 정해 둔다(d.nx.hv). 피해 흔들림 값(rf)에 배수를 녹여 두므로 보이는 숫자와 실제 피해가 같다. */
+foeNext=(o=>function(d){const fresh=!d.nx||d.nx.t!==d.turn;const N=o.apply(this,arguments);
+ try{if(fresh&&N&&N.k==='atk'&&N.hits===1&&N.hv==null){const big=d.f.mom>=3;N.hv=!big&&Math.random()<C3.HV_P?1:0;if(!big){const m=N.hv?C3.HV_MUL:C3.NM_MUL;N.rf[0]=(m*(.85+N.rf[0]*.3)-.85)/.3}}}catch(_){}
+ return N})(foeNext);
+/* 다음 수의 갈래: chg 큰 마법 모으기 · dbl 두 번 공격 · big 센 공격(기세를 몬 「크게 내리치기」도) · atk 보통 공격 */
+function c3Kind(d){const N=foeNext(d);if(N.k==='charge')return 'chg';if(N.hits>1)return 'dbl';let big=!!N.hv;try{if(foeHits(d,N).big)big=true}catch(_){}return big?'big':'atk'}
+/* 이 행동이 그 수를 맞받아치는가 → blk 방벽 주문 · blk0 기본 방벽 · dodge 회피 주문 · cut 굳히는 주문 */
+function c3Match(d,kind,a,v){const s=a==='cast'?SPELLS[v]:null;
+ if(kind==='big')return a==='guard'?'blk0':s&&s.t==='def'?'blk':'';
+ if(kind==='dbl')return s&&s.t==='step'?'dodge':'';
+ if(kind==='chg')return s&&c3IsCut(v)&&!d.f.boss?'cut':'';
+ return ''}
+const c3Can=k=>{const r=run,me=r.duel.me,s=SPELLS[k];return !!s&&k in r.spells&&s.t!=='mind'&&!((me.cd[k]||0)>0)&&me.mp>=mpCost(s)};
+/* 지금 맞받아칠 수 있는 단추들 */
+function c3Opts(d){const r=run,kind=c3Kind(d),o={kind,keys:[],guard:false,tag:'',line:''};if(kind==='atk')return o;
+ o.keys=r.eq.filter(k=>c3Can(k)&&c3Match(d,kind,'cast',k));
+ if(kind==='big'){o.guard=true;o.tag='막기 좋다';o.line='센 공격이다. 방벽으로 막자.'}
+ else if(kind==='dbl'&&o.keys.length){o.tag='피하기 좋다';o.line='회피 주문으로 모두 피할 수 있다.'}
+ else if(kind==='chg'&&o.keys.length){o.tag='끊기 좋다';o.line='굳히는 주문으로 끊을 수 있다.'}
+ return o}
+function c3Amp(me,L,t){if(me.hp<=0)return;L.push(t+(me.amp?'':' 다음 주문이 증폭된다.'));me.amp=1}
+duelAct=(o=>function(a,v){try{const d=run&&run.duel;if(d&&!d.over&&!d.charge&&!d.cq){d.cx=null;const how=c3Match(d,c3Kind(d),a,v);if(how)d.cx={k:how,t:d.turn}}}catch(e){console.error(e)}
+ return o.apply(this,arguments)})(duelAct);
+foeTurn=(o=>function(d,L){const cx=d.cx&&d.cx.t===d.turn?d.cx:null;d.cx=null;d.cxu=null;
+ try{const me=d.me,f=d.f;
+  if(cx&&f.hp>0){
+   if(cx.k==='cut'){f.stun=1;const n=Math.max(1,Math.round(f.atk*C3.CUT_MUL));f.hp=Math.max(0,f.hp-n);L.push(`큰 마법을 끊었다! 모이던 마력이 터진다 (${n}).`);
+    me.mom++;if(me.mom>=3){me.mom=0;me.amp=1;L.push('기세가 찼다! 다음 주문이 증폭된다.')}}
+   else if((cx.k==='blk'||cx.k==='blk0')&&me.grd){const g=me.grd,v0=g.v,t=cx.k==='blk'?C3.BLK_SP:C3.BLK_BASE;if(v0<t)g.v=t;d.cxu={k:'blk',g,v0}}
+   else if(cx.k==='dodge'&&me.dg){const g=me.dg,p0=g.p;g.p=2;d.cxu={k:'dodge',g,p0}}}}catch(e){console.error(e)}
+ return o.apply(this,arguments)})(foeTurn);
+/* 상대 차례가 끝나는 자리(모든 길이 endTurn 으로 온다): 잠깐 올린 값을 되돌리고, 맞받아친 결과를 적는다 */
+endTurn=(o=>function(d,L){try{const u=d.cxu;d.cxu=null;if(u){const me=d.me;
+   if(u.k==='blk'){u.g.v=u.v0;if(d.hitMe)c3Amp(me,L,'센 공격을 방벽으로 받아냈다!')}
+   else if(u.k==='dodge'){u.g.p=u.p0;if(!d.hitMe&&L.some(l=>/공격을 피했다/.test(l)))c3Amp(me,L,'두 번 공격을 모두 피했다!')}}}catch(e){console.error(e)}
+ return o.apply(this,arguments)})(endTurn);
+/* 보이는 것: 「센 공격 N」 예고 · 한 줄 귀띔 · 맞는 단추에 꼬리표 */
+foeIntentHtml=(o=>function(d){let h=o.apply(this,arguments);
+ try{const N=foeNext(d);if(N.k==='atk'&&N.hits===1&&N.hv)h=h.replace('class="dintent atk"','class="dintent big"').replace('다음 수 · 공격 ','다음 수 · 센 공격 ').replace('<b>공격 ','<b>센 공격 ').replace(svg('sword'),svg('warn'));
+  const O=c3Opts(d);if(O.line)h+=`<p class="c3hint">${O.line}</p>`}catch(e){console.error(e)}
+ return h})(foeIntentHtml);
+dSpellBtn=(o=>function(k){let h=o.apply(this,arguments);
+ try{const d=run.duel;if(d&&!d.over&&!d.charge&&!d.cq){const O=c3Opts(d);if(O.keys.includes(k))h=h.replace('class="btn dsp','class="btn dsp c3on').replace('</small></span><span class="dmp">',`<span class="c3tag">${O.tag}</span></small></span><span class="dmp">`)}}catch(e){console.error(e)}
+ return h})(dSpellBtn);
+vDuel=(o=>function(){let h=o.apply(this,arguments);
+ try{const d=run.duel;if(d&&!d.over&&!d.charge&&!d.cq&&d.f.hp>0&&d.me.hp>0&&c3Opts(d).guard)h=h.replace(/<button class="btn dba" data-a="guard"([^>]*)>([\s\S]*?)<small>[^<]*<\/small><\/button>/,(m,at,body)=>`<button class="btn dba c3on" data-a="guard"${at}>${body}<small class="c3tag">막기 좋다</small></button>`)}catch(e){console.error(e)}
+ return h})(vDuel);
+
+/* ───── ③ 때리고 맞는 느낌 (겉모습만) ───── */
+const C3F={key:'',fhp:0,mhp:0,log:[],T:[]};
+const C3STEP=240,C3LEAD=120;
+function c3Clear(){C3F.T.forEach(clearTimeout);C3F.T=[];try{document.querySelectorAll('.c3num,#c3vig').forEach(e=>e.remove())}catch(_){}}
+const C3SLOT=[[0,0],[58,16],[-56,8],[24,-14],[-24,18]];
+function c3Num(sel,t,cls,slot){try{const el=app.querySelector(sel);if(!el)return;const R=el.getBoundingClientRect();if(!R.width)return;const s=document.createElement('span');s.className='c3num '+cls+(axCalm()?' calm':'');s.setAttribute('aria-hidden','true');s.textContent=t;
+  const me=cls.includes('n-me'),o=C3SLOT[(slot|0)%C3SLOT.length];
+  const x=Math.max(48,Math.min(innerWidth-48,R.left+R.width*(me?.5:.6)+o[0]*(me?.6:1))),y=Math.max(70,Math.min(innerHeight-90,R.top+R.height*(me?.1:.2)+o[1]*(me?.4:1)));
+  s.style.left=Math.round(x)+'px';s.style.top=Math.round(y)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}catch(_){}}
+function c3Kick(sel,cls){try{const el=app.querySelector(sel);if(!el)return;const c=cls.split(' ');el.classList.remove('c3hit','c3hard','c3hurt');void el.offsetWidth;el.classList.add(...c)}catch(_){}}
+function c3Flash(){try{const el=app.querySelector('.foe.dfoe');if(!el)return;el.querySelectorAll('.c3fl').forEach(e=>e.remove());const f=document.createElement('i');f.className='c3fl';f.setAttribute('aria-hidden','true');el.appendChild(f);setTimeout(()=>f.remove(),320)}catch(_){}}
+function c3Vig(){try{document.getElementById('c3vig')?.remove();const v=document.createElement('i');v.id='c3vig';v.setAttribute('aria-hidden','true');document.body.appendChild(v);setTimeout(()=>v.remove(),460)}catch(_){}}
+/* 전투 글 한 줄이 뜻하는 일: 누가 얼마를 잃었나·얻었나 */
+function c3Read(l){l=String(l).replace(/<[^>]+>/g,'');let m;
+ if((m=/의 공격! (\d+)의 피해/.exec(l)))return {to:'me',n:+m[1],blk:/막음/.test(l)};
+ if((m=/(?:터졌다|속았다|못 막는다)[^0-9]*?(\d+)의 피해/.exec(l))||(m=/^같은 .*?(\d+)의 피해/.exec(l))||(m=/이었다\. (\d+)의 피해|였다\. (\d+)의 피해/.exec(l)))return {to:'me',n:+(m[1]||m[2])};
+ if((m=/반동이 몸을 갉는다 \(-(\d+)\)/.exec(l)))return {to:'me',n:+m[1]};
+ if((m=/기혈 \+(\d+)/.exec(l))||(m=/기혈 (\d+)[을를] 빨아 왔다/.exec(l))||(m=/\(\+(\d+)\)$/.exec(l))&&!/되살아난다/.test(l))return {to:'me',n:+m[1],heal:1};
+ if((m=/되살아난다 \(\+(\d+)\)/.exec(l)))return {to:'foe',n:+m[1],heal:1};
+ if((m=/(\d+)의 피해/.exec(l)))return {to:'foe',n:+m[1],crit:/급소/.test(l)};
+ if((m=/\((\d+)\)\.?$/.exec(l)))return {to:'foe',n:+m[1],soft:/끊었다/.test(l)?0:1,crit:/끊었다/.test(l)};
+ if(/공격을 피했다/.test(l))return {to:'me',word:'피했다'};
+ return null}
+AXH.push(v=>{try{
+ if(v!=='duel'||!run||!run.duel){if(C3F.key){C3F.key='';c3Clear()}return}
+ const d=run.duel,key=d.f.n+'|'+d.f.mh+'|'+d.me.mh;
+ const fresh=C3F.key!==key||d.turn<=1&&d.log.length<=2;
+ const NL=fresh?[]:newLines(C3F.log,d.log);
+ C3F.key=key;C3F.fhp=d.f.hp;C3F.mhp=d.me.hp;C3F.log=d.log.slice();
+ if(!NL.length)return;
+ c3Clear();const calm=axCalm();
+ /* 줄마다 나올 때: 보통 0.24초 간격 · 상대의 공격 줄은 소리(0.42초부터 0.28초 간격)에 맞춘다 */
+ const TM=[];let hk=0;NL.forEach((l,i)=>{let t=i?TM[i-1]+C3STEP:0;if(/의 공격! |공격을 피했다/.test(l)){t=i?Math.max(TM[i-1]+160,300+280*hk):0;hk++}TM.push(t)});
+ const ps=[...app.querySelectorAll('.dlog.dlg p')];const shown=ps.slice(-Math.min(ps.length,NL.length));const off=NL.length-shown.length;
+ if(!calm){const dl=app.querySelector('.dlog.dlg');if(dl)dl.classList.remove('shake');
+  shown.forEach((p,i)=>{p.classList.add('c3ln');p.style.animationDelay=TM[off+i]+'ms'})}
+ const cnt={foe:0,me:0};
+ NL.forEach((l,i)=>{const e=c3Read(l);if(!e)return;e.slot=cnt[e.to]++;const at=TM[i]+C3LEAD;
+  C3F.T.push(setTimeout(()=>{try{if(!run||!run.duel)return;
+   if(e.word){c3Num('.dme','피했다','n-me n-word',e.slot);return}
+   if(e.to==='foe'){c3Num('.foe.dfoe',(e.heal?'+':'-')+e.n,'n-foe'+(e.heal?' n-heal':'')+(e.crit?' n-crit':'')+(e.soft?' n-soft':''),e.slot);if(!e.heal&&!calm){c3Kick('.foe.dfoe',e.crit?'c3hit c3hard':'c3hit');c3Flash()}}
+   else{c3Num('.dme',(e.heal?'+':'-')+e.n,'n-me'+(e.heal?' n-heal':''),e.slot);if(!e.heal&&!calm){c3Kick('.dme','c3hurt');c3Vig()}}
+  }catch(_){}} ,at))})}catch(e){console.error(e)}});
+
+/* 새 판 고르기: 기본으로 받는 주문을 한 줄로 알린다 */
+AXH.push(v=>{try{if(v!=='draft'||app.querySelector('.c3kit'))return;const b=app.querySelector('[data-a=dsp]');const st=b&&b.closest('.stack');if(st)st.insertAdjacentHTML('afterend','<p class="sub c3kit">방벽 주문 하나와 굳히는 주문 하나는 기본으로 받는다.</p>')}catch(e){console.error(e)}});
+
+if(AX.dom)(function(){try{const s=document.createElement('style');s.id='acfix1223c';s.textContent=`
+#app .dfoe .c3hint{order:6;flex:1 1 100%;position:relative;z-index:1;margin:2px 0 0;font-size:13.5px;line-height:1.45;color:#cfe9ff;word-break:keep-all}
+#app .c3kit{margin:8px 2px 0}
+#app .btn.dsp .dsn small .c3tag,#app .btn.dba small.c3tag{display:inline-block;padding:0 6px;border-radius:5px;background:rgba(120,185,255,.2);border:1px solid rgba(150,205,255,.7);color:#d6ecff;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
+#app .btn.dsp.c3on .dsn small .dty,#app .btn.dsp.c3on .dsn small .dgood{display:none}
+#app .axorbs .btn.dsp.c3on .axorb{box-shadow:0 0 0 3px rgba(8,10,22,.7),0 0 0 5px rgba(150,205,255,.6),0 0 18px -2px rgba(150,205,255,.85)}
+#app .axorbb .btn.dba.c3on svg{border-color:rgba(150,205,255,.9);box-shadow:0 0 0 3px rgba(9,10,20,.55),0 0 0 5px rgba(150,205,255,.5),0 0 16px -2px rgba(150,205,255,.8)}
+#app .dlog.dlg p.c3ln{animation:c3ln .26s ease-out both}
+@keyframes c3ln{from{opacity:0;transform:translateY(7px)}}
+#app .foe.dfoe.c3hit{animation:c3hit .3s ease-out}
+#app .foe.dfoe.c3hit.c3hard{animation:c3hard .38s ease-out}
+#app .foe.dfoe>.c3fl{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none;animation:c3fl .26s ease-out}
+@keyframes c3hit{0%{transform:translate(0,0)}18%{transform:translate(7px,-2px)}38%{transform:translate(-6px,1px)}58%{transform:translate(4px,0)}78%{transform:translate(-2px,0)}100%{transform:translate(0,0)}}
+@keyframes c3hard{0%{transform:translate(0,0) scale(1)}14%{transform:translate(10px,-3px) scale(1.015)}32%{transform:translate(-9px,2px) scale(1.01)}52%{transform:translate(6px,0)}74%{transform:translate(-3px,0)}100%{transform:translate(0,0) scale(1)}}
+@keyframes c3fl{0%{opacity:.55}100%{opacity:0}}
+#app .dme.c3hurt{animation:c3hurt .32s ease-out}
+@keyframes c3hurt{0%{transform:translate(0,0)}16%{transform:translate(-8px,2px)}36%{transform:translate(7px,-1px)}56%{transform:translate(-5px,0)}78%{transform:translate(2px,0)}100%{transform:translate(0,0)}}
+#c3vig{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,60,90,0) 52%,rgba(255,60,90,.5) 100%);animation:c3vig .42s ease-out}
+@keyframes c3vig{0%{opacity:.95}100%{opacity:0}}
+.c3num{position:fixed;z-index:61;pointer-events:none;margin:-14px 0 0 -30px;min-width:60px;text-align:center;font-family:var(--serif,serif);font-weight:800;font-size:27px;line-height:1;color:#fff3c4;text-shadow:0 2px 0 #1a1024,0 0 10px rgba(0,0,0,.9),0 0 3px #000;animation:c3num .95s ease-out both;white-space:nowrap}
+.c3num.n-crit{font-size:35px;color:#ffd257}
+.c3num.n-soft{font-size:21px;color:#ffc9a3}
+.c3num.n-me{color:#ff8fa3;font-size:26px}
+.c3num.n-heal{color:#8ff0c2}
+.c3num.n-word{font-size:19px;color:#cfe8ff}
+@keyframes c3num{0%{opacity:0;transform:translateY(8px) scale(.6)}14%{opacity:1;transform:translateY(-6px) scale(1.18)}28%{transform:translateY(-12px) scale(1)}72%{opacity:1;transform:translateY(-30px) scale(1)}100%{opacity:0;transform:translateY(-42px) scale(1)}}
+@keyframes c3numc{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.c3num.calm{animation-name:c3numc}
+@media (prefers-reduced-motion:reduce){.c3num{animation-name:c3numc}#app .dlog.dlg p.c3ln,#app .foe.dfoe.c3hit,#app .dme.c3hurt,#c3vig,#app .foe.dfoe>.c3fl{animation:none}}
+`;document.head.appendChild(s)}catch(_){}})();
 
 load();render();
 window.__ac={get run(){return run},get meta(){return meta},get ui(){return ui}};
