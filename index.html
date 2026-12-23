@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/23 01:35';
+const BUILD='12/23 09:58';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -8795,6 +8795,24 @@ nextMonth=(o=>function(){const x=o.apply(this,arguments);
  try{const r=run;if(!r||r.view!=='home'||!r.path||r.month>LAST||r.day>LASTDAY)return x;r.bts=r.bts||{};
   const b=MSPINE.find(b=>!r.bts[b.k]&&r.month>=b.m&&r.month<=b.m+(b.only?0:1)&&!(b.nosu&&isSu())&&b.no!==r.path);if(!b)return x;
   const sc=b.sc();r.bts[b.k]=1;if(!sc){save();return x}playScene(sc,'home')}catch(e){console.error(e)}return x})(nextMonth);
+
+/* ═════════ 12/23 한 해 끝의 마교 (murim_finale.js) ═════════
+   첫 장면은 "마교가 쳐들어오기 120일 전"이라고 하는데, 수호 뜻이 아니면 120일에 마교 없이 바로 결말이 났다.
+   → 뜻을 못 이룬 채 한 해가 끝나면, 결말 앞에 마교 선봉장과 한 판 싸운다.
+   - 결말을 고르는 조건은 그대로다. 이겨도 져도 원래 나오던 결말이 나온다. 이기고 진 것은 결말 앞 장면의 글로만 남는다.
+   - 상대는 내 경지보다 한 단계 위(1~4단계). 수호 뜻의 마지막 장로보다 약하다(기혈 1.8배 · 공격 1.3배). */
+function yeFight(){const r=run;
+ startDuel({lv:clamp(r.gy+1,1,4),n:'마교 선봉장',hz:'魔',s:'demon',boss:true,hpMul:1.8,atkMul:1.3,
+  b:'한 해의 마지막 밤. 산 아래에서 횃불이 강물처럼 밀려온다. 마교다. 봄에 눈을 뜬 날부터 알고 있던 밤이다. 횃불은 청운문이 있는 산으로 향한다. 그 길목에 내가 서 있다.',ctx:{type:'yearend'}})}
+pathYearEnd=(o=>function(){try{const r=run;if(r&&!isSu()&&r.flags&&r.flags.yeWin===undefined)return yeFight()}catch(e){console.error(e)}return o.apply(this,arguments)})(pathYearEnd);
+resolveDuel=(o=>function(res,c){if(c&&c.type==='yearend'){const r=run,win=res==='win';r.flags.yeWin=win?1:0;r.dsnap=null;r.duelRes=null;
+  playScene({t:'그해 겨울의 끝',s:win?'dawn':'rain',lines:win?[
+    ['','선봉장이 무릎을 꿇었다. 횃불 줄이 멈칫했다.','dawn'],['','산 위 청운문에서 종이 울렸다. 대문이 닫히는 소리가 여기까지 들렸다.'],
+    ['','내가 번 시간은 길지 않다. 그래도 지난 생에는 그만큼도 없었다.'],['','뜻은 이루지 못했다. 그래도 오늘 밤, 내 자리는 지켰다.']]:[
+    ['','무릎이 꺾였다. 선봉장은 나를 내려다보지도 않았다.','rain'],['','횃불이 내 곁을 지나 산으로 올라갔다. 지난 생에 본 불빛이다.'],
+    ['','뜻도 이루지 못했고, 이 밤도 막지 못했다.'],['','…다음에는 더 강해져서 이 길목에 선다.']]},'yeend');return}
+ return o.apply(this,arguments)})(resolveDuel);
+sceneNext=(o=>function(){const r=run,sc=r&&r.scene;if(sc&&sc.then==='yeend'&&sc.i>=sc.lines.length-1){r.scene=null;return pathYearEnd()}return o.apply(this,arguments)})(sceneNext);
 
 /* ═════════ 12/19 한지·먹·붉은 낙관(paper): 어두운 먹빛 판 → 밝은 한지 판 ═════════
    승인 시안: 디자인시안_1219/murim.html. 겉모습만 바꾸는 맨 마지막 층. 글·숫자·조건·data-a·동작은 하나도 안 건드린다.
