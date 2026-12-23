@@ -1,19 +1,27 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "io.github.dasimurim.game",
-    "sha256_cert_fingerprints": [
-      "83:04:36:6C:68:A1:16:EB:9A:D9:B8:E4:6A:39:68:A9:73:72:53:79:AD:BA:A0:FE:AF:6D:59:76:C3:87:A6:56"
-    ]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.dasimurim.game",
+      "sha256_cert_fingerprints": [
+        "83:04:36:6C:68:A1:16:EB:9A:D9:B8:E4:6A:39:68:A9:73:72:53:79:AD:BA:A0:FE:AF:6D:59:76:C3:87:A6:56",
+        "B7:DD:30:8B:1A:DB:D5:B5:61:6B:60:44:6E:53:70:60:8B:0A:2D:1D:E1:4C:80:4D:E3:B7:3F:0D:4A:41:76:C4"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.dasiacademy.game",
+      "sha256_cert_fingerprints": [
+        "44:B3:82:A9:4A:87:D5:F1:94:CC:70:4D:EC:C6:A5:BA:49:1C:D0:57:81:2C:CC:98:CE:F5:06:58:7D:76:CF:F2"
+      ]
+    }
   }
-}, {
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "io.github.dasiacademy.game",
-    "sha256_cert_fingerprints": [
-      "44:B3:82:A9:4A:87:D5:F1:94:CC:70:4D:EC:C6:A5:BA:49:1C:D0:57:81:2C:CC:98:CE:F5:06:58:7D:76:CF:F2"
-    ]
-  }
-}]
+]
