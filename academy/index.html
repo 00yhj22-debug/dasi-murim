@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797957373';let AXNEW=false;
+const AXBUILD='1797987545';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8536,6 +8536,36 @@ function btEndList(r){try{if(!r||!r.bt)return [];const m=meta.bt||{};const first
 finish=(o=>function(){const r=run;let L=[];try{L=btEndList(r);const n=r&&r.bt&&r.bt.L&&r.bt.L!=='한방 친구'?r.bt.L:(r?btL():'');meta.lastL=n&&n!=='한방 친구'?n:''}catch(e){console.error(e)}BTE=L.length?L:null;const x=o.apply(this,arguments);try{if(ui.end&&L.length){ui.end.bt=L;save()}}catch(_){}BTE=null;return x})(finish);
 vEnd=(o=>function(){let h=o.apply(this,arguments);try{const L=(ui.end&&ui.end.bt)||BTE;if(L&&L.length){const box=`<div class="lbl">마음에 남은 것</div><div class="box axlearn">${L.map(t=>`<p class="sub" style="margin:4px 0">${esc(t)}</p>`).join('')}</div>`;const at=h.indexOf('<div class="lbl">이번 생의 기록</div>');h=at>=0?h.slice(0,at)+box+h.slice(at):h+box}}catch(e){console.error(e)}return h})(vEnd);
 showEvent=(o=>function(ev){try{if(ev&&ev.title==='지난 생의 마지막'&&Array.isArray(ev.lines)&&meta.runs>1&&meta.lastL){const n=meta.lastL;ev=Object.assign({},ev,{lines:ev.lines.concat([`지난번에 가장 가까웠던 사람은 ${jo(n,'이었다','였다')}. 이번 생의 ${jo(n,'은','는')} 아직 나를 모른다.`])})}}catch(e){console.error(e)}return o.call(this,ev)})(showEvent);
+
+/* ═════════ 12/23 점검에서 찾아 고친 세 가지 (ac_fix1223.js) ═════════
+   ① 봉인 뜻 20일: 시험관 골렘과 두 번 싸웠다(이야기 안에서 한 번, 실기 평가로 또 한 번).
+      → 이야기 안의 싸움이 곧 실기 평가다. 상대(골렘 3단계)와 보상(성적·명성)은 다른 뜻과 똑같다. 싸움 뒤 꽃잎 장면으로 이어진다.
+   ② 봉인 뜻 120일(진실의 조각 5개): 부학원장과 두 번 싸웠고, 한 번 이겨 봉인이 잠긴 뒤에 하늘이 또 찢어졌다.
+      → 이야기는 장갑을 벗는 데까지. 싸움은 균열의 날 한 판(가면을 벗은 부학원장). 이긴 뒤 글은 그 싸움 뒤로 옮겼다. 글은 원래 있던 것(이미 벗은 장갑이 또 찢어진다는 한 마디만 뺌).
+   ③ 대피 준비(r.prep)를 올리는 길이 없어 늘 0이었다(결말 「무너진 학원」만 나오던 까닭).
+      → 대피 준비 = 지난 생의 사고를 막은 수 ×3(최대 15) + 대피 훈련을 열었으면 5 + 대피 계획이 받아들여졌으면 10. */
+
+/* ── ① 20일 골렘 한 번만 ── */
+startDuel=(o=>function(f,ctx){try{const r=run;if(r&&r.ep&&r.ep.key==='main_d20'&&ctx&&ctx.k==='ep'&&FIXED[r.day]&&FIXED[r.day].id==='prac')return o.call(this,{n:'시험관 골렘',e:'earth',lv:3},{k:'fixed',id:'prac',ep20:1})}catch(e){console.error(e)}return o.apply(this,arguments)})(startDuel);
+duelHook=(o=>function(win,ctx,g){const r=run;
+ if(ctx&&ctx.ep20&&r.ep&&r.ep.key==='main_d20'){const st=r.ep,pd=st.pend||{};st.pend=null;const x=o.apply(this,arguments);
+  try{(r.fxd=r.fxd||{})[r.day]=1;r.fx20=r.day;if(ui.ev){const L=txtL(win?pd.win:pd.lose).map(fill);if(L.length)ui.ev.lines=L;ui.ev.title='첫 실기 평가';ui.ev.choices=[{t:'계속',go:()=>{ui.ev=null;st.i++;save();epScene()}}];save();render()}}catch(e){console.error(e)}return x}
+ /* ── ② 120일: 진짜 마지막 한 판 뒤에 원래 있던 마무리 글 ── */
+ if(ctx&&ctx.k==='rift'&&r.path==='seal'&&r.keys.length>=5&&/부학원장/.test(r.riftBoss||'')&&FIX120&&!r.flags.d120x){r.flags.d120x=1;r.riftWin=win;save();const me=this,a=arguments;
+  showEvent({title:'균열의 날',lines:(win?txtL(FIX120.win).map(t=>t.replace(/^장갑이 찢어졌다\. /,'')).concat(FIX120.after):txtL(FIX120.lose)).map(fill),choices:[{t:'계속',go:()=>{ui.ev=null;o.apply(me,a)}}]});return true}
+ return o.apply(this,arguments)})(duelHook);
+epAfter=(o=>function(a,res){const r=run;if(a&&a.k==='fixed'&&r&&r.fx20===r.day&&FIXED[r.day]&&FIXED[r.day].id==='prac'){r.fx20=0;save();if(!ui.ev)render();return}return o.apply(this,arguments)})(epAfter);
+
+/* ── ② 120일 본편에서 겹치던 첫 싸움을 뺀다(글은 그대로 두고 자리만 옮김) ── */
+let FIX120=null;
+(()=>{try{const E=EPS.main_d120;if(!E)return;const S=E.scenes,i=S.findIndex(s=>s.duel&&s.duel.n==='부학원장');if(i<0)return;
+  const D=S[i],N=S[i+1];FIX120={win:D.win,lose:D.lose,after:[]};delete D.duel;delete D.win;delete D.lose;
+  if(N&&N.if==='keys>=5'&&!N.duel&&!N.ch){FIX120.after=(N.lines||[]).slice();S.splice(i+1,1)}}catch(e){console.error(e)}})();
+showEvent=(o=>function(ev){try{if(ev&&ev.title==='균열의 날'&&Array.isArray(ev.lines)&&run&&(run.epDone||[]).includes('main_d120'))ev=Object.assign({},ev,{lines:ev.lines.map(l=>l==='그 아래, 봉인석 앞에 부학원장이 서 있다. 왼손에만 장갑을 낀 채로.'?'그 아래, 봉인석 앞에 부학원장이 서 있다. 장갑을 벗은 검은 손이 빛난다.':l)})}catch(e){console.error(e)}return o.call(this,ev)})(showEvent);
+
+/* ── ③ 대피 준비 ── */
+function prepNow(r){r=r||run;if(!r)return 0;const inc=(r.inc||[]).filter(x=>x.done===1).length;const f=r.flags||{};return Math.min(15,inc*3)+(f.drill?5:0)+(f.save_plan?10:0)}
+riftScore=(o=>function(){try{if(run)run.prep=prepNow(run)}catch(e){console.error(e)}return o.apply(this,arguments)})(riftScore);
 
 /* ═════════ 12/21 밤하늘 마법서(night) — 아카데미만의 판 (ac_night.js) ═════════
    클로드 디자인 시안 「다시, 아카데미 · 밤하늘 마법서」(첫 화면·학원·사건·약초 4장)를 따른다.
