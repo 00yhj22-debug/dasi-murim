@@ -8,7 +8,9 @@
       "package_name": "io.github.dasimurim.game",
       "sha256_cert_fingerprints": [
         "83:04:36:6C:68:A1:16:EB:9A:D9:B8:E4:6A:39:68:A9:73:72:53:79:AD:BA:A0:FE:AF:6D:59:76:C3:87:A6:56",
-        "B7:DD:30:8B:1A:DB:D5:B5:61:6B:60:44:6E:53:70:60:8B:0A:2D:1D:E1:4C:80:4D:E3:B7:3F:0D:4A:41:76:C4"
+        "B7:DD:30:8B:1A:DB:D5:B5:61:6B:60:44:6E:53:70:60:8B:0A:2D:1D:E1:4C:80:4D:E3:B7:3F:0D:4A:41:76:C4",
+        "02:27:7E:C9:C3:45:66:DA:25:9C:AD:49:FB:0D:FD:6A:94:EF:DA:BD:F6:AF:D2:DA:B0:A8:89:14:92:80:3A:AA",
+        "6E:CD:BF:FA:DE:11:57:52:5B:6C:D5:20:EA:E9:DF:B8:51:97:F7:6E:8E:E1:33:B8:A2:99:1C:13:E6:0D:F4:63"
       ]
     }
   },
@@ -21,7 +23,9 @@
       "package_name": "io.github.dasiacademy.game",
       "sha256_cert_fingerprints": [
         "44:B3:82:A9:4A:87:D5:F1:94:CC:70:4D:EC:C6:A5:BA:49:1C:D0:57:81:2C:CC:98:CE:F5:06:58:7D:76:CF:F2",
-        "38:6E:C0:12:03:8C:CC:9F:82:8E:CA:7A:98:FD:F9:25:E8:9D:8A:B2:6D:00:5C:03:FA:C9:31:84:C2:CB:E3:37"
+        "38:6E:C0:12:03:8C:CC:9F:82:8E:CA:7A:98:FD:F9:25:E8:9D:8A:B2:6D:00:5C:03:FA:C9:31:84:C2:CB:E3:37",
+        "E5:74:62:9B:72:EB:1F:24:3C:7E:FF:59:23:3D:79:F2:B5:67:AF:20:59:4A:38:00:E2:06:AA:53:33:0D:F8:91",
+        "40:39:48:0E:B8:B9:49:BF:5C:F3:F8:B6:62:71:E1:30:90:A7:26:89:93:A7:A5:1F:14:C1:FF:26:39:B7:12:D6"
       ]
     }
   }
