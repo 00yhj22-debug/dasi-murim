@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797987545';let AXNEW=false;
+const AXBUILD='1797996095';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8566,6 +8566,16 @@ showEvent=(o=>function(ev){try{if(ev&&ev.title==='균열의 날'&&Array.isArray(
 /* ── ③ 대피 준비 ── */
 function prepNow(r){r=r||run;if(!r)return 0;const inc=(r.inc||[]).filter(x=>x.done===1).length;const f=r.flags||{};return Math.min(15,inc*3)+(f.drill?5:0)+(f.save_plan?10:0)}
 riftScore=(o=>function(){try{if(run)run.prep=prepNow(run)}catch(e){console.error(e)}return o.apply(this,arguments)})(riftScore);
+
+/* ═════ ⑤ 12/23 회귀 횟수 — 끝까지 가지 않고 '새로 시작'한 판은 세지 않는다 ═════
+   startRun 이 판을 시작할 때마다 meta.runs 를 올려서, 새로 시작만 눌러도 횟수가 올라갔다(숨은 회귀자·난이도가 같이 풀림).
+   하던 판(run)이 남아 있으면 = 그 판은 끝(finish)을 못 본 판 → 그 판의 번호를 새 판이 그대로 이어받는다.
+   안쪽에서 시작이 취소되면(저장 칸이 꽉 참) 횟수를 원래대로 돌려놓는다. */
+startRun=(o=>function(){
+  const had=!!run,n0=meta.runs||0,cut=had&&n0>0;
+  if(cut)meta.runs=n0-1;
+  let x;try{x=o.apply(this,arguments)}finally{if(cut&&(meta.runs||0)<n0){meta.runs=n0;try{save()}catch(_){}}}
+  return x})(startRun);
 
 /* ═════════ 12/21 밤하늘 마법서(night) — 아카데미만의 판 (ac_night.js) ═════════
    클로드 디자인 시안 「다시, 아카데미 · 밤하늘 마법서」(첫 화면·학원·사건·약초 4장)를 따른다.
