@@ -7744,7 +7744,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1797996095';let AXNEW=false;
+const AXBUILD='1797999149';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8900,6 +8900,139 @@ html.ax-open #app .axhud :is(.axday,.ap){visibility:hidden!important}
  let T=0;const Q=()=>{if(T)return;T=requestAnimationFrame(()=>{T=0;pri()})};
  if(typeof MutationObserver!=='undefined')new MutationObserver(Q).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','open']});
 }catch(_){}})();
+
+/* ═════════ 12/23-b 사용자 의견 네 가지 (ac_fix1223b.js) ═════════
+   ① 한붓그리기가 너무 어렵다 → 점·선을 줄이고, 시작점을 보여 주고, 기회를 세 번으로.
+   ② "강의동에 3번 들르기" 같은 과제가 이상하다 → 「배우기」를 누르면 곧바로 작은 시험(놀이)을 보고, 잘하면 그 자리에서 익힌다.
+   ③ 주문 카드 세 장 고를 때 설명이 읽기 힘들다 → 세로로 쌓은 가로 카드(왼쪽 큰 그림 · 오른쪽 글). 글·숫자는 그대로.
+   ④ 싸움에서 상대 그림이 안 뜬다 → 이미 있는 그림 가운데 맞는 것(사람 얼굴 · 사건 그림)을 상대 칸에 깐다. 새 그림은 만들지 않았다.
+   - data-a 는 그대로 쓴다(qtake · evc · mgc). 봇·길잡이가 그대로 돈다.
+   - 숫자는 이 파일 위쪽 상수에 모아 두었다. */
+
+/* ───── ① 한붓그리기 쉽게 ─────
+   예전(12/15 "어렵게"): 바깥 점 7·7·9·9 · 선 11·12·14·16 · 화살표 선 30·35·40·50% · 막 그어 풀릴 비율 16·13·10·8% · 기회 2번 · 시작점 안 보여 줌 */
+const CIR_N=[5,6,6,7],CIR_LEN=[7,8,9,10],CIR_PD=[0,0,.1,.2],CIR_TG=[.55,.45,.35,.3],CIR_TRY=3;
+mkCircle=function(){const L=lvMg();const n=CIR_N[L],len=CIR_LEN[L],pd=CIR_PD[L],tg=CIR_TG[L];
+ const pts=Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [50+38*Math.cos(a),50+38*Math.sin(a)]});pts.push([50,50]);
+ const far=(a,b)=>{if(a===n||b===n)return false;const d=Math.abs(a-b)%n;return Math.min(d,n-d)>=3};
+ const walkOk=(E,one,s0)=>{let w=0;
+  for(let t=0;t<40;t++){let c=s0;const u=new Set();for(;;){const nx=E.filter(e=>!u.has(e)&&e.split('-').map(Number).includes(c)&&(one[e]==null||one[e]===c));if(!nx.length)break;const e=pick(nx);u.add(e);const [a,b]=e.split('-').map(Number);c=a===c?b:a}if(u.size===E.length)w++}return w/40};
+ let best=null,bd=9;
+ for(let t=0;t<140;t++){const E=[],one={};let cur=R(0,pts.length-1);const s0=cur;for(let s=0;s<len;s++){const c=shuffle(pts.map((_,j)=>j)).filter(j=>j!==cur&&!E.includes(ek(cur,j))&&!far(cur,j));if(!c.length)break;const k=ek(cur,c[0]);E.push(k);if(chance(pd))one[k]=cur;cur=c[0]}
+  if(E.length!==len||cur===s0)continue;const d=Math.abs(walkOk(E,one,s0)-tg);if(d<bd){bd=d;best={E,one,s0}}if(bd<.05&&t>20)break}
+ if(!best){const E=[];let cur=0;for(let s=0;s<len&&s<n-1;s++){const j=(cur+1)%n;E.push(ek(cur,j));cur=j}best={E,one:{},s0:0}}
+ return {kind:'circle',pts,edges:best.E,one:best.one,s0:best.s0,used:[],path:[],tries:0,msg:''}};
+circleFail=function(g,why){const ratio=g.used.length/g.edges.length;g.tries++;try{sxQuiz(false)}catch(_){}
+ if(g.tries>=CIR_TRY)return mgEnd(ratio>=.7?1:0);g.msg=why+' 한 번 더.';g.used=[];g.path=[]};
+circleView=function(g){const cur=g.path[g.path.length-1],st=!g.path.length&&g.s0!=null?g.s0:-1;
+ const arw=(e,a,b)=>{if(!g.one||g.one[e]==null)return '';const f=g.one[e],t=f===a?b:a;const P=g.pts[f],Q=g.pts[t];const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,mx=P[0]+dx*.62,my=P[1]+dy*.62;
+  const p=(x,y)=>x.toFixed(1)+','+y.toFixed(1);return `<polygon points="${p(mx+ux*3.6,my+uy*3.6)} ${p(mx-ux*2.4-uy*2.8,my-uy*2.4+ux*2.8)} ${p(mx-ux*2.4+uy*2.8,my-uy*2.4-ux*2.8)}" fill="${g.used.includes(e)?'#e8c46a':'#c9b6ff'}"/>`};
+ return `<div class="mgc"><svg viewBox="0 0 100 100">${g.edges.map(e=>{const [a,b]=e.split('-').map(Number);return `<line x1="${g.pts[a][0]}" y1="${g.pts[a][1]}" x2="${g.pts[b][0]}" y2="${g.pts[b][1]}" class="${g.used.includes(e)?'u':''}"/>${arw(e,a,b)}`}).join('')}</svg>${g.pts.map((p,i)=>`<button class="nd ${i===cur?'cur':''} ${g.path.includes(i)?'v':''}${i===st?' lqst':''}" style="left:${p[0]}%;top:${p[1]}%" data-a="mgc" data-v="${i}" aria-label="점 ${i+1}${i===st?' · 시작하기 좋은 점':''}"></button>`).join('')}</div>
+ <p class="sub" style="text-align:center">선 ${g.used.length}/${g.edges.length} · 남은 기회 ${Math.max(0,CIR_TRY-g.tries)}${st>=0&&!g.msg?'<br>빛나는 점에서 시작하면 풀린다.':''}${g.msg?`<br><b style="color:var(--rose)">${g.msg}</b>`:''}</p>${g.path.length?`<div class="stack">${B('mgreset','','처음부터 다시 긋기','기회 하나를 쓴다','ghost')}</div>`:''}`};
+try{MGINFO.circle.how='모든 선을 <b>한 번씩만</b> 지나가게 점을 차례로 누른다. 같은 선은 두 번 못 지난다. <b>화살표 선은 화살표 쪽으로만</b> 간다. <b>빛나는 점</b>에서 시작하면 풀린다. 기회 세 번.';
+ GD.mg_circle.l[1]='화살표 선은 화살표 쪽으로만 간다. 기회는 세 번이다.';GD.mg_circle.l[2]='빛나는 점에서 시작하면 풀린다.'}catch(_){}
+
+/* ───── ② 「배우기」 = 곧바로 작은 시험 ─────
+   예전: 「과제 받기」 → 그곳에 3~8번 들르기·수련하기·이기기 → 끝나면 카드 뽑기에 섞여 나옴.
+   지금: 「배우기」 → 그 주문에 맞는 놀이 한 판 → 「잘했다」 이상이면 바로 익힌다.
+   드는 것: 행동 1(떨어져도 든다) · 학습점은 카드 뽑기와 같은 값(붙었을 때만) · 새 주문은 하루에 하나(카드 뽑기와 같이 센다) */
+const LQ_PASS=2;                       /* 0 엉망 · 1 그럭저럭 · 2 잘했다 · 3 완벽했다 */
+const LQ_MG={hall:'ctrl',train:'ctrl',dun:'ctrl',lib:'study',dorm:'study',garden:'herb',tower:'star',tavern:'work',mkt:'job'};
+const LQ_KIND={ctrl:'circle',study:'rune',job:'brew',herb:'herb',star:'star',work:'tav'};
+const lqIs=g=>!!(g&&typeof g.act==='string'&&g.act.indexOf('lq:')===0);
+function lqAct(k){const t=(questOf(k)||{}).task;if(!t)return 'ctrl';return t.t==='forbid'?'study':t.t==='dunwin'?'ctrl':LQ_MG[t.p]||'ctrl'}
+const lqName=k=>(MGINFO[LQ_KIND[lqAct(k)]]||{t:'놀이'}).t;
+function lqNo(){const r=run,c=lpDrawCost();if(r.spPick)return '고르던 주문 카드가 남아 있다.';if(learnedToday())return r.lqDay===r.day?'오늘은 이미 새 주문을 익혔다. 내일 다시 오자.':'오늘은 이미 뽑았다. 내일 다시 오자.';
+ if(r.lp<c)return `학습점이 ${c} 필요하다. 지금 ${r.lp}.`;if(r.ap<=0)return '오늘 행동을 다 썼다.';return ''}
+function lqStart(k){const r=run;if(!r||!SPELLS[k]||spellState(k)!=='quest')return;const no=lqNo();if(no){toast(no);return}
+ if(!spendAp())return;startMg(lqAct(k));if(r.mg)r.mg.act='lq:'+k;save();render()}
+questTake=function(k){lqStart(k)};
+finishAct=(o=>function(id,s){if(typeof id!=='string'||id.indexOf('lq:')!==0)return o.apply(this,arguments);
+ const r=run,k=id.slice(3),S=SPELLS[k];
+ if(S&&s>=LQ_PASS&&!(k in r.spells)){const c=lpDrawCost();r.lp=Math.max(0,r.lp-c);r.learnDay=r.day;r.lqDay=r.day;r.qdone=r.qdone||[];if(!r.qdone.includes(k))r.qdone.push(k);learnSpell(k,1);save();
+  const u=typeof imgG==='function'?imgG('sp_'+k):'';
+  showEvent({title:'새 주문 · '+S.n,img:u||'',lines:[MGWORD[s]+'. 시험에 붙었다.',S.d],gain:[[`새 주문 · ${S.n}`],[`학습점 -${c}`,1]],choices:[{t:'계속',go:()=>{ui.ev=null;try{achk()}catch(_){}save();render()}}]});return}
+ flash([[MGWORD[s],1],['시험에 떨어졌다. 다시 해 보자.',1]]);save();render()})(finishAct);
+/* 옛 저장에 남은 '진행 중 과제'는 지운다(이제 과제가 없다) */
+render=(o=>function(){try{if(run&&run.q)run.q=null}catch(_){}return o.apply(this,arguments)})(render);
+/* 시험 화면: 무슨 시험인지 위에 한 줄 · 넘기면 떨어진다고 알린다 */
+vMg=(o=>function(){let h=o.apply(this,arguments);try{const g=run.mg;if(lqIs(g)){const k=g.act.slice(3),S=SPELLS[k];if(S){
+  h=h.replace('<div class="box mgbox">',`<div class="box lqhd">${spvImg(k,'lqhd-i')}<div><b>「${S.n}」 시험</b><small>「${MGWORD[LQ_PASS]}」 이상이면 이 주문을 익힌다.</small></div></div><div class="box mgbox">`)
+   .replace('<b>대충 하고 넘어간다</b>','<b>그만둔다</b>').replace(/<small>(결과는 그럭저럭|하나라도 맞혔으면 그럭저럭, 아니면 실패|물약은 이미 터졌다 · 결과는 실패)<\/small>/,'<small>시험에 떨어진다</small>')}}}catch(e){console.error(e)}return h})(vMg);
+/* 도서관 「주문 익히기」 아래 목록 */
+learnList=(o=>function(){const h=o.apply(this,arguments);try{const at=h.indexOf('<div class="lbl">과제로 여는 주문');if(at<0)return h;
+ const r=run,f=ui.sf||'all',c=lpDrawCost(),no=lqNo();
+ const ks=Object.keys(SPELLS).filter(k=>!(k in r.spells)&&(f==='all'||SPELLS[k].sch===f)).map(k=>[k,spellState(k)]).filter(([k,s])=>s==='quest'||s==='lock');
+ const ord={quest:1,lock:2};ks.sort((a,b)=>ord[a[1]]-ord[b[1]]||SPELLS[a[0]].rq-SPELLS[b[0]].rq);
+ const n=40*(ui.lmore||1),sh=ks.slice(0,n),q=sh.filter(x=>x[1]==='quest'),l=sh.filter(x=>x[1]==='lock');
+ const tile=([k,s])=>spvTile(k,{tag:TYN[SPELLS[k].t],lock:s==='lock',a:s==='quest'?'qtake':'',dis:!!no,bt:'배우기'});
+ let top=h.slice(0,at).split('서클을 올리거나 과제를 끝내자.').join('서클을 올리거나 아래에서 시험을 보자.');
+ if(r.lqDay===r.day)top=top.split('오늘은 이미 뽑았다. 내일 다시 오자.').join('오늘은 이미 새 주문을 익혔다. 내일 다시 오자.');
+ return top+`<div class="lbl">시험으로 배우는 주문 · 아직 잠긴 주문</div><p class="sub">「배우기」를 누르면 작은 시험을 본다. 잘하면 바로 익힌다. 행동 1 · 학습점 ${c}.${no?` <b class="gold">${no}</b>`:''}</p><p class="sub axsp-hint">그림을 누르면 설명이 나온다.</p>
+ <div class="chips" style="margin:8px 0">${['all'].concat(SCHO).map(s=>`<button class="chip ${f===s?'on':''}" data-a="sf" data-v="${s}">${s==='all'?'전부':SCH[s]}</button>`).join('')}</div>
+ ${q.length?`<div class="axspg">${q.map(tile).join('')}</div>`:''}${l.length?`<div class="lbl axsp-lb">아직 잠긴 주문</div><div class="axspg">${l.map(tile).join('')}</div>`:''}${sh.length?'':'<p class="sub">남은 주문이 없다.</p>'}${ks.length>n?B('lmore','',`나머지 ${ks.length-n}개 더 보기`,'','ghost'):''}`}catch(e){console.error(e);return h}})(learnList);
+/* 설명 판: 「과제 · …」 줄과 「과제 받기」 단추를 새 것으로 */
+AXPV.sp=(o=>function(){let h=o.apply(this,arguments);try{const k=AXP.term,r=run;if(r&&SPELLS[k]&&!(k in r.spells)&&spellState(k)==='quest'){const no=lqNo(),c=lpDrawCost();
+  h=h.replace(/<div class="axspv-q"><i>과제<\/i><span>[^<]*<\/span><\/div>/,`<div class="axspv-q"><i>배우는 법</i><span>「${lqName(k)}」 시험 · 「${MGWORD[LQ_PASS]}」 이상이면 익힌다</span></div>`)
+   .replace(/<button class="btn go" data-x="spdo:qtake\|[^"]*"[^>]*>[\s\S]*?<\/button>/,XB('spdo:qtake|'+k,'배우기',no||`행동 1 · 학습점 ${c}`,'go',!!no))}}catch(e){console.error(e)}return h})(AXPV.sp);
+try{GD.learn.l[2]='아래 목록에서 「배우기」를 누르면 시험을 보고 익힌다.'}catch(_){}
+
+/* ───── ③ 주문 카드 세 장: 가로 카드(그림 크게 · 글은 한 줄로 길게) ─────
+   글과 숫자는 예전 카드(ac_play2.js spCard)와 똑같다. 놓는 자리만 바꿨다. */
+spCard=function(k,i){const r=run,s=SPELLS[k],own=k in r.spells,t=spTier(k),el=ELEM[s.e]||{c:'#cfd3ff'},lv=own?mastLv(r.spells[k]):-1,sel=ui.spSel===i;
+ const u=typeof imgG==='function'?imgG('sp_'+k):'',fx=spFx(s);
+ return `<button class="btn axspk lqk r${t+1}${own?' own':''}${sel?' sel':''}" data-a="evc" data-v="${i}" style="--sc:${el.c}" aria-pressed="${sel?'true':'false'}">
+ <span class="lqk-p">${u?`<img class="axspk-i" src="${u}" alt="">`:`<span class="axspk-i axspk-e"><span class="ebadge" style="background:${el.c}"></span></span>`}</span>
+ <span class="lqk-b"><span class="axspk-h"><i class="axspk-r">${SP_RAR[t]}</i>${own?`<em class="axspb up">숙련 ${lv+1}에서 ${lv+2}</em>`:'<em class="axspb new">새것</em>'}</span>
+ <b class="axspk-n">${s.n}</b><small class="axspk-t">${SCH[s.sch]||''} · ${TYN[s.t]}${s.mp?` · 마나 ${s.mp}`:''}</small>${fx?`<span class="axspk-fx">${fx}</span>`:''}<span class="axspk-d">${s.d}</span>
+ ${own?`<span class="axspk-u">${MASTN[lv]}에서 ${jo(MASTN[lv+1],'으로','로')}${lv+1===4?` · 정점 세기 +${SP_PEAK}%`:''}</span>`:''}</span></button>`};
+
+/* ───── ④ 싸움 상대 그림: 있는 그림으로 잇기 ─────
+   1) 이름에 사람 이름이 든 상대(그 사람 얼굴) 2) 종류별 사건 그림(골렘·교단·심연·뒷골목·상급생).
+   맞는 그림이 없으면 예전처럼 장소 그림만 깐다(마수·정령·망령·기사는 맞는 그림이 아직 없다). */
+const FOE_TY={golem:'ev_golem',cult:'ev_cult',abyss:'ev_smallrift',rogue:'ev_debt'};
+const FOE_NM=[['세린','serin'],['카엘','kael'],['루미','lumi'],['노아','noah']];
+function foeImgKey(f){try{if(!f||!f.n)return '';const has=k=>!!(imgG(k)||imgU(k)),n=String(f.n);
+ const L=FOE_NM.concat(Object.keys(NPCS).map(k=>[String(NPCS[k].n||'').split(' ')[0],k]));
+ for(const [nm,k] of L)if(nm&&nm.length>=2&&new RegExp('(^|\\s)'+nm+'(의|\\s|$)').test(n)&&has('npc_'+k))return 'npc_'+k;
+ const ty=f.ty||ftOf(n),tk=FOE_TY[ty];if(tk&&has(tk))return tk;
+ if(/상급생|수석|선배|반장|귀족|대표|부회장|도련님|영애|불량/.test(n)&&has('ev_bully'))return 'ev_bully';
+ if(/소매치기|도둑/.test(n)&&has('ev_thief'))return 'ev_thief';
+ return ''}catch(_){return ''}}
+AXH.push(v=>{try{if(v!=='duel'||!run||!run.duel)return;const foe=app.querySelector('.foe');if(!foe||foe.classList.contains('lqfoe'))return;const k=foeImgKey(run.duel.f);if(!k)return;
+ const u=imgG(k)||imgU(k);if(!u)return;let bg=foe.querySelector('.axfoebg');if(!bg){foe.insertAdjacentHTML('afterbegin','<div class="axfoebg"></div>');bg=foe.querySelector('.axfoebg')}
+ bg.style.backgroundImage=`url(${u})`;foe.classList.add('lqfoe');if(k.indexOf('npc_')===0)foe.classList.add('lqfoe-n')}catch(e){console.error(e)}});
+
+/* ───── 꾸밈 ───── */
+(function(){if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function')return;
+ const s=document.createElement('style');s.id='acfix1223b';s.textContent=`
+#app .mgc .nd.lqst{border-color:#e8c46a!important;box-shadow:0 0 0 3px rgba(232,196,106,.55),0 0 16px 5px rgba(232,196,106,.55)!important;animation:lqst 1.5s ease-in-out infinite}
+@keyframes lqst{50%{box-shadow:0 0 0 5px rgba(232,196,106,.3),0 0 22px 8px rgba(232,196,106,.35)}}
+@media (prefers-reduced-motion:reduce){#app .mgc .nd.lqst{animation:none}}
+#app .lqhd{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px}
+#app .lqhd-i{flex:none;width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid rgba(232,196,106,.55)}
+#app .lqhd b{display:block;font-family:var(--serif);font-size:17px;line-height:1.35;color:#fff}
+#app .lqhd small{display:block;margin-top:2px;font-size:13.5px;line-height:1.5;color:#e9d9a8}
+#app .axspks{grid-template-columns:1fr!important;gap:10px!important}
+#app .axspks .btn.axspk.lqk{flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:12px!important;padding:12px 12px 13px!important;min-height:0}
+#app .axspks .lqk .lqk-p{flex:none;display:block;width:104px}
+#app .axspks .lqk .axspk-i{display:block;width:104px!important;height:104px!important;border-radius:8px!important;margin:0!important;object-fit:cover}
+#app .axspks .lqk .lqk-b{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#app .axspks .lqk .axspk-h{justify-content:flex-start;gap:5px;margin-bottom:2px}
+#app .axspks .lqk .axspk-r,#app .axspks .lqk .axspb{font-size:12px;padding:2px 8px}
+#app .axspks .lqk .axspk-n{font-size:17px!important;line-height:1.35;color:#fff}
+#app .axspks .lqk .axspk-t{font-size:13px;line-height:1.45;color:#b9bcdc}
+#app .axspks .lqk .axspk-fx{font-size:14px;line-height:1.5;color:#f3dfa8}
+#app .axspks .lqk .axspk-d{font-size:14px;line-height:1.55;color:#dcdcf0}
+#app .axspks .lqk .axspk-u{font-size:13.5px;line-height:1.45}
+#app .axspks .btn.axspk.lqk.sel{transform:none;outline:3px solid #e8c46a!important;outline-offset:2px!important;background-color:#2b2a4e!important;filter:brightness(1.18)}
+@media (max-width:359px){#app .axspks .lqk .lqk-p,#app .axspks .lqk .axspk-i{width:84px!important}#app .axspks .lqk .axspk-i{height:84px!important}}
+#app .dfoe.lqfoe{min-height:212px}
+#app .dfoe.lqfoe>.axfoebg{opacity:1;background-position:center 30%;background-size:cover}
+#app .dfoe.lqfoe.lqfoe-n>.axfoebg{background-position:center 18%}
+#app .dfoe.lqfoe>.dshade{background:linear-gradient(180deg,rgba(10,12,24,.06) 0%,rgba(10,12,24,.2) 34%,rgba(10,12,24,.9) 68%,rgba(10,12,24,.96) 100%)}
+body[data-view=draft] #app .btn.hasth[data-a=dsp] .spth{width:84px!important;height:84px!important;border-radius:8px!important;object-fit:cover}
+`;document.head.appendChild(s)})();
 
 load();render();
 window.__ac={get run(){return run},get meta(){return meta},get ui(){return ui}};
