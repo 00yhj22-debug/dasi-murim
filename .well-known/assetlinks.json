@@ -20,7 +20,8 @@
       "namespace": "android_app",
       "package_name": "io.github.dasiacademy.game",
       "sha256_cert_fingerprints": [
-        "44:B3:82:A9:4A:87:D5:F1:94:CC:70:4D:EC:C6:A5:BA:49:1C:D0:57:81:2C:CC:98:CE:F5:06:58:7D:76:CF:F2"
+        "44:B3:82:A9:4A:87:D5:F1:94:CC:70:4D:EC:C6:A5:BA:49:1C:D0:57:81:2C:CC:98:CE:F5:06:58:7D:76:CF:F2",
+        "38:6E:C0:12:03:8C:CC:9F:82:8E:CA:7A:98:FD:F9:25:E8:9D:8A:B2:6D:00:5C:03:FA:C9:31:84:C2:CB:E3:37"
       ]
     }
   }
