@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/23 23:05';
+const BUILD='12/24 09:13';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7333,7 +7333,7 @@ render=(o=>function(){try{if(run&&typeof run.toast==='string'&&run.toast.indexOf
    - SHOP.lock=0 이면 아직 아무것도 잠그지 않는다(지금처럼 다 무료). 결정 나면 1로. */
 const SHOP={
   ack:'',            /* 결제 확인 서버 주소(Supabase 함수) — 비어 있으면 결제 단추를 막는다 */
-  lock:0,            /* 1 = 유료 물건을 잠근다 · 12/13 "다 잠궈버려" → ★12/23 비공개 테스트 동안만 0(결제를 붙이는 날 다시 1 · 플레이 콘솔 '로그인 세부정보'·스토어 글도 같이 바꿀 것) */
+  lock:1,            /* 1 = 유료 물건을 잠근다 · 12/13 "다 잠궈버려" → 12/23 비공개 테스트 동안만 0 → ★12/24 다시 1(사용자 "확장팩 전체 잠그기" · 스토어 글 '모든 내용 무료'도 같이 고칠 것) */
   items:{
     pack:{sku:'pack_all',n:'무림 확장팩',d:'흑도 모드(악인의 길, 이 길만의 이야기와 엔딩 4개) + 숨겨진 회귀자 3명(독왕, 마교 장로, 살수)'}
   }
@@ -7379,7 +7379,7 @@ function shopDraw(){
   if(!shopOpen)return;try{const o=document.getElementById('shopov');if(o&&o.remove)o.remove()}catch(_){}
   try{
   const rows=Object.entries(SHOP.items).map(([k,it])=>{const have=owns(k),pr=shopPrice[it.sku];
-    const btn=have?'<em class="shop-own">이미 샀다</em>':(shopInApp()&&SHOP.ack)?`<button data-shop="${k}" class="go shop-buy">${pr||'사기'}</button>`:'<em class="shop-off">앱에서 살 수 있다</em>';
+    const btn=have?'<em class="shop-own">이미 샀다</em>':(shopInApp()&&SHOP.ack)?`<button data-shop="${k}" class="go shop-buy">${pr||'사기'}</button>`:(SHOP.ack?'<em class="shop-off">앱에서 살 수 있다</em>':'<em class="shop-off">아직 준비 중이다</em>')/* 12/24 결제 주소가 비어 있는 동안은 살 길이 없으니 '준비 중'이라고 바로 말한다 */;
     return `<div class="shop-r"><div class="grow"><b>${it.n}</b><small>${it.d}</small></div>${btn}</div>`}).join('');
   document.body.insertAdjacentHTML('beforeend',`<div id="shopov" class="shopov"><div class="shop-in"><div class="lbl">상점</div>${shopMsg?`<p class="shop-msg">${shopMsg}</p>`:''}${rows}
     <button data-shop="_x" class="ghost shop-x">닫기</button>${shopInApp()?'<button data-shop="_r" class="ghost shop-x"><small>산 것 다시 불러오기</small></button>':''}</div></div>`);}catch(_){}
@@ -7398,9 +7398,12 @@ askGate=(o=>function(a,v){if(a==='pickwho'&&['dw','mg','sl'].includes(v)&&shopLo
 renderTitle=(o=>function(){o.apply(this,arguments);try{if(!SHOP.lock)return;/* 12/23 잠금이 꺼져 있으면 상점 단추도 안 보인다(살 수 없는 상점 금지) */const t=document.querySelector('.tbtns');if(t&&!t.querySelector('[data-a="pshop"]')){const b=document.createElement('div');b.innerHTML=B('pshop','','상점','무림 확장팩 · 흑도 모드 + 숨겨진 회귀자','ghost');t.appendChild(b.firstChild)}
   if(shopLocked('heuk')){const hs=t&&t.querySelector('[data-a="heuk"] small');if(hs)hs.textContent='무림 확장팩 · 상점에서 연다'}}catch(_){}})(renderTitle);
 /* 회귀자 고르기 칸: 잠긴 숨겨진 회귀자에 자물쇠 표시 */
-renderDraft=(o=>function(){const x=o.apply(this,arguments);try{if(shopLocked('hidden'))document.querySelectorAll('#app .roster [data-a="pickwho"]').forEach(b=>{if(['dw','mg','sl'].includes(b.dataset.v)&&!b.querySelector('.shop-lk'))b.insertAdjacentHTML('beforeend','<em class="shop-lk">상점</em>')})}catch(_){}return x})(renderDraft);
+renderDraft=(o=>function(){const HD=['dw','mg','sl'];/* 12/24 잠긴 회귀자가 골라진 채 남아 있으면(잠그기 전에 골라 둔 것) 열려 있는 첫 사람으로 돌린다 */try{if(shopLocked('hidden')&&HD.includes(meta.draft)){const k=ORDER.find(k=>meta.unlocked[k]&&!HD.includes(k));if(k){meta.draft=k;save()}}}catch(_){}
+  const x=o.apply(this,arguments);try{if(shopLocked('hidden')){let n=0;document.querySelectorAll('#app .roster [data-a="pickwho"]').forEach(b=>{if(HD.includes(b.dataset.v)){n++;if(!b.querySelector('.shop-lk'))b.insertAdjacentHTML('beforeend','<em class="shop-lk">상점</em>')}});
+    /* 12/24 머리글 숫자: 잠긴 사람은 '고를 수 있는 수'에서 뺀다(8/8 → 5/8) */const l=[...document.querySelectorAll('#app .page .lbl')].find(e=>/^회귀자 고르기 · \d+\/8$/.test(e.textContent.trim()));if(l&&n&&!l.dataset.lk){const m=l.textContent.trim().match(/(\d+)\/8$/);l.dataset.lk=1;l.textContent='회귀자 고르기 · '+Math.max(0,+m[1]-n)+'/8'}}}catch(_){}return x})(renderDraft);
 
 (function(){try{const s=document.createElement('style');s.textContent=`
+#app .roster .rcb:has(.shop-lk) em:not(.shop-lk){display:none!important}
 .shopov{position:fixed;inset:0;z-index:9998;background:rgba(5,4,3,.9);display:flex;align-items:center;justify-content:center;padding:18px}
 .shop-in{width:min(92vw,420px);max-height:86dvh;overflow:auto;background:#17120d;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .shop-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
@@ -9400,6 +9403,19 @@ html.ppf0:has(.tbg){background-image:none!important}html.ppf0:has(.tbg)::before,
 #app{text-wrap:pretty}
 .ppf0 .title>p.sub,.tbg~.title>p.sub{font-family:"Noto Serif KR",serif!important;font-weight:400!important;font-size:13px!important;line-height:1.85!important;letter-spacing:.04em!important;color:#5e5245!important}
 
+/* ═ 12/24 기본 글씨(무협): 이름·큰 제목은 붓글씨(East Sea Dokdo) · 본문은 고운바탕 — 사용자가 비교 사진 ②번을 골랐다. 다른 글씨를 고르면 그 글씨 그대로 ═ */
+:root{--bru:"East Sea Dokdo","Song Myung","Nanum Myeongjo",serif}
+html.ppf0 :is(body,#z#z) .wdname{font-family:var(--bru)!important;font-size:62px!important;font-weight:400!important;line-height:1.05!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) #app .page .roster .rcb>b{font-family:var(--bru)!important;font-size:21px!important;font-weight:400!important;line-height:1.12!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .wspn{font-family:var(--bru)!important;font-size:25px!important;font-weight:400!important;line-height:1.15!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .hrow .nm{font-family:var(--bru)!important;font-size:34px!important;font-weight:400!important;line-height:1!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .vowhead b{font-family:var(--bru)!important;font-size:46px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .vowc .vh b{font-family:var(--bru)!important;font-size:31px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .bigrank{font-family:var(--bru)!important;font-size:70px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .mghead>b{font-family:var(--bru)!important;font-size:46px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .dres b{font-family:var(--bru)!important;font-size:66px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:0!important}
+html.ppf0 :is(body,#z#z) .pimg .pn{font-family:var(--bru)!important;font-size:50px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:0!important}
+.fontpick button[data-v="0"] b{font-family:var(--bru)!important;font-size:30px!important}
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
 `;
 (function(){try{
@@ -9419,8 +9435,8 @@ html.ppf0:has(.tbg){background-image:none!important}html.ppf0:has(.tbg)::before,
  try{const d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
   d.innerHTML='<svg width="0" height="0" focusable="false"><filter id="pprough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>';
   (document.body||document.documentElement).appendChild(d)}catch(_){}
- /* ⑤ 12/21 기본 글씨(무협): 본문 본명조 · 제목 송명 — 다른 글씨를 고르면 그 글씨 그대로 */
- try{const o=setFont;setFont=function(){const x=o.apply(this,arguments);try{const f0=!meta||!meta.font,ds=document.documentElement.style;document.documentElement.classList.toggle('ppf0',f0);if(f0){ds.setProperty('--body','"Noto Serif KR","Nanum Myeongjo",serif');ds.setProperty('--title','"Song Myung","Nanum Myeongjo",serif');ds.setProperty('--tw','400');ds.setProperty('--ts','1')}}catch(_){}return x}}catch(_){}
+ /* ⑤ 12/21 기본 글씨(무협): 본문 본명조 · 제목 송명 → 12/24 본문 고운바탕(이름·큰 제목은 위 --bru 붓글씨) — 다른 글씨를 고르면 그 글씨 그대로 */
+ try{const o=setFont;setFont=function(){const x=o.apply(this,arguments);try{const f0=!meta||!meta.font,ds=document.documentElement.style;document.documentElement.classList.toggle('ppf0',f0);if(f0){ds.setProperty('--body','"Gowun Batang","Noto Serif KR",serif');ds.setProperty('--title','"Song Myung","Nanum Myeongjo",serif');ds.setProperty('--tw','400');ds.setProperty('--ts','1')}}catch(_){}return x}}catch(_){}
  /* ⑥ 붉은 주 단추는 한 화면에 하나 — 덮개(묻기·메뉴·상점)가 떠 있으면 그 안의 것, 아니면 길잡이 말풍선 밖의 첫 것만 붉게 */
  try{const red=b=>{const c=(getComputedStyle(b).backgroundColor.match(/[\d.]+/g)||[]).map(Number);return c.length>2&&c[0]>140&&c[1]<80&&c[2]<70&&(c[3]===undefined||c[3]>.5)};
   const vis=b=>{try{return b.checkVisibility()}catch(_){return true}};
