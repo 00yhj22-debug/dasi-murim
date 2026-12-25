@@ -6039,8 +6039,19 @@ function mkStarQ(L){L=clamp(L||0,0,3);const N=[6,6,7,8][L],k=[4,5,5,6][L]; /* 12
   const cand=shuffle([[ax,ay],...pickd]);const lab=['가','나','다','라'];
   return {N,shape,pts,cand:cand.map((p,i)=>({x:p[0],y:p[1],l:lab[i],s:score(p)})),a:cand.findIndex(p=>p[0]===ax&&p[1]===ay)}}return L>0?mkStarQ(L-1):null}
 function mkStar(){const L=lvMg();return {kind:'star',L,i:0,ok:0,q:mkStarQ(L)}}
+/* 12/26 글자 자리: 맨 오른쪽 줄 별의 글자가 왼쪽 옆 별의 글자와 겹쳤다(나·다) → 네 귀퉁이 가운데 안 겹치는 곳에 둔다(보이는 자리만 바뀜) */
+function starLab(q,S){const put=[];return q.cand.map(c=>{const cx=S/2+c.x*S,cy=S/2+c.y*S;
+ const O=[[4.4,-4.2,'start'],[-4.4,-4.2,'end'],[4.4,8.6,'start'],[-4.4,8.6,'end']];let pick=null;
+ for(const o of O){const x0=o[2]==='start'?cx+o[0]:cx+o[0]-6.6,x1=x0+6.6,y1=cy+o[1]+1.2,y0=y1-6.8;
+  if(x0<0||x1>100||y0<0||y1>100)continue;
+  if(put.some(b=>x0<b[2]&&x1>b[0]&&y0<b[3]&&y1>b[1]))continue;
+  if(q.cand.some(d=>{if(d===c)return false;const dx=S/2+d.x*S,dy=S/2+d.y*S;return dx+4.6>x0&&dx-4.6<x1&&dy+4.6>y0&&dy-4.6<y1}))continue;
+  pick=[o,x0,y0,x1,y1];break}
+ if(!pick)pick=[c.x>=q.N-1?O[1]:O[0],0,0,0,0];
+ put.push(pick.slice(1));return {x:cx+pick[0][0],y:cy+pick[0][1],a:pick[0][2]}})}
 function starSky(q,hl){const S=100/q.N,on=new Set();if(hl){const c=q.cand[q.a];q.shape.forEach(s=>on.add((s[0]-q.shape[0][0]+c.x)+','+(s[1]-q.shape[0][1]+c.y)))}
- return `<div class="mgc" style="aspect-ratio:1;background:radial-gradient(#1b2050,#0c0e18);border-radius:14px"><svg viewBox="0 0 100 100">${q.pts.map(p=>`<circle cx="${S/2+p[0]*S}" cy="${S/2+p[1]*S}" r="${on.has(p[0]+','+p[1])?3.4:2.6}" fill="${on.has(p[0]+','+p[1])?'#e8c46a':'#e9ecff'}"/>`).join('')}${q.cand.map(c=>`<circle cx="${S/2+c.x*S}" cy="${S/2+c.y*S}" r="4.6" fill="none" stroke="#e8c46a" stroke-width=".8"/><text x="${S/2+c.x*S+(c.x>=q.N-1?-4.4:4.4)}" y="${S/2+c.y*S+(c.y<=0?8.6:-4.2)}" text-anchor="${c.x>=q.N-1?'end':'start'}" font-size="6" font-weight="700" fill="#e8c46a">${c.l}</text>`).join('')}</svg></div>`}
+ const LB=starLab(q,S);
+ return `<div class="mgc" style="aspect-ratio:1;background:radial-gradient(#1b2050,#0c0e18);border-radius:14px"><svg viewBox="0 0 100 100">${q.pts.map(p=>`<circle cx="${S/2+p[0]*S}" cy="${S/2+p[1]*S}" r="${on.has(p[0]+','+p[1])?3.4:2.6}" fill="${on.has(p[0]+','+p[1])?'#e8c46a':'#e9ecff'}"/>`).join('')}${q.cand.map((c,i)=>`<circle cx="${S/2+c.x*S}" cy="${S/2+c.y*S}" r="4.6" fill="none" stroke="#e8c46a" stroke-width=".8"/><text x="${LB[i].x}" y="${LB[i].y}" text-anchor="${LB[i].a}" font-size="6" font-weight="700" fill="#e8c46a">${c.l}</text>`).join('')}</svg></div>`}
 function starView(g){const q=g.q;const sh=`<svg viewBox="0 0 60 60" width="90" height="90">${q.shape.map((s,i)=>`<circle cx="${10+s[0]*20}" cy="${10+s[1]*20}" r="${i===0?6:4}" fill="${i===0?'#e8c46a':'#cfd3ff'}"/>${i===0?`<text x="${10+s[0]*20}" y="${13+s[1]*20}" font-size="8" text-anchor="middle" fill="#1b1608">★</text>`:''}`).join('')}</svg>`;
  return `<p class="sub" style="text-align:center">${g.i+1}/3 · 찾은 수 ${g.ok}</p><div class="row" style="justify-content:center;gap:14px"><div class="box" style="padding:8px">${sh}</div><p class="sub" style="max-width:180px">이 모양을 찾는다. 노란 별이 ★ 자리. 별 하나만 모자란 닮은꼴도 숨어 있다.</p></div>${starSky(q)}<div class="acts">${q.cand.map((c,i)=>B('mgs',i,`「${c.l}」 별이 ★`)).join('')}</div>`}
 function starAns(g,i){if(!g.q)return mgEnd(g.ok);const q=g.q,ok=+i===q.a;if(ok)g.ok++;const c=q.cand[+i]||q.cand[q.a],k=q.shape.length;
@@ -7746,7 +7757,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1798073332';let AXNEW=false;
+const AXBUILD='1798217414';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8894,6 +8905,16 @@ html.ax-open #app .axhud :is(.axday,.ap){visibility:hidden!important}
 .axspv-q i{flex:none;min-width:4.4em;font-style:normal;font-size:14px;color:#E8C46A}
 .axspv-now{margin:16px 0 0;padding:11px 0;text-align:center;font-family:var(--nt-head);font-size:16px;font-weight:700;color:#E8C46A;border-top:1px solid rgba(232,196,106,.45);border-bottom:1px solid rgba(232,196,106,.45)}
 .axspv>.btn{margin-top:16px!important}
+/* ══ 12/26 어긋난 곳 손질 ══ */
+/* 꼬리표가 두 줄로 꺾일 때 가운뎃점이 줄 끝에 혼자 남던 것(금화 조금 · / 기혈 ·) → 점을 뒤 꼬리표 앞에 붙이고 줄 맨 앞 점은 가린다 */
+body :is(.placts,.axshop) .btn .axtgs{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:0!important;margin-left:-12px!important;clip-path:inset(0 0 0 12px)}
+body :is(.placts,.axshop) .btn .axtgs .axsep{display:none!important}
+body :is(.placts,.axshop) .btn .axtgs .axtg.axtg{position:relative;margin-left:12px!important;flex:0 1 auto;min-width:0}
+body :is(.placts,.axshop) .btn .axtgs .axtg:not(.axchk):not(:last-child)::after{content:none!important;margin:0!important}
+body :is(.placts,.axshop) .btn .axtgs .axtg:not(.axchk)+.axsep+.axtg::before,body :is(.placts,.axshop) .btn .axtgs .axtg:not(.axchk)+.axtg::before{content:'·';position:absolute;left:-9px;top:0;color:rgba(201,169,97,.7)}
+/* 할인 칸: 띠 자리(30px)에 자물쇠 자리(22px)까지 겹쳐 비워서 이름이 글자 중간에서 끊겼다(꽃다/발). 자물쇠는 어차피 띠 밑에 가려 있었다 */
+body #app .btn.axdeal.axdeal>span:not(.r)>b{padding-right:0!important}
+body #app .btn.axdeal:not(.axsold)>.axlk{display:none!important}
 `;
 (()=>{try{
  if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function')return; /* 시험 기계(화면 없음)는 그냥 지나간다 */
