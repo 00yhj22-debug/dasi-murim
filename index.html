@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/26 23:49';
+const BUILD='12/27 01:44';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -2141,7 +2141,7 @@ function foeTurnSetup(d,L){const f=d.f,sn=foeShort(f.n),fn=jo(sn,'이','가'),kd
   const it=pickIntent(d),I=INTENT[it];d.intent=it;d.phase='def';d.dcat=null;
   L.push(`<b class="intent">${sn}의 차례</b> ${fn} ${((FOE_TELL[it]||{})[kd])||(['duel','shadow'].includes(kd)?I.tell:((FOE_TELL[it]||{}).gen||I.tell))}${it==='feint'&&!canRead(d)?'':` — <b style="color:#ff9a7a">${I.n}</b>`}`)}
 function duelAct(k,quiet){const r=run,d=r.duel;if(!d||d.over)return;d.phase=d.phase||'atk';if(d.me&&d.f&&!quiet)d.h0=[d.f.hp,d.me.hp];const me=d.me,f=d.f,p=pStats(),L=[],fn=jo(foeShort(f.n),'이','가'),kind=foeKind(d);d.cast=null;
-  const finish=(res,line)=>{if(line)L.push(line);d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});d.over=res;BGM.battle=0;if(res==='win')gong(0,.16,131);else if(res==='lose')sfx.loss();if(!quiet){save();render()}};
+  const finish=(res,line)=>{if(line)L.push(line);/* 12/27 막는 차례에 끝나면 합 번호가 앞 합과 같게 찍히던 것(같은 번호 세 번) → 다음 번호 */const tn=d.phase==='def'?d.turn+1:d.turn;d.story.push({h:NUM[tn-1]||`${tn}번째`,lines:L});d.over=res;BGM.battle=0;if(res==='win')gong(0,.16,131);else if(res==='lose')sfx.loss();if(!quiet){save();render()}};
   const push=()=>{d.story.push({h:NUM[d.turn-1]||`${d.turn}번째`,lines:L});if(!quiet){save();render()}};
   if(f.beg){if(!['spare','beat','hand'].includes(k))return;r.dbeg=k;endDuel('win');return}
   const strike=(a,k2,mult)=>{const mast=k2?(r.arts[k2]||0):0,ef=a.ef||{},crit=rnd()<.08+mast/1000+gearSum().crit/100+(d.wcrit||0);if(d.wcrit)d.wcrit=0;let dmg=p.atk*pwMul(a.pw)*(1+mast*.005)*(k2?statMul(k2):1)*(.85+rnd()*.3)*(crit?1.6:1)*(mult||1)*(k2==='gs_coin'?1+Math.min(.6,(r.money||0)/800):1)-(ef.pierce?0:f.def);dmg=Math.max(1,Math.round(dmg));f.hp-=dmg;try{setTimeout(()=>sfx.hit(crit||dmg>f.mh*.25),180)}catch(_){}
@@ -8976,7 +8976,7 @@ const PAPER_CSS=`
 /* ══ 바탕: 한지 · 가장자리 갈색 그늘 · 옅은 먹 산 · 거친 먹 테두리와 구름무늬 모서리 ══ */
 body{font-family:var(--body);color:var(--fg)}
 #app{padding-left:20px!important;padding-right:20px!important}
-#app::before,body.heuk #app::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:20!important;pointer-events:none!important;mix-blend-mode:normal!important;background:var(--pp-grain),var(--pp-stain),#ecdfc2!important;will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 15px),transparent calc(max(6px,50% - 244px) + 15px),transparent calc(100% - max(6px,50% - 244px) - 15px),#000 calc(100% - max(6px,50% - 244px) - 15px));mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 15px),transparent calc(max(6px,50% - 244px) + 15px),transparent calc(100% - max(6px,50% - 244px) - 15px),#000 calc(100% - max(6px,50% - 244px) - 15px));animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+#app::before,body.heuk #app::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:20!important;pointer-events:none!important;mix-blend-mode:normal!important;background:var(--pp-grain),var(--pp-stain),#ecdfc2!important;will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 13px),transparent calc(max(6px,50% - 244px) + 13px),transparent calc(100% - max(6px,50% - 244px) - 13px),#000 calc(100% - max(6px,50% - 244px) - 13px));mask-image:linear-gradient(180deg,#000 0,#000 calc(env(safe-area-inset-top,0px) + 15px),transparent calc(env(safe-area-inset-top,0px) + 15px),transparent calc(100% - env(safe-area-inset-bottom,0px) - 15px),#000 calc(100% - env(safe-area-inset-bottom,0px) - 15px)),linear-gradient(90deg,#000 0,#000 calc(max(6px,50% - 244px) + 13px),transparent calc(max(6px,50% - 244px) + 13px),transparent calc(100% - max(6px,50% - 244px) - 13px),#000 calc(100% - max(6px,50% - 244px) - 13px));animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
 html:has(.tbg) #app::before,html:has(.loading) #app::before{display:none!important}
 body::after,body.heuk::after{background:radial-gradient(140% 100% at 50% 45%,transparent 56%,rgba(110,74,38,.30) 100%)!important}
 html::before{background:linear-gradient(180deg,rgba(42,31,23,.10),rgba(42,31,23,.03))!important;height:34vh}
@@ -9479,6 +9479,59 @@ body:has(#app[data-view]:not([data-view=home]):not([data-view=place]):not([data-
 #app .qzbox .qzodds{font-size:13.5px!important;line-height:1.55!important;color:#3a2a1c!important}
 #app .qzbox .qzhead small{font-size:13px!important}
 #app button.qzopt{font-size:16px!important}
+/* ── 12/27 트집 고치기 ① ── */
+/* 싸움이 끝난 화면(승리·패배)과 묻는 창 위에는 초식 그림·큰 붓글씨를 겹치지 않는다. 새 기록 띠와 축하 그림이 한꺼번에 뜨지도 않는다 */
+#app:has(.dres) .cast,#app:has(.ask) .cast,body:has(.achtoast) #app .cast.celebcast{display:none!important}
+/* 새 기록 띠: 낮고 넓게(위쪽 줄을 조각조각 가리지 않게 가로를 다 덮고, 높이는 줄인다) */
+.achtoast{top:12px!important;width:calc(100vw - 24px)!important;max-width:520px!important;padding:9px 16px 10px!important}
+.achtoast small{font-size:12px!important}
+.achtoast b{font-size:21px!important;padding-bottom:6px!important;margin:1px 0 5px!important}
+.achtoast span{font-size:14px!important;display:inline!important}
+.achtoast em{font-size:13px!important;display:inline!important;margin:0 0 0 8px!important}
+/* 길잡이: 「알겠다」가 없는 쪽지는 「길잡이 끄기」를 작게 오른쪽 위로(넘기려다 꺼 버리지 않게) — 모든 길잡이 쪽지에 같은 자리 */
+.tut:not(:has(button.go))>span{position:absolute!important;top:11px;right:12px;margin:0!important}
+.tut:not(:has(button.go))>span button{padding:5px 11px!important;font-size:12.5px!important;border-color:rgba(246,238,219,.35)!important;color:#cfc3aa!important}
+.tut:not(:has(button.go))>small{margin-right:96px}
+.tut:not(:has(button.go)) p:last-of-type{margin-bottom:2px!important}
+/* 길잡이가 짚는 테두리는 글에 적힌 대로 금빛 */
+.tut-hi{outline:2.5px solid #b98a1c!important;outline-offset:3px;box-shadow:0 0 0 7px rgba(214,168,62,.2)!important}
+/* ── 12/27 트집 고치기 ② ── */
+/* 설명 상자 꼬리말 "(다시 누르면 닫힘)"이 낱말 사이에서 꺾이지 않게 제 줄로 */
+.tipbox small{display:block!important;white-space:nowrap;margin-top:4px}
+/* 사건 딱지(일상·위기…)가 세로로 쪼개져 보이던 것 → 가로 딱지를 제목 위에 */
+.memo.inter.ikd{flex-wrap:wrap!important}
+.memo.inter.ikd>.ikind{writing-mode:horizontal-tb!important;max-height:none!important;padding:3px 10px!important;letter-spacing:.06em!important;white-space:nowrap;align-self:flex-start}
+.memo.inter.ikd>.ikind+div{flex:1 1 100%!important;min-width:0}
+/* 이야기 화면: 글이 두 줄이든 네 줄이든 「다음」 단추가 같은 자리에 오게 글 판 높이를 잡아 둔다 · 「끝까지」 글씨는 가운데 */
+#app[data-view=scene] .vnbox{min-height:212px;box-sizing:border-box}
+#app button[data-a=skipln]{justify-content:center!important;text-align:center!important}
+#app button[data-a=skipln]>span{flex:0 1 auto!important;text-align:center!important}
+/* ── 12/27 트집 고치기 ③ (사진 검토 2차) ── */
+/* 질문 띠("어떻게 할까?")가 빨간 주 단추와 똑같이 생겨 눌릴 것 같던 것 → 줄 그은 제목으로 */
+#app .epq{border-image:none!important;border:0 solid transparent!important;background:none!important;box-shadow:none!important;color:#2a1f17!important;padding:10px 4px 4px!important;display:flex!important;align-items:center;justify-content:center;gap:12px;text-align:center;font-weight:700}
+#app .epq *{color:#2a1f17!important}
+#app .epq::before,#app .epq::after{content:""!important;display:block!important;position:static!important;flex:1 1 24px;height:1px;min-width:18px;background:rgba(90,67,48,.5)!important;border:0!important;inset:auto!important;width:auto!important;transform:none!important}
+/* 못 고르는 선택지(돈 부족 등)가 고를 수 있는 것과 똑같던 것 → 흐리게 */
+#app button.cb:disabled{opacity:.5!important;filter:saturate(.4)}
+/* '퀘스트' 딱지가 「간다」 글자를 덮던 것 → 단추 모서리 밖으로 */
+#app button:has(>.aq-pin){overflow:visible!important}
+#app .aq-pin{top:-9px!important;right:-5px!important;font-size:10.5px!important;line-height:1.35;box-shadow:0 0 0 1.5px #f4ead3}
+/* 무공 카드 뽑기 빨간 단추 글이 네 줄로 꺾이던 것 → 한 줄씩 */
+#app .p2drawbtn{padding-left:30px!important;padding-right:30px!important}
+#app .p2drawbtn>span{font-size:16.5px!important;letter-spacing:0!important;white-space:nowrap!important}
+#app .p2drawbtn>small{font-size:12.5px!important;white-space:nowrap!important;letter-spacing:0!important}
+/* 기력이 다했을 때: 큰 「하루를 마친다」가 맨 아래(두 화면 밑)에 숨어 있던 것 → 맨 위로 */
+#app[data-view^=home] main.stage>button.go[data-a=sleep]{order:-9!important;margin:2px 0 12px!important}
+/* 인연 대화: 인물 그림이 화면 절반을 넘어 고를 단추가 화면 밖이던 것 → 그림 높이를 줄인다 */
+#app[data-view=talk] main.stage>.art.person{height:296px!important;min-height:0!important;aspect-ratio:auto!important}
+/* 아래에 떠 있는 길잡이가 맨 아래 내용을 덮던 것 → 그만큼 더 내릴 수 있게 */
+#app:has(>.tut:not(.gd-in)) main.stage{padding-bottom:124px!important}
+/* 아래 메뉴 띠 뒤로 본문이 비치던 것 → 띠 둘레를 종이로 막는다 */
+#app footer.foot:has(.tabs){background:linear-gradient(180deg,rgba(236,223,194,0),#ecdfc2 9px)!important}
+/* 놀이: 「대충 한다」가 다섯째 답처럼 붙어 있던 것 → 줄로 가르고 글만 */
+#app button.ghost[data-a=mgskip]{margin-top:22px!important;border-image:none!important;border:0 solid transparent!important;border-top:1px solid rgba(90,67,48,.35)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding-top:12px!important}
+/* 지도 카드의 빨간 단추가 "○○으로/간다" 두 줄로 꺾이던 것 → 한 줄 */
+#app[data-view=map] button.go>span{letter-spacing:.04em!important;white-space:nowrap!important;font-size:16.5px!important}
 `;
 (function(){try{
  const lx=document.getElementById('luxui');
