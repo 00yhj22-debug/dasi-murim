@@ -7757,7 +7757,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1798294576';let AXNEW=false;
+const AXBUILD='1798304651';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -9158,7 +9158,9 @@ function c3Num(sel,t,cls,slot){try{const el=app.querySelector(sel);if(!el)return
   const me=cls.includes('n-me'),o=C3SLOT[(slot|0)%C3SLOT.length];
   /* 12/26: 내 숫자는 내 칸 오른쪽 아래 빈자리에서 짧게(전투 글 마지막 줄을 안 지나게), 상대 숫자는 상대 칸 맨 위 가장자리에서(이름·꼬리표를 안 지나게). 안내 창이 그 칸을 덮고 있으면 안 띄운다. */
   try{const c=document.elementFromPoint(R.left+R.width/2,R.top+R.height/2);if(c&&!el.contains(c))return}catch(_){}
-  const x=Math.max(48,Math.min(innerWidth-48,R.left+R.width*(me?.7:.6)+o[0]*(me?.6:1))),y=Math.max(70,Math.min(innerHeight-90,me?R.top+R.height*.74+o[1]*.35:R.top+6+o[1]*.5));
+  /* 12/27: 내 숫자는 기혈 막대 위에서(마나 막대 밑에 떠서 마나가 깎인 것처럼 보이던 것), 상대 숫자는 상대 칸 안쪽에서(칸 밖 장식 줄에 걸리던 것) */
+  let HR=R;if(me){const hb=el.querySelector('.dbar');if(hb){const q=hb.getBoundingClientRect();if(q.width)HR=q}}
+  const x=Math.max(48,Math.min(innerWidth-48,me?HR.left+HR.width*.6+o[0]*.8:R.left+R.width*.6+o[0])),y=Math.max(70,Math.min(innerHeight-90,me?HR.top+HR.height*.5+o[1]*.35:R.top+36+o[1]*.5));
   s.style.left=Math.round(x)+'px';s.style.top=Math.round(y)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}catch(_){}}
 function c3Kick(sel,cls){try{const el=app.querySelector(sel);if(!el)return;const c=cls.split(' ');el.classList.remove('c3hit','c3hard','c3hurt');void el.offsetWidth;el.classList.add(...c)}catch(_){}}
 function c3Flash(){try{const el=app.querySelector('.foe.dfoe');if(!el)return;el.querySelectorAll('.c3fl').forEach(e=>e.remove());const f=document.createElement('i');f.className='c3fl';f.setAttribute('aria-hidden','true');el.appendChild(f);setTimeout(()=>f.remove(),320)}catch(_){}}
@@ -9243,13 +9245,91 @@ body .toast.c6top{display:flex;align-items:center;justify-content:center;text-al
 @media (prefers-reduced-motion:reduce){.c3num.n-me{animation-name:c3numc}}
 #app .placts .btn.axhasico>span:not(.r)>b{display:block;text-wrap:balance}
 `;document.head.appendChild(s)}catch(_){}
- function fit(t){try{if(!t||!t.classList||!t.classList.contains('toast'))return;if((window.scrollY||0)>24)return;
+ function fit(t){return; /* 12/27 알림 띠는 아래 메뉴 위로 옮김(ac_fix1227.js) — 머리줄에 맞추던 것은 끔 */try{if(!t||!t.classList||!t.classList.contains('toast'))return;if((window.scrollY||0)>24)return;
    const h=document.querySelector('#app .hud.axhud .axh1'),m=document.querySelector('#app .hud.axhud .axmenu');if(!h||!m)return;
    const H=h.getBoundingClientRect(),M=m.getBoundingClientRect(),T=t.getBoundingClientRect();if(!H.width||!M.width||M.left-H.left<180)return;
    const set=(k,v)=>t.style.setProperty(k,v,'important');
    set('left',Math.round(H.left-2)+'px');set('right','auto');set('transform','none');set('width',Math.round(M.left-8-(H.left-2))+'px');set('max-width','none');
    set('min-height',Math.max(46,Math.round(H.bottom-T.top+16))+'px');t.classList.add('c6top')}catch(_){}}
  try{if(typeof MutationObserver==='function'&&document.body)new MutationObserver(L=>{for(const r of L)for(const n of r.addedNodes)if(n.nodeType===1)fit(n)}).observe(document.body,{childList:true})}catch(_){}
+})();
+
+/* ═════ 12/27 트집 고치기 (겉모습만 · 글·숫자·규칙 그대로) ═════
+   ① 안내 상자(길잡이·처음 하는 법·이 싸움은): 화면 위에 떠서 짚은 곳·내 기혈·문제를 덮던 것 → 짚은 곳 바로 옆, 화면 흐름 안에 끼운다(아래가 밀려 내려간다).
+      아래 메뉴 띠처럼 붙박인 것을 짚을 때만 예전처럼 띄운다.
+   ② 알림 띠: 머리줄을 반쯤 덮고 숫자 조각이 삐져나오던 것 → 아래 메뉴 바로 위에 작게.
+   ③ 뜻 고르기: 길잡이가 말하는 "금빛" 표시를 실제로 금빛으로, 어울리는 길을 맨 위로. 「이 뜻으로 산다」 글 가운데로. */
+(function(){if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function')return;
+ try{const s=document.createElement('style');s.id='acfix1227';s.textContent=`
+.axtut.axflow{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:14px 19px!important;max-width:none!important;width:auto!important;z-index:5!important;animation:none!important;box-sizing:border-box;flex:0 0 auto;grid-column:1/-1}
+.stack>.axtut.axflow{margin:6px 0!important}
+body .toast,body .toast.c6top{top:auto!important;bottom:calc(108px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:max-content!important;max-width:min(86vw,400px)!important;min-height:0!important;display:block!important;text-align:center}
+body:not(:has(#app .tabs)) .toast{bottom:calc(30px + env(safe-area-inset-bottom))!important}
+body[data-view=path] #app .stack>.btn.axrec{order:-2;outline:2px solid var(--gold,#e8c46a);outline-offset:-5px}
+body[data-view=path] #app .stack>.btn.axrec.axsel+.btn.go{order:-1}
+body[data-view=path] #app .stack>.btn.axrec .chip{background:var(--gold,#e8c46a)!important;color:#1b1608!important;border-color:var(--gold,#e8c46a)!important;font-weight:700}
+body[data-view=path] #app .stack>.btn.go{justify-content:center!important;text-align:center!important}
+body[data-view=path] #app .stack>.btn.go>span{flex:0 1 auto!important;text-align:center!important}
+body[data-view=path]:has(#axtut.axflow) #app{padding-bottom:0}
+/* 「알겠다」가 없는 길잡이(직접 눌러야 넘어가는 단계): 「길잡이 끄기」를 작게 오른쪽 위로 — 넘기려다 꺼 버리지 않게 */
+.axtut:not(:has(button.go))>span{position:absolute;top:9px;right:10px}
+.axtut:not(:has(button.go))>span button{min-height:30px!important;font-size:12.5px!important;padding:3px 10px!important;opacity:.8}
+.axtut:not(:has(button.go))>small{margin-right:96px}
+.axtut:not(:has(button.go)) p{margin-bottom:2px!important}
+/* 싸움 기록 지난 줄이 바탕에 묻혀 안 읽히던 것 → 덜 흐리게 */
+.dlog.dlg p.o1{opacity:.94}.dlog.dlg p.o2{opacity:.8}.dlog.dlg p.o3{opacity:.66}
+/* 아래 메뉴 띠가 있는 화면: 맨 아래 줄이 띠에 깔리지 않게 아래 여백을 넉넉히 */
+body:has(#app .tabs) #app{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+/* 알림 띠가 안내 상자(특히 「알겠다」)를 덮으면 위쪽으로 옮긴다 */
+html body:has(#app) .toast.axtop{top:calc(env(safe-area-inset-top,0px) + 74px)!important;bottom:auto!important}
+/* ── 사진 검토 2차 ── */
+/* 싸움: 「기본 행동」이 화면 밑으로 밀려 잘리던 것 → 상대 칸·기록 칸을 조금 줄여 한 화면에 (기록은 최근 세 줄) */
+.dfoe.lqfoe{min-height:196px!important}
+.dlog.dlg{min-height:74px!important;margin:8px 0!important}
+.dlog.dlg p.o3{display:none!important}
+/* 상대 이름이 밝은 그림(흰 털) 위에서 묻히던 것 */
+.dfoe .n{text-shadow:0 1px 2px #05070f,0 0 9px #05070f,0 0 18px rgba(5,7,15,.9)!important}
+/* 아래 메뉴 띠 밑·옆 틈으로 뒤쪽 글이 비치던 것 → 띠 뒤를 바탕색으로 막는다 */
+body:has(#app .tabs) #app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 88px);background:#0A1024;z-index:4;pointer-events:none}
+/* 상점: 돈이 모자란 물건에 자물쇠가 붙어 '안 열린 물건'처럼 보이던 것 → 자물쇠를 떼고 값만 붉게 */
+.axshop .btn.axpoor>.axlk{display:none!important}
+.axshop .btn.axpoor:has(>.axlk) b{padding-right:0!important}
+/* 회귀자 고르기: 남학생·여학생 중 고른 쪽 표시 */
+body[data-view=draft] #app .row>.btn.sel{outline:2px solid var(--gold,#e8c46a);outline-offset:-5px}
+body[data-view=draft] #app .row>.btn.sel b{color:var(--gold2,#f3d98b)!important}
+body[data-view=draft] #app .row>.btn:not(.sel) b{opacity:.62}
+/* 약초 분류: 그림이 너무 작아 뿌리·잎 차이가 안 보이던 것 → 칸에 꽉 차게 */
+.hcard>svg{width:76px!important;height:76px!important}
+/* 놀이 넘어가기 단추 글 가운데 */
+#app .stack>.btn[data-a=mgskip]{justify-content:center!important;text-align:center!important}
+#app .stack>.btn[data-a=mgskip]>span{flex:0 1 auto!important;text-align:center!important}
+`;document.head.appendChild(s)}catch(_){}
+ function fixedUp(e){try{for(let h=e;h&&h!==document.body;h=h.parentElement){const p=getComputedStyle(h).position;if(p==='fixed'||p==='sticky')return true}}catch(_){}return false}
+ function host(e){const A=document.getElementById('app');if(!A)return null;
+  if(document.body.dataset.view==='path'){const st=A.querySelector('.stack');return st?{h:st,w:'beforebegin'}:null}
+  const lab=((tutBub&&tutBub.querySelector('small'))||{}).textContent||'';
+  if(lab==='처음 하는 법'&&!A.querySelector('.dfoe')){const hd=A.querySelector(':scope>.hud');if(hd)return {h:hd,w:'afterend',top:1}}
+  if((!e||!e.isConnected)&&tutBub&&tutBub.classList.contains('axgd')){const ds=A.querySelector(':scope>.dsec');if(ds)return {h:ds,w:'beforebegin',none:1}}
+  if(!e||!e.isConnected||!A.contains(e)||fixedUp(e))return null;
+  let h=e;while(h.parentElement&&h.parentElement!==A&&!h.parentElement.classList.contains('stack'))h=h.parentElement;
+  if(!h.parentElement)return null;const R=h.getBoundingClientRect();
+  return {h,w:R.height>innerHeight*.5?'beforebegin':'afterend'}}
+ function arrow(b,e){try{if(!e||!e.isConnected){b.dataset.side='';return}const R=e.getBoundingClientRect(),B=b.getBoundingClientRect();
+   b.style.setProperty('--ax',Math.max(18,Math.min(B.width-18,R.left+R.width/2-B.left))+'px')}catch(_){}}
+ if(typeof tutPos==='function')tutPos=(o=>function(){
+  try{const b=tutBub,e=tutEl;if(b&&b.isConnected){
+    if(b.classList.contains('axflow')){arrow(b,e);return}
+    const H=host(e);
+    if(H){b.classList.add('axflow');b.style.top='';b.style.bottom='';H.h.insertAdjacentElement(H.w,b);try{const hr=H.h.getBoundingClientRect(),br=b.getBoundingClientRect(),cs=getComputedStyle(b);if(hr.width>200){b.style.setProperty('margin-left',Math.round(parseFloat(cs.marginLeft)+hr.left-br.left)+'px','important');b.style.setProperty('margin-right',Math.round(parseFloat(cs.marginRight)+br.right-hr.right)+'px','important')}}catch(_){}b.dataset.side=(document.body.dataset.view==='path'||H.top||H.none)?'':(H.w==='afterend'?'down':'up');arrow(b,e);tfit();
+      if(H.top){setTimeout(()=>{try{if(b.isConnected)scrollTo(0,0)}catch(_){}},60);return}
+      setTimeout(()=>{try{if(!b.isConnected)return;const B=b.getBoundingClientRect(),R=(e&&e.isConnected?e:b).getBoundingClientRect(),top=Math.min(B.top,R.top),bot=Math.max(B.bottom,R.bottom),lim=innerHeight-(document.querySelector('#app .tabs')?112:16);
+        if(top<64)scrollBy(0,top-64);else if(bot>lim)scrollBy(0,Math.min(bot-lim,top-64))}catch(_){}},60);
+      return}}}catch(_){}
+  return o.apply(this,arguments)})(tutPos);
+ function tfit(){try{const t=document.querySelector('.toast'),b=document.getElementById('axtut');if(!t)return;t.classList.remove('axtop');if(!b)return;const T=t.getBoundingClientRect(),B=b.getBoundingClientRect();if(T.bottom>B.top-4&&T.top<B.bottom+4)t.classList.add('axtop')}catch(_){}}
+ if(typeof toast==='function')toast=(o=>function(){const r=o.apply(this,arguments);tfit();setTimeout(tfit,180);setTimeout(tfit,520);return r})(toast);
+ /* 덧창(메뉴·사전)을 열 때 떠 있던 낱말 풀이는 닫는다 */
+ if(typeof axOpen==='function'&&typeof axTipClose==='function')axOpen=(o=>function(){try{axTipClose()}catch(_){}return o.apply(this,arguments)})(axOpen);
 })();
 
 load();render();
