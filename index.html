@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/27 05:34';
+const BUILD='12/27 06:30';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -10265,6 +10265,76 @@ SR.sl={name:'일곱째',tag:'쫓기고 숨는 이야기 · 이름을 얻을 때�
  ]};
 SRRC.sl=['뒷골목에서 눈을 떴다. 벌써 여섯이 나를 쫓는다.','국밥집에서 사람인 척 숟가락 소리를 냈다.','명부에서 내 이름과 국밥집 할멈을 보았다.','첫째를 재웠다. 봄에 눈빛이 바뀐 아이를 찾는다고 한다.','사람들이 서로 갚고 사는 것을 지붕에서 보았다.','전 대인이 앞일을 아는 아이들을 지우려 한다.','죽은 척했다. 여섯째만 속지 않았다.','여섯째는 지난 생에 불 속의 나를 구하러 왔었다.','전 대인도 지난 생을 기억했다. 죽이지 않고 장부를 빼냈다.','국밥집을 지켰다. 할멈이 여섯째에게 밥을 권했다.','장부를 관아에 냈다. 처음으로 해 아래를 걸었다.'];
 
+/* ═════════ 12/27 회귀자 소설 팔기(murim_sale.js) ═════════ 사용자: "하나 깨면 랜덤으로 하나 열리고 3개까지만, 나머지는 하나에 3천 원 · 합치면 약간 할인 · 흑도는 패키지로 따로"
+   ★SALE.on=0 이면 이 파일은 아무것도 안 한다(지금 그대로). 판매자 계정·상품 등록·결제 확인 서버(SHOP.ack)가 다 된 뒤에만 1 로 켠다.
+   - 첫 회귀자는 직접 고른다. 깨면(좋은 엔딩을 보거나 소설 12화를 다 읽으면) 하나가 무작위로 열린다. 공짜는 셋까지.
+   - meta.sale={open:[열린 사람],clr:{깬 사람:1},nw:[새로 열린 사람]} · 이미 놀아 본 사람은 켜는 날에도 그대로 열어 둔다 */
+const SALE={on:0,free:3,won:{one:3000,set:5000,dark:7500}};
+const S_NORM=['gs','gy','us','gb','sj'],S_DARK=['dw','mg','sl'];
+if(SALE.on){S_NORM.forEach(k=>SHOP.items['w_'+k]={sku:'novel_'+k,n:`${WHO[k].n} 「${SR[k].name}」`,d:SR[k].tag,w:SALE.won.one,who:k});
+  SHOP.items.set={sku:'novel_set',n:'다섯 회귀자 모음',d:'천하거상·검신·의선·개방 방주·몰락세가 서자의 소설과 판이 모두 열린다.',w:SALE.won.set};
+  Object.assign(SHOP.items.pack,{n:'흑도 패키지',d:'독왕·마교 장로·살수 소설 3편과 흑도 모드(악인의 길, 엔딩 4개)가 열린다.',w:SALE.won.dark})}
+const saleBuy=k=>S_DARK.includes(k)?'pack':'w_'+k;
+const saleOwn=k=>S_DARK.includes(k)?!!(meta.own&&meta.own[SHOP.items.pack.sku]):!!(meta.own&&(meta.own['novel_'+k]||meta.own.novel_set));
+const saleFirst=()=>!((meta.sale||{}).open||[]).length;/* 아직 첫 사람을 안 골랐다 */
+const saleOpen=k=>!SALE.on||saleOwn(k)||(S_NORM.includes(k)&&(saleFirst()||meta.sale.open.includes(k)));
+function saleClear(w){const s=meta.sale;if(!s||!w||s.clr[w])return;s.clr[w]=1;if(s.open.length>=SALE.free)return;
+  const l=S_NORM.filter(k=>!s.open.includes(k)&&!saleOwn(k));if(!l.length)return;const k=l[Math.floor(Math.random()*l.length)];s.open.push(k);s.nw.push(k)}
+function saleSync(){if(!SALE.on)return;let ch=0;if(!meta.sale){ch=1;const l=[...Object.keys(meta.sr||{}).filter(k=>meta.sr[k]>0),(meta.lastEnd||{}).who,meta.lastWho,run&&run.who];meta.sale={open:S_NORM.filter(k=>l.includes(k)),clr:{},nw:[]}}
+  const s=meta.sale;if(run&&!run.over&&saleFirst()&&S_NORM.includes(run.who)){s.open.push(run.who);ch=1}
+  if(!saleFirst())Object.keys(meta.sr||{}).forEach(k=>{if(SR[k]&&!SR[k].wip&&meta.sr[k]>=SR[k].eps.length&&!s.clr[k]){saleClear(k);ch=1}});
+  if(ch)save()}
+const saleWon=n=>String(n).replace(/\B(?=(\d{3})+$)/g,',')+'원';
+const saleCan=()=>shopInApp()&&!!SHOP.ack;
+const saleBtn=(k,cls)=>{const it=SHOP.items[k];return saleCan()?`<button data-shop="${k}" class="go shop-buy ${cls||''}">${shopPrice[it.sku]||saleWon(it.w)}</button>`:`<em class="shop-off">${saleWon(it.w)}<br>${SHOP.ack?'앱에서 살 수 있다':'아직 준비 중이다'}</em>`};
+/* ── 책 소개: 잠긴 회귀자를 누르면 뜬다(소개글 · 차례 · 1화 공짜) ── */
+let bookK=null;
+function bookShow(k){bookK=k;bookDraw();try{const e=document.querySelector('#bookov .book-in');if(e)e.scrollTop=0}catch(_){}}
+function bookHide(){bookK=null;const o=document.getElementById('bookov');if(o)o.remove()}
+function bookDraw(){const o=document.getElementById('bookov');if(o)o.remove();const k=bookK,S=k&&SR[k];if(!S)return;const s=meta.sale||{open:[],clr:{}},dark=S_DARK.includes(k),e=S.eps[0],left=SALE.free-s.open.length;
+  const L=e.L({who:k,day:2,flags:{},npc:{}},{}).map(([w,t])=>w?`<p class="bk-l"><b>${w}</b>${t}</p>`:`<p class="bk-l">${t}</p>`).join('');
+  const how=dark?'흑도 패키지를 사면 소설 3편과 흑도 모드가 함께 열린다.':left>0?`한 사람을 깰 때마다 하나가 무작위로 열린다. 공짜로 ${left}명 더 열 수 있다.`:'공짜로 여는 셋을 다 열었다.';
+  document.body.insertAdjacentHTML('beforeend',`<div id="bookov" class="shopov"><div class="book-in">
+   <div class="bk-top">${IMG['who_'+k]||IMG['rc_'+k]?`<img alt="" src="${IMG['rc_'+k]||IMG['who_'+k]}">`:''}<div><small>${WHO[k].n}의 소설</small><b class="bk-t">「${S.name}」</b><small class="bk-tag">${S.tag}</small></div></div>
+   ${S.blurb.map(t=>`<p class="bk-b">${t}</p>`).join('')}
+   <div class="bk-h">차례 · 모두 ${S.eps.length}화</div><ol class="bk-toc">${S.eps.map((x,i)=>`<li>${x.t}${i?'':'<em>공짜</em>'}</li>`).join('')}</ol>
+   <div class="bk-h">제1화 · ${e.t}</div>${L}<p class="bk-n">다음 화 「${S.eps[1].t}」</p></div>
+   <div class="bk-foot"><p>${how}</p><div class="bk-row"><button data-book="_x" class="ghost">닫기</button>${saleBtn(saleBuy(k),'bk-buy')}</div></div></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-book]');if(!b)return;e.stopPropagation();const k=b.dataset.book;if(k==='_x')return bookHide();shopHide();bookShow(k)},true);
+/* 사고 나면 책 소개·상점을 새로 그린다 */
+shopBuy=(o=>async function(k){const x=await o.apply(this,arguments);if(SALE.on&&bookK){if(saleOpen(bookK)){bookHide();try{render()}catch(_){}}else bookDraw()}return x})(shopBuy);
+shopDraw=(o=>function(){if(!SALE.on)return o.apply(this,arguments);if(!shopOpen)return;const q=document.getElementById('shopov');if(q)q.remove();
+  const lk=S_NORM.filter(k=>!saleOpen(k)),dk=saleOpen('dw'),row=(k,look)=>{const it=SHOP.items[k];return `<div class="shop-r"><div class="grow"><b>${it.n}</b><small>${it.d}</small>${look?`<button data-book="${look}" class="bk-peek">1화 공짜로 읽기</button>`:''}</div>${saleBtn(k)}</div>`};
+  const h=saleFirst()?'<p class="sub">첫 회귀자는 공짜다. 먼저 한 사람을 골라 보자.</p>':(lk.length>1?row('set'):'')+lk.map(k=>row('w_'+k,k)).join('');
+  document.body.insertAdjacentHTML('beforeend',`<div id="shopov" class="shopov"><div class="shop-in"><div class="lbl">상점</div>${shopMsg?`<p class="shop-msg">${shopMsg}</p>`:''}${h}${dk?'':row('pack','dw')}${!lk.length&&dk?'<p class="sub">모든 회귀자가 열려 있다. 고맙습니다!</p>':''}
+   <button data-shop="_x" class="ghost shop-x">닫기</button>${shopInApp()?'<button data-shop="_r" class="ghost shop-x"><small>산 것 다시 불러오기</small></button>':''}</div></div>`)})(shopDraw);
+/* ── 잠금 ── */
+drawWho=(o=>function(){if(!SALE.on)return o.apply(this,arguments);saleSync();const sv=Object.assign({},meta.unlocked);S_NORM.forEach(k=>{if(!saleOpen(k))meta.unlocked[k]=0});try{return o.apply(this,arguments)}finally{Object.assign(meta.unlocked,sv)}})(drawWho);
+askGate=(o=>function(a,v){if(SALE.on&&a==='pickwho'&&!saleOpen(v)){bookShow(v);return true}if(SALE.on&&a==='wake'&&meta.draft&&!saleOpen(meta.draft)){bookShow(meta.draft);return true}return o.apply(this,arguments)})(askGate);
+endRun=(o=>function(){const r=run,x=o.apply(this,arguments);if(SALE.on)try{saleSync();if(r&&r.end&&r.end.tier>=1)saleClear(r.who);r.end.sale=(meta.sale.nw||[]).slice();save()}catch(err){console.error(err)}return x})(endRun);
+render=(o=>function(){if(SALE.on)try{saleSync();if(run&&!run.over&&!picking&&meta.sale.nw.length&&run.day<=2){meta.sale.nw=[];save()}}catch(_){}return o.apply(this,arguments)})(render);
+renderEnd=(o=>function(){const x=o.apply(this,arguments);if(SALE.on)try{const l=(run.end.sale||[]).filter(k=>SR[k]),big=document.querySelector('#app .page .big');if(l.length&&big)big.insertAdjacentHTML('afterend',l.map(k=>`<div class="box srbox salenew"><div class="lbl">새 회귀자가 열렸다</div><b>${WHO[k].n} 「${SR[k].name}」</b><p class="sub srtag">${SR[k].tag}</p><p class="sub">${SR[k].blurb[0]}</p></div>`).join(''))}catch(err){console.error(err)}return x})(renderEnd);
+renderDraft=(o=>function(){if(!SALE.on)return o.apply(this,arguments);saleSync();if(meta.draft&&!saleOpen(meta.draft))meta.draft=null;const x=o.apply(this,arguments);try{let n=0;
+  document.querySelectorAll('#app .roster [data-a="pickwho"]').forEach(b=>{const k=b.dataset.v;b.querySelectorAll('.shop-lk').forEach(e=>e.remove());if(saleOpen(k)){n++;if((meta.sale.nw||[]).includes(k))b.insertAdjacentHTML('beforeend','<em class="shop-lk sale-new">새로 열림</em>');return}b.classList.add('sale-lk');b.insertAdjacentHTML('beforeend',`<em class="shop-lk">${S_DARK.includes(k)?'흑도':'잠김'}</em>`)});
+  const l=[...document.querySelectorAll('#app .page .lbl')].find(e=>/^회귀자 고르기/.test(e.textContent.trim()));if(l){l.textContent=saleFirst()?'회귀자 고르기 · 첫 사람은 마음대로':`회귀자 고르기 · ${n}/8`;const ro=document.querySelector('#app .roster'),left=SALE.free-meta.sale.open.length;
+   if(ro)ro.insertAdjacentHTML('afterend',`<p class="sub saletip">${saleFirst()?'한 사람을 고르면 나머지는 잠긴다. 깰 때마다 하나씩 다시 열린다.':left>0?`한 사람을 깨면 새 회귀자가 하나 열린다. 공짜로 ${left}명 더 열 수 있다. 잠긴 사람은 1화를 공짜로 읽는다.`:'잠긴 사람을 누르면 1화를 공짜로 읽을 수 있다.'}</p>`)}}catch(err){console.error(err)}return x})(renderDraft);
+renderTitle=(o=>function(){const x=o.apply(this,arguments);if(SALE.on)try{const s=document.querySelector('[data-a="pshop"] small');if(s)s.textContent='회귀자 소설 · 흑도 패키지'}catch(_){}return x})(renderTitle);
+if(SALE.on)try{document.head.insertAdjacentHTML('beforeend',`<style id="salecss">
+#bookov{flex-direction:column;gap:10px;padding:14px;background:#d9c7a4!important}
+.book-in{width:min(94vw,440px);flex:1 1 auto;min-height:0;overflow:auto;background:#f3e8d2;color:#2a1f17;border:1px solid #a98a5c;border-radius:12px;padding:18px 18px 22px;line-height:1.72;font-size:16px}
+.bk-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}.bk-top img{width:84px;height:104px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.bk-top small{display:block;color:#67503a;font-size:13px}.bk-t{display:block;font-size:23px;line-height:1.35;margin:2px 0}.bk-top .bk-tag{color:#8a3324}
+.book-in p{margin:0 0 9px;color:#2a1f17}.book-in .bk-b{color:#4a3826}
+.bk-h{margin:18px 0 8px;padding-top:12px;border-top:1px solid rgba(90,67,48,.3);font-weight:700;color:#8a3324}
+.bk-toc{margin:0;padding:0 0 0 26px;columns:2;column-gap:18px;font-size:14.5px;color:#4a3826}.bk-toc li{break-inside:avoid;padding:1px 0}.bk-toc em{font-style:normal;font-size:11px;color:#8a3324;margin-left:5px}
+.bk-l b{display:block;font-size:13px;color:#8a3324}.book-in .bk-n{text-align:center;color:#8a3324;margin-top:14px}
+.bk-foot{width:min(94vw,440px);flex:0 0 auto}.bk-foot p{margin:0 0 8px;color:#3a2a1c!important;font-size:14px;text-align:center;line-height:1.5}
+.bk-row{display:flex;gap:10px;align-items:center}.bk-row>button{flex:1;min-height:50px;margin:0;border-radius:8px;font-size:16px;text-align:center;justify-content:center}.bk-row>button.ghost{background:#f3e8d2!important;color:#3a2a1c!important;border:1px solid #8a6a40!important}.bk-row>button.go{background:#a3341f!important;color:#fff!important;border:1px solid #7c2415!important}.bk-row>.shop-off{flex:1.4;text-align:center;color:#3a2a1c!important;font-size:13.5px;line-height:1.45}
+.bk-peek{align-self:flex-start;margin-top:4px;padding:6px 12px;font-size:13px;min-height:0;width:auto}
+#app .roster .sale-lk img,#app .roster .sale-lk .seal{filter:grayscale(.9) brightness(.8)}#app button.rc.rcb[data-a=pickwho]:not(.sel):not(.sale-lk){opacity:1!important}#app button.rc.rcb[data-a=pickwho].sale-lk{opacity:.6!important}#app .roster .sale-new{background:#a3341f;color:#fff}
+#app .saletip{text-align:center;margin:8px 0 2px}#app .salenew b{font-size:18px}
+</style>`)}catch(_){}
+
 /* ═════════ 12/23 한 해 끝의 마교 (murim_finale.js) ═════════
    첫 장면은 "마교가 쳐들어오기 120일 전"이라고 하는데, 수호 뜻이 아니면 120일에 마교 없이 바로 결말이 났다.
    → 뜻을 못 이룬 채 한 해가 끝나면, 결말 앞에 마교 선봉장과 한 판 싸운다.
@@ -11028,6 +11098,29 @@ body:has(#app[data-view]:not([data-view=home]):not([data-view=place]):not([data-
  PP.sweep(document.body);
  if(typeof MutationObserver!=='undefined')new MutationObserver(M=>{for(const m of M){if(m.type==='attributes'){if(m.attributeName==='style')PP.inline(m.target);else PP.svgattr(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)PP.sweep(n)})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke']});
 }catch(_){}})();
+
+/* ═════ 12/27 트집 고치기 둘째 묶음 (겉모습만 · 글·숫자·규칙 그대로) ═════
+   ① 기력 눈금: 돈 자릿수에 따라 자리가 바뀌고 이름표도 없던 것 → 늘 둘째 줄 맨 앞, 「기력」과 함께
+   ② 놀이 풀이("틀렸다 · 답은 …")가 상자 없이 새 문제 위에 떠 있던 것 → 지난 문제 쪽지로
+   ③ 보기가 짧으면 두 칸씩 → 넷째 보기와 「대충 한다」가 화면 밖으로 밀리지 않게 */
+(function(){if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function')return;
+ try{const s=document.createElement('style');s.id='mufix1227b';s.textContent=`
+#app .hud .pills .ui3sta{order:-1!important;flex:0 0 auto!important;min-width:0!important;margin:0!important;display:inline-flex!important;align-items:center;gap:7px;justify-content:flex-start!important;padding:0 6px 0 2px}
+#app .hud .pills .ui3sta::before{content:'기력';font-size:14px;color:#5a4330;font-weight:600;white-space:nowrap}
+#app .hud .pills .ui3sta .tiny,#app .hud .pills .ui3sta .pips{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;padding:0!important;margin:0!important}
+#app .hud .pills .ui3sta .pips{display:inline-flex!important;gap:3px!important}
+#app .hud .pills .ui3sta .pips i{flex:0 0 13px!important;margin:0!important}
+#app p.sub.mgprev{margin:10px 6px!important;padding:11px 16px 12px!important;background:rgba(255,250,236,.72)!important;border:1px solid rgba(90,67,48,.28)!important;border-left:4px solid #a33226!important;text-align:left!important;line-height:1.6!important;text-wrap:pretty;word-break:keep-all}
+#app p.sub.mgprev.ok{border-left-color:#2f6b57!important}
+#app .mgq .line{text-wrap:pretty}
+#app .mgq-o.two{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#app .mgq-o.two>button{width:auto!important;margin:0!important;min-width:0!important}
+`;document.head.appendChild(s)}catch(_){}
+ function after(){try{const A=document.getElementById('app');if(!A||!run||!run.mg)return;
+  const p=[...A.querySelectorAll('p.sub')].find(x=>/^(틀렸다|맞았다)/.test(x.textContent.trim()));if(p&&/^(틀렸다|맞았다)/.test(p.textContent.trim())){p.classList.add('mgprev');if(/^맞았다/.test(p.textContent.trim()))p.classList.add('ok')}
+  const o=A.querySelector('.mgq-o');if(o){const b=[...o.children];if(b.length===4&&b.every(x=>x.textContent.trim().length<=9))o.classList.add('two')}}catch(_){}}
+ if(typeof render==='function')render=(o=>function(){const x=o.apply(this,arguments);after();return x})(render);
+})();
 
 /* ═════════ 그리기 ═════════ */
 const B=(a,v,label,sub,cls,dis)=>`<button data-a="${a}" data-v="${v||''}" class="${cls||''}" ${dis?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
