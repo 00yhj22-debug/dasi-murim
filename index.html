@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/27 01:44';
+const BUILD='12/27 02:40';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -1948,6 +1948,8 @@ function confess(k){const r=run,L=LOVERS[k];r.lmet[k]=1;r.sta=Math.max(0,r.sta-1
   else{r.love[k]=Math.max(0,(r.love[k]||0)-15);sfx.loss();playScene({t:'고백',s:PL[L.p].s,hz:L.h,lines:[['나','…할 말이 있어.'],[L.n,'…아직은 잘 모르겠어요.'],['','어색하게 아무 말도 오가지 않았다.']]})}}
 
 /* ═════════ 닷새 넘기기 ═════════ */
+/* 12/27: 이번 소식이 며칠 치인지(5일 묶음 · 한꺼번에 두 묶음이 지나면 10일) */
+function mdN(){try{const r=run;return Math.max(PER,(Math.ceil(Math.min(r.day,LASTDAY)/PER)-(r.month||1))*PER)}catch(_){return PER}}
 function monthEnd(){const r=run,log=[];
   r.sched.forEach(x=>{if(x.done||x.m+1!==r.month)return;const ev=ALL[x.id];
     if(stg()<(ev.st||1)){x.m=Math.min(LAST-1,r.month+2);return}
@@ -2872,7 +2874,7 @@ function epView(){const r=run,ep=r.ep,E=EPS[ep.k],bt=E.beats[ep.bi]||{},cur=ep.l
   {const sig=ep.bi+':'+ep.li+':'+(ep.lines||[]).length;if(ep._sl!==sig){ep._sl=sig;setTimeout(()=>{try{const e=document.querySelector('.eplines>*:last-child');if(e)e.scrollIntoView({block:'center'})}catch(_){}},60)}}
   const atEnd=ep.li>=ep.lines.length-1;
   if(atEnd&&bt.c&&!ep.chosen&&!ep.fail){main+=`<div class="epq">${pf(bt.c)}</div>`;
-    return [main,'<div class="cbgrid">'+bt.o.map((o,i)=>{if(o.if&&!o.if(r,ep))return '';const p=Math.min(.97,epChance(o.need)*(ep.flags.epEdge&&o.need?1.1:1)),ch=o.duel?Ls('대결'):o.need?(o.need.lover?(p?Gn('인연 있음'):Ls('인연 없음')):Object.entries(o.need).map(([s,v])=>`${(r.stat[s]>=v?Gn:Ls)(`${STN2[s][1]} ${r.stat[s]} / ${v}`)}`).join('')+Nt(`가능성 ${Math.round(p*100)}%`)):Nt('확실');
+    return [main,'<div class="cbgrid">'+bt.o.map((o,i)=>{if(o.if&&!o.if(r,ep))return '';const p=Math.min(.97,epChance(o.need)*(ep.flags.epEdge&&o.need?1.1:1)),ch=o.duel?Ls('대결'):o.need?(o.need.lover?(p?Gn('인연 있음'):Ls('인연 없음')):Object.entries(o.need).map(([s,v])=>`<em class="${r.stat[s]>=v?'gn nock':'ls'}">${STN2[s][1]} ${r.stat[s]} / ${v}</em>`).join('')+Nt(`가능성 ${Math.round(p*100)}%`)):Nt('확실');
       return CB('epc',i,o.ic||'行',pf(o.l),o.cost?(r.money<o.cost?`${o.cost}냥 든다 · 지금 ${r.money}냥뿐`:`${o.cost}냥 든다`):'',ch+(o.cost?Ls(`-${o.cost}냥`):''),'',o.cost&&r.money<o.cost)}).join('')+'</div>']}
   return [main,B('epn','',atEnd?'다음 장면 ▸':'계속 ▸','',atEnd?'go':'')]}
 
@@ -4789,7 +4791,7 @@ const AD_NOFAULT=['notReady','frequencyCapped','timeout','error','noAdPreloaded'
 function adReward(name,ok){
   try{if(typeof adBreak==='function'){let got=false;
     adBreak({type:'reward',name,beforeReward:show=>show(),adViewed:()=>{got=true},adDismissed:()=>{},
-      adBreakDone:pi=>{const st=pi&&pi.breakStatus;if(got||AD_NOFAULT.includes(st))ok();else{adNote(name==='retry_duel'?'광고를 끝까지 봐야 다시 싸울 수 있다.':'광고를 끝까지 봐야 다시 뽑을 수 있다.')}}});return}}catch(_){}
+      adBreakDone:pi=>{const st=pi&&pi.breakStatus;if(got||AD_NOFAULT.includes(st))ok();else{adNote(name==='retry_duel'?'광고를 끝까지 봐야 다시 싸울 수 있다.':name==='end_buff'?'광고를 끝까지 봐야 하나 더 가져갈 수 있다.':'광고를 끝까지 봐야 다시 뽑을 수 있다.')}}});return}}catch(_){}
   if(!AD_TEST)return;
   try{if(!document.body)return ok();const id='adph';document.getElementById(id)?.remove();
     document.body.insertAdjacentHTML('beforeend',`<div id="${id}" class="adph"><div class="adph-in"><small>광고</small><b>광고 자리</b><p>여기에 광고가 나온다 (아직 준비 중)</p><em class="adph-n">${AD_SEC}</em></div></div>`);
@@ -4810,6 +4812,21 @@ askGate=(o=>function(a,v){if(a==='adretry'){const d=run&&run.duel;if(!adOn()||!d
   return o.apply(this,arguments)})(askGate);
 render=(o=>function(){const x=o.apply(this,arguments);try{const d=run&&run.duel;if(adOn()&&d&&d.over==='lose'&&d.src&&!d.src._retry&&!document.querySelector('#app [data-a="adretry"]')){const e=document.querySelector('#app button[data-a="dk"][data-v="end"]');
     if(e)e.insertAdjacentHTML('beforebegin',B('adretry','','광고 보고 다시 싸운다','같은 상대 · 기혈·내력 가득 · 이 싸움에 한 번','ghost adbtn'))}}catch(_){}return x})(render);
+
+/* ── 12/27 엔딩 화면 '광고 보고 하나 더 가져간다' ──
+   엔딩의 「다음 생에 하나만 가져간다」(시작 돈·시작 내공·마음을 숨긴다)에서 광고를 끝까지 보면 둘을 가져간다. 한 판에 한 번.
+   광고가 안 붙어 있으면(adOn 거짓) 단추가 아예 안 나온다. */
+const BUFFN={money:'시작 돈 +25냥',gy:'시작 내공 +5년',calm:'마음을 숨긴다'};
+askGate=(o=>function(a,v){
+  if(a==='adbuff'){if(!adOn()||!run||!run.over||meta.buffAd)return true;adReward('end_buff',()=>{meta.buffAd=1;save();holdY=1;render()});return true}
+  if(a==='buff'&&meta.buffAd&&!meta.buffA&&run&&run.over&&BUFFN[v]){meta.buffA=v;save();holdY=1;render();return true}
+  return o.apply(this,arguments)})(askGate);
+render=(o=>function(){const x=o.apply(this,arguments);try{const r=run;if(r&&r.over&&r.view!=='scene'){const bs=[...document.querySelectorAll('#app button[data-a="buff"]')];if(bs.length){
+    const lb=bs[0].previousElementSibling;
+    if(meta.buffAd){if(lb&&lb.classList.contains('lbl'))lb.textContent=meta.buffA?'하나 더 고른다':'다음 생에 둘을 가져간다 · 먼저 하나';
+      if(meta.buffA)bs.forEach(b=>{if(b.dataset.v===meta.buffA){b.disabled=true;if(!b.querySelector('.adpick'))b.insertAdjacentHTML('beforeend','<small class="adpick">골랐다</small>')}})}
+    else if(adOn()&&!document.querySelector('#app [data-a="adbuff"]'))bs[bs.length-1].insertAdjacentHTML('afterend',B('adbuff','','광고 보고 하나 더 가져간다','광고 하나 = 하나 더 · 이번 판 한 번','ghost adbtn')+'<small class="adnote"></small>')}}}catch(_){}return x})(render);
+startRun=(o=>function(){const A=meta.buffA;const x=o.apply(this,arguments);try{if(A&&run){if(A==='money')run.money+=25;else if(A==='gy')run.qi+=5;else if(A==='calm')run.calm=true}if(meta.buffA||meta.buffAd){meta.buffA=null;meta.buffAd=0;save()}}catch(_){}return x})(startRun);
 
 /* ── 12/5 수호 2장 '흩어진 문파' ──
    예전 2장은 장사 줄거리(가게→큰 상인 연회→800냥)를 그대로 써서 '수호'와 안 맞았다.
@@ -9531,6 +9548,8 @@ body:has(#app[data-view]:not([data-view=home]):not([data-view=place]):not([data-
 /* 놀이: 「대충 한다」가 다섯째 답처럼 붙어 있던 것 → 줄로 가르고 글만 */
 #app button.ghost[data-a=mgskip]{margin-top:22px!important;border-image:none!important;border:0 solid transparent!important;border-top:1px solid rgba(90,67,48,.35)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding-top:12px!important}
 /* 지도 카드의 빨간 단추가 "○○으로/간다" 두 줄로 꺾이던 것 → 한 줄 */
+/* 능력치가 넉넉해도 가능성은 100%가 아니다 → 통과처럼 보이는 체크 표시는 뗀다(색만 남김) */
+#app .cbg em.gn.nock::before{display:none!important;content:none!important}
 #app[data-view=map] button.go>span{letter-spacing:.04em!important;white-space:nowrap!important;font-size:16.5px!important}
 `;
 (function(){try{
@@ -9618,14 +9637,14 @@ function renderGame(){const r=run;let main='',foot='';pathCheck();
   else if(r.view==='home'&&!tab){main=homeView();foot=`<div class="tabs" style="grid-template-columns:repeat(4,1fr)">${B('tab','arts',((r.sp||0)+(r.spd||0))>=3?`무공 <b style="color:var(--gold)">●${(r.sp||0)+(r.spd||0)}</b>`:'무공')}${B('tab','note',qCount()?`수첩 <b style="color:var(--gold)">●${qCount()}</b>`:'수첩')}${B('tab','bag',gearDot()?'가방 <b style="color:var(--gold)">●</b>':'가방')}${B('tab','people','인물')}</div>`}
   else if(r.view==='res'){const q=r.res,fx=q.heart?'♥':'✦',cnt=q.heart?8:(q.qi>.04?Math.min(12,3+Math.round(q.qi*4)):0);
     main=artBox(q.s||'road','',q.t).replace('<div class="cap">',(q.mg>0&&!q.heart?`<div class="qifx coin">${Array.from({length:Math.min(12,3+Math.round(q.mg/6))},(_,i)=>`<i style="left:${6+((i*29)%88)}%;animation-delay:${(i*.09).toFixed(2)}s">냥</i>`).join('')}</div>`:'')+'<div class="cap">').replace('<div class="cap">',cnt?`<div class="qifx">${Array.from({length:cnt},(_,i)=>`<i style="left:${8+((i*37)%84)}%;animation-delay:${(i*.12).toFixed(2)}s${q.heart?';color:#ff8f9f':''}">${fx}</i>`).join('')}</div><div class="cap">`:'<div class="cap">')+`<p class="line">${q.x}</p>${q.warn?`<p class="warn">${q.warn}</p>`:''}${q.d?`<div class="deltas">${q.d}</div>`:''}${q.sub?`<p class="sub">${q.sub}</p>`:''}${q.days>1&&!/일 동안/.test(q.x)?`<p class="sub">${q.days}일이 흘렀다.</p>`:''}${q.dl?`<div class="memo"><i>武</i><div><p>${jo(q.dl.f,"과","와")} ${q.dl.turn}번 겨뤄 ${q.dl.res==='win'?'이겼다':q.dl.res==='flee'?'빠져나왔다':'졌다'}</p><small>${q.dl.used.length?'쓴 초식: '+q.dl.used.join(', '):'초식 없이 맨손으로 싸웠다'}</small></div></div>`:''}${q.cast?castFx(q.cast):''}`;q.cast=null;if(q.trans){main=dayFx(q.trans[0],Math.min(q.trans[1],LASTDAY))+main;q.trans=null}
-    foot=r.pendingMonth?B('back','','5일이 지났다 ▸','','go'):r.sta<1?B('sleep','','☾ 하루를 마친다','기력이 다했다','go')+B('back','','거처로','','ghost'):(r.place?B('stay','',`${(PL[r.place]||{n:'내 가게'}).n}에서 계속`,'','go')+B('out','','다른 곳으로','','')+B('back','','거처로','','ghost'):B('back','','거처로','','go'));if(r.inter){main+=interBox();if(!r.inter.done)foot=''}}
+    foot=r.pendingMonth?B('back','',`지난 ${mdN()}일 소식 ▸`,'','go'):r.sta<1?B('sleep','','☾ 하루를 마친다','기력이 다했다','go')+B('back','','거처로','','ghost'):(r.place?B('stay','',`${(PL[r.place]||{n:'내 가게'}).n}에서 계속`,'','go')+B('out','','다른 곳으로','','')+B('back','','거처로','','ghost'):B('back','','거처로','','go'));if(r.inter){main+=interBox();if(!r.inter.done)foot=''}}
   else if(r.view==='crisis'){[main,foot]=evView(r.cur)}
   else if(r.view==='duel'&&r.duel){[main,foot]=duelView()}
   else if(r.view==='ep'&&r.ep){[main,foot]=epView()}
   else if(r.view==='mg'&&r.mg){[main,foot]=mgView()}
   else if(r.view==='spoils'&&r.spoil){[main,foot]=spoilView()}
   else if(r.view==='visit'&&r.visit){[main,foot]=visitView()}
-  else if(r.view==='monthend'){main=artBox('dawn','',`5일이 지났다`,'月','short')+`<p class="sub">${dayName(Math.min(r.day,LASTDAY))} · 회귀 ${Math.min(r.day,LASTDAY)}일째</p><div class="box">${r.monthLog.length?r.monthLog.map(l=>`<p class="sub" style="color:var(--dim)">${l}</p>`).join(''):'<p class="sub">조용한 5일이었다.</p>'}</div>`;
+  else if(r.view==='monthend'){main=artBox('dawn','',`지난 ${mdN()}일 소식`,'月','short')+`<p class="sub">${dayName(Math.min(r.day,LASTDAY))} · 회귀 ${Math.min(r.day,LASTDAY)}일째</p><div class="box">${r.monthLog.length?r.monthLog.map(l=>`<p class="sub" style="color:var(--dim)">${l}</p>`).join(''):`<p class="sub">조용한 ${mdN()}일이었다.</p>`}</div>`;
     foot=B('nextm','',r.day>LASTDAY?(isSu()?'대침공의 밤':'한 해의 끝'):'계속','','go');if(r.inter){main+=interBox();if(!r.inter.done)foot=''}}
   else if(r.view==='pickshop'){main=artBox('market','2단계','가게를 연다')+`<p class="line">${NEED[2]}냥. 무엇을 열까.</p>`;
     foot=Object.entries(SHOPS).map(([k,s])=>B('shop',k,s.n,`<span class="g">5일마다 약 +${Math.round(s.base*(s.yak?(mod('yak')||1):1)*(mod('shop')||1))}냥</span>`)).join('')+B('stay','','그만둔다','','ghost')}
@@ -9681,7 +9700,7 @@ function tabView(){const r=run;if(tab==='arts')return artSel?artInfo(artSel):tre
   const met=Object.keys(NPC).filter(k=>r.found[k]),lf=Object.keys(LOVERS).filter(k=>r.lfound[k]),here=Object.keys(r.spawn).filter(k=>!r.found[k]).length+Object.keys(r.lspawn).filter(k=>!r.lfound[k]).length;
   return `<div class="box"><div class="lbl">인연 ${lf.length}</div>${lf.length?lf.map(k=>{const L=LOVERS[k],a=r.love[k]||0;return `<div class="row">${IMG['lover_'+k]?`<img class="face" alt="" src="${IMG['lover_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px;background:${r.lovers[k]?'var(--seal)':'#4a2a2a'};color:#ffd9d0">${L.n[0]}</i>`}<div class="grow"><b>${L.n} <span class="hearts">${hearts(a)}</span></b><small>${PL[L.p].n} · ${r.lovers[k]?'연인':LSTAGE(a)}</small></div></div>`}).join(''):'<p class="sub">아직 마음 가는 사람을 못 만났다.</p>'}</div>
     <div class="box"><div class="lbl">만난 사람 ${met.length}</div>${met.length?met.map(k=>{const n=NPC[k],h=r.npc[k]||0;return `<div class="row">${IMG['npc_'+k]?`<img class="face" alt="" src="${IMG['npc_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px">${n.n[0]}</i>`}<div class="grow"><b>${n.n} <span class="hearts">${'♥'.repeat(h)}${'♡'.repeat(3-h)}</span></b><small>${PL[n.p].n} · ${h>=3?'동료':n.lines[h]}</small></div></div>`}).join(''):'<p class="sub">아직 아무도 못 만났다.</p>'}
-    <p class="sub">이 고을 어딘가에 아직 못 만난 사람이 <b style="color:var(--gold)">${here}명</b> 더 있다.</p></div>
+    ${here>0?`<p class="sub">이 고을 어딘가에 아직 못 만난 사람이 <b style="color:var(--gold)">${here}명</b> 더 있다.</p>`:''}</div>
     <div class="box"><div class="lbl">인연 도감 ${Object.keys(meta.codex.lover).length}/${Object.keys(LOVERS).length}</div><p class="sub">한 판에는 나와 다른 성별의 인연 8명만 만난다. 나머지 8명은 다른 성별로 시작하면 만난다.</p><div class="roster">${Object.entries(LOVERS).map(([k,L])=>meta.codex.lover[k]?`<div class="rc">${IMG['lover_'+k]?`<img class="face" alt="" src="${IMG['lover_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px;background:#4a2a2a;color:#ffd9d0">${L.n[0]}</i>`}<b>${L.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>
     <div class="box"><div class="lbl">인물 도감 ${Object.keys(meta.codex.npc).length}/${NPCN}</div><div class="roster">${Object.entries(NPC).map(([k,n])=>meta.codex.npc[k]?`<div class="rc">${IMG['npc_'+k]?`<img class="face" alt="" src="${IMG['npc_'+k]}">`:`<i class="seal npc" style="width:34px;height:34px;font-size:20px">${n.n[0]}</i>`}<b>${n.n}</b></div>`:`<div class="rc"><i class="seal off" style="width:34px;height:34px">?</i><b style="color:var(--faint)">???</b></div>`).join('')}</div></div>`}
 /* 12/5 '이름 엔딩이 다 같은건 뭐야' — 못 본 엔딩마다 서로 다른 귀띔 */
