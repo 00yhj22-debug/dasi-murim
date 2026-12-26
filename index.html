@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/26 23:16';
+const BUILD='12/26 23:49';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -8645,10 +8645,10 @@ GD.draw={t:()=>'무공 카드 뽑기',el:'.p2cards',L:['카드 석 장 중 한 �
 GD.drawbox={t:()=>'무공 카드 뽑기',el:'.p2draw button[data-a=p2draw]',L:['무공은 수련점을 들여 카드로 뽑는다.','석 장 중 한 장을 골라 익히거나 한 단계 올린다.','수련점은 수련·대련·싸움으로 쌓인다.']};
 /* 첫 싸움 길잡이 단계 */
 const DT=[
- {k:'bar',t:'기혈 막대',ack:1,el:()=>'.vsbar',c:d=>!d.qz,L:['왼쪽 막대가 내 몸(기혈)이다. 오른쪽은 놈이다.','놈의 막대를 먼저 다 비우면 이긴다.']},
+ {k:'bar',t:'기혈 막대',ack:1,after:1,el:()=>'.vsbar',c:d=>!d.qz,L:['왼쪽 막대가 내 몸(기혈)이다. 오른쪽은 놈이다.','놈의 막대를 먼저 다 비우면 이긴다.']},
  {k:'atk',t:'초식으로 친다',el:()=>['footer button[data-a=dk].sk.atk:not([disabled])','footer button[data-a=dk][data-v=basic]','footer button[data-a=dk]:not([disabled])'],c:d=>!d.qz&&d.phase==='atk',
   L:['초식 단추를 누르면 친다. 초식마다 기운을 쓴다.','놈마다 잘 듣는 갈래가 다르다. 써 보면 알게 된다.','기운이 모자라면 「숨을 고른다」를 누른다.']},
- {k:'def',t:'막고 피한다',el:()=>['footer .intentbox:not(.me)','footer button[data-a=dk].sk:not([disabled])'],c:d=>!d.qz&&d.phase==='def',
+ {k:'def',t:'막고 피한다',after:1,el:()=>['footer .intentbox:not(.me)','footer button[data-a=dk].sk:not([disabled])'],c:d=>!d.qz&&d.phase==='def',
   L:['놈의 차례다. 놈이 어떻게 올지 여기 나온다.','막기나 피하기 초식을 골라 누른다.','기운이 없으면 「버틴다」로 조금 되찾는다.']},
  {k:'qz',t:'수 싸움',dock:1,el:()=>['.qzbox','footer .qzopt'],c:d=>!!d.qz,
   L:['놈의 말과 몸짓에 단서가 있다. 알맞은 수를 고른다.','맞히면 크게 유리하다. 틀리면 놈의 기세가 오른다.','시간은 얼마든지 써도 된다.']},
@@ -8671,7 +8671,7 @@ const gdFind=sel=>{const L=Array.isArray(sel)?sel:[sel];for(const q of L){const 
 let gdBub=null,gdEl=null,gdScr='';
 function gdPos(){const b=gdBub;if(!b||!b.isConnected)return;const e=gdEl,H=innerHeight;
   /* 12/22 놀이 안내는 화면 안에 끼워 넣는다(보기·단추를 가리지 않게) → 자리 계산 없이 화살표만 맞춘다 */
-  if(b.classList.contains('gd-in')){b.dataset.side='down';if(e&&e.isConnected){const R=e.getBoundingClientRect(),x=R.left+R.width/2-b.getBoundingClientRect().left;b.style.setProperty('--ax',Math.max(18,Math.min(b.offsetWidth-18,x))+'px')}return}
+  if(b.classList.contains('gd-in')){b.dataset.side=b.dataset.up?'up':'down';if(e&&e.isConnected){const R=e.getBoundingClientRect(),x=R.left+R.width/2-b.getBoundingClientRect().left;b.style.setProperty('--ax',Math.max(18,Math.min(b.offsetWidth-18,x))+'px')}return}
   if(!e||!e.isConnected){b.style.top='auto';b.style.bottom='16px';b.dataset.side='';return}
   if(b.dataset.dock){b.style.bottom='auto';b.style.top='8px';b.dataset.side='';return}
   const R=e.getBoundingClientRect(),mid=R.top+R.height/2;
@@ -8679,14 +8679,20 @@ function gdPos(){const b=gdBub;if(!b||!b.isConnected)return;const e=gdEl,H=inner
   else{b.style.bottom='auto';b.style.top=Math.max(8,Math.min(H-200,R.bottom+14))+'px';b.dataset.side='down'}
   const x=Math.max(24,Math.min(innerWidth-24,R.left+R.width/2))-b.getBoundingClientRect().left;b.style.setProperty('--ax',Math.max(18,Math.min(b.offsetWidth-18,x))+'px');
   const Q=b.getBoundingClientRect();if(Q.bottom>H-6||Q.top<6){b.style.top='auto';b.style.bottom='8px';b.dataset.side=''}}
-function gdShow(lb,title,L,sel,btns,sig,dock){const el=sel?gdFind(sel):null;gdEl=el;
+function gdShow(lb,title,L,sel,btns,sig,dock,after){const el=sel?gdFind(sel):null;gdEl=el;const duel=String(sig).indexOf('dt:')===0;
   if(el){el.classList.add('tut-hi');const R=el.getBoundingClientRect();if(gdScr!==sig&&(R.top<70||R.bottom>innerHeight-170)){gdScr=sig;try{el.scrollIntoView({block:'center'})}catch(_){}}else gdScr=sig}
-  const inflow=!!el&&String(sig).indexOf('gd:')===0,host=inflow?(el.closest('.mghead,.p2draw')||el):null;
-  (host||app).insertAdjacentHTML(host?'afterend':'beforeend',`<div class="tut gd17${host?' gd-in':''}"${dock?' data-dock="1"':''} role="dialog" aria-label="${title}"><small>${lb}</small><b class="gd-t">${title}</b>${L.map(t=>`<p>${t}</p>`).join('')}<span>${btns}</span></div>`);
+  const inflow=!!el&&String(sig).indexOf('gd:')===0;let host=inflow?(el.closest('.mghead,.p2draw')||el):null,where='afterend';
+  /* 12/27 싸움 길잡이도 화면 안에 끼운다(떠서 글을 덮고, 화면을 움직일 때마다 자리를 다시 잡느라 버벅이던 것) — 짚는 것이 든 덩어리(본문·아래 단추 칸의 바로 아래 자식) 위나 아래. 목록 안에 끼우면 목록 칸 수가 바뀐다. */
+  if(!host&&duel&&el){let h=el;try{while(h.parentElement&&h.parentElement!==app&&!/^(MAIN|FOOTER)$/.test(h.parentElement.tagName))h=h.parentElement}catch(_){}host=h;where=after?'afterend':'beforebegin'}
+  (host||app).insertAdjacentHTML(host?where:'beforeend',`<div class="tut gd17${host?' gd-in':''}"${dock&&!host?' data-dock="1"':''}${host&&where==='beforebegin'?' data-up="1"':''} role="dialog" aria-label="${title}"><small>${lb}</small><b class="gd-t">${title}</b>${L.map(t=>`<p>${t}</p>`).join('')}<span>${btns}</span></div>`);
   gdBub=app.querySelector('.gd17');
   if(host&&gdBub)setTimeout(()=>{try{const b=gdBub;if(!b||!b.isConnected)return;const Q=b.getBoundingClientRect();if(Q.bottom>innerHeight-12||Q.top<60)b.scrollIntoView({block:'nearest'})}catch(_){}},200);gdPos();requestAnimationFrame(gdPos);setTimeout(gdPos,120);setTimeout(gdPos,450);
   /* 12/17 점검: 대결 화면은 그린 뒤 160ms에 스스로 아래·위로 옮긴다 → 짚은 곳이 화면 밖으로 밀리면 한 번만 다시 보인다 */
-  if(el)setTimeout(()=>{try{if(gdEl!==el||!el.isConnected||!gdBub)return;const R=el.getBoundingClientRect();if(R.bottom<4||R.top>innerHeight-4){el.scrollIntoView({block:'center'});gdPos()}}catch(_){}},420)}
+  if(el)setTimeout(()=>{try{if(gdEl!==el||!el.isConnected||!gdBub)return;const R=el.getBoundingClientRect();if(R.bottom<4||R.top>innerHeight-4){el.scrollIntoView({block:'center'});gdPos()}}catch(_){}},420);
+  /* 12/27 끼워 넣은 싸움 길잡이: 길잡이와 짚은 것(수 싸움이면 보기까지)이 한 화면에 들어오게 한 번 맞춘다 */
+  if(host&&duel)setTimeout(()=>{try{const b=gdBub;if(!b||!b.isConnected||gdEl!==el||!el.isConnected)return;const A=b.getBoundingClientRect(),B=el.getBoundingClientRect(),H=innerHeight;let top=Math.min(A.top,B.top),bot=Math.max(A.bottom,B.bottom);
+    if(el.classList.contains('qzbox')){const o=[...app.querySelectorAll('footer .qzopt')].pop();if(o)bot=Math.max(bot,o.getBoundingClientRect().bottom)}
+    if(top>=8&&bot<=H-8)return;window.scrollBy(0,Math.round(bot-top<=H-24?(top<8?top-12:bot-(H-12)):top-12));gdPos()}catch(_){}},480)}
 /* 「?」 다시 보기 단추 */
 function gdQ(){const r=run;if(!r||r.over)return;const add=(host,v)=>{if(host&&!host.querySelector(':scope>.gdq'))host.insertAdjacentHTML('beforeend',`<button class="gdq" data-a="gdre" data-v="${v}" aria-label="하는 법 다시 보기"><span>?</span></button>`)};
   if(r.view==='duel'&&r.duel&&!r.duel.over)add(app.querySelector('main.stage .vsbar'),'duel');
@@ -8696,7 +8702,7 @@ function gdQ(){const r=run;if(!r||r.over)return;const add=(host,v)=>{if(host&&!h
   else if(k==='drawbox')add(app.querySelector('main.stage .p2draw'),k);}
 function gdPaint(){gdBub=null;gdEl=null;try{gdInit();if(!run||showTitle||menuOpen||(typeof askBox!=='undefined'&&askBox))return;gdQ();
   app.querySelectorAll('.tut button[data-a=tutduel]').forEach(b=>{const t=b.closest('.tut');if(t)t.remove()});if(app.querySelector('.tut:not(.gd17)'))return;
-  const s=dtStep();if(s){const i=DT.indexOf(s);gdShow(s.extra?'싸움 길잡이':`첫 싸움 길잡이 ${i+1}/${DT.filter(x=>!x.extra).length}`,s.t,s.L,s.el(),`<button data-a="dtoff">길잡이 끄기</button>${s.ack?`<button class="go" data-a="dtok" data-v="${s.k}">알겠다</button>`:''}`,'dt:'+s.k,s.dock);return}
+  const s=dtStep();if(s){const i=DT.indexOf(s);gdShow(s.extra?'싸움 길잡이':`첫 싸움 길잡이 ${i+1}/${DT.filter(x=>!x.extra).length}`,s.t,s.L,s.el(),`<button data-a="dtoff">길잡이 끄기</button>${s.ack?`<button class="go" data-a="dtok" data-v="${s.k}">알겠다</button>`:''}`,'dt:'+s.k,s.dock,s.after);return}
   if(run.view==='duel')return;
   const k=gdKind();if(!k||gdSeen()[k])return;const G=GD[k];gdShow('처음 하는 법',G.t(),G.L,G.el,`<button class="go" data-a="gdok" data-v="${k}">알겠다</button>`,'gd:'+k)}catch(_){}}
 render=(o=>function(){const x=o.apply(this,arguments);gdPaint();return x})(render);
@@ -8711,7 +8717,7 @@ askGate=(o=>function(a,v){
   return o.apply(this,arguments)})(askGate);
 (function(){try{const s=document.createElement('style');s.textContent=`
 .gd17{max-width:420px}
-.tut.gd17.gd-in{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;translate:none!important;max-width:none!important;margin:16px 0 16px!important;z-index:6;scroll-margin:70px 0 24px}
+.tut.gd17.gd-in{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;translate:none!important;max-width:none!important;margin:16px 0 16px!important;z-index:6;scroll-margin:70px 0 24px;grid-column:1/-1;align-self:stretch;width:auto;box-sizing:border-box;flex:0 0 auto}
 .gd17 b.gd-t{display:block;font-size:17px;color:var(--gold);margin:2px 0 4px;letter-spacing:.02em}
 .gd17 p{margin:2px 0!important;font-size:14.5px!important;line-height:1.5!important}
 .gd17 p:last-of-type{margin-bottom:9px!important}
@@ -9446,6 +9452,33 @@ html.ppf0 :is(body,#z#z) .pimg .pn{font-family:var(--bru)!important;font-size:50
 #app .hud .pills .ui3sta .tiny,#app .hud .pills .ui3sta .pips{flex:0 1 auto;min-width:0}
 #app .hud .pills .ui3sta .pips i{flex:0 1 13px;min-width:7px}
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none!important;transform:none!important}}
+/* ══ 12/27 길잡이: 본문 종이와 한눈에 갈리는 먹빛 쪽지 · 글씨 크게 · 깜빡임 없음 ══ */
+.tut{background:#2b2118!important;background-image:none!important;border:1.5px solid #1a130d!important;color:#f6eedb!important;box-shadow:inset 0 0 0 3px #2b2118,inset 0 0 0 4px rgba(226,186,110,.6),3px 4px 0 rgba(70,45,20,.3)!important;padding:16px 18px 15px!important}
+.tut small{display:inline-block!important;color:#2b2118!important;background:#e2ba6e!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.05em!important;padding:3px 10px!important;border-radius:2px!important;margin:0 0 7px!important}
+.tut p{color:#f6eedb!important;font-size:16px!important;line-height:1.62!important}
+.tut p :is(b,strong,em){color:#f0c97a!important}
+.gd17 b.gd-t{color:#f0c97a!important;font-size:19px!important;margin:0 0 5px!important}
+.gd17 p{font-size:16px!important;line-height:1.62!important;margin:3px 0!important}
+.gd17 p:last-of-type{margin-bottom:12px!important}
+.tut::after{background:#2b2118!important;border-color:#1a130d!important}
+.tut span{gap:10px!important}
+.tut span button,#app .tut span button{background:transparent!important;background-image:none!important;border:1px solid rgba(246,238,219,.5)!important;border-image:none!important;color:#eadfc6!important;font-size:14px!important;padding:9px 15px!important;border-radius:3px!important;box-shadow:none!important;clip-path:none!important;min-height:0!important}
+.tut span button.go,#app .tut span button.go,.tut span button.go.ppalt,#app .tut span button.go.ppalt:not(:disabled){background:#e2ba6e!important;border:1px solid #e2ba6e!important;color:#2b2118!important;font-weight:700!important;box-shadow:none!important}
+#app#app .tut span button.go:not(:disabled) :is(span,b,small,em,i),#app .tut span button.go :is(span,b,small,em,i),#app .tut span button.go.ppalt:not(:disabled) :is(span,b,small,em,i){color:#2b2118!important}
+#app#app .tut span button.go:not(:disabled),#app#app .tut span button.go.ppalt:not(:disabled),#app .stage .tut span button.go:not(:disabled),#app .foot .tut span button.go:not(:disabled),#app .tut span button.go:not(:disabled):not(.ppalt){background:#e2ba6e!important;border:1px solid #e2ba6e!important;border-image:none!important;border-radius:3px!important;filter:none!important;color:#2b2118!important;padding:9px 18px!important;font-size:14.5px!important;letter-spacing:.04em!important;font-family:inherit!important}
+/* 「알겠다」가 없는 길잡이(직접 눌러 보면 넘어가는 단계)는 「길잡이 끄기」를 오른쪽 위 구석으로 — 높이를 줄여 짚은 것과 한 화면에 */
+.gd17:not(:has(button.go))>span{position:absolute!important;top:13px;right:14px}
+.gd17:not(:has(button.go))>span button{padding:5px 11px!important;font-size:12.5px!important;border-color:rgba(246,238,219,.35)!important;color:#cfc3aa!important}
+.gd17:not(:has(button.go)) p:last-of-type{margin-bottom:2px!important}
+.tut-hi{animation:none!important}
+/* 꽃잎·눈은 느긋한 화면(집·장소·지도)에서만 — 싸움·이야기·놀이에서는 글에 집중(그리고 덜 버벅이게) */
+body:has(#app[data-view]:not([data-view=home]):not([data-view=place]):not([data-view=map])) #amb{display:none!important}
+#amb i{will-change:transform}
+/* 수 싸움 글씨 크게 */
+#app .qzbox .qzsit{font-size:16.5px!important;line-height:1.65!important}
+#app .qzbox .qzodds{font-size:13.5px!important;line-height:1.55!important;color:#3a2a1c!important}
+#app .qzbox .qzhead small{font-size:13px!important}
+#app button.qzopt{font-size:16px!important}
 `;
 (function(){try{
  const lx=document.getElementById('luxui');
@@ -9475,7 +9508,7 @@ html.ppf0 :is(body,#z#z) .pimg .pn{font-family:var(--bru)!important;font-size:50
    if(!keep){const low=b=>b.classList.contains('skalt')||['guideok','gdok','dtok'].includes(b.dataset.a);keep=L.find(b=>!b.closest('.tut')&&!low(b)&&!inl(b))||L.find(b=>!b.closest('.tut')&&!inl(b))||L.find(b=>!inl(b))||null}L.forEach(b=>{const on=b!==keep;if(b.classList.contains('ppalt')!==on)b.classList.toggle('ppalt',on)})}catch(_){}};
   let ppT=0;const ppQ=()=>{if(ppT)return;ppT=requestAnimationFrame(()=>{ppT=0;ppPrimary()})};
   if(typeof MutationObserver!=='undefined')new MutationObserver(ppQ).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','open']});ppQ();
-  ['animationend','transitionend','scroll'].forEach(ev=>addEventListener(ev,ppQ,{passive:true,capture:true}));setInterval(ppQ,700)}catch(_){}
+  /* 12/27 화면을 움직일 때마다 단추 색을 다시 재던 것을 뺌(버벅임) — 움직여도 붉은 단추는 안 바뀐다 */['animationend','transitionend'].forEach(ev=>addEventListener(ev,ppQ,{passive:true,capture:true}));setInterval(ppQ,700)}catch(_){}
  /* ④ 글 속 색 */
  PP.sweep(document.body);
  if(typeof MutationObserver!=='undefined')new MutationObserver(M=>{for(const m of M){if(m.type==='attributes'){if(m.attributeName==='style')PP.inline(m.target);else PP.svgattr(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)PP.sweep(n)})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke']});
