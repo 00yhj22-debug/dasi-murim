@@ -7757,7 +7757,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1798304651';let AXNEW=false;
+const AXBUILD='1798306835';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
@@ -8162,7 +8162,7 @@ AXH.push(v=>{try{if(!run||(v!=='spells'&&v!=='duel'))return;app.querySelectorAll
 const LPD_BASE=[4,4,5,5,5,5];
 const lpDrawCost=()=>{const r=run,n=Object.keys(r.spells).length;return LPD_BASE[Math.min(5,r.circle|0)]+Math.floor(Math.max(0,n-3)/2)};
 function lpNewPool(){const r=run;return Object.keys(SPELLS).filter(k=>{const s=SPELLS[k];if(k in r.spells)return false;if(s.sch==='forbid'&&!(r.who==='tome'||r.mode==='forbid'))return false;let st='lock';try{st=spellState(k)}catch(_){}return st==='ok'})}
-function lpDrawState(){const r=run,c=lpDrawCost();if(r.spPick)return {no:'고르던 주문 카드가 남아 있다.',c};if(learnedToday())return {no:'오늘은 이미 뽑았다. 내일 다시 오자.',c};
+function lpDrawState(){const r=run,c=lpDrawCost();if(r.spPick)return {no:'고르던 주문 카드가 남아 있다.',c};if(learnedToday())return {no:r.lqDay===r.day?'오늘은 이미 새 주문을 익혔다. 새 주문은 하루에 하나만 익힌다.':'오늘은 이미 뽑았다. 내일 다시 오자.',c};
  if(!lpNewPool().length&&!spOwnPool().length)return {no:'지금 뽑을 수 있는 주문이 없다. 서클을 올리거나 과제를 끝내자.',c};if(r.lp<c)return {no:`학습점이 ${c} 필요하다. 지금 ${r.lp}.`,c};return {c}}
 function lpDraw(){const r=run;if(!r)return;const S=lpDrawState();if(S.no){toast(S.no);render();return}const c=spRoll(null,1);if(!c.length){toast('지금 뽑을 수 있는 주문이 없다.');return}
  r.lp-=S.c;r.learnDay=r.day;r.spPick={c,sch:null,rr:0,lp:S.c};ui.spSel=null;ui.ev=null;try{uiS.learn()}catch(_){}save();render()}
@@ -8974,7 +8974,7 @@ const LQ_KIND={ctrl:'circle',study:'rune',job:'brew',herb:'herb',star:'star',wor
 const lqIs=g=>!!(g&&typeof g.act==='string'&&g.act.indexOf('lq:')===0);
 function lqAct(k){const t=(questOf(k)||{}).task;if(!t)return 'ctrl';return t.t==='forbid'?'study':t.t==='dunwin'?'ctrl':LQ_MG[t.p]||'ctrl'}
 const lqName=k=>(MGINFO[LQ_KIND[lqAct(k)]]||{t:'놀이'}).t;
-function lqNo(){const r=run,c=lpDrawCost();if(r.spPick)return '고르던 주문 카드가 남아 있다.';if(learnedToday())return r.lqDay===r.day?'오늘은 이미 새 주문을 익혔다. 내일 다시 오자.':'오늘은 이미 뽑았다. 내일 다시 오자.';
+function lqNo(){const r=run,c=lpDrawCost();if(r.spPick)return '고르던 주문 카드가 남아 있다.';if(learnedToday())return r.lqDay===r.day?'오늘은 이미 새 주문을 익혔다. 내일 다시 오자.':'오늘은 주문 카드를 이미 뽑았다. 새 주문은 하루에 하나만 익힌다.';
  if(r.lp<c)return `학습점이 ${c} 필요하다. 지금 ${r.lp}.`;if(r.ap<=0)return '오늘 행동을 다 썼다.';return ''}
 function lqStart(k){const r=run;if(!r||!SPELLS[k]||spellState(k)!=='quest')return;const no=lqNo();if(no){toast(no);return}
  if(!spendAp())return;startMg(lqAct(k));if(r.mg)r.mg.act='lq:'+k;save();render()}
@@ -9328,6 +9328,16 @@ body[data-view=draft] #app .row>.btn:not(.sel) b{opacity:.62}
   return o.apply(this,arguments)})(tutPos);
  function tfit(){try{const t=document.querySelector('.toast'),b=document.getElementById('axtut');if(!t)return;t.classList.remove('axtop');if(!b)return;const T=t.getBoundingClientRect(),B=b.getBoundingClientRect();if(T.bottom>B.top-4&&T.top<B.bottom+4)t.classList.add('axtop')}catch(_){}}
  if(typeof toast==='function')toast=(o=>function(){const r=o.apply(this,arguments);tfit();setTimeout(tfit,180);setTimeout(tfit,520);return r})(toast);
+ /* ── 12/27 글·규칙(사용자 확인) ──
+    ① 행동 단추의 "의심 +8"이 실제 오르는 값(의지·마음 주문으로 줄어듦)과 달랐다 → 단추에 실제 값을 적는다 */
+ try{if(typeof placeActs==='function')placeActs=(o=>function(){const L=o.apply(this,arguments);try{const r=run;if(r&&Array.isArray(L))L.forEach(a=>{if(a&&typeof a.d==='string'&&a.d.indexOf('의심 +')>=0)a.d=a.d.replace(/의심 \+(\d+)/g,(m,n)=>'의심 +'+Math.max(1,Math.round(n*(1-r.st.will*.02)+mindSum(q=>q.sus))))})}catch(_){}return L})(placeActs)}catch(_){}
+ /* ② 싸움에 들고 가는 주문을 전부 빼면 싸움 화면에 주문 칸이 아예 안 나왔다 → 마지막 하나는 못 뺀다 */
+ try{document.addEventListener('click',e=>{try{const b=e.target&&e.target.closest&&e.target.closest('button[data-a=eq]');if(!b||b.disabled||!run||!run.eq)return;const v=b.dataset.v,use=k=>SPELLS[k]&&SPELLS[k].t!=='mind'&&k in run.spells;
+   if(run.eq.includes(v)&&use(v)&&!run.eq.some(k=>k!==v&&use(k))){e.stopPropagation();e.preventDefault();toast('싸움에 들고 갈 주문이 하나는 있어야 한다.')}}catch(_){}},true)}catch(_){}
+ /* ③ 엔딩 화면 '광고 보고 기억 조각 두 배' — 광고가 붙어 있을 때만 단추가 나온다. 엔딩마다 한 번 */
+ try{if(typeof vEnd==='function'&&typeof adOn==='function'){
+  vEnd=(o=>function(){let h=o.apply(this,arguments);try{const e=ui.end;if(e&&e.memGain&&!e.memAd&&adOn())h=h.replace(/<div class="gain">[\s\S]*?<\/div>/,m=>m+`<div class="stack axendad" style="margin:8px 0 10px">${XB('endad','광고 보고 기억 조각 두 배',`기억 조각 +${e.memGain} 더 · 이번 엔딩 한 번`,'ghost')}</div>`)}catch(_){}return h})(vEnd);
+  AXA.endad=()=>{const e=ui.end;if(!adOn()||!e||e.memAd||!e.memGain)return;adReward('end_mem',()=>{const q=ui.end;if(!q||q!==e||q.memAd)return;meta.mem+=q.memGain;q.memGain*=2;q.memAd=1;try{if(q.carry&&q.carry[0]&&/^기억 조각 \+/.test(q.carry[0][0]))q.carry[0][0]='기억 조각 +'+q.memGain}catch(_){}save();render();toast('기억 조각을 두 배로 받았다.')},'광고를 끝까지 봐야 받을 수 있다.')}}}catch(_){}
  /* 덧창(메뉴·사전)을 열 때 떠 있던 낱말 풀이는 닫는다 */
  if(typeof axOpen==='function'&&typeof axTipClose==='function')axOpen=(o=>function(){try{axTipClose()}catch(_){}return o.apply(this,arguments)})(axOpen);
 })();
