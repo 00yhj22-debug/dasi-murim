@@ -1673,7 +1673,7 @@ const FONTS=[{n:'무협',t:'"East Sea Dokdo","Gowun Batang",serif',b:'"Noto Seri
  {n:'고전',t:'"Nanum Myeongjo",serif',b:'"Gowun Batang","Noto Sans KR",serif',w:800},
  {n:'깔끔',t:'"Do Hyeon","Noto Sans KR",sans-serif',b:'"Gowun Dodum","Noto Sans KR",sans-serif',w:400}];
 function setFont(){try{const f=FONTS[meta.font]||FONTS[0],st=document.documentElement.style;st.setProperty('--title',f.t);st.setProperty('--body',f.b);st.setProperty('--tw',f.w);st.setProperty('--ts',f.ts||1)}catch(e){}}
-const BUILD='12/27 06:30';
+const BUILD='12/27 18:39';
 function settingsBox(){return `<div class="box"><div class="lbl">설정 · 지금 판 ${BUILD}</div><div class="lbl" style="letter-spacing:.05em">글씨체</div>
   <div class="fontpick">${FONTS.map((f,i)=>`<button data-a="font" data-v="${i}" class="${meta.font===i?'sel':''}"><b style="font-family:${f.t.replace(/"/g,"'")}">무림</b><small>${f.n}</small></button>`).join('')}</div>
   <div class="seg3" style="grid-template-columns:1fr 1fr"><button data-a="snd" data-v="" class="${meta.snd?'sel':''}">소리 ${meta.snd?'켬':'끔'}</button><button data-a="bgm" data-v="" class="${meta.bgm?'sel':''}">배경음 ${meta.bgm?'켬':'끔'}</button></div>
@@ -7826,7 +7826,8 @@ function mflStory(calm){const r=run;let box=null,ref=null,arr=null,idx=-1,start=
   const S=MRFL.st,cont=S.ref===ref&&S.arr===arr,prev=cont?S.n:-1;
   /* 기록에 새 줄을 더한다(한 이야기 = 한 묶음) */
   try{if(!MRFL.cur||MRFL.cur.ref!==ref){MRFL.cur={ref,t:mflTxt(title),d:dayName(Math.min(r.day,LASTDAY)),L:[]};MRFL.log.unshift(MRFL.cur);MRFL.log=MRFL.log.slice(0,30)}
-    for(let i=Math.max(prev+1,0);i<=idx&&i<arr.length;i++){const l=arr[i]||[];const n=mflTxt(pf(l[0]||'')),t=mflTxt(pf(l[1]||''));if(t)MRFL.cur.L.push({n,t})}}catch(_){}
+    let dup=0;if(prev<0){const K=MRFL.cur.L,T=arr.map(l=>mflTxt(pf((l||[])[1]||'')));let j=0;while(j<T.length&&dup<K.length){if(T[j]&&T[j]!==K[dup].t)break;if(T[j])dup++;j++}dup=dup===K.length?j:0}
+    for(let i=Math.max(prev+1,dup);i<=idx&&i<arr.length;i++){const l=arr[i]||[];const n=mflTxt(pf(l[0]||'')),t=mflTxt(pf(l[1]||''));if(t)MRFL.cur.L.push({n,t})}}catch(_){}
   MRFL.st={ref,arr,n:Math.max(prev,idx)};
   if(!box)return;
   /* 새로 나온 줄만 차례로, 이미 본 줄은 다시 떠오르지 않게 */
@@ -11120,6 +11121,39 @@ body:has(#app[data-view]:not([data-view=home]):not([data-view=place]):not([data-
   const p=[...A.querySelectorAll('p.sub')].find(x=>/^(틀렸다|맞았다)/.test(x.textContent.trim()));if(p&&/^(틀렸다|맞았다)/.test(p.textContent.trim())){p.classList.add('mgprev');if(/^맞았다/.test(p.textContent.trim()))p.classList.add('ok')}
   const o=A.querySelector('.mgq-o');if(o){const b=[...o.children];if(b.length===4&&b.every(x=>x.textContent.trim().length<=9))o.classList.add('two')}}catch(_){}}
  if(typeof render==='function')render=(o=>function(){const x=o.apply(this,arguments);after();return x})(render);
+})();
+
+/* ═════ 12/27 트집 고치기 셋째 묶음 (겉모습만 · 글·숫자·규칙 그대로) ═════
+   기력 칸 겹침 · 투전 단추 잘림 · 메뉴 「저장하기」 두 줄 · 수 싸움 「흐름에 맡긴다」 글이 테두리에 닿음 · 이름이 산 그림에 묻힘 · 줄 첫머리 가운뎃점 */
+(function(){if(typeof document==='undefined'||!document.head||typeof document.createElement!=='function')return;
+ try{const s=document.createElement('style');s.id='mufix1227c';s.textContent=`
+#app .hud .pills .ui3sta .pips i{width:13px!important;min-width:13px!important}
+#app .hud .pills .ui3sta{min-width:max-content!important}
+#app .hud .nm{text-shadow:0 0 4px #eee2c6,0 0 7px #eee2c6,0 0 10px #eee2c6!important}
+#app .foot .seg3>.mgtapbtn{padding:10px 8px!important;min-width:0!important;width:auto!important}
+#app .foot .seg3>.mgtapbtn{justify-content:center!important;align-items:center!important;text-align:center!important}
+#app .foot .seg3>.mgtapbtn span{white-space:nowrap;width:auto!important;min-width:0!important;max-width:none!important;margin:0 auto!important;padding:0!important;text-align:center!important}
+#app .menu button[data-v="open:save"]{padding:12px 12px!important;text-align:center!important;align-items:center!important}
+#app .menu button[data-v="open:save"] span,#app .menu button[data-v="open:save"] small{text-align:center!important;max-width:none!important;width:auto!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important}
+#app .menu button[data-v="open:save"] small{font-size:13px!important;letter-spacing:-.4px;white-space:nowrap}
+#app[data-view=duel] .foot>.qzopt~button[data-a=dauto],#app[data-view=duel] .foot .qzopt~button[data-a=dauto]{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;padding:12px 26px!important;height:auto!important;min-height:64px!important}
+#app#app .foot .mgtapbtn{padding:10px 8px!important;display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important}
+#app#app .foot .mgtapbtn>span{flex:1 1 auto!important;width:100%!important;max-width:none!important;margin:0!important;text-align:center!important}
+/* 장소 카드: 단추가 왼쪽 3분의 2에서 끝나던 것 */
+#app .actsec>.row>.twob{max-width:none!important;width:100%!important;flex:1 1 100%!important}
+/* 회귀자 고르기: 고를 수 있는 사람까지 잠긴 것처럼 흐리던 것 */
+#app#app .roster .rcb{opacity:1!important}
+#app#app .roster .rcb.hid,#app#app .roster .rcb:has(.shop-lk){opacity:.72!important}
+#app#app .roster .rcb.sel{outline:2px solid #a3301f!important;outline-offset:-2px;border-radius:6px}
+#app#app .roster .rcb.sel>b{color:#8f2417!important}
+/* 확인 창: 안전한 쪽 단추가 점선이라 못 누르는 것처럼 보이던 것 */
+#app#app button[data-a=askno]{border-style:solid!important;border-color:rgba(90,67,48,.6)!important;background-color:#fbf5e4!important}
+/* 아래 메뉴 숫자 딱지 색 하나로 */
+#app#app .tabs .tbadge.n{background:#a3301f!important;color:#f8ecd4!important}
+`;document.head.appendChild(s)}catch(_){}
+ /* "24냥 · 명성 +4" 가 접힐 때 「·」이 다음 줄 맨 앞으로 떨어지지 않게 앞말에 붙인다 */
+ function dots(){const A=document.getElementById('app');if(!A)return;const w=document.createTreeWalker(A,4);let n;while(n=w.nextNode()){const v=n.nodeValue;if(v.length>8&&v.indexOf(' · ')>0)n.nodeValue=v.replace(/ · /g,'\u00a0· ')}}
+ if(typeof render==='function')render=(o=>function(){const x=o.apply(this,arguments);try{dots()}catch(_){}return x})(render);
 })();
 
 /* ═════════ 그리기 ═════════ */
