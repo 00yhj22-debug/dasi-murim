@@ -5314,7 +5314,7 @@ function placeActs(p){const r=run,L=[];
    if(r.awake){const cd=(r.skUsed||0)>r.day;L.push({id:'skill',n:`특기 · ${WHOX[r.who].skill.n}`,d:cd?`다시 쓰려면 ${r.skUsed-r.day}일 · 5일에 한 번`:WHOX[r.who].skill.d,dis:cd})}}
  if(p==='garden'){L.push({id:'herb',n:'약초 돌보기',d:'금화 조금 · 기혈 · 약초 분류',mg:'herb'});L.push({id:'pond',n:'연못가 명상',d:'마력 순도 +1 · 의지 · 의심 -3'})}
  if(p==='tower'){L.push({id:'star',n:'별자리 관측',d:'지성 · 감응 · 별자리 찾기',mg:'star'});L.push({id:'skym',n:'별빛 명상',d:r.day>=10?'마력 순도 +3':'10일부터',dis:r.day<10})}
- if(p==='tavern'){L.push({id:'work',n:'선술집 일손',d:'금화 · 거스름돈 셈하기',mg:'tav'});L.push({id:'rumor',n:'소문 사기',d:'금화 15 · 앞일이나 단서',g:15});L.push({id:'dice',n:'마력석 내기',d:run.today&&run.today.dice!=null?'오늘 내기는 이미 했다':`판돈 금화 ${diceBet()} · 하루 한 번`,mg:'dice',dis:!!(run.today&&run.today.dice!=null)||run.gold<1})}
+ if(p==='tavern'){L.push({id:'work',n:'선술집 일손',d:'금화 · 거스름돈 셈하기',mg:'tav'});L.push({id:'rumor',n:'소문 사기',d:'금화 15 · 앞일이나 단서',g:15,dis:run.gold<15});L.push({id:'dice',n:'마력석 내기',d:run.today&&run.today.dice!=null?'오늘 내기는 이미 했다':`판돈 금화 ${diceBet()} · 하루 한 번`,mg:'dice',dis:!!(run.today&&run.today.dice!=null)||run.gold<1})}
  if(p==='vault'){L.push({id:'vread',n:'봉인된 책 읽기',d:'단서 · 금지 마법 · 의심 +8'})}
  if(p==='deep'){L.push({id:'deepf',n:'숨은 방 탐색',d:'아주 강한 마수 · 귀한 것'})}
  if(p==='cloister'){L.push({id:'cpray',n:'회랑 깊이 들어가기',d:'빛 주문 · 단서 · 의심 +4'})}
@@ -7757,7 +7757,7 @@ AXPN.log='이야기 기록';
 AXPV.log=function(){if(!AXFL.log.length)return '<p class="sub">아직 본 이야기가 없다.</p>';
  return `<p class="sub">이번에 본 이야기를 다시 읽는다. 최근 것이 위에 있다. 끄면 지워진다.</p><div class="axlog">${AXFL.log.map(g=>`<section><h4><b>${esc(g.t)}</b><small>${esc(g.d)}</small></h4>${g.L.map(l=>l.n?`<p class="say"><em>${esc(l.n)}</em>${esc(l.t)}</p>`:`<p>${esc(l.t)}</p>`).join('')}</section>`).join('')}</div>`};
 /* 12/16 새 판 알아채기: 폰에 옛 판이 남아 있으면(앱을 오래 켜 둠·옛 캐시) 새 판을 받아 온다. 진행은 저장돼 있으니 첫 화면에서만 바로 새로 고침 */
-const AXBUILD='1798364366';let AXNEW=false;
+const AXBUILD='1798364485';let AXNEW=false;
 function axVerCheck(){try{if(!/^\d+$/.test(AXBUILD)||location.protocol!=='https:')return;
  fetch(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/AXBUILD='(\d+)'/.exec(t||'');if(!m||+m[1]<=+AXBUILD)return;
   const k='axreload_'+m[1];if(sessionStorage.getItem(k))return;AXNEW=k;axVerGo()}).catch(()=>{})}catch(_){}}
